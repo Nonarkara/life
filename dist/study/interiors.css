@@ -1,0 +1,25 @@
+:root{color:#192e2c;background:#f3efe3;line-height:1.4;font-family:Jost,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:1120px;margin-inline:auto;padding:0 12px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bdb4a2;min-height:48px}
+h1{font-size:1.25rem;margin:0}
+a{color:inherit}
+main{padding-top:12px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;min-width:0}
+#plan,.cutaway{width:100%;height:clamp(180px,42vh,440px);display:block;background:#e8e1d2}
+.cutaway{position:relative}
+.cutaway canvas{width:100%;height:100%;display:block}
+.cutaway canvas[hidden]{display:none}
+.cutaway .town-caption{display:none}
+figcaption,#level-note{font-size:.9rem;margin:4px 0 0}
+.controls{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.controls label{display:grid;gap:1px;max-width:100%;font-size:.9rem}
+select,button{font:inherit;color:inherit;min-height:44px;padding:4px 8px;background:transparent;border:1px solid #77877b;max-width:100%}
+button[aria-pressed=true]{border-color:#a35d00;text-decoration:underline}
+:focus-visible{outline:2px solid #865600;outline-offset:2px}
+@media(max-width:620px){
+ .views{grid-template-columns:1fr;gap:8px}
+ #plan,.cutaway{height:clamp(150px,24vh,224px)}
+}

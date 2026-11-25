@@ -1,3 +1,4 @@
+import {INTERIORS,inInterior,wallEdges} from './interior-layout.js';
 import {drawRouteMap} from './routemap.js';
 import {showPaintedCanvas} from './scene-registry.js';
 import {createRendererLoader} from './renderer-loader.js';
@@ -33,9 +34,14 @@ Object.assign(C,canvasWorld()??MOOD_CHORDS[lifeMoodAt(state,age)]);const portrai
 if(mode==='course'){drawRouteMap(canvas,state);return;}
 const baseZoom=(view.camera==='district'?Math.min(1,bw/440,bh/280):view.camera==='home'?3:age<10?6-age*.42:age<20?1.8-(age-10)*.01:Math.max(1.25,1.7-(age-20)*.011))*(portrait?.7:1);
 const focus=routine('player',age,time,state.profiles.at(-1)?.profile.aim??'balance',context),follow=age<6?0:.7;
-const zoom=view.focusSchoolOutcome&&['study','craft'].includes(focus.pose)?baseZoom*1.25:baseZoom;
+const inspection=view.interiorInspection&&INTERIORS[view.interiorInspection.id];
+const zone=inspection?.zones[view.interiorInspection.zone];
+const bounds=zone?.bounds??inspection?.bounds;
+const insideSchool=focus.pose==='study'&&inInterior(INTERIORS.school.bounds,focus.x,focus.y);
+const detail=view.focusSchoolOutcome&&['study','craft'].includes(focus.pose)||insideSchool;
+const zoom=bounds?(zone?4.8:3.6):detail?baseZoom*1.25:baseZoom;
 const [homeX,homeY]=context.residence.origin;
-const center=view.camera==='district'?[0,95]:view.camera==='home'?[(homeX-homeY)*15,(homeX+homeY)*7.5-12]:[(focus.x-focus.y)*15*follow,75*(1-follow)+(focus.x+focus.y)*7.5*follow];
+const center=bounds?[(bounds[0]+bounds[2]/2-bounds[1]-bounds[3]/2)*15,(bounds[0]+bounds[2]/2+bounds[1]+bounds[3]/2)*7.5]:view.camera==='district'?[0,95]:view.camera==='home'?[(homeX-homeY)*15,(homeX+homeY)*7.5-12]:[(focus.x-focus.y)*15*follow,75*(1-follow)+(focus.x+focus.y)*7.5*follow];
 c.save();c.translate(bw/2,portrait?bh*.56:document.body.classList.contains('console-mode')&&state.stage!=='birth'?bh*.56:age<3?215:190);c.scale(zoom,zoom);c.translate(-center[0],-center[1]);
 const p=(x,y,z=0)=>[(x-y)*15,(x+y)*7.5-z*15];
 function poly(v,col){c.beginPath();v.forEach((a,i)=>i?c.lineTo(...p(...a)):c.moveTo(...p(...a)));c.closePath();c.fillStyle=col;c.fill();}
@@ -45,6 +51,8 @@ function line(a,b,col,w=.4){c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...
 function label(x,y,text){const m=c.getTransform().transformPoint(new DOMPoint(...p(x,y,.1)));labels.push([m.x,m.y,t(text)]);}
 function tree(x,y){box(x,y,0,.15,.15,1.2,C.wood,C.wood,C.wood);box(x-.45,y-.45,1,1,1,.65,C.lightleaf,C.leaf,C.leaf);box(x-.25,y-.25,1.65,.6,.6,.35,C.lightleaf,C.leaf,C.leaf);}
 function building(x,y,w,d,h,name){box(x,y,0,w,d,h);poly([[x-.15,y-.15,h],[x+w+.15,y-.15,h],[x+w+.15,y+d/2,h+.5],[x-.15,y+d/2,h+.5]],C.roofLight);poly([[x-.15,y+d/2,h+.5],[x+w+.15,y+d/2,h+.5],[x+w+.15,y+d+.15,h],[x-.15,y+d+.15,h]],C.roof);poly([[x+w+.01,y,h],[x+w+.01,y+d/2,h+.5],[x+w+.01,y+d,h]],C.wall);for(let a=x+.3;a<x+w-.3;a+=.6){poly([[a,y+d+.01,.5],[a+.3,y+d+.01,.5],[a+.3,y+d+.01,1],[a,y+d+.01,1]],'#526b61');}box(x+w*.45,y+d,.02,.5,.12,.9,C.wood,C.wood,C.wood);if(age>=10)label(x+w/2,y+d+.6,name);}
+if(inspection){c.save();c.resetTransform();c.fillStyle=C.land;c.fillRect(0,0,bw,bh);c.restore();}
+if(!inspection){
 // Persistent land, coast and water exist before the camera can see them.
 poly([[-16,-6,0],[40,-6,0],[40,24,0],[-16,24,0]],C.water);for(let x=-8;x<22;x+=1.1)for(let y=-5;y<20;y+=1.8)line([x,y,.01],[x+.35,y,.01],C.waterLight,.22);
 poly([[-3,-3,.01],[15,-3,.01],[17,1,.01],[16,15,.01],[3,17,.01],[-4,10,.01]],C.sand);
@@ -64,10 +72,17 @@ poly([[3.1,8.75,.03],[5.5,8.75,.03],[5.5,10.35,.03],[3.1,10.35,.03]],C.edge);
 poly([[3.22,8.87,.04],[5.38,8.87,.04],[5.38,10.23,.04],[3.22,10.23,.04]],C.water);
 poly([[4.02,8.35,.05],[4.58,8.35,.05],[4.58,9.1,.05],[4.02,9.1,.05]],C.wood);
 poly([[9,9,.04],[13,9,.04],[13,12,.04],[9,12,.04]],'#65875a');for(const pair of [[[9,9,.06],[13,9,.06]],[[13,9,.06],[13,12,.06]],[[13,12,.06],[9,12,.06]],[[9,12,.06],[9,9,.06]],[[11,9,.06],[11,12,.06]]])line(...pair,C.paper,.15);
-// Home is a cutaway, so walls never disappear arbitrarily with camera time.
-box(3,3,0,4,4,.2,'#ad9064');for(let x=3;x<7;x+=.35)line([x,3,.21],[x,7,.21],'#92764f',.12);box(3,3,.2,4,.12,1.8,C.wall,C.shade,C.wall);box(3,3,.2,.12,4,1.8,C.wall,C.shade,C.shade);
+}
+// Home is a cutaway, with the same threshold visible in the plan.
+if(!inspection||inspection===INTERIORS.home){
+const [x,z,w,d]=INTERIORS.home.bounds;
+box(x,z,0,w,d,.2,'#ad9064');
+for(let board=x;board<x+w;board+=.35)line([board,z,.21],[board,z+d,.21],'#92764f',.12);
+for(const [i,[wx,wz,ww,wd]] of wallEdges(INTERIORS.home).entries())box(wx,wz,.2,ww,wd,i<2?1.8:.18,C.wall);
 poly([[4,3.13,.8],[5.6,3.13,.8],[5.6,3.13,1.6],[4,3.13,1.6]],'#78958b');line([4.8,3.14,.8],[4.8,3.14,1.6],C.wood,.12);
+}
 const objects=[];const add=(depth,fn)=>objects.push({depth,fn});
+if(!inspection){
 for(const id of revealed.homes){if(id==='family')continue;const room=RESIDENCES[id],[x,y]=room.base;add(x+y+8,()=>{
  box(x-.6,y-.6,.01,5.2,5.2,.02,C.land);box(x,y,0,4,3.6,.2,C.wood);poly([[x,y+3.6,.2],[x+4,y+3.6,.2],[x+4,y+4.2,0],[x,y+4.2,0]],C.wood);box(x,y,.2,4,.1,2,C.wall);box(x,y,.2,.1,3.6,2,C.wall);box(x+1,y+.12,.9,1.6,.04,.9,'#78918a');
  const [bed,sofa,desk]=roomFurniture(room);box(bed.x,bed.y,.2,bed.w,bed.d,.4,C.wood);box(bed.x+.04,bed.y+.04,.6,bed.w-.08,bed.d-.08,.12,C.paper);box(bed.x+.04,bed.y+.6,.73,bed.w-.08,bed.d-.65,.04,'#769282');box(sofa.x,sofa.y,.2,sofa.w,sofa.d,.4,'#8b9b89');box(sofa.x,sofa.y,.6,sofa.w,.13,.4,'#788a77');box(desk.x,desk.y,.2,desk.w,desk.d,.65,C.wood);box(desk.x+.08,desk.y+.1,.86,.32,.24,.02,C.paper);
@@ -76,20 +91,35 @@ for(const id of revealed.homes){if(id==='family')continue;const room=RESIDENCES[
 if(revealed.city){box(23.2,8.2,.005,10.4,9.4,.02,'#a7a18b');for(const b of CITY_BLOCKS)add(b.x+b.z+b.w+b.d,()=>{box(b.x,b.z,0,b.w,b.d,b.h,'#8d8b78',C.shade,C.wall);box(b.x-.05,b.z-.05,b.h,b.w+.1,b.d+.1,.12,'#8d8b78');});}
 if(revealed.city)add(36,()=>{box(24.4,2.4,.01,6.2,4.6,.02,C.land);building(25,3,5,2.2,2.4,'City work district');box(26.86,6.11,.78,.83,.52,.06,C.wood);box(27.1,5.6,0,.4,.4,.5,C.wood);if(context.pathway==='vocational')box(27.08,6.24,.85,.3,.18,.08,'#bea37a');else{box(27.06,6.2,.85,.34,.23,.025,'#536760');box(27.06,6.4,.87,.34,.025,.23,'#526a66');}tree(30,8.7);});
 
+}
+if(!inspection||inspection===INTERIORS.home){
 add(12.8,()=>{const f=furniture.find(f=>f.id==='dining');box(f.x,f.y,.2,f.w,f.d,.75,C.wood);});
 add(7.4,()=>{const f=furniture[0];box(f.x,f.y,.2,f.w,f.d,.4,C.wood);box(3.3,3.5,.6,1.15,1.7,.12,C.paper);box(3.3,4,.73,1.15,1.2,.04,'#6a8a75');box(3.45,3.6,.73,.8,.3,.04,C.paper);});
 // Cradle stays in the same place through infancy and childhood.
 add(10,()=>{const f=furniture[1];box(f.x,f.y,.2,f.w,f.d,.45,C.wood);box(4.68,4.68,.65,.94,.74,.04,C.paper);if(age<1){box(4.85,4.9,.7,.6,.35,.1,C.amber,C.amber,C.amber);box(5.45,4.9,.7,.22,.35,.1,'#d3ad85','#d3ad85','#d3ad85');const eye=p(5.55,5.1,.81);c.fillStyle=C.ink;c.fillRect(eye[0],eye[1],.5,.5);}for(let x=4.6;x<5.8;x+=.2)box(x,5.45,.65,.025,.025,.3,C.wood);box(4.6,5.45,.95,1.1,.03,.03,C.wood);});
 add(10,()=>{const f=furniture[2],seat=furniture[3];box(f.x,f.y,.2,f.w,f.d,.7,C.wood);box(6.1,3.7,.91,.4,.3,.02,C.paper);box(seat.x,seat.y,.2,seat.w,seat.d,.35,C.wood);});
+}
+if(!inspection||inspection===INTERIORS.school)add(11,()=>{
+ const room=INTERIORS.school,[x,z,w,d]=room.bounds;
+ box(x,z,-.015,w,d,.015,C.paper);
+ for(const [i,[wx,wz,ww,wd]] of wallEdges(room).entries())box(wx,wz,0,ww,wd,i===0?1.06:.29,C.wall);
+ box(9.65,1.16,.51,1.8,.03,.32,'#394d43','#394d43','#394d43');
+ for(const [dx,dz,dw,dd] of room.furniture){
+  for(const leg of [dx+.04,dx+dw-.1])box(leg,dz+dd-.09,0,.06,.06,.43,C.wood,C.wood,C.wood);
+  box(dx,dz,.43,dw,dd,.06,C.wood);
+ }
+});
+if(!inspection){
 add(6,()=>tree(1,4));add(16,()=>tree(9,6));add(6,()=>tree(4,1));add(20,()=>tree(5,15));add(26,()=>tree(14,12));
 add(6,()=>building(-.5,-.5,2.5,2,1.4,'MARKET'));add(12,()=>building(9,-1,3,2,1.8,'SCHOOL'));add(18,()=>building(11,3,3,2,2,'WORK'));add(22,()=>building(1,11,2.3,2,1.6,'CLINIC'));
 add(3,()=>{building(-2,-2,1.8,1.5,1.4,'');building(0,-3,1.9,1.6,1.7,'CITY');});
 // The town keeps building while you live in it; each house stays once it appears.
 for(const[from,x,y,w,d,h]of townGrowth)if(age>=from)add(x+y+w+d,()=>building(x,y,w,d,h,''));
 add(13,()=>{box(6.4,8.5,0,1.6,.8,.7,C.wood);box(6.25,8.35,1.65,1.9,1.1,.12,C.roofLight,C.roof,C.roof);for(const x of [6.4,7.9])box(x,8.5,.7,.05,.05,.95,C.wood);box(6.7,8.7,.7,.4,.35,.12,'#81765c');});
+}
 function person(x,y,shirt,floor=.2,size=1,activity=null){
  const q=p(x,y,floor),moving=activity?.moving,pose=activity?.pose??'stand';
- const seated=['rest','eat'].includes(pose),wave=moving?Math.sin(time*7)*2.3:Math.sin(time*2)*.3;
+ const seated=['rest','eat','study'].includes(pose),wave=moving?Math.sin(time*7)*2.3:Math.sin(time*2)*.3;
  c.save();c.translate(...q);c.scale(size,size);
  function limb(points,color,width){c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke();}
  const hip=seated?-4:-8,shoulder=seated?-11:-16,head=seated?-17:-22;
@@ -109,14 +139,14 @@ function person(x,y,shirt,floor=.2,size=1,activity=null){
 function ground(x,y){return floorAt(x,y)*1.25;}
 const goal=state.profiles.at(-1)?.profile.aim??'balance';
 const mom=routine('mother',age,time,goal,context),dad=routine('father',age,time,goal,context);
-if(age<70)add(mom.x+mom.y,()=>person(mom.x,mom.y,'#708a79',ground(mom.x,mom.y),1,mom));
-if(age<55)add(dad.x+dad.y,()=>person(dad.x,dad.y,'#9a7a56',ground(dad.x,dad.y),1,dad));
+if(age<70&&(!inspection||inInterior(inspection.bounds,mom.x,mom.y)))add(mom.x+mom.y,()=>person(mom.x,mom.y,'#708a79',ground(mom.x,mom.y),1,mom));
+if(age<55&&(!inspection||inInterior(inspection.bounds,dad.x,dad.y)))add(dad.x+dad.y,()=>person(dad.x,dad.y,'#9a7a56',ground(dad.x,dad.y),1,dad));
 if(age>=1){const child=routine('player',age,time,goal,context);add(child.x+child.y,()=>{const floor=ground(child.x,child.y),q=p(child.x,child.y,floor+.01);c.strokeStyle=C.amber;c.lineWidth=.5;c.beginPath();c.ellipse(q[0],q[1],5,2,0,0,Math.PI*2);c.stroke();person(child.x,child.y,C.amber,floor,age<10?.65:age>=65?.95:1,child);});}
-if(age>=6){add(15,()=>person(8.4,6.4,'#c1ac76',0,.7));add(16,()=>person(9.2,6.4,'#7b8c9b',0,.7));}
-if(age>=10){add(18,()=>{person(12.9,6.3,'#a8ac8e',0);});add(8,()=>{person(8.4,0,'#9b8979',0);});}
+if(!inspection&&age>=6){add(15,()=>person(8.4,6.4,'#c1ac76',0,.7));add(16,()=>person(9.2,6.4,'#7b8c9b',0,.7));}
+if(!inspection&&age>=10){add(18,()=>{person(12.9,6.3,'#a8ac8e',0);});add(8,()=>{person(8.4,0,'#9b8979',0);});}
 objects.sort((a,b)=>a.depth-b.depth);objects.forEach(o=>o.fn());
 // Passing traffic has its own lane and remains independent of the player.
-if(age>=5){const busX=-1+(time*.12%14);box(busX,7.25,.05,1.2,.55,.6,'#9caa93','#697d6d','#8f9b80');box(busX+.15,7.26,.65,.8,.5,.05,C.paper);}
+if(!inspection&&age>=5){const busX=-1+(time*.12%14);box(busX,7.25,.05,1.2,.55,.6,'#9caa93','#697d6d','#8f9b80');box(busX+.15,7.26,.65,.8,.5,.05,C.paper);}
 c.restore();finish();
 function finish(){const out=canvas.getContext('2d');out.imageSmoothingEnabled=false;if(canvas.width!==bw*2||canvas.height!==bh*2){canvas.width=bw*2;canvas.height=bh*2;}out.imageSmoothingEnabled=false;out.clearRect(0,0,bw*2,bh*2);out.drawImage(canvasBuffer,0,0,bw*2,bh*2);applyEraCanvasGrade(out,bw*2,bh*2,state,age);if(!labels.length)return;const k=canvas.width/Math.max(1,canvas.clientWidth),size=11*k,pad=3*k;out.font='600 '+size+'px '+worldFont();out.textAlign='center';out.textBaseline='middle';for(const[x,y,text]of labels){const w=out.measureText(text).width,cx=Math.min(Math.max(x*2,w/2+pad),bw*2-w/2-pad);if(y*2<0||y*2>bh*2)continue;out.fillStyle=C.paper;out.fillRect(cx-w/2-pad,y*2-size/2-pad,w+pad*2,size+pad*2);out.fillStyle=C.ink;out.fillText(text,cx,y*2);}}
 }

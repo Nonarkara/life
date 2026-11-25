@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Interiors · Life2.0</title>
+ <link rel="stylesheet" href="./interiors.css">
+ <script defer src="../course/fonts.js"></script>
+ <script type="module" src="./interiors.bundle.js"></script>
+</head>
+<body>
+ <header><h1>Interiors</h1><a href="../course/">Life2.0</a></header>
+ <main>
+  <section class="views" aria-label="Plan and cutaway">
+   <figure>
+    <canvas id="plan" width="660" height="460" role="img"></canvas>
+    <figcaption>Ground floor · Game layout</figcaption>
+   </figure>
+   <figure>
+    <div class="cutaway"><canvas id="interior-world" width="660" height="460" role="img" aria-label="Cutaway of the selected interior"></canvas></div>
+    <figcaption id="activity" aria-live="polite"></figcaption>
+   </figure>
+  </section>
+  <div class="controls">
+   <label>Building <select id="building"><option value="home">Yaowarat shophouse</option><option value="school">Classroom</option></select></label>
+   <label>Focus <select id="zone"></select></label>
+   <label>Moment <select id="moment"></select></label>
+   <button id="zoom" type="button" aria-pressed="false">Zoom plan</button>
+  </div>
+  <p id="level-note">One walkable level in each pilot building.</p>
+ </main>
+</body>
+</html>
