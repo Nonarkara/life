@@ -3,7 +3,7 @@ import {keepDisplacedLife,readTurningPoints,turningPointURL} from '../course/tur
 import {AXES,balanced,transfer,validate,CLASS_TIERS,CLASS_KEYS} from '../course/sim.js';
 import {CLASS_WEIGHTS} from '../course/backgrounds.js';
 import {HISTORICAL_COHORTS,thaiEraForYear} from '../course/thai-history.js';
-import {initSettings,languages,preferences,selectedLanguageReady,t} from '../course/i18n.js';
+import {initSettings,languages,preferences,t} from '../course/i18n.js';
 import {REGIONS,BAND_REGIONS,CLASS_REGIONS,COUNTRIES,household} from '../course/regions.js';
 import {readSave,saveSession} from '../course/save.js';
 import {RUNGS,birthRung} from '../course/housing-ladder.js';
@@ -163,8 +163,8 @@ function invited(){
  $('birth-again').hidden=true;$('birth-card').showModal();$('birth-card').scrollTop=0;$('birth-begin').focus({preventScroll:true});
 }
 window.addEventListener('life-language-ready',()=>{
- if(featured&&drawn&&$('birth-card').open)card(drawn);
+ draw();classNote();eraNote();archive();
+ if(drawn&&$('birth-card').open)card(drawn);
 });
 window.addEventListener('life-preferences',()=>{draw();classNote();eraNote();archive();});initSettings();draw();classNote();eraNote();archive();
-if(isSchoolPreview(new URLSearchParams(location.search)))await selectedLanguageReady().catch(()=>{});
 invited();

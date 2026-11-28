@@ -603,11 +603,10 @@ body.has-plan .life-plan {
  line-height: 1.2;
 }
 .chapter-pathway {
- display: grid;
- grid-template-columns: max-content minmax(0, max-content);
- justify-content: start;
+ display: flex;
+ flex-wrap: wrap;
  align-items: center;
- gap: 8px;
+ gap: 4px 8px;
  font-size: calc(12px * var(--reading-scale));
 }
 .chapter-pathway select {

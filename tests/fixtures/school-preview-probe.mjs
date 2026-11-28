@@ -19,7 +19,7 @@ try{
  const page=await browser.newPage({viewport:{width,height},hasTouch:width<=1024,reducedMotion:'reduce',serviceWorkers:'block'});
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- page.setDefaultTimeout(20000);
+ page.setDefaultTimeout(/127\.0\.0\.1|localhost/.test(base)?20000:40000);
  if(process.env.SCHOOL_PREVIEW_SIZE){
   await page.addInitScript(size=>{
    localStorage.setItem('life-preferences-v1',JSON.stringify({language:'en',size,motion:false,stage:'hybrid',palette:'auto',v:3}));
@@ -46,7 +46,7 @@ try{
  assert.equal(await read(),null,'opening the birth card does not write a save');
  await shot('birth');
  await birth.locator('#birth-begin').click();
- await page.waitForURL(url=>url.pathname==='/course/'&&url.searchParams.get('lang')===language);
+ await page.waitForURL(url=>url.pathname==='/course/'&&url.searchParams.get('lang')===language,{waitUntil:'domcontentloaded'});
 
  async function openChoices(){
   const pager=seen.locator('.decision-pager:visible');
