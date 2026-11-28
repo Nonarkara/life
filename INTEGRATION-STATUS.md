@@ -5,6 +5,51 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
+## 29 November 2026 · Fast browser probes, AI-slop removal, ordinary-play goals & road stops, and human phone-playtest repairs (build df9781431b9a)
+
+Built directly on top of `2755f3e` (preserving the two-stack recap and DOM probes):
+
+- **Browser probe suite accelerated 8× (`373.5s` → `46.8s` for 17/17 probes).**
+  `scripts/probes.mjs` now caches `out/` buffers in memory, schedules heavy WebGL
+  probes first, and runs a bounded worker pool; `notebook-design-probe.mjs`
+  records its completed-life archive once instead of booting 3D `/course/` six
+  separate times (`44.9s` → `9.6s`); `world-first-dock`, `july-demo`,
+  `ordinary-play`, and `road-not-taken` run isolated contexts concurrently.
+- **Closed `school-preview` live timeout & slow-network language stall.**
+  `/intake/?featured=school` no longer awaits the 1.4 MB language pack before
+  opening `#birth-card`; `game.js` and `intake.js` now re-render all lives and
+  recaps on `life-language-ready`; `school-preview-probe.mjs` reads `#next-moment`
+  atomically instead of racing `count()` against `getAttribute('id')` at arrival.
+- **Purged remaining AI slop while keeping two-stack recap balance.**
+  Removed `.score-scurve` (violating `DESIGN-RULES.md` by mixing health and
+  wellbeing on a dashed S-curve), `"S-curve · ..."` Money-card filler, `"Human
+  impulse gauge"`, `"Taste engine"`, and `"Play next tuned life →"` (replaced with
+  `"Live another life →"` in all five languages while `recordTaste` continues
+  silently). `balanceRecap` now minimizes relative and pixel column strain.
+- **Connected CV goals and Tokaido road stops into ordinary chapter play.**
+  Ordinary runs carry two dealt goals (`activeGoals`, adjustable ages 15–25 and
+  shown below `#commit` from age 20) instead of grading an empty list at death,
+  and adult chapters (`age >= 25`) expose `#chapter-stop` (`A stop on the road`)
+  directly in the quick chapter panel alongside age-appropriate pathways (no
+  entry-level apprenticeship offered after 30).
+- **Five defects caught by a full 0→80 phone playthrough and fixed.**
+  1. Mapped all 92 `connection`, `school`, `study`, and temple/ordination
+     encounters in `encounterCategory` so scenes like *The robe at sixty* and
+     *Who is left to ring* never fall back to `MONEY`.
+  2. Added missing one-shot flag guards (`familyTB`, `asthma`, `dengue` and their
+     recurrences) plus a consecutive-chapter cooldown in `life-events.js`.
+  3. Added dated mid-chapter pills (`Age {n} · {year}`) on market, league, and
+     job pivots when the historical year falls inside the upcoming 5-year span.
+  4. Prevented `three-roads` at 20 from contradicting an authored calling (`r_*`)
+     already entered at 20 or forcing 100 % of provincial lives onto one question.
+  5. Replaced the `Math.sign(worth)*log10(1+|worth|)*3` discontinuity around `฿0`
+     in `lifeArc` with `Math.sign(worth)*log10(1+|worth|/50000)*4` so severe
+     trauma (`They could not save the leg`) is not outranked by a minor zero
+     crossing in retirement.
+
+Verified: 659/659 unit tests pass, `i18n-guard` 582/0, `event-gap` 995/0,
+`pack-coverage` 264/0, geometry 7/7 PASS, and 17/17 browser probes pass in 46.8s.
+
 ## 28 November 2026 · The recap stands in two stacks, and the ending is read as DOM (build 94392fd375fe)
 
 The two items carried forward from the last release are closed, and both were

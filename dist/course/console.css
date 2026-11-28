@@ -602,6 +602,13 @@ body.has-plan .life-plan {
  font-size: calc(14px * var(--reading-scale));
  line-height: 1.2;
 }
+.chapter-selects {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 4px 16px;
+ min-width: 0;
+}
 .chapter-pathway {
  display: flex;
  flex-wrap: wrap;

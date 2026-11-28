@@ -9,7 +9,34 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Current state — 28 November 2026
+# Current state — 29 November 2026
+
+Build `df9781431b9a` is live at https://life.nonarkara.org (Cloudflare Pages project
+`life`, branch `main`). 659 tests and 17/17 browser probes pass (`46.8s` wall-clock,
+down from `373.5s`).
+
+This release builds on the 28 November two-stack recap (`2755f3e`): it closes the
+`school-preview` live timeout and slow-network birth-card stall, removes the
+remaining S-curve and ML-jargon widgets/copy from `ending.js` and `life-plan.js`,
+connects dealt CV life goals and Tokaido Thai road stops (`#chapter-stop`) into
+ordinary adult chapter play, and fixes five gameplay/narrative defects surfaced by
+a full birth-to-80 phone playthrough (92 unmapped `connection`/`school`/`study`
+encounter badges previously defaulting to `MONEY`, repeated back-to-back household
+TB/fever popups, undated mid-chapter market/league prompts, age-20 `three-roads`
+calling collisions, and the `฿0` log discontinuity in `lifeArc` twist selection).
+
+Measured on the served tree: 659/659 tests pass, 17/17 browser probes pass,
+geometry gates pass 7/7, `i18n-guard` checks 582 calls with 0 unserved,
+`event-gap` reads 995/0, `pack-coverage` reads 264/0, and live `audit-product.mjs`
+reports 0 high, 0 medium.
+
+Not certified, and carried forward as open work: touch input on a physical phone;
+frame rate on M3 hardware; multi-person human playtesting (including native Thai
+copy review).
+
+---
+
+# Historical state — 28 November 2026
 
 Build `94392fd375fe` is live at https://life.nonarkara.org (Cloudflare Pages project
 `life`, branch `main`, deployment `5e9cf136`, source `5283b2f`). 656 tests pass.

@@ -1,7 +1,7 @@
 import {regionIdFor,region,homeRegion} from './regions.js';
 import {assetsOf} from './life-persona.js';
 import {choiceAvailable} from './finance.js';
-import {choiceSymbol,choiceSymbolKey,questionCategoryBadge} from './choice-symbols.js';
+import {choiceSymbol,choiceSymbolKey,encounterCategory,questionCategoryBadge} from './choice-symbols.js';
 import {t} from './i18n.js';
 import {inWorldOrder} from './option-order.js';
 import {SOURCE_MEANING,sourceLabel} from './era-scenarios.js';
@@ -19,7 +19,7 @@ export function encounterTerms(choice,formatMoney=n=>'\u0e3f'+n.toLocaleString('
 export const fillPeople=(text,state)=>{const people=state?.story?.people??{};return text.replaceAll('{friend}',people.friend??'your friend').replaceAll('{partner}',people.partner??'your partner');};
 export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],formatMoney=n=>'฿'+n.toLocaleString('en')}={}){
  root.replaceChildren();
- const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(scene.category==='family'?'relationships':scene.category));if(state.finance&&scene.options.some(o=>(o.cash??0)<0)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
+ const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(encounterCategory(scene)));if(state.finance&&scene.options.some(o=>(o.cash??0)<0)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
  root.append(badge);
  for(const choice of inWorldOrder(scene.options,state.seed,scene.id+state.age)){
   const button=document.createElement('button');button.type='button';button.className='encounter-choice';button.disabled=!choiceAvailable(state,choice);if(button.disabled)button.title=t('Not enough cash and reserve for this choice.');

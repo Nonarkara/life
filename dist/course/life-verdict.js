@@ -22,7 +22,7 @@ export function verdictTitle(s,t=x=>x){
 export function lifeArc(s,titleOf=()=>null){
  const rows=(s.history??[]).filter(r=>r.age>=10);if(rows.length<2)return null;
  const worth=r=>r.finance?netWorth(r.finance):r.cash??0;
- const score=(r,withMoney)=>r.wellbeing+r.health*.5+(withMoney?Math.sign(worth(r))*Math.log10(1+Math.abs(worth(r)))*3:0);
+ const score=(r,withMoney)=>r.wellbeing+r.health*.5+(withMoney?Math.sign(worth(r))*Math.log10(1+Math.abs(worth(r))/50000)*4:0);
  // The household purse and the teenager's first personal purse are different accounts.
  const difference=(a,b)=>{const comparable=!!a.finance===!!b.finance;return score(b,comparable)-score(a,comparable);};
  let twist=null,drop=0;for(let i=1;i<rows.length;i++){const d=difference(rows[i],rows[i-1]);if(d>drop&&d>=6){drop=d;twist=i;}}

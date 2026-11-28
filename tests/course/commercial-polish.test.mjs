@@ -7,6 +7,10 @@ import {translate} from '../../dist/course/i18n.js';
 import {recordAlmanac} from '../../dist/course/almanac.js';
 import {newLife,configureLife,begin} from '../../dist/course/sim.js';
 import {activeGoals,canChooseGoals,dealtGoals,setGoals,scoreLife} from '../../dist/course/life-collection.js';
+import {ENCOUNTERS} from '../../dist/course/encounters.js';
+import {encounterCategory,questionCategory,QUESTION_CATEGORIES} from '../../dist/course/choice-symbols.js';
+import {LIFE_EVENTS,enableLifeEvents,periodLifeEvents} from '../../dist/course/life-events.js';
+import {lifeArc} from '../../dist/course/life-verdict.js';
 
 function memoryStorage(){
  const map=new Map();
@@ -70,4 +74,41 @@ test('ending and planner purge S-curve and ML jargon slop while connecting dealt
  assert.equal(scored.passed.length,1,'only the unchosen third goal counts as passed over');
  const cleared=setGoals(at25,[]);
  assert.deepEqual(activeGoals(cleared),[],'explicitly clearing goals is respected');
+});
+
+test('every encounter maps to a coherent badge category and medical/household shocks do not repeat back-to-back',()=>{
+ for(const e of ENCOUNTERS){
+  const cat=encounterCategory(e);
+  assert.ok(Object.hasOwn(QUESTION_CATEGORIES,cat),`unmapped category ${cat} for ${e.id}`);
+  if(e.category==='connection'||e.category==='family'){
+   assert.notEqual(cat,'money',`${e.id} (${e.title}) must never fall back to Money`);
+  }
+ }
+ assert.equal(encounterCategory({id:'b_old_robe',category:'connection'}),'spiritual');
+ assert.equal(encounterCategory({id:'d_reckon',category:'connection'}),'relationships');
+ assert.equal(encounterCategory({id:'class_ambition',category:'family'}),'study');
+ assert.equal(questionCategory({id:'stay-on',options:[]}),'work');
+ assert.equal(questionCategory({id:'college-cost',options:[]}),'study');
+
+ const base=enableLifeEvents({...begin(newLife(35)),age:10});
+ const tbIdx=Object.keys(LIFE_EVENTS).indexOf('familyTB')/Object.keys(LIFE_EVENTS).length+.00001;
+ const firstTB=periodLifeEvents(base,10,15,{},(age,k)=>k==='life-arrival'?(age===12?0:1):tbIdx);
+ assert.equal(firstTB.records.length,1);
+ const repeatTB=periodLifeEvents({...base,age:15},15,20,{familyTreatment:12},(age,k)=>k==='life-arrival'?(age===17?0:1):tbIdx);
+ assert.equal(repeatTB.records.length,0,'father TB treatment must not fire twice');
+
+ const feverIdx=Object.keys(LIFE_EVENTS).indexOf('fever')/Object.keys(LIFE_EVENTS).length+.00001;
+ const afterFever={...base,age:20,history:[{age:20,events:[{origin:'life',id:'fever',age:18}]}]};
+ const backToBack=periodLifeEvents(afterFever,20,25,{},(age,k)=>k==='life-arrival'?(age===22?0:1):feverIdx);
+ assert.equal(backToBack.records.length,0,'same life event cannot spam two chapters in a row');
+});
+
+test('lifeArc names severe bodily trauma over a minor retirement net-worth zero crossing',()=>{
+ const row=(age,health,wellbeing,available,debt=0)=>({age,health,wellbeing,cash:0,finance:{available,reserve:0,debt}});
+ const arc=lifeArc({
+  history:[row(50,69,80,1100000),row(55,45,72,1040000),row(65,39,95,530000),row(70,35,93,0,55000)],
+  story:{seen:[{id:'d_amputation',age:55,effects:{health:-16,wellbeing:-8}}]}
+ },id=>id==='d_amputation'?'They could not save the leg':null);
+ assert.equal(arc.twist.age,55);
+ assert.equal(arc.twist.what,'They could not save the leg');
 });

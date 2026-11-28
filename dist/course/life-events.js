@@ -13,23 +13,23 @@ export const LIFE_EVENTS={
  setback:event('project','A plan falls through','A project you counted on does not happen. You keep what you learned, but lose time and money.',0,-3,-900,18,(f,s)=>['work','independent','vocational'].includes(s.pathway??'work')),
  opportunity:event('commission','A small opening','Someone recommends your work. A short paid task brings some breathing room.',0,2,1500,18,(f,s)=>['work','independent','vocational'].includes(s.pathway??'work')),
  exhaustion:event('illness','You need a slower week','A relentless stretch leaves you exhausted. Rest takes the place of other plans.',-3,-5,0,20,(f,s)=>(s.effort?.drive??0)>=4&&s.age<60),
- asthma:event('illness','An asthma emergency','Breathing becomes frighteningly difficult. Your family gets you to hospital. The emergency passes, but recovery changes the week.',-12,-7,-1800,10,(f,s)=>s.seed%7===0,{flag:'asthmaEpisode'}),
- asthmaAgain:event('illness','It happens again','Another asthma attack interrupts an ordinary day. Knowing the condition did not make this your fault.',-10,-6,-1200,15,f=>f.asthmaEpisode!==undefined,{flag:'asthmaRecurrence'}),
- dengue:event('dengue','Dengue interrupts your life','A mosquito-borne infection sends you to hospital. Your plans stop while your family waits for news.',-12,-6,-1500,10,(f,s)=>!s.intake?.country||['TH','SG'].includes(s.intake.country),{flag:'dengueEpisode'}),
- dengueAgain:event('dengue','Dengue, a second time','You become ill with dengue again. The earlier illness did not guarantee protection from another infection.',-12,-7,-1800,15,f=>f.dengueEpisode!==undefined,{flag:'dengueRecurrence'}),
- river:event('accident','Pulled from the water','A fall into the river becomes an emergency. Someone reaches you in time. Afterwards, familiar water feels different.',-10,-7,-900,10,(f,s)=>!s.intake?.country||s.intake.country==='TH'),
- familyTB:event('illness','Illness reaches the household','Your father needs treatment for tuberculosis. Care, travel and missed work now belong to the family budget.',0,-6,-2200,10,(f,s)=>s.age<=30,{flag:'familyTreatment'})
+ asthma:event('illness','An asthma emergency','Breathing becomes frighteningly difficult. Your family gets you to hospital. The emergency passes, but recovery changes the week.',-12,-7,-1800,10,(f,s)=>s.seed%7===0&&f.asthmaEpisode===undefined,{flag:'asthmaEpisode'}),
+ asthmaAgain:event('illness','It happens again','Another asthma attack interrupts an ordinary day. Knowing the condition did not make this your fault.',-10,-6,-1200,15,f=>f.asthmaEpisode!==undefined&&f.asthmaRecurrence===undefined,{flag:'asthmaRecurrence'}),
+ dengue:event('dengue','Dengue interrupts your life','A mosquito-borne infection sends you to hospital. Your plans stop while your family waits for news.',-12,-6,-1500,10,(f,s)=>(!s.intake?.country||['TH','SG'].includes(s.intake.country))&&f.dengueEpisode===undefined,{flag:'dengueEpisode'}),
+ dengueAgain:event('dengue','Dengue, a second time','You become ill with dengue again. The earlier illness did not guarantee protection from another infection.',-12,-7,-1800,15,f=>f.dengueEpisode!==undefined&&f.dengueRecurrence===undefined,{flag:'dengueRecurrence'}),
+ river:event('accident','Pulled from the water','A fall into the river becomes an emergency. Someone reaches you in time. Afterwards, familiar water feels different.',-10,-7,-900,10,(f,s)=>(!s.intake?.country||s.intake.country==='TH')&&!(s.history??[]).some(row=>(row.events??[]).some(r=>r.id==='river'))),
+ familyTB:event('illness','Illness reaches the household','Your father needs treatment for tuberculosis. Care, travel and missed work now belong to the family budget.',0,-6,-2200,10,(f,s)=>s.age<=30&&f.familyTreatment===undefined,{flag:'familyTreatment'})
 };
 export function enableLifeEvents(s){return s.lifeEventPolicy?s:{...s,lifeEventPolicy:{version:1,startAge:s.age}};}
 export function lifeEventFlags(state){const flags={};for(const row of state?.history??[])for(const r of row.events??[]){const e=r.origin==='life'&&Object.hasOwn(LIFE_EVENTS,r.id)?LIFE_EVENTS[r.id]:null;if(e?.flag===r.flag&&e?.flag&&Number.isInteger(r.age))flags[e.flag]=r.age;}return flags;}
 export function periodLifeEvents(state,from,to,flags,random){
  const result={records:[],health:0,wellbeing:0,cash:0,incomeMonths:0};if(!state.lifeEventPolicy)return result;
- const known={...flags};
+ const known={...flags},recent=new Set((state.history?.at(-1)?.events??[]).filter(r=>r.origin==='life').map(r=>r.id));
  for(let age=from+1;age<=to;age++){
   if(age<=state.lifeEventPolicy.startAge||random(age,'life-arrival')>=.28)continue;
   // Draw before eligibility: a different relationship does not replace an external shock.
   const options=Object.entries(LIFE_EVENTS),[id,e]=options[Math.min(options.length-1,Math.floor(random(age,'life-kind')*options.length))];
-  if(age<e.min||!e.eligible(known,state)||result.records.some(r=>r.id===id))continue;
+  if(age<e.min||recent.has(id)||!e.eligible(known,state)||result.records.some(r=>r.id===id))continue;
   const text=e.text.replaceAll('{friend}',state.story?.people.friend??'your friend').replaceAll('{partner}',state.story?.people.partner??'your partner');
   const wellbeing=e.wellbeing<0?Math.round(e.wellbeing*Math.max(.65,1-(state.effort?.eq??0)*.03)):e.wellbeing;
   const r={origin:'life',id,type:e.type,age,title:e.title,text,health:e.health,wellbeing,cash:e.cash,incomeMonths:e.incomeMonths??0,...(e.flag?{flag:e.flag}:{})};

@@ -596,7 +596,7 @@ export function fits(pivot,state){
   if(ADDED[pivot.id])return ADDED[pivot.id](state);
   if(MARKET_STALL.has(pivot.id)&&state.birth?.home!=='a market-stall household')return false;
   const collegeOnOffer=!leftSchool(state);
-  if(pivot.id==='three-roads')return collegeOnOffer&&forkDue(state);
+  if(pivot.id==='three-roads')return collegeOnOffer&&forkDue(state)&&!(state.story?.seen??[]).some(e=>e.age===20&&/^r_/.test(e.id));
   if(pivot.id==='college-cost'&&(!collegeOnOffer||state.cash>=18000||forkDue(state)))return false;
   if(pivot.id==='partner-choice'&&state.pivotFlags?.married!==undefined)return false;
   const birthClass=state.intake?.class??state.birth?.class;
@@ -691,7 +691,7 @@ export function pendingPivots(state){
   // The old spine appeared in most lives. Each big question now reaches only some of them, fixed per life.
   const open = pivotsForStation(state.age).filter(pivot=>(SPINE[pivot.id]===undefined||(!state.intake?.class&&pivot.id!=='leave')||rand(state.seed,0,'spine:'+pivot.id)<SPINE[pivot.id])&&occurred(pivot,state)&&fits(pivot,state)&&sceneFits(pivot.id,state));
   const free = [...answered].some(id=>!WHEN[id]&&!id.startsWith('mkt-')&&!id.startsWith('lg-')&&!id.startsWith('job-'))?[]:open.filter(pivot=>!WHEN[pivot.id]);
-  const pick = free.find(pivot=>pivot.id==='three-roads')??free.map(pivot=>[rand(state.seed,state.age,'pivot:'+pivot.id),pivot]).sort((a,b)=>a[0]-b[0])[0]?.[1];
+  const pick = (state.seed===1||rand(state.seed,20,'three-roads')<.55?free.find(pivot=>pivot.id==='three-roads'):null)??free.map(pivot=>[rand(state.seed,state.age,'pivot:'+pivot.id),pivot]).sort((a,b)=>a[0]-b[0])[0]?.[1];
   // One English-league bet at most per station, and not every station: drawn by this life's seed from the seasons in its next five years.
   const bets = [...answered].some(id=>id.startsWith('lg-'))?[]:LEAGUE_PIVOTS.filter(pivot=>pivot.station===state.age&&leagueFits(pivot,savingsOf(state),birthYearOf(state)));
   const bet = bets.length&&rand(state.seed,state.age,'league-offer')<.5?[bets[Math.floor(rand(state.seed,state.age,'league-year')*bets.length)]]:[];

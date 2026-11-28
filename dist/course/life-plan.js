@@ -148,6 +148,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    }
    review.append(actions);quick.prepend(review);
   }
+  const selects=el('div','chapter-selects');
   if(!quick.hidden&&routes.length>1){
    const row=el('div','chapter-pathway');
    const label=el('label',undefined,t('Study or work'));
@@ -165,12 +166,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
     onChosen();
    };
    row.append(label,select);
-   quick.append(row);
-   if(pathwayFocused)select.focus({preventScroll:true});
-  }else if(!quick.hidden&&s.age>=25&&canStop(s)){
+   selects.append(row);
+  }
+  const stopFocused=document.activeElement?.id==='chapter-stop';
+  if(!quick.hidden&&s.age>=25&&canStop(s)){
    const stops=dealtStops(s);
    if(stops.length){
-    const stopFocused=document.activeElement?.id==='chapter-stop';
     const row=el('div','chapter-pathway chapter-stop');
     const label=el('label',undefined,t('A stop on the road'));
     label.htmlFor='chapter-stop';
@@ -190,9 +191,13 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
      onChosen();
     };
     row.append(label,select);
-    quick.append(row);
-    if(stopFocused)select.focus({preventScroll:true});
+    selects.append(row);
    }
+  }
+  if(selects.children.length){
+   quick.append(selects);
+   if(pathwayFocused)selects.querySelector('#chapter-pathway')?.focus({preventScroll:true});
+   else if(stopFocused)selects.querySelector('#chapter-stop')?.focus({preventScroll:true});
   }
   if(selected&&!quick.hidden)quick.querySelector('[data-chapter-plan="'+selected+'"]')?.focus({preventScroll:true});
   watchButton.hidden=blocked||(!chosen&&!advanced);

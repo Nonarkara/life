@@ -52,8 +52,8 @@ export function chapterPathways(state){
   const current=routes.some(([id])=>id===state.pathway)?state.pathway:(state.age<20?'school':'work');
   return routes.filter(([id])=>id===current);
  }
- if(!leftSchool(state))return routes;
- return routes.filter(([id])=>id===state.pathway||!['school','college'].includes(id));
+ if(!leftSchool(state))return routes.filter(([id])=>id!=='vocational'||state.age<30||state.pathway==='vocational');
+ return routes.filter(([id])=>(id!=='vocational'||state.age<30||state.pathway==='vocational')&&(id===state.pathway||!['school','college'].includes(id)));
 }
 
 export function chapterReceipt(row){

@@ -59,6 +59,7 @@ export const QUESTION_TYPES={
 export const QUESTION_CATEGORIES={
  money:{label:'Money',symbol:'money'},
  work:{label:'Work',symbol:'work'},
+ study:{label:'Study',symbol:'book'},
  relationships:{label:'Relationships',symbol:'people'},
  spiritual:{label:'Spiritual',symbol:'heart'},
  health:{label:'Health',symbol:'care'},
@@ -89,7 +90,18 @@ export function questionType(pivot){
 // Priority order: spiritual → relationships → money → work → health (catch-all).
 // Health is checked last because nearly every authored option has some
 // wellbeing or health effect; it should not dominate every question.
-export function questionCategory(pivot){if(pivot?.id==='job-crisis-support')return 'relationships';if(pivot?.market||pivot?.league||pivot?.job)return 'money';
+export function encounterCategory(scene){
+ if(['b_old_robe','b_white_robe','w2_temple_boy','th_lantern_night','n1_funeral'].includes(scene?.id))return 'spiritual';
+ if(scene?.id==='class_ambition'||scene?.category==='school'||scene?.category==='study')return 'study';
+ if(scene?.category==='family'||scene?.category==='connection')return 'relationships';
+ if(Object.hasOwn(QUESTION_CATEGORIES,scene?.category))return scene.category;
+ return 'relationships';
+}
+export function questionCategory(pivot){
+ if(pivot?.id==='job-crisis-support')return 'relationships';
+ if(pivot?.market||pivot?.league||pivot?.job)return 'money';
+ if(['school-apprentice','school-leave','college-cost','year-abroad'].includes(pivot?.id))return 'study';
+ if(['stay-on','city-pay','promotion-away','stall-takeover','father-tools','leave'].includes(pivot?.id))return 'work';
  const allEffects=pivot.options.flatMap(o=>[o.effects?.skills??{},o.effects?.cash!==undefined?{cash:1}:{},o.effects?.health!==undefined?{health:1}:{},o.effects?.wellbeing!==undefined?{wellbeing:1}:{}]);
  const flags=pivot.options.flatMap(o=>o.flags??{});
  const flagStr=JSON.stringify(flags);
@@ -116,7 +128,7 @@ export function questionInteraction(pivot){
 }
 
 const TYPE_SYMBOLS={hourglass:'M16 4 L12 10 L8 14 L12 18 L16 24 L20 18 L24 14 L20 10 Z M16 8 V14 M16 18 V20',fork:'M8 8 L16 16 L24 8 M16 16 V28',signpost:'M16 4 L20 12 L24 12 L20 4 Z M16 12 V28 M12 14 L16 14 M20 14 L16 14',mark:'M16 10 L16 22 M14 12 L16 10 L18 12'};
-const CAT_SYMBOLS={money:SYMBOL_PATHS.money,work:SYMBOL_PATHS.work,people:SYMBOL_PATHS.people,heart:SYMBOL_PATHS.heart,care:SYMBOL_PATHS.care};
+const CAT_SYMBOLS={money:SYMBOL_PATHS.money,work:SYMBOL_PATHS.work,book:SYMBOL_PATHS.book,people:SYMBOL_PATHS.people,heart:SYMBOL_PATHS.heart,care:SYMBOL_PATHS.care};
 const INT_SYMBOLS={split:SYMBOL_PATHS.split,agreement:SYMBOL_PATHS.agreement,clock:SYMBOL_PATHS.clock};
 
 // Render a question-type badge: a small symbol with a label.
