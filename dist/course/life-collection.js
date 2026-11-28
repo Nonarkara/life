@@ -28,7 +28,8 @@ export {STOPS} from './journey-stops.js';
 
 const shuffle=(list,seed,salt)=>[...list].map((x,i)=>[rand(seed,i,salt+x),x]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 export const dealtGoals=seed=>shuffle(Object.keys(GOALS),seed,'goal').slice(0,3);
-export const canChooseGoals=s=>s.stage==='review'&&s.age>=15&&s.age<20;
+export const canChooseGoals=s=>s.stage==='review'&&s.age>=15&&s.age<=25;
+export const activeGoals=s=>Array.isArray(s?.lifeGoals)?s.lifeGoals:dealtGoals(s?.seed??0).slice(0,2);
 export function setGoals(s,ids){if(!canChooseGoals(s)||!Array.isArray(ids)||ids.length>2||!ids.every(i=>dealtGoals(s.seed).includes(i)))return s;return {...s,lifeGoals:ids};}
 export const dealtStops=s=>shuffle(Object.keys(STOPS).filter(id=>!stops(s).some(x=>x.id===id&&x.age!==s.age)),s.seed+s.age,'stop').slice(0,3);
 export const canStop=s=>s.stage==='review'&&s.age>=15&&(s.finance?.budget?.fun??10)>=10;
@@ -37,7 +38,8 @@ const COLUMNS=['work','money','family','health','connection'],STEP=[0,1,3,6,10,1
 // Stacking pays: the sixth card in one column is worth far more than the first.
 export function scoreLife(s){
  const counts=Object.fromEntries(COLUMNS.map(c=>[c,0]));for(const e of seen(s)){const cat=categoryOf(e.id);if(cat in counts)counts[cat]++;}
- const cards=COLUMNS.reduce((n,c)=>n+STEP[Math.min(STEP.length-1,counts[c])],0),goal=id=>({id,label:GOALS[id].label,pts:GOALS[id].pts,met:!!GOALS[id].test(s)}),mine=(s.lifeGoals??[]).filter(id=>GOALS[id]).map(goal),passed=dealtGoals(s.seed).filter(id=>!(s.lifeGoals??[]).includes(id)).map(goal);
+ const chosen=activeGoals(s);
+ const cards=COLUMNS.reduce((n,c)=>n+STEP[Math.min(STEP.length-1,counts[c])],0),goal=id=>({id,label:GOALS[id].label,pts:GOALS[id].pts,met:!!GOALS[id].test(s)}),mine=chosen.filter(id=>GOALS[id]).map(goal),passed=dealtGoals(s.seed).filter(id=>!chosen.includes(id)).map(goal);
  const n=k=>stopOf(s,k).length;
  // Tokaido-inspired souvenir-set bonus (1/3/5/7) across the four Thailand road categories.
  const journeyCounts=['sea','hills','holy','meal'].map(n);

@@ -79,10 +79,12 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
 
 try{
  const [first,...others]=births;
- const quick=await play(first,false,true);
- const watched=await play(first,true);
+ const [quick,watched]=await Promise.all([
+  play(first,false,true),
+  play(first,true),
+  ...others.map(birth=>play(birth,false))
+ ]);
  for(const key of ['pathway','event','earnings','setback','finance','events','pivots']){
   assert.deepEqual(watched[key],quick[key],key+' agrees across Quick advance and Watch');
  }
- for(const birth of others)await play(birth,false);
 }finally{await browser.close();}

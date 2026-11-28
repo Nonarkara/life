@@ -4203,6 +4203,8 @@ export default new Map([
   ["River barges and provincial rice mills anchor family credit decades before expressways reach the central plains.", "River barges and provincial rice mills anchor family credit decades before expressways reach the central plains."],
   ["A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work.", "A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work."],
   ["Southern market town life meets online commerce, flood years, and the choice between home roots and the capital.", "Southern market town life meets online commerce, flood years, and the choice between home roots and the capital."],
+  ["Stay close to home", "Stay close to home"],
+  ["Live another life →", "Live another life →"],
   ["What this life said", "What this life said"],
   ["1 in {n}", "1 in {n}"],
   ["{n} of 100", "{n} of 100"],

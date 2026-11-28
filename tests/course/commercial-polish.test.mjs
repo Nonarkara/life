@@ -6,6 +6,7 @@ import {CANONICAL_LIVES} from '../../dist/course/canonical-lives.js';
 import {translate} from '../../dist/course/i18n.js';
 import {recordAlmanac} from '../../dist/course/almanac.js';
 import {newLife,configureLife,begin} from '../../dist/course/sim.js';
+import {activeGoals,canChooseGoals,dealtGoals,setGoals,scoreLife} from '../../dist/course/life-collection.js';
 
 function memoryStorage(){
  const map=new Map();
@@ -49,4 +50,24 @@ test('PWA manifest declares standalone game categories and shortcuts',()=>{
  assert.equal(manifest.display,'standalone');
  assert.ok(Array.isArray(manifest.categories)&&manifest.categories.includes('games'));
  assert.ok(Array.isArray(manifest.shortcuts)&&manifest.shortcuts.length>=3);
+});
+
+test('ending and planner purge S-curve and ML jargon slop while connecting dealt goals cleanly',()=>{
+ const endingSrc=readFileSync(new URL('../../dist/course/ending.js',import.meta.url),'utf8');
+ const planSrc=readFileSync(new URL('../../dist/course/life-plan.js',import.meta.url),'utf8');
+ for(const banned of ['score-scurve','score-impulse','score-taste','Human impulse gauge','Taste engine','Play next tuned life']){
+  assert.ok(!endingSrc.includes(banned),`ending.js must not contain slop: ${banned}`);
+ }
+ assert.ok(!planSrc.includes('S-curve ·'),'life-plan.js must not lecture players with S-curve filler');
+ assert.ok(planSrc.includes('chapter-stop'),'ordinary adult chapters expose road stops without opening advanced cards');
+
+ const born=begin(configureLife(newLife(7919),{class:'middle_class',sex:'female',birthYear:1981}));
+ const at25={...born,stage:'review',age:25,story:{...born.story,pending:null}};
+ assert.equal(canChooseGoals(at25),true,'young adults up to 25 can still adjust dealt goals');
+ assert.deepEqual(activeGoals(at25),dealtGoals(at25.seed).slice(0,2),'ordinary play carries two dealt goals by default');
+ const scored=scoreLife(at25);
+ assert.equal(scored.goals.length,2,'ending grades the two active goals even when advanced drawer was never opened');
+ assert.equal(scored.passed.length,1,'only the unchosen third goal counts as passed over');
+ const cleared=setGoals(at25,[]);
+ assert.deepEqual(activeGoals(cleared),[],'explicitly clearing goals is respected');
 });

@@ -4180,6 +4180,8 @@ export default new Map([
   ["River barges and provincial rice mills anchor family credit decades before expressways reach the central plains.", "高速公路通往中部平原几十年前，河运驳船与地方碾米厂维系着家族信用。"],
   ["A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work.", "山谷公务员家庭在微薄稳定的薪水与曼谷科技及远程工作的引力间权衡。"],
   ["Southern market town life meets online commerce, flood years, and the choice between home roots and the capital.", "南方集镇生活遇上电商、洪涝年份，以及留守故土与奔赴首都的抉择。"],
+  ["Stay close to home", "这一章留在近处"],
+  ["Live another life →", "再活一段人生 →"],
   ["What this life said", "这一生说了什么"],
   ["1 in {n}", "{n} 分之一"],
   ["{n} of 100", "100 个人生中的 {n} 个"],

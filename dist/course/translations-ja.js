@@ -4180,6 +4180,8 @@ export default new Map([
   ["River barges and provincial rice mills anchor family credit decades before expressways reach the central plains.", "高速道路が中央平野に届く何十年も前、川船と精米所が家の信用を支えていた。"],
   ["A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work.", "山あいの公務員家庭で、堅実な給与とバンコクのIT・リモートワークの引力のあいだで揺れる。"],
   ["Southern market town life meets online commerce, flood years, and the choice between home roots and the capital.", "南部の市場町の暮らしがネット商売や洪水の年と交差し、故郷か首都かの選択を迫る。"],
+  ["Stay close to home", "この章は家の近くで過ごす"],
+  ["Live another life →", "もうひとつの人生を生きる →"],
   ["What this life said", "この一生が語ったこと"],
   ["1 in {n}", "{n}分の1"],
   ["{n} of 100", "100の人生のうち{n}"],

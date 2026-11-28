@@ -19,7 +19,7 @@ import {STOPS} from './life-collection.js';
 import {scoreLife} from './life-collection.js';
 import {recordAlmanac} from './almanac.js';
 import {renderAlmanacDrawer} from './almanac-view.js';
-import {recordTaste,dominantTaste} from './taste-engine.js';
+import {recordTaste} from './taste-engine.js';
 // A row that says zero is a row that takes space and says nothing. Sentences are
 // written as clauses joined by ' · '; a clause whose own count is zero is dropped
 // from the line, in whatever language the reader chose.
@@ -220,20 +220,8 @@ export function renderEnding(root,state,{storage}={}){
   const goalPts=r.goals.reduce((n,g)=>n+(g.met?g.pts:0),0),titlePts=r.titles.length*3;
   const breakdown=withoutZeroClauses(t('Experiences +{cards} · Road stops +{road} · Goals +{goals} · Titles +{titles} · Balance +{balance}'),[['cards',r.cards],['road',r.road],['goals',goalPts],['titles',titlePts],['balance',r.balance.bonus]]);
   if(breakdown)add('p','score-breakdown',breakdown.replace('{cards}',r.cards).replace('{road}',r.road).replace('{goals}',goalPts).replace('{titles}',titlePts).replace('{balance}',r.balance.bonus));
-  {const sc=svg('svg',{viewBox:'0 0 280 58',class:'score-scurve',role:'img','aria-label':t('S-curve of life: infancy, growth, maturity')});
-   sc.append(svg('path',{d:'M16 44 C72 44, 104 14, 184 14 L264 14',fill:'none',stroke:'#b4b9a9','stroke-width':1.2,'stroke-dasharray':'3 3'}));
-   const sx=a=>16+Math.min(80,Math.max(0,a))/80*248,sy=rw=>44-Math.min(100,Math.max(0,(rw.wellbeing+rw.health)/2))/100*30;
-   const livedPts=rows.map(rw=>`${sx(rw.age).toFixed(1)},${sy(rw).toFixed(1)}`).join(' ');
-   if(rows.length>1)sc.append(svg('polyline',{points:livedPts,fill:'none',stroke:'#a35d00','stroke-width':2}));
-   if(rows.length){const last=rows.at(-1);sc.append(svg('circle',{cx:sx(last.age),cy:sy(last),r:3.5,fill:'#a35d00'}));}
-   for(const [ax,lbl] of [[16,'Infancy'],[96,'Growth'],[196,'Maturity']])sc.append(svg('text',{x:ax,y:55,class:'ending-tick'},t(lbl)));
-   box.append(sc);}
   const finalCash=state.finance?netWorth(state.finance):state.cash;
   if(finalCash>0)add('p','score-evaporate',t('Money remaining: {cash}').replace('{cash}',money(finalCash)));
-  const shocks=(state.story?.seen??[]).filter(e=>/^(d_|s_)|drunk_keys|divorce_papers/.test(e.id)).length;
-  const impulses=(state.stops??[]).length+(state.bucket?.done??[]).length+(state.story?.seen??[]).filter(e=>['all','drive','fight','passion','politics','seize','sing'].includes(e.choice)).length;
-  const gauge=shocks<=1&&impulses===0&&r.cards<=10?t('Human impulse gauge: Ultra-safe · You dodged every crash, court, and heartbreak — and lived the most boring life possible.'):withoutZeroClauses(t('Human impulse gauge: {s} shocks weathered · {i} bold or foolish leaps — you survived the hard parts and lived for real.'),[['s',shocks],['i',impulses]]).replace('{s}',shocks).replace('{i}',impulses);
-  if(gauge)add('p','score-impulse',gauge);
   if(r.balance)add('p','score-balance',t('Decision themes: {k}/5 · Most: {max} · Least: {min}').replace('{k}',r.balance.active).replace('{max}',t(r.balance.strongest)).replace('{min}',t(r.balance.thinnest)));
   {const album=document.createElement('details'),summary=document.createElement('summary');summary.textContent=t('What you kept from this life');album.append(summary);
    const entries=buildCV(state);for(const entry of entries){const line=document.createElement('p');line.textContent=(entry.from===entry.to?t('Age')+' '+entry.from:entry.from+'–'+entry.to)+' · '+t(entry.label)+(entry.days!==undefined?' · '+t('Time: {days} d · Spent: {cash}').replace('{days}',entry.days).replace('{cash}',money(entry.cost)):'');album.append(line);}
@@ -246,9 +234,8 @@ export function renderEnding(root,state,{storage}={}){
   const learned=lifeNotes(state);
   recordAlmanac(storage,state,{score:r.total,noteIds:learned.map(x=>x.id)});
   root.append(renderAlmanacDrawer(storage,{onIntake:false,className:'almanac-drawer score-almanac'}));
-  const taste=recordTaste(storage,state),dom=dominantTaste(taste);
-  add('p','score-taste',t('Taste engine: learned from {n} lives ({style}) — next life tuned to what you explore.').replace('{n}',taste.lives).replace('{style}',t(dom.label)));
-  {const nextLink=document.createElement('a');nextLink.className='ending-rewind';nextLink.href='../intake/?next=1';nextLink.textContent=t('Play next tuned life →');box.append(nextLink);}
+  recordTaste(storage,state);
+  {const nextLink=document.createElement('a');nextLink.className='ending-rewind';nextLink.href='../intake/?next=1';nextLink.textContent=t('Live another life →');box.append(nextLink);}
   add('p','score-credit',t('Collecting inspired by the board games CV and Tokaido.'));data.insertBefore(box,share);
   if(learned.length){const boxL=document.createElement('details');boxL.className='full-life-record ending-learned';const sumL=document.createElement('summary');sumL.textContent=t('What this life taught · {n} field notes').replace('{n}',learned.length);boxL.append(sumL);const ulL=document.createElement('ul');for(const item of learned){const li=document.createElement('li');li.textContent=t('Age {n}').replace('{n}',item.age)+' · '+t(item.title)+': '+t(item.text);ulL.append(li);}boxL.append(ulL);numbers.before(boxL);}}
  {const said=document.createElement('details');said.className='full-life-record ending-said';const sum=document.createElement('summary');sum.textContent=t('What this life said');said.append(sum);renderReading(said,state);numbers.before(said);
@@ -268,18 +255,19 @@ export function balanceRecap(root){
  const route=lead?.querySelector(':scope > .ending-route');
  if(!lead||!data||!route)return;
  const height=el=>el.getBoundingClientRect().height;
- const before=Math.abs(height(lead)-height(data));
- if(before<=120)return;
+ const strain=()=>{const l=height(lead),d=height(data);return Math.abs(l-d)/Math.max(1,Math.min(120,Math.max(l,d)*0.22));};
+ const before=strain();
+ if(before<=1)return;
  const anchor=route.nextElementSibling;
  const moving=[route];
  for(let node=route.nextElementSibling;node;node=node.nextElementSibling){
   if(!node.matches('.ending-tools,.ending-backs'))break;
   moving.push(node);
  }
- const band=root.querySelector(':scope > .ending-lessons')??null;
+ const band=root.querySelector(':scope > .ending-lessons')??root.querySelector(':scope > .almanac-drawer')??null;
  root.insertBefore(route,band);
  for(const node of moving.slice(1))route.after(node);
- if(Math.abs(height(lead)-height(data))>=before){
+ if(strain()>=before){
   for(const node of moving)lead.insertBefore(node,anchor);
  }
 }

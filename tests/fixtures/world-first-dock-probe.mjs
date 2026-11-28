@@ -50,122 +50,129 @@ async function open(state,width,height,size='normal'){
  return {page,errors,releasePack};
 }
 try{
- for(const [width,height,size] of [[390,844,'normal'],[390,844,'extra'],[1024,768,'normal'],[1440,900,'normal']]){
-  const {page,errors,releasePack}=await open(review,width,height,size);
-  const choices=page.locator('.chapter-choice');
-  const advance=page.locator('#commit');
-  const adjust=page.locator('.chapter-switch');
-  await choices.first().waitFor();
-  if(releasePack){
-   assert.match(await page.locator('.chapter-cost').textContent(),/^Pick one\./);
-   releasePack();
-  }
-  await page.waitForFunction(()=>document.querySelector('.chapter-cost')?.textContent.includes('เลือกหนึ่งอย่าง'));
-  await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await choices.count(),3);
-  assert.ok(await advance.isDisabled());
-  const metrics=await page.evaluate(()=>{
-   const world=document.querySelector('.stage canvas:not([hidden])').getBoundingClientRect();
-   const advance=document.querySelector('#commit').getBoundingClientRect();
-   const panel=document.querySelector('#console-plan').getBoundingClientRect();
-   const adjust=document.querySelector('.chapter-switch').getBoundingClientRect();
-   const choices=[...document.querySelectorAll('.chapter-choice')].map(e=>e.getBoundingClientRect().height);
-   const metrics=[...document.querySelectorAll('.chapter-choice small')].map(el=>el.getBoundingClientRect().left);
-   return {world:world.height,advanceBottom:advance.bottom,panelBottom:panel.bottom,adjustCenter:(adjust.top+adjust.bottom)/2,advanceCenter:(advance.top+advance.bottom)/2,choices,metrics};
-  });
-  assert.ok(metrics.advanceBottom<=Math.min(metrics.panelBottom,height)+1,JSON.stringify(metrics));
-  const geometry=JSON.stringify({width,height,size,...metrics});
-  assert.ok(Math.abs(metrics.advanceCenter-metrics.adjustCenter)<=(width===390?64:2),geometry);
-  assert.ok(metrics.world>height*(width===390?(size==='extra'?.45:.43):.52),JSON.stringify(metrics));
-  assert.ok(metrics.choices.every(h=>h>=44),JSON.stringify(metrics));
-  if(width===1440)assert.match(await page.locator('.year-head').textContent(),/1996/);
-  if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/dated-review-${width}-${size}.png`});
-  if(width===390){
-   assert.ok(Math.max(...metrics.metrics)-Math.min(...metrics.metrics)<2,JSON.stringify(metrics));
-   assert.ok(metrics.choices.reduce((sum,h)=>sum+h,0)<=180,geometry);
-  }
-  await choices.first().click();
-  assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
-  assert.ok(await advance.isEnabled());
-  if(width===390){
-   const panel=page.locator('#console-plan');
-   const advanceBox=await advance.boundingBox(),panelBox=await panel.boundingBox();
-   assert.ok(advanceBox.y+advanceBox.height<=panelBox.y+panelBox.height+1);
-   if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/selected-390-${size}.png`});
-  }
-  await adjust.focus();
-  await page.keyboard.press('Space');
-  assert.equal(await adjust.getAttribute('aria-expanded'),'true');
-  assert.ok(await adjust.evaluate(el=>document.activeElement===el));
-  await page.keyboard.press('Space');
-  assert.equal(await adjust.getAttribute('aria-expanded'),'false');
-  assert.ok(await advance.isEnabled());
-  if(width===390){
-   const year=page.locator('.top-world');
-   assert.ok(await year.isHidden());
-   await page.locator('.top-more').click();
-   assert.ok(await year.isVisible());
-   await page.locator('.top-more').click();
-  }
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-  assert.deepEqual(errors,[]);
-  await page.close();
- }
- const {page,errors}=await open(fixture(3*7919,99),1024,768);
- const route=page.locator('.ending-route');
- const verdict=page.locator('.ending-verdict');
- await route.waitFor();
- const routeBox=await route.boundingBox(),verdictBox=await verdict.boundingBox();
- assert.ok(routeBox.width>=420,`the route was only ${routeBox.width}px wide`);
- // The map of the life answers the verdict: it stands under it in the left stack,
- // or, when the two stacks cannot stand together, it takes the full width below them.
- const routeInLead=await route.evaluate(el=>el.closest('.recap-column')?.classList.contains('recap-column--lead'));
- const routeInBand=await route.evaluate(el=>el.parentElement?.id==='recap');
- assert.ok(routeInLead||routeInBand,'the map of the life left the recap');
- if(routeInLead)assert.ok(Math.abs(routeBox.y-(verdictBox.y+verdictBox.height))<40);
- else assert.ok(routeBox.width>=900,`the map in the band was only ${routeBox.width}px wide`);
- assert.equal(await page.locator('.ending-score').evaluate(el=>el.closest('.recap-column')?.classList.contains('recap-column--data')),true);
- // Neither stack stands empty beside the other.
- const lead=await page.locator('.recap-column--lead').boundingBox(),data=await page.locator('.recap-column--data').boundingBox();
- const stackGap=Math.abs(lead.height-data.height),stackTaller=Math.max(lead.height,data.height);
- assert.ok(stackGap<=160&&stackGap<=stackTaller*0.25,`the two stacks of the recap differ by ${stackGap}px`);
- assert.match(await route.locator('canvas').getAttribute('aria-label'),/75/);
- assert.ok(await page.locator('#commit').isHidden());
- assert.equal(await page.locator('.ending-score a.ending-rewind').getAttribute('href'),'../intake/?next=1');
- if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/recap-1024.png`});
- const albumSummary=page.locator('.ending-score summary').and(page.getByText(translate('What you kept from this life','th'),{exact:true}));
- await albumSummary.click();
- assert.ok(await albumSummary.evaluate(el=>el.parentElement.open));
- const card=page.locator('.life-card-tools');
- await card.locator('summary').click();
- const downloadCard=card.getByRole('button',{name:translate('Download card','th'),exact:true});
- await downloadCard.waitFor();
- await page.waitForFunction(()=>[...document.querySelectorAll('.card-pair img')].filter(img=>img.naturalWidth===1080&&img.naturalHeight===1512).length===2);
- const faces=[];
- const pair=new Promise(resolve=>page.on('download',file=>{faces.push(file);if(faces.length===2)resolve();}));
- await downloadCard.click();
- let timer;
- try{await Promise.race([pair,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Two PNG downloads expected')),5000);})]);}
- finally{clearTimeout(timer);}
- assert.deepEqual(faces.map(file=>file.suggestedFilename()).sort(),['life2-card-back.png','life2-card-front.png']);
- assert.deepEqual(await Promise.all(faces.map(file=>file.failure())),[null,null]);
-
- assert.deepEqual(errors,[]);
- await page.close();
-
- const intake=await browser.newPage({viewport:{width:390,height:844}});
- await intake.goto(base+'/intake/?lang=th',{waitUntil:'domcontentloaded'});
- const almanac=intake.locator('#almanac-shelf details');
- await almanac.locator('summary').click();
- const lives=almanac.locator('.almanac-canonical a');
- assert.equal(await lives.count(),16);
- await lives.first().click();
- await intake.locator('#birth-card[open]').waitFor();
- assert.equal(new URL(intake.url()).searchParams.get('lang'),'th');
- const biography=translate(CANONICAL_LIVES[0].summary,'th');
- await intake.waitForFunction(expected=>document.documentElement.lang==='th'&&
-  document.querySelector('#birth-canonical')?.textContent.includes(expected),biography);
- await intake.close();
+ await Promise.all([
+  ...[[390,844,'normal'],[390,844,'extra'],[1024,768,'normal'],[1440,900,'normal']].map(async([width,height,size])=>{
+   const {page,errors,releasePack}=await open(review,width,height,size);
+   try{
+    const choices=page.locator('.chapter-choice');
+    const advance=page.locator('#commit');
+    const adjust=page.locator('.chapter-switch');
+    await choices.first().waitFor();
+    if(releasePack){
+     assert.match(await page.locator('.chapter-cost').textContent(),/^Pick one\./);
+     releasePack();
+    }
+    await page.waitForFunction(()=>document.querySelector('.chapter-cost')?.textContent.includes('เลือกหนึ่งอย่าง'));
+    await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await choices.count(),3);
+    assert.ok(await advance.isDisabled());
+    const metrics=await page.evaluate(()=>{
+     const world=document.querySelector('.stage canvas:not([hidden])').getBoundingClientRect();
+     const advance=document.querySelector('#commit').getBoundingClientRect();
+     const panel=document.querySelector('#console-plan').getBoundingClientRect();
+     const adjust=document.querySelector('.chapter-switch').getBoundingClientRect();
+     const choices=[...document.querySelectorAll('.chapter-choice')].map(e=>e.getBoundingClientRect().height);
+     const metrics=[...document.querySelectorAll('.chapter-choice small')].map(el=>el.getBoundingClientRect().left);
+     return {world:world.height,advanceBottom:advance.bottom,panelBottom:panel.bottom,adjustCenter:(adjust.top+adjust.bottom)/2,advanceCenter:(advance.top+advance.bottom)/2,choices,metrics};
+    });
+    assert.ok(metrics.advanceBottom<=Math.min(metrics.panelBottom,height)+1,JSON.stringify(metrics));
+    const geometry=JSON.stringify({width,height,size,...metrics});
+    assert.ok(Math.abs(metrics.advanceCenter-metrics.adjustCenter)<=(width===390?64:2),geometry);
+    assert.ok(metrics.world>height*(width===390?(size==='extra'?.45:.43):.52),JSON.stringify(metrics));
+    assert.ok(metrics.choices.every(h=>h>=44),JSON.stringify(metrics));
+    if(width===1440)assert.match(await page.locator('.year-head').textContent(),/1996/);
+    if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/dated-review-${width}-${size}.png`});
+    if(width===390){
+     assert.ok(Math.max(...metrics.metrics)-Math.min(...metrics.metrics)<2,JSON.stringify(metrics));
+     assert.ok(metrics.choices.reduce((sum,h)=>sum+h,0)<=180,geometry);
+    }
+    await choices.first().click();
+    assert.equal(await choices.first().getAttribute('aria-pressed'),'true');
+    assert.ok(await advance.isEnabled());
+    if(width===390){
+     const panel=page.locator('#console-plan');
+     const advanceBox=await advance.boundingBox(),panelBox=await panel.boundingBox();
+     assert.ok(advanceBox.y+advanceBox.height<=panelBox.y+panelBox.height+1);
+     if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/selected-390-${size}.png`});
+    }
+    await adjust.focus();
+    await page.keyboard.press('Space');
+    assert.equal(await adjust.getAttribute('aria-expanded'),'true');
+    assert.ok(await adjust.evaluate(el=>document.activeElement===el));
+    await page.keyboard.press('Space');
+    assert.equal(await adjust.getAttribute('aria-expanded'),'false');
+    assert.ok(await advance.isEnabled());
+    if(width===390){
+     const year=page.locator('.top-world');
+     assert.ok(await year.isHidden());
+     await page.locator('.top-more').click();
+     assert.ok(await year.isVisible());
+     await page.locator('.top-more').click();
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }),
+  (async()=>{
+   const {page,errors}=await open(fixture(3*7919,99),1024,768);
+   try{
+    const route=page.locator('.ending-route');
+    const verdict=page.locator('.ending-verdict');
+    await route.waitFor();
+    const routeBox=await route.boundingBox(),verdictBox=await verdict.boundingBox();
+    assert.ok(routeBox.width>=420,`the route was only ${routeBox.width}px wide`);
+    // The map of the life answers the verdict: it stands under it in the left stack,
+    // or, when the two stacks cannot stand together, it takes the full width below them.
+    const routeInLead=await route.evaluate(el=>el.closest('.recap-column')?.classList.contains('recap-column--lead'));
+    const routeInBand=await route.evaluate(el=>el.parentElement?.id==='recap');
+    assert.ok(routeInLead||routeInBand,'the map of the life left the recap');
+    if(routeInLead)assert.ok(Math.abs(routeBox.y-(verdictBox.y+verdictBox.height))<40);
+    else assert.ok(routeBox.width>=900,`the map in the band was only ${routeBox.width}px wide`);
+    assert.equal(await page.locator('.ending-score').evaluate(el=>el.closest('.recap-column')?.classList.contains('recap-column--data')),true);
+    // Neither stack stands empty beside the other.
+    const lead=await page.locator('.recap-column--lead').boundingBox(),data=await page.locator('.recap-column--data').boundingBox();
+    const stackGap=Math.abs(lead.height-data.height),stackTaller=Math.max(lead.height,data.height);
+    assert.ok(stackGap<=160&&stackGap<=stackTaller*0.25,`the two stacks of the recap differ by ${stackGap}px`);
+    assert.match(await route.locator('canvas').getAttribute('aria-label'),/75/);
+    assert.ok(await page.locator('#commit').isHidden());
+    assert.equal(await page.locator('.ending-score a.ending-rewind').getAttribute('href'),'../intake/?next=1');
+    if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/recap-1024.png`});
+    const albumSummary=page.locator('.ending-score summary').and(page.getByText(translate('What you kept from this life','th'),{exact:true}));
+    await albumSummary.click();
+    assert.ok(await albumSummary.evaluate(el=>el.parentElement.open));
+    const card=page.locator('.life-card-tools');
+    await card.locator('summary').click();
+    const downloadCard=card.getByRole('button',{name:translate('Download card','th'),exact:true});
+    await downloadCard.waitFor();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.card-pair img')].filter(img=>img.naturalWidth===1080&&img.naturalHeight===1512).length===2);
+    const faces=[];
+    const pair=new Promise(resolve=>page.on('download',file=>{faces.push(file);if(faces.length===2)resolve();}));
+    await downloadCard.click();
+    let timer;
+    try{await Promise.race([pair,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Two PNG downloads expected')),8000);})]);}
+    finally{clearTimeout(timer);}
+    assert.deepEqual(faces.map(file=>file.suggestedFilename()).sort(),['life2-card-back.png','life2-card-front.png']);
+    assert.deepEqual(await Promise.all(faces.map(file=>file.failure())),[null,null]);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  })(),
+  (async()=>{
+   const intake=await browser.newPage({viewport:{width:390,height:844}});
+   try{
+    await intake.goto(base+'/intake/?lang=th',{waitUntil:'domcontentloaded'});
+    const almanac=intake.locator('#almanac-shelf details');
+    await almanac.locator('summary').click();
+    const lives=almanac.locator('.almanac-canonical a');
+    assert.equal(await lives.count(),16);
+    await lives.first().click();
+    await intake.locator('#birth-card[open]').waitFor();
+    assert.equal(new URL(intake.url()).searchParams.get('lang'),'th');
+    const biography=translate(CANONICAL_LIVES[0].summary,'th');
+    await intake.waitForFunction(expected=>document.documentElement.lang==='th'&&
+     document.querySelector('#birth-canonical')?.textContent.includes(expected),biography);
+   }finally{await intake.close();}
+  })()
+ ]);
 }finally{
  await browser.close();
 }

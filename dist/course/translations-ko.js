@@ -4180,6 +4180,8 @@ export default new Map([
   ["River barges and provincial rice mills anchor family credit decades before expressways reach the central plains.", "고속도로가 중부 평야에 닿기 수십 년 전부터 강 바지선과 정미소가 가계의 신용을 지탱함."],
   ["A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work.", "산골 계곡 공무원 가정에서 소박하지만 안정된 급여와 방콕 IT·원격근무의 유혹 사이를 저울질함."],
   ["Southern market town life meets online commerce, flood years, and the choice between home roots and the capital.", "남부 장터 마을의 삶이 온라인 상거래와 홍수의 해를 만나 고향의 뿌리와 수도 사이의 선택과 마주함."],
+  ["Stay close to home", "이번 장은 집 가까이 머물기"],
+  ["Live another life →", "또 다른 삶을 살아보기 →"],
   ["What this life said", "이 삶이 말해 준 것"],
   ["1 in {n}", "{n}분의 1"],
   ["{n} of 100", "100개의 삶 중 {n}개"],

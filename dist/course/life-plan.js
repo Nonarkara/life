@@ -13,7 +13,7 @@ import {setBudget,monthlyFlow} from './finance.js';
 import {RUNGS,TOP,rungAt,birthRung,setRung,canAfford,ladderOpen} from './housing-ladder.js';
 import {leaveWorld} from './life-verdict.js';
 import {GOLD_PCTS,setGoldPct,goldPrice} from './gold.js';
-import {GOALS,STOPS,dealtGoals,canChooseGoals,setGoals,dealtStops,canStop,setStop} from './life-collection.js';
+import {GOALS,STOPS,dealtGoals,canChooseGoals,activeGoals,setGoals,dealtStops,canStop,setStop} from './life-collection.js';
 import {PRIORITIES,prioritiesFor} from './priorities.js';
 import {climateLines} from './world-voice.js';
 import {birthYearOf} from './thai-history.js';
@@ -167,6 +167,32 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    row.append(label,select);
    quick.append(row);
    if(pathwayFocused)select.focus({preventScroll:true});
+  }else if(!quick.hidden&&s.age>=25&&canStop(s)){
+   const stops=dealtStops(s);
+   if(stops.length){
+    const stopFocused=document.activeElement?.id==='chapter-stop';
+    const row=el('div','chapter-pathway chapter-stop');
+    const label=el('label',undefined,t('A stop on the road'));
+    label.htmlFor='chapter-stop';
+    const select=el('select');
+    select.id='chapter-stop';
+    const stay=el('option',undefined,t('Stay close to home'));
+    stay.value='';
+    select.append(stay);
+    for(const id of stops){
+     const opt=el('option',undefined,t(STOPS[id].label));
+     opt.value=id;
+     select.append(opt);
+    }
+    select.value=(s.stops??[]).find(x=>x.age===s.age)?.id??'';
+    select.onchange=()=>{
+     apply(setStop(getState(),select.value||null));
+     onChosen();
+    };
+    row.append(label,select);
+    quick.append(row);
+    if(stopFocused)select.focus({preventScroll:true});
+   }
   }
   if(selected&&!quick.hidden)quick.querySelector('[data-chapter-plan="'+selected+'"]')?.focus({preventScroll:true});
   watchButton.hidden=blocked||(!chosen&&!advanced);
@@ -182,13 +208,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   // Road
   {if(routes.length>1||routes.length===1&&pathway==='college'){const c=card('Study or work'),i=cards.length,cur=pathway;if(routes.length>1)for(const[k,r]of routes)c.append(option(r.label,k===cur,()=>{apply({...getState(),pathway:k});onChosen();if(k!=='college')after(i);}));if(cur==='college'){const label=el('label','plan-field','Field of study');const sel=el('select');sel.id='plan-major';const none=el('option',undefined,'Undecided');none.value='';sel.append(none);for(const[k,m]of Object.entries(MAJORS)){const o=el('option',undefined,m.label);o.value=k;sel.append(o);}sel.value=s.major??'';sel.onchange=()=>{apply({...getState(),major:sel.value||undefined});};label.append(sel);c.append(label);}cards.push(c);}}
   // What you are secretly after: dealt three, keep two.
-  if(canChooseGoals(s)){const c=card('What you are secretly after'),now=s.lifeGoals??[];for(const id of dealtGoals(s.seed))c.append(option(t(GOALS[id].label),now.includes(id),()=>{const cur=getState().lifeGoals??[],next=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id].slice(-2);apply(setGoals(getState(),next));onChosen();},t('{n} pts').replace('{n}',String(GOALS[id].pts))));c.append(el('p','plan-key',t('Keep two. Nobody sees them until the end.')));cards.push(c);}
+  const currentGoals=activeGoals(s);
+  if(canChooseGoals(s)){const c=card('What you are secretly after');for(const id of dealtGoals(s.seed))c.append(option(t(GOALS[id].label),currentGoals.includes(id),()=>{const cur=activeGoals(getState()),next=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id].slice(-2);apply(setGoals(getState(),next));onChosen();},t('{n} pts').replace('{n}',String(GOALS[id].pts))));c.append(el('p','plan-key',t('Keep two. Nobody sees them until the end.')));cards.push(c);}
   // One stop on the road, if the budget leaves room for it.
-  if(s.age>=15){const c=card('A stop on the road'),here=(s.stops??[]).find(x=>x.age===s.age)?.id,ok=canStop(s);if(ok)for(const id of dealtStops(s))c.append(option(t(STOPS[id].label),here===id,()=>{apply(setStop(getState(),id));onChosen();}));else c.append(el('p','plan-key',t('Nothing left over for the road. Spend more on fun to stop.')));if((s.lifeGoals??[]).length)c.append(el('p','plan-key',t('Chasing: {goals}').replace('{goals}',s.lifeGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))));c.append(el('p','plan-key',t('{n} stops taken · unspent cash evaporates at death').replace('{n}',(s.stops??[]).length)));cards.push(c);}
+  if(s.age>=15){const c=card('A stop on the road'),here=(s.stops??[]).find(x=>x.age===s.age)?.id,ok=canStop(s);if(ok)for(const id of dealtStops(s))c.append(option(t(STOPS[id].label),here===id,()=>{apply(setStop(getState(),id));onChosen();}));else c.append(el('p','plan-key',t('Nothing left over for the road. Spend more on fun to stop.')));if(currentGoals.length)c.append(el('p','plan-key',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))));c.append(el('p','plan-key',t('{n} stops taken · unspent cash evaporates at death').replace('{n}',(s.stops??[]).length)));cards.push(c);}
   // Money
   if(s.finance&&s.age>=15){const c=card('Your money'),i=cards.length,b=s.finance.budget;for(const[,label,v]of BUDGETS)c.append(option(label,b&&b.save===v.save&&b.fun===v.fun&&b.learn===v.learn,()=>{apply(setBudget(getState(),v));onChosen();after(i);},`${v.save} / ${v.fun} / ${v.learn}`));c.append(el('p','plan-key','Save / fun / learn, % of income'));{const out=outlookLine(s,t);if(out)c.append(el('p','plan-key plan-outlook',out));}
-   const scurve=s.age<25?'S-curve · Growth: time + labor builds skills and your first buffer.':s.age<50?'S-curve · Climb: time + labor = money — invest, bet, or turn cash into experiences.':s.age<65?'S-curve · Maturity: compound what you built and take the stops you put off.':'S-curve · Legacy: leave for loved ones or turn cash into experiences before the end.';
-   c.append(el('p','plan-key',t(scurve)));
    if(s.age>=20){const pct=s.finance.goldPct??0,g=el('div','plan-row');g.append(el('span','plan-row-label',t('Gold')));const seg=el('div','plan-seg');for(const v of GOLD_PCTS){const b=el('button','plan-seg-btn',v+'%');b.type='button';b.setAttribute('aria-pressed',pct===v?'true':'false');b.onclick=()=>{apply(setGoldPct(getState(),v));onChosen();};seg.append(b);}g.append(seg);c.append(g);if(pct){const y=(birthYearOf(s)??1981)+s.age,income=monthlyFlow(s,s.history?.at(-1)).income,baht=Math.round(income*60*pct/100);c.append(el('p','plan-key',t('Next 5 years: ฿{a} into gold, at ฿{p} a baht-weight today').replace('{a}',baht.toLocaleString('en')).replace('{p}',goldPrice(y).toLocaleString('en'))));}}
    const bill=s.finance.receipts.findLast(r=>r.kind==='period'&&r.age===s.age);
    if(bill)c.append(el('p','plan-key',t('Earned {x}, spent {y}.')
@@ -204,8 +229,9 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   renderYearPanel(world,s,t);
   if(blocked)world.hidden=true;
   {const warn=lifeWarning(s,t);if(warn&&cards[0])cards[0].append(el('p','plan-key plan-warning',warn));}
+  const goalLine=!advanced&&!blocked&&s.age>=20&&currentGoals.length?el('p','chapter-receipt chapter-goals',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))):null;
   const restoreSwitchFocus=document.activeElement===switcher;
-  foot.replaceChildren(commit,watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]));
+  foot.replaceChildren(commit,watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
   if(restoreSwitchFocus&&!blocked)switcher.focus({preventScroll:true});
   const latestAge=row?.from;
   if(advanced&&!blocked&&canRewind(latestAge)){

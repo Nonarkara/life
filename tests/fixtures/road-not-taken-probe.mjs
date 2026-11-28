@@ -67,74 +67,79 @@ assert.equal(fixtures.size,3,'find three recorded offer and arrival-encounter fi
 const browser=await chromium.launch({headless:true,channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'});
 const base=process.env.BASE||'http://127.0.0.1:4219';
 try{
- for(const [kind,{state,p,option,result,flag}] of fixtures){
-  for(const [language,width,height] of kind==='job'?[['en',390,844],['th',1440,900]]:[['en',390,844]]){
-   const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
-   const page=await context.newPage();
-   const errors=[];
-   page.on('pageerror',error=>errors.push(error.message));
-   page.setDefaultTimeout(12000);
-   await page.addInitScript(({state,language,KEY})=>{
-    if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(state));
-    localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:false,stage:'hybrid',palette:'auto',v:3}));
-   },{state,language,KEY});
-   await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
-   const snapshot=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
-   const dialog=page.locator('.decision-dialog[open]');
-   const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
-   await select.click();
-   assert.equal((await snapshot()).pivotFlags[flag],state.age);
-   let noDecisionImpact;
-   for(let step=0;step<80;step++){
-    const life=await snapshot();
-    if(await dialog.count()){
-     const next=dialog.locator('#year-event-continue:visible,#decision-continue:visible');
-     if(await next.count()){await next.first().click();continue;}
-     const pager=dialog.locator('.decision-pager:visible');
-     if(await pager.count()&&(await pager.textContent()).includes('→'))await pager.click();
-     await dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled').first().click();
-     continue;
-    }
-    if(life.age>=result.age)break;
-    if(await page.locator('#next-moment').isVisible()){await page.locator('#next-moment').click();continue;}
-    await page.locator('.chapter-choice').first().click();
-    const ready=await snapshot();
-    if(ready.age+5===result.age){
-     const expected=live(ready),control=live({...ready,pivotFlags:Object.fromEntries(Object.entries(ready.pivotFlags).filter(([k])=>k!==flag))});
-     assert.ok(expected.history.at(-1).event.includes(result.text));
-     noDecisionImpact=control.history.at(-1).setback;
-     assert.equal(expected.history.at(-1).setback,noDecisionImpact);
-    }
-    await page.locator('#commit').click();
-   }
-   const arrived=await snapshot(),row=arrived.history.at(-1);
-   assert.equal(arrived.age,result.age);
-   assert.ok(row.event.includes(result.text),'the later review ledger records the declined offer');
-   assert.equal(row.setback,noDecisionImpact,'the declined choice leaves the financial adjustment unchanged');
-   assert.ok(arrived.history.slice(0,-1).every(r=>!r.event.includes(result.text)),'no earlier review knows the outcome');
-   const latest=page.locator('.latest-event');
-   await latest.locator('summary').click();
-   const line=latest.locator('#last-event');
-   await line.waitFor();
-   const translated=translate(result.text,language);
-   assert.ok((await line.innerText()).includes(translated),kind+' outcome survives the arrival encounter');
-   await page.waitForFunction(({translated})=>{
-    const line=document.getElementById('last-event'),text=line?.firstChild;
-    if(!text)return false;
-    const start=text.textContent.indexOf(translated);
-    if(start<0)return false;
-    const selection=document.createRange();
-    selection.setStart(text,start);selection.setEnd(text,start+translated.length);
-    const boxes=[...selection.getClientRects()];
-    return boxes.length>0&&boxes.every(r=>r.top>=0&&r.bottom<=innerHeight&&
-     line.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
-   },{translated});
-   await page.reload({waitUntil:'domcontentloaded'});
-   await page.locator('.latest-event summary').click();
-   assert.ok((await page.locator('#last-event').innerText()).includes(translated));
-   assert.deepEqual(errors,[]);
-   console.log(JSON.stringify({kind,language,width,offer:p.id,age:result.age,line:translated,financialAdjustmentFromDecline:0,arrivalEncounter:arrived.story.seen.at(-1)?.age===arrived.age}));
-   await context.close();
+ const cases=[];
+ for(const [kind,fixture] of fixtures){
+  for(const view of kind==='job'?[['en',390,844],['th',1440,900]]:[['en',390,844]]){
+   cases.push([kind,fixture,view]);
   }
  }
+ await Promise.all(cases.map(async([kind,{state,p,option,result,flag},[language,width,height]])=>{
+   const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
+   try{
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.setDefaultTimeout(15000);
+    await page.addInitScript(({state,language,KEY})=>{
+     if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(state));
+     localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:false,stage:'hybrid',palette:'auto',v:3}));
+    },{state,language,KEY});
+    await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
+    const snapshot=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
+    const dialog=page.locator('.decision-dialog[open]');
+    const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
+    await select.click();
+    assert.equal((await snapshot()).pivotFlags[flag],state.age);
+    let noDecisionImpact;
+    for(let step=0;step<80;step++){
+     const life=await snapshot();
+     if(await dialog.count()){
+      const next=dialog.locator('#year-event-continue:visible,#decision-continue:visible');
+      if(await next.count()){await next.first().click();continue;}
+      const pager=dialog.locator('.decision-pager:visible');
+      if(await pager.count()&&(await pager.textContent()).includes('→'))await pager.click();
+      await dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled').first().click();
+      continue;
+     }
+     if(life.age>=result.age)break;
+     if(await page.locator('#next-moment').isVisible()){await page.locator('#next-moment').click();continue;}
+     await page.locator('.chapter-choice').first().click();
+     const ready=await snapshot();
+     if(ready.age+5===result.age){
+      const expected=live(ready),control=live({...ready,pivotFlags:Object.fromEntries(Object.entries(ready.pivotFlags).filter(([k])=>k!==flag))});
+      assert.ok(expected.history.at(-1).event.includes(result.text));
+      noDecisionImpact=control.history.at(-1).setback;
+      assert.equal(expected.history.at(-1).setback,noDecisionImpact);
+     }
+     await page.locator('#commit').click();
+    }
+    const arrived=await snapshot(),row=arrived.history.at(-1);
+    assert.equal(arrived.age,result.age);
+    assert.ok(row.event.includes(result.text),'the later review ledger records the declined offer');
+    assert.equal(row.setback,noDecisionImpact,'the declined choice leaves the financial adjustment unchanged');
+    assert.ok(arrived.history.slice(0,-1).every(r=>!r.event.includes(result.text)),'no earlier review knows the outcome');
+    const latest=page.locator('.latest-event');
+    await latest.locator('summary').click();
+    const line=latest.locator('#last-event');
+    await line.waitFor();
+    const translated=translate(result.text,language);
+    assert.ok((await line.innerText()).includes(translated),kind+' outcome survives the arrival encounter');
+    await page.waitForFunction(({translated})=>{
+     const line=document.getElementById('last-event'),text=line?.firstChild;
+     if(!text)return false;
+     const start=text.textContent.indexOf(translated);
+     if(start<0)return false;
+     const selection=document.createRange();
+     selection.setStart(text,start);selection.setEnd(text,start+translated.length);
+     const boxes=[...selection.getClientRects()];
+     return boxes.length>0&&boxes.every(r=>r.top>=0&&r.bottom<=innerHeight&&
+      line.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
+    },{translated});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('.latest-event summary').click();
+    assert.ok((await page.locator('#last-event').innerText()).includes(translated));
+    assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({kind,language,width,offer:p.id,age:result.age,line:translated,financialAdjustmentFromDecline:0,arrivalEncounter:arrived.story.seen.at(-1)?.age===arrived.age}));
+   }finally{await context.close();}
+ }));
 }finally{await browser.close();}

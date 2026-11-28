@@ -4180,6 +4180,8 @@ export default new Map([
   ["River barges and provincial rice mills anchor family credit decades before expressways reach the central plains.", "เรือบรรทุกและโรงสีข้าวเป็นหลักค้ำเครดิตครอบครัวหลายสิบปีก่อนทางด่วนจะมาถึงที่ราบภาคกลาง"],
   ["A mountain-valley civil-service home balances modest steady pay against the pull of Bangkok tech and remote work.", "บ้านข้าราชการในหุบเขาชั่งน้ำหนักระหว่างเงินเดือนมั่นคงพอประมาณกับแรงดึงดูดของงานเทคในกรุงเทพฯ และงานออนไลน์"],
   ["Southern market town life meets online commerce, flood years, and the choice between home roots and the capital.", "ชีวิตเมืองตลาดภาคใต้มาบรรจบการค้าออนไลน์ ปีน้ำท่วม และทางเลือกระหว่างรากเหง้าที่บ้านเกิดกับเมืองหลวง"],
+  ["Stay close to home", "อยู่ใกล้บ้านในบทนี้"],
+  ["Live another life →", "ใช้ชีวิตใหม่อีกครั้ง →"],
   ["What this life said", "สิ่งที่ชีวิตนี้บอก"],
   ["1 in {n}", "1 ใน {n}"],
   ["{n} of 100", "{n} จาก 100"],
