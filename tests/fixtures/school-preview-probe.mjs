@@ -67,10 +67,11 @@ try{
    const state=await read();
    if(process.env.VERBOSE)console.log(step,state.age,state.stage,await seen.count(),await next.count(),pendingPivots(state).map(p=>p.id));
    if(await review.isVisible()&&!(await seen.count()))return {state,snapshots};
-   if(await next.count()){
-    if(watching&&await next.getAttribute('id')==='next-moment'){
+   const nextId=await next.evaluateAll(els=>els[0]?.id??null);
+   if(nextId){
+    if(watching&&nextId==='next-moment'){
      await page.locator('#year-event-continue:visible,.decision-dialog[open],.school-review:visible').first().waitFor();
-    }else await next.click();
+    }else await page.locator('#'+nextId+':visible').click().catch(()=>{});
     continue;
    }
    if(await seen.count()){
