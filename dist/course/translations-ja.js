@@ -8024,6 +8024,8 @@ export default new Map([
   ["Craft, music & invention", "工芸・音楽・発明"],
   ["Ambition, politics & leadership", "野心・政治・リーダーシップ"],
   ["Family, care & connection", "家族・ケア・つながり"],
+  ["Road stop", "寄り道"],
+  ["Stops visited: {n}", "立ち寄った場所は{n}か所"],
   ["Road stops & bucket-list collector", "道中の駅・体験コレクター"],
   ["Water for the table", "役人の席へ氷を運ぶ"],
   ["You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.", "国境近くの現場で煉瓦を積み、村の言葉しか話せないあなた。現場小屋で飲む役人たちに氷を運び、口を閉ざせと親方に言われる。"],

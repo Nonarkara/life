@@ -758,3 +758,17 @@ body:has(.decision-dialog[open] #year-event.crisis-event) .top-world{display:non
 @media(max-width:480px) and (orientation:portrait){
  .july-demo .top-console:not(.tools-open) .top-world{display:none}
 }
+
+.ending-route canvas{height:calc(var(--route-lanes,0) * 64px + 84px)}
+@media(max-width:559px){
+ .ending-route canvas{height:calc(var(--route-lanes,0) * 54px + 84px)}
+}
+@media(max-width:540px){
+ .plan-foot .chapter-stop{flex-basis:100%}
+}
+@media(max-width:899px) and (orientation:landscape) and (max-height:500px){
+ .chapter-side-action .top-console:not(.tools-open) .top-world{display:none}
+ .console-mode.chapter-side-action .rpg-dock .console-actions #commit{
+  min-height:44px;padding:4px 8px;background:var(--amber);color:#17110a;
+ }
+}

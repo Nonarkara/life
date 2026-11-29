@@ -125,7 +125,7 @@ test('the page, the render loop and the language loader are wired to it',()=>{
  assert.ok(src('game.js').includes('function render(){setKin(state.birth?.household);'));
  // A visitor who returns with a saved language gets the pack at load, and no English miss is cached before it arrives.
  assert.ok(src('i18n.js').includes("if(typeof window!=='undefined'&&preferences.language!=='en')"),'the saved language loads at boot');
- assert.match(src('i18n.js'),/loadPack\(preferences.language\)\.then\(\(\)=>\{\s*if\(document.body\)localise\(\);/,'the boot loader localises once the pack lands');
+ assert.match(src('i18n.js'),/loadPack\(language\)\.then\(\(\)=>\{\s*if\(preferences.language!==language\)return;\s*if\(document.body\)localise\(\);/,'a loaded pack localises the page only if it is still selected');
  assert.ok(src('i18n.js').includes('input&&!packs.has(language)?translateUncached(input,language)'),'a pre-pack miss is never cached as the answer');
 });
 

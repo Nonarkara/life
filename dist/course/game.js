@@ -49,7 +49,7 @@ import {inWorldOrder} from './option-order.js';
 import {stationAlternatives} from './alternatives.js';
 import {childhoodChapter,wombMarkup} from './childhood.js';
 import {TRAITS,personality,capacities,capacityHistory,comparison} from './personality.js';
-import {t,initSettings,preferences,localise,selectedLanguageReady} from './i18n.js';
+import {t,initSettings,preferences,localise,selectedLanguageReady,renderedLanguage} from './i18n.js';
 import {setKin} from './kin.js';
 import {eventsFor,eventsForAccount,lifeMood} from './events.js';
 import {lifeMoodAt} from './events.js';
@@ -378,7 +378,23 @@ function renderRewind(root){
   rewind.after(count);
  }
 }
-function recap(){playSfx('ending');const root=$('recap');root.replaceChildren();const text=document.createElement('p');text.className='recap-title';text.textContent=state.death?'The rest was never promised.':'Eighty years. No straight line.';root.append(text);text.hidden=true;renderEnding(root,state);renderRewind(root);balanceRecap(root);document.fonts?.ready?.then(()=>balanceRecap(root));const tools=document.createElement('div');tools.className='ending-tools';for(const[label,cls]of [['Growing world','show-ending-world'],['Detailed comparisons','show-ending-details']]){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-expanded','false');button.onclick=()=>{if(cls==='show-ending-details'&&consoleUI){consoleUI.select('history');return;}const open=document.body.classList.toggle(cls);button.setAttribute('aria-expanded',String(open));button.textContent=open?(cls==='show-ending-world'?'Hide growing world':'Hide detailed comparisons'):label;if(cls==='show-ending-world'){mode='world';$('overview').textContent='Life course';dirty=true;}};tools.append(button);}
+let recapState;
+function recap(){
+ const root=$('recap'),language=renderedLanguage(),sameLife=recapState===state;
+ if(sameLife&&root.dataset.language===language)return;
+ const openCard=sameLife?root.querySelector('.life-card-tools[open]'):null;
+ const oldCaption=openCard?.querySelector('input');
+ const editingCaption=!!oldCaption&&document.activeElement===oldCaption;
+ if(!sameLife)playSfx('ending');
+ recapState=state;
+ root.dataset.language=language;
+ root.replaceChildren();const text=document.createElement('p');text.className='recap-title';text.textContent=state.death?'The rest was never promised.':'Eighty years. No straight line.';root.append(text);text.hidden=true;renderEnding(root,state);
+ if(openCard){
+  const card=root.querySelector('.life-card-tools'),caption=card?.querySelector('input');
+  if(card)card.open=true;
+  if(caption&&oldCaption){caption.value=oldCaption.value;if(editingCaption)caption.focus({preventScroll:true});}
+ }
+ renderRewind(root);balanceRecap(root);document.fonts?.ready?.then(()=>balanceRecap(root));const tools=document.createElement('div');tools.className='ending-tools';for(const[label,cls]of [['Growing world','show-ending-world'],['Detailed comparisons','show-ending-details']]){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-expanded','false');button.onclick=()=>{if(cls==='show-ending-details'&&consoleUI){consoleUI.select('history');return;}const open=document.body.classList.toggle(cls);button.setAttribute('aria-expanded',String(open));button.textContent=open?(cls==='show-ending-world'?'Hide growing world':'Hide detailed comparisons'):label;if(cls==='show-ending-world'){mode='world';$('overview').textContent='Life course';dirty=true;}};tools.append(button);}
  const sameBirth=document.createElement('button');
  sameBirth.type='button';sameBirth.textContent=t('Live this birth again');sameBirth.onclick=()=>replayBirth();
  tools.append(sameBirth);
@@ -695,7 +711,7 @@ function tick(now){
  if((state.stage==='birth'||travel)&&now-lastCheckpoint>2000){lastCheckpoint=now;save();}requestAnimationFrame(tick);
 }
 window.addEventListener('life-language-ready',()=>render());
-window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&pendingPivots(state).length)tab='questions';render();requestAnimationFrame(tick);
+window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&pendingPivots(state).length)tab='questions';render();requestAnimationFrame(tick);
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}

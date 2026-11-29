@@ -8024,6 +8024,8 @@ export default new Map([
   ["Craft, music & invention", "งานฝีมือ ดนตรี และการสร้างสรรค์"],
   ["Ambition, politics & leadership", "ความทะเยอทะยาน การเมือง และผู้นำ"],
   ["Family, care & connection", "ครอบครัว ความผูกพัน และการดูแล"],
+  ["Road stop", "จุดแวะ"],
+  ["Stops visited: {n}", "แวะแล้ว {n} แห่ง"],
   ["Road stops & bucket-list collector", "นักสะสมจุดแวะและประสบการณ์ชีวิต"],
   ["Water for the table", "น้ำแข็งที่โต๊ะนาย"],
   ["You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.", "คุณก่ออิฐอยู่แถวชายแดน พูดภาษาบ้านเกิดเป็นหลัก ขณะที่ข้าราชการท้องถิ่นตั้งวงดื่มในเพิงงาน หัวหน้าคนงานสั่งให้คุณยกน้ำแข็งและอย่าสอดรู้"],

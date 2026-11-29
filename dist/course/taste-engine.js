@@ -1,3 +1,4 @@
+import {visitedStops} from './journey-stops.js';
 // Adaptive taste & 100-player life-exchange engine:
 // 1. Learns what themes a player gravitates toward (risk, craft, power, heart, wander)
 //    across lives and tunes fresh birth draws toward unexplored eras/callings that fit.
@@ -70,7 +71,7 @@ export function recordTaste(storage,state){
  w.craft+=Math.round((state.skills?.craft??0)/8);
  w.power+=Math.round((state.skills?.drive??0)/8);
  w.heart+=Math.round((state.skills?.eq??0)/8);
- w.wander+=((state.stops??[]).length*2)+((state.bucket?.done??[]).length);
+ w.wander+=(visitedStops(state).length*2)+((state.bucket?.done??[]).length);
  if((state.finance?.goldPct??0)>=10)w.risk+=1;
 
  const seeds=[...new Set([...cur.seeds,state.seed])].slice(-200);

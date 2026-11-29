@@ -3131,6 +3131,10 @@ phrases.push(['High-stakes risk & timing','กล้าเสี่ยงแล�
 phrases.push(['Craft, music & invention','งานฝีมือ ดนตรี และการสร้างสรรค์','匠心、音乐与创造','工芸・音楽・発明','장인정신, 음악과 발명']);
 phrases.push(['Ambition, politics & leadership','ความทะเยอทะยาน การเมือง และผู้นำ','野心、政治与领导力','野心・政治・リーダーシップ','야망, 정치와 리더십']);
 phrases.push(['Family, care & connection','ครอบครัว ความผูกพัน และการดูแล','家庭、关怀与羁绊','家族・ケア・つながり','가족, 돌봄과 유대']);
+phrases.push(
+ ['Road stop','จุดแวะ','途中停留','寄り道','길에서 들를 곳'],
+ ['Stops visited: {n}','แวะแล้ว {n} แห่ง','已到访 {n} 处','立ち寄った場所は{n}か所','들른 곳 {n}곳']
+);
 phrases.push(['Road stops & bucket-list collector','นักสะสมจุดแวะและประสบการณ์ชีวิต','驿站与人生清单收藏家','道中の駅・体験コレクター','여정의 쉼터와 버킷리스트 수집가']);
 phrases.push(['Water for the table','น้ำแข็งที่โต๊ะนาย','给官员端水送冰','役人の席へ氷を運ぶ','상석에 얼음물 나르기']);
 phrases.push(['You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.','คุณก่ออิฐอยู่แถวชายแดน พูดภาษาบ้านเกิดเป็นหลัก ขณะที่ข้าราชการท้องถิ่นตั้งวงดื่มในเพิงงาน หัวหน้าคนงานสั่งให้คุณยกน้ำแข็งและอย่าสอดรู้','你在边境工地砌砖，平日只说家乡话，地方官员则在工棚里喝酒。工头叫你去送冰块，闭紧耳朵。','国境近くの現場で煉瓦を積み、村の言葉しか話せないあなた。現場小屋で飲む役人たちに氷を運び、口を閉ざせと親方に言われる。','국경 근처 공사장에서 벽돌을 쌓으며 고향 말만 겨우 쓰는 당신. 가건물에서 술 마시는 관리들에게 얼음을 나르며 입을 다물라는 반장의 지시를 받습니다.']);

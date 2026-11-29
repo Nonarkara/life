@@ -11,7 +11,8 @@ const sizes=process.env.JULY_WIDTH?[[Number(process.env.JULY_WIDTH),process.env.
 const ordinary=JSON.stringify(playerSlotBirth(13));
 const checkpoints='{"seed":107513,"backs":0,"points":{}}';
 try{
- await Promise.all(sizes.map(async([width,language,size])=>{
+ // Browser contexts share one OS clipboard. Complete each share before the next writes.
+ for(const [width,language,size] of sizes){
   const t=text=>translate(text,language);
   const context=await browser.newContext({
    viewport:{width,height:width===1440?900:844},hasTouch:width<=390,reducedMotion:'reduce',
@@ -33,6 +34,7 @@ try{
    const tap=async button=>{
     await button.waitFor();
     const box=await button.boundingBox();
+    assert.ok(box,'control has a rendered box');
     assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=(width===1440?901:845),
      'control fits on screen: '+await button.textContent()+' '+JSON.stringify(box));
     if(width<=390)assert.ok(box.height>=44&&box.width>=44,'phone action has a 44px target');
@@ -153,5 +155,5 @@ try{
    assert.deepEqual(errors,[]);
    console.log('Completed both branches and shared the episode at '+width+'px · '+language+' · '+size);
   }finally{await context.close();}
- }));
+ }
 }finally{await browser.close();}

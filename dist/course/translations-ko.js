@@ -8024,6 +8024,8 @@ export default new Map([
   ["Craft, music & invention", "장인정신, 음악과 발명"],
   ["Ambition, politics & leadership", "야망, 정치와 리더십"],
   ["Family, care & connection", "가족, 돌봄과 유대"],
+  ["Road stop", "길에서 들를 곳"],
+  ["Stops visited: {n}", "들른 곳 {n}곳"],
   ["Road stops & bucket-list collector", "여정의 쉼터와 버킷리스트 수집가"],
   ["Water for the table", "상석에 얼음물 나르기"],
   ["You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.", "국경 근처 공사장에서 벽돌을 쌓으며 고향 말만 겨우 쓰는 당신. 가건물에서 술 마시는 관리들에게 얼음을 나르며 입을 다물라는 반장의 지시를 받습니다."],

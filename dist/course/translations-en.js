@@ -8048,6 +8048,8 @@ export default new Map([
   ["Craft, music & invention", "Craft, music & invention"],
   ["Ambition, politics & leadership", "Ambition, politics & leadership"],
   ["Family, care & connection", "Family, care & connection"],
+  ["Road stop", "Road stop"],
+  ["Stops visited: {n}", "Stops visited: {n}"],
   ["Road stops & bucket-list collector", "Road stops & bucket-list collector"],
   ["Water for the table", "Water for the table"],
   ["You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.", "You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut."],

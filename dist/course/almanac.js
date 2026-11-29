@@ -1,7 +1,7 @@
 // Cross-life discovery journal stored locally in the browser: tracks which
 // callings, Tokaido road stops, and real-world field notes a player has unlocked.
 import {lifeId,readLives,reconcileEndingIds} from './lives.js';
-import {STOPS} from './journey-stops.js';
+import {STOPS,visitedStops} from './journey-stops.js';
 import {ROUTE_DATA} from './route-data.js';
 
 export const ALMANAC_KEY='life-almanac-v1',TOTAL_STOPS=Object.keys(STOPS).length;
@@ -44,7 +44,7 @@ export function recordAlmanac(storage,state,{routeId=null,score=0,noteIds=[]}={}
   if(r.scenes.some(sc=>seenIds.has(sc.id)))routes.add(r.route);
  }
  const stops=new Set(cur.stops);
- for(const st of (state?.stops??[]))if(st?.id)stops.add(st.id);
+ for(const st of visitedStops(state))if(st?.id)stops.add(st.id);
  const notes=new Set(cur.notes);
  for(const id of noteIds)if(typeof id==='string')notes.add(id);
  const next={

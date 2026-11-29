@@ -14,8 +14,9 @@ function loadPack(language){
   const request=(async()=>{
     const module=language==='th'?await import('./translations-th.js'):language==='zh-CN'?await import('./translations-zh-CN.js'):language==='ja'?await import('./translations-ja.js'):language==='ko'?await import('./translations-ko.js'):null;
     const map=module?.default;
-    if(map)packs.set(language,map);packsPending.delete(language);return map;
-  })();
+    if(map)packs.set(language,map);
+    return map;
+  })().finally(()=>packsPending.delete(language));
   packsPending.set(language,request);return request;
 }
 if(typeof window==='undefined'){
@@ -101,8 +102,8 @@ function englishLeft(result,source,carried){
   return words(source).some(w=>w.length>1&&have.has(w)&&!kept.has(w)&&!LATIN_KEPT.has(w));
 }
 export let preferences={language:'en',size:'standard',motion:false,stage:'hybrid',palette:'auto'};
-if(typeof localStorage!=='undefined')try{const p=JSON.parse(localStorage.getItem('life-preferences-v1'));if(p){if(languages[p.language])preferences.language=p.language;if(['standard','large','extra'].includes(p.size))preferences.size=p.size;preferences.motion=p.motion===true;if(p.stage==='isometric')preferences.stage='isometric';}}catch{}
-if(typeof window!=='undefined'&&window.location?.search){try{const q=new URLSearchParams(window.location.search).get('lang');if(q&&languages[q])preferences.language=q;}catch{}}
+if(typeof localStorage!=='undefined')try{const p=JSON.parse(localStorage.getItem('life-preferences-v1'));if(p){if(Object.hasOwn(languages,p.language))preferences.language=p.language;if(['standard','large','extra'].includes(p.size))preferences.size=p.size;preferences.motion=p.motion===true;if(p.stage==='isometric')preferences.stage='isometric';}}catch{}
+if(typeof window!=='undefined'&&window.location?.search){try{const q=new URLSearchParams(window.location.search).get('lang');if(q&&Object.hasOwn(languages,q))preferences.language=q;}catch{}}
 // What a caller is about to show: the translation, retold for this life's household. Text that is
 // translated before it reaches the page (the ending, the share card) is covered here, not only in localise.
 // While a language's pack is still on its way the authored line is left exactly as written: the page copies
@@ -117,12 +118,15 @@ export async function selectedLanguageReady(){
 }
 export const t=text=>{const language=preferences.language;return language!=='en'&&order.includes(language)&&!packs.has(language)?text:kinLine(text,translate(text,language),language,x=>translate(x,language));};
 // A visitor who comes back with a saved language gets it at load, not only after changing Settings.
-if(typeof window!=='undefined'&&preferences.language!=='en'){
-  loadPack(preferences.language).then(()=>{
-   if(document.body)localise();
-   window.dispatchEvent(new Event('life-language-ready'));
-  }).catch(()=>{});
+export const renderedLanguage=()=>packs.has(preferences.language)?preferences.language:'en';
+function announcePack(language){
+ loadPack(language).then(()=>{
+  if(preferences.language!==language)return;
+  if(document.body)localise();
+  window.dispatchEvent(new Event('life-language-ready'));
+ }).catch(()=>{});
 }
+if(typeof window!=='undefined'&&preferences.language!=='en')announcePack(preferences.language);
 const textSources=new WeakMap(),attributeSources=new WeakMap();let queued=false;
 export function localise(root=document.body){
   document.documentElement.lang=preferences.language;if(!document.documentElement.dataset.originalTitle)document.documentElement.dataset.originalTitle=document.title;document.title=t(document.documentElement.dataset.originalTitle);document.documentElement.dataset.textSize=preferences.size;
@@ -130,7 +134,18 @@ export function localise(root=document.body){
   while(node=walker.nextNode()){if(node.parentElement?.closest('script,style,[data-native]'))continue;const raw=node.nodeValue;if(!raw.trim())continue;let record=textSources.get(node);if(!record||raw!==record.last)record={source:raw,last:raw};const src=record.source.trim(),next=record.source.replace(src,t(src));if(raw!==next)node.nodeValue=next;record.last=next;textSources.set(node,record);}
   for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){let records=attributeSources.get(el)??{};for(const attr of ['aria-label','title','placeholder']){if(!el.hasAttribute(attr))continue;const raw=el.getAttribute(attr);let record=records[attr];if(!record||raw!==record.last)record={source:raw,last:raw};const next=t(record.source);if(next!==raw)el.setAttribute(attr,next);record.last=next;records[attr]=record;}attributeSources.set(el,records);}
 }
-export function applyPreferences(p){preferences={...preferences,...p};if(!languages[preferences.language])preferences.language='en';if(!['hybrid','isometric'].includes(preferences.stage))preferences.stage='hybrid';preferences.palette='auto';try{localStorage.setItem('life-preferences-v1',JSON.stringify({...preferences,v:3}));}catch{}if(preferences.language!=='en'&&!packs.has(preferences.language)){loadPack(preferences.language).then(()=>localise()).catch(()=>{});}else{localise();}window.dispatchEvent(new CustomEvent('life-preferences'));}
+export function applyPreferences(p){
+ const previous=preferences.language;
+ preferences={...preferences,...p};
+ if(!Object.hasOwn(languages,preferences.language))preferences.language='en';
+ if(!['hybrid','isometric'].includes(preferences.stage))preferences.stage='hybrid';
+ preferences.palette='auto';
+ try{localStorage.setItem('life-preferences-v1',JSON.stringify({...preferences,v:3}));}catch{}
+ const {language}=preferences;
+ if(language!==previous&&language!=='en'&&!packs.has(language))announcePack(language);
+ localise();
+ window.dispatchEvent(new CustomEvent('life-preferences'));
+}
 export function initSettings(){
   const dialog=document.createElement('dialog');dialog.id='settings-dialog';dialog.setAttribute('aria-label','Settings');dialog.innerHTML=`<form method="dialog"><div class="settings-head"><h2>Settings</h2><button type="submit">Close</button></div><label for="setting-language">Language</label><select id="setting-language" data-native>${Object.entries(languages).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select><label for="setting-size">Text size</label><select id="setting-size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select><label for="setting-stage">World</label><select id="setting-stage"><option value="hybrid">Diorama with line-drawn moments</option><option value="isometric">Isometric diorama</option></select><label class="motion-setting"><input type="checkbox" id="setting-sfx"> <span>Sound effects</span></label><label class="motion-setting"><input type="checkbox" id="setting-motion"> <span>Reduce motion</span></label><p class="fine">Saved on this device.</p></form>`;document.body.append(dialog);
   const lang=dialog.querySelector('#setting-language'),size=dialog.querySelector('#setting-size'),sfx=dialog.querySelector('#setting-sfx'),motion=dialog.querySelector('#setting-motion'),stage=dialog.querySelector('#setting-stage');lang.value=preferences.language;size.value=preferences.size;sfx.checked=isSfxEnabled();motion.checked=preferences.motion;stage.value=preferences.stage;

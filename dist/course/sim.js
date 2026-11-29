@@ -1,4 +1,5 @@
 import {JULY_EPISODE,crisisPeriod} from './crisis-chapter.js';
+import {settleRoadPlan} from './journey-stops.js';
 import {goldStep} from './gold.js';
 import {birthYearOf} from './thai-history.js';
 import {validJourney} from './journey.js';
@@ -102,7 +103,7 @@ const plot=(key,chance)=>rand(s.seed,0,'plot-'+key)<chance,estate=()=>{const cls
 if(flood){setback=0;event='Floodwater damages the family home. Repairs take money and time.';}else if(age===55&&plot('father',.7)){event='Your '+household(s.birth).father.role+' dies. The family has to find a different rhythm.'+estate();}else if(age===70&&plot('mother',.55)){event='Your '+household(s.birth).mother.role+' dies. Familiar places carry different memories.'+estate();}else if(adult&&rare<.02){setback=Math.round(pay*6);healthShock+=8;event='An accident leaves you out of work for months. Recovery costs money and time.';}else if(adult&&rare<.04){setback=theftLoss(s,pay,age);event='Someone you trusted takes your savings and disappears.';}else if(adult&&rare>.975){setback=-Math.round(pay*8);event='An unexpected windfall arrives, from a sale, a prize or a relative you barely knew.';}else if(adult&&shock<.15){setback=Math.max(12000,Math.round(pay*2));event='A work interruption reduces your personal funds.';}else if(adult&&shock>.84){setback=-Math.max(9000,Math.round(pay*1.5));event='An unexpected commission or extra work brings a little breathing room.';}
 // Background pressures use recorded encounters, never untracked story flags.
 if(age>=40&&rand(s.seed,age,'illness')<.12){healthShock+=12;event+=' A health setback interrupts your plans.';}
-const moments=periodLifeEvents(s,from,age,flagsOf(s),(year,key)=>rand(s.seed,year,key));setback-=moments.cash;healthShock-=moments.health;if(moments.records.length)event+=' '+moments.records.map(r=>r.text).join(' ');
+const moments=periodLifeEvents({...s,pathway:pathway.route},from,age,flagsOf(s),(year,key)=>rand(s.seed,year,key));setback-=moments.cash;healthShock-=moments.health;if(moments.records.length)event+=' '+moments.records.map(r=>r.text).join(' ');
 {const turn=fortuneTurn(s,from);if(turn)event+=' '+turn;}
 const era=eraAnnualEvents(s,from,age,(year,key)=>rand(s.seed,year,'era'));setback-=era.cash;healthShock-=era.health;if(era.records.length)event+=' '+era.records.map(r=>r.text).join(' ');
 const earnings=grossMonthlyPay(s);
@@ -158,7 +159,7 @@ const passChildQuestion=s=>s?.story?.pending&&encounterById(s.story.pending.id)?
 export function live(s0){
  const s=passChildQuestion(s0);
  if(s.stage!=='review'||!validPoints(s.effort)||s.age>=80||s.story?.pending||s.finance?.receipts.length>993)return s;
- const next=advancePeriod(s);
+ const next=advancePeriod(settleRoadPlan(s));
  if(next.age<=s.age)return s0;
  const settled=goldStep(autoInvest(next),(birthYearOf(next)??1981)+next.age);
  const row=settled.history.at(-1),chapterResult={

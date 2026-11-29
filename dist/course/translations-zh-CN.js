@@ -8024,6 +8024,8 @@ export default new Map([
   ["Craft, music & invention", "匠心、音乐与创造"],
   ["Ambition, politics & leadership", "野心、政治与领导力"],
   ["Family, care & connection", "家庭、关怀与羁绊"],
+  ["Road stop", "途中停留"],
+  ["Stops visited: {n}", "已到访 {n} 处"],
   ["Road stops & bucket-list collector", "驿站与人生清单收藏家"],
   ["Water for the table", "给官员端水送冰"],
   ["You lay bricks on a site near the border, speaking mostly your village tongue while district officials drink at the site shed. The foreman tells you to carry their ice and keep your ears shut.", "你在边境工地砌砖，平日只说家乡话，地方官员则在工棚里喝酒。工头叫你去送冰块，闭紧耳朵。"],

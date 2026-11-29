@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildCV} from '../../dist/course/cv.js';
-import {scoreLife} from '../../dist/course/life-collection.js';
-import {newLife,begin} from '../../dist/course/sim.js';
+import {dealtStops,scoreLife,setStop} from '../../dist/course/life-collection.js';
+import {newLife,begin,live} from '../../dist/course/sim.js';
+import {setBudget,openFinance} from '../../dist/course/finance.js';
 import {planBucket,bucketDue} from '../../dist/course/bucket-list.js';
 
 test('journey set scoring accumulates each addition and supports parallel sets',()=>{
- const base=newLife(12),ids=['s_huahin','h_inthanon','t_suthep','m_soi'];
+ const base={...newLife(12),stage:'recap',age:50},ids=['s_huahin','h_inthanon','t_suthep','m_soi'];
  assert.deepEqual([0,1,2,3,4].map(n=>scoreLife({...base,stops:ids.slice(0,n).map((id,i)=>({id,age:20+i*5}))}).setBonus),[0,1,4,9,16]);
  assert.equal(scoreLife({...base,stops:[...ids,'s_samui','h_maehong'].map((id,i)=>({id,age:15+i*5}))}).setBonus,20);
 });
@@ -33,4 +34,21 @@ test('time and money become CV experience only after the activity happens',()=>{
  assert.equal(entries[0].evidence[0].id,planned.bucket.planned[0].id);
  assert.deepEqual(buildCV(JSON.parse(JSON.stringify(done))),buildCV(done),'receipt survives save reload');
  const before=JSON.stringify(done);buildCV(done);assert.equal(JSON.stringify(done),before,'reading does not mutate the life');
+});
+
+test('only a stop funded through its chapter earns credit',()=>{
+ const born=begin(newLife(12));
+ const at25=openFinance({...born,age:25,story:{...born.story,pending:null}});
+ const id=dealtStops(at25)[0],planned=setStop(at25,id);
+ assert.equal(scoreLife(planned).road,0);
+ assert.equal(scoreLife({...planned,stage:'recap'}).road,0,'walking out at this review leaves the stop unvisited');
+ const arrived=live(planned);
+ assert.ok(scoreLife(arrived).road>0);
+ assert.equal(scoreLife(JSON.parse(JSON.stringify(arrived))).road,scoreLife(arrived).road);
+ const lowered=setBudget(planned,{...planned.finance.budget,fun:5});
+ assert.deepEqual(setStop(lowered,null).stops,[]);
+ const stayed=live(lowered);
+ assert.equal(stayed.age,30);
+ assert.deepEqual(stayed.stops,[]);
+ assert.equal(scoreLife(stayed).road,0);
 });

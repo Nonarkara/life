@@ -7,3 +7,15 @@ export const STOPS={
  r_ranong:{kind:'rest',label:'The hot springs at Ranong'},r_sankam:{kind:'rest',label:'The hot springs at San Kamphaeng'},
  g_alms:{kind:'give',label:'Give at dawn to the alms bowl'},g_school:{kind:'give',label:'Pay a stranger’s school fees'},g_temple:{kind:'give',label:'Give to rebuild a village temple'}
 };
+
+// A stop is planned at the review that begins its chapter. The stop earns
+// credit only after the life has moved past that review.
+export const roadPlans=state=>Array.isArray(state?.stops)?state.stops.filter(stop=>stop&&typeof stop.id==='string'&&Number.isInteger(stop.age)):[];
+export const visitedStops=state=>roadPlans(state).filter(stop=>stop.age<state.age);
+
+export const roadBudgetAllows=state=>(state.finance?.budget?.fun??10)>=10;
+export function settleRoadPlan(state){
+ const plans=roadPlans(state);
+ if(roadBudgetAllows(state)||!plans.some(stop=>stop.age===state.age))return state;
+ return {...state,stops:plans.filter(stop=>stop.age!==state.age)};
+}

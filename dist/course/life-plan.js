@@ -1,3 +1,4 @@
+import {roadPlans,visitedStops} from './journey-stops.js';
 import {renderJulyDemo} from './july-demo-view.js';
 import {crisisRecord} from './crisis-chapter.js';
 import {schoolReview} from './school-preview.js';
@@ -25,9 +26,14 @@ const BUDGETS=[['thrift','Save hard',{save:35,fun:5,learn:5}],['even','Keep it e
 const signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'±0';
 const axisName=a=>a.key==='iq'?'IQ':a.key==='eq'?'EQ':a.label;
 export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,rewind,onChosen=()=>{},canWatch,watch,july,guardian,replaySchoolReview,otherSchoolReview}){
+ const compact=matchMedia('(max-width:540px)');
+ const shortLandscape=matchMedia('(max-width:899px) and (orientation:landscape) and (max-height:500px)');
  const root=el('section','life-plan');root.id='life-plan';root.setAttribute('aria-label','The next five years');root.hidden=true;mount.prepend(root);
  const steps=el('div','plan-steps');steps.setAttribute('role','group');steps.setAttribute('aria-label',t('The next five years'));const strip=el('div','plan-strip');const foot=el('div','plan-foot');const world=el('aside','plan-world');world.setAttribute('aria-label',t('The year around you'));const quick=el('section','chapter-play'),switcher=el('button','chapter-switch'),watchButton=el('button','chapter-watch','Watch these years');
- switcher.type=watchButton.type='button';
+ const roadToggle=el('button','chapter-watch chapter-road-toggle');
+ switcher.type=watchButton.type=roadToggle.type='button';
+ roadToggle.setAttribute('aria-controls','chapter-road-field');
+ roadToggle.onclick=()=>{local.roadOpen=!local.roadOpen;draw();roadToggle.focus({preventScroll:true});};
  watchButton.onclick=watch;
  const tools=el('div','chapter-tools'),memory=el('details','chapter-memory'),summary=el('summary',undefined,'Remembered events');
  const cue=el('p','replay-foreknowledge');cue.id='replay-foreknowledge';
@@ -77,6 +83,10 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   steps.hidden=strip.hidden=blocked||!advanced;
   const selected=document.activeElement?.dataset.chapterPlan;
   const pathwayFocused=document.activeElement?.id==='chapter-pathway';
+  const stopFocused=document.activeElement?.id==='chapter-stop';
+  const commitFocused=document.activeElement===commit;
+  const sideAction=s.age>=25&&!blocked&&shortLandscape.matches;
+  document.body.classList.toggle('chapter-side-action',sideAction);
   const routes=chapterPathways(s);
   const pathway=routes.some(([key])=>key===s.pathway)?s.pathway:(s.age<20?'school':'work');
   const heading=el('h2','chapter-heading',t('Your next five years'));
@@ -103,10 +113,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   }
   const row=s.history.at(-1),last=chapterReceipt(row);
   const lastPriority=PRIORITIES[row?.profile?.priority]?.label;
+  const visit=STOPS[visitedStops(s).find(stop=>stop.age===row?.from)?.id];
   const receipt=last?el('p','chapter-receipt',[
    lastPriority?t('Last chapter')+' · '+t(lastPriority):t('Last chapter'), ...last.gains.slice(0,2).map(([key,gain])=>t(axisName(AXES.find(a=>a.key===key)))+' '+signed(gain)),
    t('Health')+' '+signed(last.health), t('Wellbeing')+' '+signed(last.wellbeing),
-   ...(last.worth==null?[]:[t('Net worth')+' '+signed(last.worth).replace(/(\d+)/,n=>'฿'+Number(n).toLocaleString('en'))])
+   ...(last.worth==null?[]:[t('Net worth')+' '+signed(last.worth).replace(/(\d+)/,n=>'฿'+Number(n).toLocaleString('en'))]),
+   ...(visit?[t('Road stop')+' · '+t(visit.label)]:[])
   ].join(' · ')):null;
   const previous=s.previous?.history?.find(r=>r.age===s.age&&r.from===row?.from);
   const before=chapterReceipt(previous);
@@ -168,13 +180,14 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    row.append(label,select);
    selects.append(row);
   }
-  const stopFocused=document.activeElement?.id==='chapter-stop';
+  let compactRoad=null;
   if(!quick.hidden&&s.age>=25&&canStop(s)){
    const stops=dealtStops(s);
    if(stops.length){
     const row=el('div','chapter-pathway chapter-stop');
     const label=el('label',undefined,t('A stop on the road'));
     label.htmlFor='chapter-stop';
+    row.id='chapter-road-field';
     const select=el('select');
     select.id='chapter-stop';
     const stay=el('option',undefined,t('Stay close to home'));
@@ -185,19 +198,25 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
      opt.value=id;
      select.append(opt);
     }
-    select.value=(s.stops??[]).find(x=>x.age===s.age)?.id??'';
+    select.value=roadPlans(s).find(x=>x.age===s.age)?.id??'';
+    if(compact.matches){
+     roadToggle.textContent=t('Road stop')+(select.value?' ✓':'');
+     roadToggle.setAttribute('aria-expanded',String(!!local.roadOpen));
+     row.hidden=!local.roadOpen;
+     compactRoad=row;
+    }
     select.onchange=()=>{
      apply(setStop(getState(),select.value||null));
      onChosen();
     };
     row.append(label,select);
-    selects.append(row);
+    if(!compactRoad)selects.append(row);
    }
   }
   if(selects.children.length){
    quick.append(selects);
    if(pathwayFocused)selects.querySelector('#chapter-pathway')?.focus({preventScroll:true});
-   else if(stopFocused)selects.querySelector('#chapter-stop')?.focus({preventScroll:true});
+
   }
   if(selected&&!quick.hidden)quick.querySelector('[data-chapter-plan="'+selected+'"]')?.focus({preventScroll:true});
   watchButton.hidden=blocked||(!chosen&&!advanced);
@@ -216,7 +235,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const currentGoals=activeGoals(s);
   if(canChooseGoals(s)){const c=card('What you are secretly after');for(const id of dealtGoals(s.seed))c.append(option(t(GOALS[id].label),currentGoals.includes(id),()=>{const cur=activeGoals(getState()),next=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id].slice(-2);apply(setGoals(getState(),next));onChosen();},t('{n} pts').replace('{n}',String(GOALS[id].pts))));c.append(el('p','plan-key',t('Keep two. Nobody sees them until the end.')));cards.push(c);}
   // One stop on the road, if the budget leaves room for it.
-  if(s.age>=15){const c=card('A stop on the road'),here=(s.stops??[]).find(x=>x.age===s.age)?.id,ok=canStop(s);if(ok)for(const id of dealtStops(s))c.append(option(t(STOPS[id].label),here===id,()=>{apply(setStop(getState(),id));onChosen();}));else c.append(el('p','plan-key',t('Nothing left over for the road. Spend more on fun to stop.')));if(currentGoals.length)c.append(el('p','plan-key',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))));c.append(el('p','plan-key',t('{n} stops taken · unspent cash evaporates at death').replace('{n}',(s.stops??[]).length)));cards.push(c);}
+  if(s.age>=15){const c=card('A stop on the road'),here=roadPlans(s).find(x=>x.age===s.age)?.id,ok=canStop(s);if(ok)for(const id of dealtStops(s))c.append(option(t(STOPS[id].label),here===id,()=>{apply(setStop(getState(),id));onChosen();}));else c.append(el('p','plan-key',t('Nothing left over for the road. Spend more on fun to stop.')));if(currentGoals.length)c.append(el('p','plan-key',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))));c.append(el('p','plan-key',t('Stops visited: {n}').replace('{n}',visitedStops(s).length)));cards.push(c);}
   // Money
   if(s.finance&&s.age>=15){const c=card('Your money'),i=cards.length,b=s.finance.budget;for(const[,label,v]of BUDGETS)c.append(option(label,b&&b.save===v.save&&b.fun===v.fun&&b.learn===v.learn,()=>{apply(setBudget(getState(),v));onChosen();after(i);},`${v.save} / ${v.fun} / ${v.learn}`));c.append(el('p','plan-key','Save / fun / learn, % of income'));{const out=outlookLine(s,t);if(out)c.append(el('p','plan-key plan-outlook',out));}
    if(s.age>=20){const pct=s.finance.goldPct??0,g=el('div','plan-row');g.append(el('span','plan-row-label',t('Gold')));const seg=el('div','plan-seg');for(const v of GOLD_PCTS){const b=el('button','plan-seg-btn',v+'%');b.type='button';b.setAttribute('aria-pressed',pct===v?'true':'false');b.onclick=()=>{apply(setGoldPct(getState(),v));onChosen();};seg.append(b);}g.append(seg);c.append(g);if(pct){const y=(birthYearOf(s)??1981)+s.age,income=monthlyFlow(s,s.history?.at(-1)).income,baht=Math.round(income*60*pct/100);c.append(el('p','plan-key',t('Next 5 years: ฿{a} into gold, at ฿{p} a baht-weight today').replace('{a}',baht.toLocaleString('en')).replace('{p}',goldPrice(y).toLocaleString('en'))));}}
@@ -236,7 +255,11 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   {const warn=lifeWarning(s,t);if(warn&&cards[0])cards[0].append(el('p','plan-key plan-warning',warn));}
   const goalLine=!advanced&&!blocked&&s.age>=20&&currentGoals.length?el('p','chapter-receipt chapter-goals',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))):null;
   const restoreSwitchFocus=document.activeElement===switcher;
-  foot.replaceChildren(commit,watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
+  if(sideAction)commitHome.append(commit);
+  foot.replaceChildren(...(sideAction?[]:[commit]),...(compactRoad?[roadToggle,compactRoad]:[]),
+   watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
+  if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
+  if(commitFocused)commit.focus({preventScroll:true});
   if(restoreSwitchFocus&&!blocked)switcher.focus({preventScroll:true});
   const latestAge=row?.from;
   if(advanced&&!blocked&&canRewind(latestAge)){
@@ -299,7 +322,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   strip.style.height=c?Math.max(44,h-top-tail)+'px':'';
   body.style.setProperty('--rpg-height',h+'px');
  }
+ for(const query of [compact,shortLandscape])query.addEventListener('change',()=>{if(!root.hidden)draw();});
  addEventListener('resize',()=>fit(shown));new MutationObserver(()=>fit(shown)).observe(document.body,{attributes:true,attributeFilter:['data-console-view']});
  strip.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
- return {focus(){(quick.hidden?switcher:quick.querySelector('h2'))?.focus({preventScroll:true});},draw(){root.hidden=false;document.body.classList.add('has-plan');draw();},hide(){if(root.hidden)return;root.hidden=true;document.body.classList.remove('has-plan');commitHome.append(commit);fit(shown);}};
+ return {focus(){(quick.hidden?switcher:quick.querySelector('h2'))?.focus({preventScroll:true});},draw(){root.hidden=false;document.body.classList.add('has-plan');draw();},hide(){if(root.hidden)return;root.hidden=true;document.body.classList.remove('has-plan','chapter-side-action');commitHome.append(commit);fit(shown);}};
 }

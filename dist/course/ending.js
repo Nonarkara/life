@@ -15,7 +15,7 @@ import {branchTradeoffs,sameBirthEchoes} from './replay-echoes.js';
 import {renderReading,themCode} from './life-reading.js';
 import {pathOf,lifeArc} from './life-verdict.js';
 import {buildCV} from './cv.js';
-import {STOPS} from './life-collection.js';
+import {STOPS,visitedStops} from './journey-stops.js';
 import {scoreLife} from './life-collection.js';
 import {recordAlmanac} from './almanac.js';
 import {renderAlmanacDrawer} from './almanac-view.js';
@@ -48,9 +48,10 @@ export function growthWindows(history){
  const fastest=periods.filter(r=>r.cash>0).sort((a,b)=>b.rate-a.rate||a.from-b.from)[0]??null;
  return {fastest,slowed:fastest?periods.find(r=>r.from===fastest.to&&r.rate<fastest.rate)??null:null};
 }
+let routeObserver;
 export function renderEnding(root,state,{storage}={}){
  if(storage===undefined){try{storage=localStorage;}catch{storage=null;}}
- releaseCard?.();resizeObserver?.disconnect();const personal=!!state.finance,metric=baseMetrics.map(([key,label,color])=>[key,key==='cash'&&personal?'Personal net worth':label,color]);const rows=personal?state.history.map(row=>({...row,cash:row.finance?netWorth(row.finance):0})):state.history;if(!rows.length)return;
+ releaseCard?.();resizeObserver?.disconnect();routeObserver?.disconnect();const personal=!!state.finance,metric=baseMetrics.map(([key,label,color])=>[key,key==='cash'&&personal?'Personal net worth':label,color]);const rows=personal?state.history.map(row=>({...row,cash:row.finance?netWorth(row.finance):0})):state.history;if(!rows.length)return;
  // The recap is read in two stacks that stand side by side: the life itself on the left, what it came to on the right.
  // Each stack is its own flow, so one column never leaves a hole beside the other.
  const lead=document.createElement('div');lead.className='recap-column recap-column--lead';
@@ -87,7 +88,7 @@ export function renderEnding(root,state,{storage}={}){
  // How much of the bank this device has met, across lives.
  {const met=new Set([...metScenes()].filter(id=>encounterById(id)));if(met.size){const p=document.createElement('p');p.className='fine';p.textContent=t('Across your lives on this device you have met {a} of {b} scenes.').replace('{a}',met.size).replace('{b}',ENCOUNTERS.length);numbers.append(p);}}
  // Where the life went leads the ending; the resource tracks follow it.
- const route=document.createElement('figure'),map=document.createElement('canvas'),model=routeModel(state);route.className='ending-route';map.setAttribute('role','img');map.setAttribute('aria-label',routeText(state));map.style.height=(model.lanes.length*(innerWidth<560?54:64)+84)+'px';route.append(map);lead.append(route);
+ const route=document.createElement('figure'),map=document.createElement('canvas'),model=routeModel(state);route.className='ending-route';map.setAttribute('role','img');map.setAttribute('aria-label',routeText(state));map.style.setProperty('--route-lanes',model.lanes.length);route.append(map);lead.append(route);
  const moments=document.createElement('details'),momentTitle=document.createElement('summary'),momentList=document.createElement('ol');
  moments.hidden=true;momentTitle.textContent=t('Remembered events');
  for(const {age,labels} of model.marks){
@@ -96,7 +97,7 @@ export function renderEnding(root,state,{storage}={}){
   momentList.append(item);
  }
  moments.append(momentTitle,momentList);route.append(moments);
- new ResizeObserver(()=>{moments.hidden=!drawRouteMap(map,state);}).observe(map);
+ routeObserver=new ResizeObserver(()=>{moments.hidden=!drawRouteMap(map,state);});routeObserver.observe(map);
  // Ikigai: four readings and the overlap between them. Money alone cannot fill it.
  const reading=ikigai(state);if(reading){const box=document.createElement('section');box.className='ending-ikigai';box.setAttribute('aria-label','Ikigai');const head=document.createElement('h2');head.textContent='Ikigai '+reading.score+' / 100';box.append(head);const list=document.createElement('dl');for(const[key,label,hint]of [['love','What you love','effort toward your chosen direction, kept up and made into something'],['good','What you became good at','practice, not what you were born with'],['world','What the world got from you','help, care, teaching, raising others'],['paid','What sustained you','chapters where income covered costs; enough, not wealth']]){const dt=document.createElement('dt'),dd=document.createElement('dd'),bar=document.createElement('span'),small=document.createElement('small');dt.textContent=label;small.textContent=hint;bar.className='ikigai-bar';bar.style.setProperty('--v',(reading.parts[key]??0)+'%');dd.append(bar,document.createTextNode(reading.parts[key]===null?'—':String(reading.parts[key])));dt.append(small);list.append(dt,dd);}
  // Where the four readings meet: the overlaps were computed all along and never shown.
@@ -225,8 +226,9 @@ export function renderEnding(root,state,{storage}={}){
   if(r.balance)add('p','score-balance',t('Decision themes: {k}/5 · Most: {max} · Least: {min}').replace('{k}',r.balance.active).replace('{max}',t(r.balance.strongest)).replace('{min}',t(r.balance.thinnest)));
   {const album=document.createElement('details'),summary=document.createElement('summary');summary.textContent=t('What you kept from this life');album.append(summary);
    const entries=buildCV(state);for(const entry of entries){const line=document.createElement('p');line.textContent=(entry.from===entry.to?t('Age')+' '+entry.from:entry.from+'–'+entry.to)+' · '+t(entry.label)+(entry.days!==undefined?' · '+t('Time: {days} d · Spent: {cash}').replace('{days}',entry.days).replace('{cash}',money(entry.cost)):'');album.append(line);}
-   for(const stop of state.stops??[]){if(!STOPS[stop.id])continue;const line=document.createElement('p');line.textContent=t('Age')+' '+stop.age+' · '+t(STOPS[stop.id].label);album.append(line);}
-   if(!entries.length&&!(state.stops??[]).length){const line=document.createElement('p');line.textContent=t('Nothing recorded yet.');album.append(line);}
+   const visits=visitedStops(state);
+   for(const stop of visits){if(!STOPS[stop.id])continue;const line=document.createElement('p');line.textContent=t('Age')+' '+stop.age+' · '+t(STOPS[stop.id].label);album.append(line);}
+   if(!entries.length&&!visits.length){const line=document.createElement('p');line.textContent=t('Nothing recorded yet.');album.append(line);}
    const sets=document.createElement('p');if(r.setBonus)sets.textContent=t('Journey sets +{n}').replace('{n}',r.setBonus);album.append(sets);box.append(album);}
   const ul=document.createElement('ul');ul.className='score-goals';for(const g of r.goals){const li=document.createElement('li');li.textContent=(g.met?'✓ ':'✗ ')+t(g.label)+(g.met?' +'+g.pts:'');ul.append(li);}box.append(ul);
   if(r.missed)add('p','score-missed',t('You passed over goals you would have met: +{n}.').replace('{n}',r.missed));
@@ -250,26 +252,32 @@ export function renderEnding(root,state,{storage}={}){
 // The map of the life is a wide graphic. When the two stacks cannot stand
 // together, the map leaves them and takes the full width of the band under
 // them, where a timeline of the life belongs anyway.
+const routeHomes=new WeakMap();
 export function balanceRecap(root){
  const lead=root.querySelector('.recap-column--lead'),data=root.querySelector('.recap-column--data');
- const route=lead?.querySelector(':scope > .ending-route');
+ const route=root.querySelector('.ending-route');
  if(!lead||!data||!route)return;
- const height=el=>el.getBoundingClientRect().height;
- const strain=()=>{const l=height(lead),d=height(data);return Math.abs(l-d)/Math.max(1,Math.min(120,Math.max(l,d)*0.22));};
- const before=strain();
- if(before<=1)return;
- const anchor=route.nextElementSibling;
- const moving=[route];
- for(let node=route.nextElementSibling;node;node=node.nextElementSibling){
-  if(!node.matches('.ending-tools,.ending-backs'))break;
-  moving.push(node);
+ let home=routeHomes.get(route);
+ if(!home){
+  const anchor=document.createComment('route position');
+  route.before(anchor);
+  const group=[route];
+  for(let node=route.nextElementSibling;node?.matches('.ending-rewind-controls,.ending-backs');node=node.nextElementSibling)group.push(node);
+  home={anchor,group};routeHomes.set(route,home);
  }
- const band=root.querySelector(':scope > .ending-lessons')??root.querySelector(':scope > .almanac-drawer')??null;
- root.insertBefore(route,band);
- for(const node of moving.slice(1))route.after(node);
- if(strain()>=before){
-  for(const node of moving)lead.insertBefore(node,anchor);
+ const {anchor,group}=home;
+ const focused=group.some(node=>node.contains(document.activeElement))?document.activeElement:null;
+ if(route.parentElement!==lead)anchor.after(...group);
+ if(matchMedia('(min-width:960px)').matches){
+  const strain=()=>{const l=lead.offsetHeight,d=data.offsetHeight;return Math.abs(l-d)/Math.max(1,Math.min(120,Math.max(l,d)*.22));};
+  const before=strain();
+  if(before>1){
+   const band=root.querySelector(':scope > .ending-lessons,:scope > .almanac-drawer');
+   for(const node of group)root.insertBefore(node,band);
+   if(strain()>=before)anchor.after(...group);
+  }
  }
+ if(focused&&document.activeElement!==focused)focused.focus({preventScroll:true});
 }
 
 export {lifeCard} from './life-card.js';

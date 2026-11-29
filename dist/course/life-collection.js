@@ -1,4 +1,4 @@
-import {STOPS} from './journey-stops.js';
+import {STOPS,roadPlans,roadBudgetAllows,visitedStops} from './journey-stops.js';
 // What a life collects, and how the end re-reads it. Mechanics inspired by two board games:
 // CV (Filip Miluński, Piotr Socha): secret goals, cards stacking in columns.
 // Tokaido (Antoine Bauza): stops on the road, one dish once, titles at the end.
@@ -7,8 +7,8 @@ import {rand} from './rand.js';
 import {netWorth} from './finance.js';
 import {rungAt} from './housing-ladder.js';
 import {kitchenFeeds} from './diorama-plan.js';
-const F=s=>({...s.pivotFlags,...s.story?.flags}),seen=s=>s.story?.seen??[],stops=s=>s.stops??[],worth=s=>s.finance?netWorth(s.finance):s.cash??0;
-const stopOf=(s,kind)=>stops(s).filter(x=>STOPS[x.id]?.kind===kind);
+const F=s=>({...s.pivotFlags,...s.story?.flags}),seen=s=>s.story?.seen??[],stops=roadPlans,worth=s=>s.finance?netWorth(s.finance):s.cash??0;
+const stopOf=(s,kind)=>visitedStops(s).filter(x=>STOPS[x.id]?.kind===kind);
 const profiles=s=>(s.profiles??[]).map(p=>p.profile);
 export const GOALS={
  land:{label:'Own a house with a yard',pts:8,test:s=>rungAt(s)>=4},
@@ -30,10 +30,10 @@ const shuffle=(list,seed,salt)=>[...list].map((x,i)=>[rand(seed,i,salt+x),x]).so
 export const dealtGoals=seed=>shuffle(Object.keys(GOALS),seed,'goal').slice(0,3);
 export const canChooseGoals=s=>s.stage==='review'&&s.age>=15&&s.age<=25;
 export const activeGoals=s=>Array.isArray(s?.lifeGoals)?s.lifeGoals:dealtGoals(s?.seed??0).slice(0,2);
-export function setGoals(s,ids){if(!canChooseGoals(s)||!Array.isArray(ids)||ids.length>2||!ids.every(i=>dealtGoals(s.seed).includes(i)))return s;return {...s,lifeGoals:ids};}
+export function setGoals(s,ids){if(!canChooseGoals(s)||!Array.isArray(ids)||ids.length>2||new Set(ids).size!==ids.length||!ids.every(i=>dealtGoals(s.seed).includes(i)))return s;return {...s,lifeGoals:ids};}
 export const dealtStops=s=>shuffle(Object.keys(STOPS).filter(id=>!stops(s).some(x=>x.id===id&&x.age!==s.age)),s.seed+s.age,'stop').slice(0,3);
-export const canStop=s=>s.stage==='review'&&s.age>=15&&(s.finance?.budget?.fun??10)>=10;
-export function setStop(s,id){if(!canStop(s)||(id!==null&&!dealtStops(s).includes(id)))return s;const rest=stops(s).filter(x=>x.age!==s.age);return {...s,stops:id===null||stops(s).some(x=>x.age===s.age&&x.id===id)?rest:[...rest,{age:s.age,id}]};}
+export const canStop=s=>s.stage==='review'&&s.age>=15&&roadBudgetAllows(s);
+export function setStop(s,id){if(s.stage!=='review'||(id!==null&&(!canStop(s)||!dealtStops(s).includes(id))))return s;const rest=stops(s).filter(x=>x.age!==s.age);return {...s,stops:id===null||stops(s).some(x=>x.age===s.age&&x.id===id)?rest:[...rest,{age:s.age,id}]};}
 const COLUMNS=['work','money','family','health','connection'],STEP=[0,1,3,6,10,15,21,28,36];
 // Stacking pays: the sixth card in one column is worth far more than the first.
 export function scoreLife(s){

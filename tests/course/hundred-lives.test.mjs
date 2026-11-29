@@ -210,7 +210,7 @@ test('Tokaido 4-kind set bonus, 5-pillar Balance Meter, and Resilience title sco
  useCategories(id=>cats[id]??null);
  const base=playerSlotBirth(1);
  const s={
-  ...base,
+  ...base,age:40,stage:'recap',
   wellbeing:65,
   stops:[{id:'s_huahin',age:20},{id:'h_inthanon',age:25},{id:'t_suthep',age:30},{id:'m_soi',age:35}],
   story:{seen:[{id:'w1',choice:'a'},{id:'m1',choice:'a'},{id:'f1',choice:'a'},{id:'h1',choice:'a'},{id:'c1',choice:'a'},{id:'d_illness',choice:'rest'},{id:'b_drunk_keys',choice:'walk'}]}

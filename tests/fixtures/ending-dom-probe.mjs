@@ -42,9 +42,26 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
   localStorage.setItem('life-course-v2',JSON.stringify(s));
   localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:false}));
  },{s,language});
+ let releasePack;
+ if(language==='th'){
+  const held=new Promise(resolve=>{releasePack=resolve;});
+  await page.route(/\/language\/th-[a-f0-9]+\.js$/,async route=>{await held;await route.continue();});
+ }
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
- await page.locator('.ending-verdict').waitFor();
- await page.waitForTimeout(400);
+ if(releasePack){
+  const card=page.locator('.life-card-tools');
+  try{
+   await card.locator('summary').click();
+   await card.locator('input').fill('Keep the receipt');
+  }finally{releasePack();}
+  await page.waitForFunction(()=>document.querySelector('#recap')?.dataset.language==='th');
+  assert.ok(await card.evaluate(el=>el.open));
+  assert.equal(await card.locator('input').inputValue(),'Keep the receipt');
+  assert.ok(await card.locator('input').evaluate(el=>el===document.activeElement));
+  await card.locator('summary').click();
+ }
+ await page.waitForFunction(lang=>document.querySelector('#recap')?.dataset.language===lang,language);
+ await page.evaluate(()=>document.fonts.ready);
 
  const shape=await page.evaluate(()=>{
   const recap=document.getElementById('recap');
@@ -85,6 +102,7 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
  }else{
   // One column on a phone: the life is read, then the map, then the numbers.
   assert.ok(shape.data.y>=shape.lead.y+shape.lead.h-1,`${width}: the stacks overlap`);
+  assert.ok(shape.routeInLead,'the map of the life comes before the score on a phone');
  }
 
  const ending=await page.evaluate(()=>{
@@ -119,6 +137,10 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
  assert.ok(ending.ticks.includes(language==='th'?'อายุ':'Age'),`${width}: the chart has no age axis`);
  assert.ok(/^\d+$/.test(ending.total),`${width}: the score total is not a number — ${ending.total}`);
  for(const goal of ending.goals)assert.match(goal,/^[✓✗] /,`${width}: a goal is not marked — ${goal}`);
+ if(width===1024){
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>document.querySelector('.recap-column--lead > .ending-route'));
+ }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({width,language,stacks:{lead:shape.lead.h,data:shape.data.h},total:ending.total,metrics:ending.metricNames}));
  await page.close();
