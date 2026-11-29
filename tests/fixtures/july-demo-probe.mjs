@@ -32,14 +32,15 @@ try{
 
    const shot=async name=>{if(process.env.JULY_SHOTS)await page.screenshot({path:process.env.JULY_SHOTS+'/'+width+'-'+name+'.png',animations:'disabled'});};
    const tap=async button=>{
-    await button.waitFor();
-    const box=await button.boundingBox();
-    assert.ok(box,'control has a rendered box');
+    // Locale hydration may replace a button between browser calls. Read its
+    // geometry in the same operation that resolves the visible control.
+    const visible=button.and(page.locator(':visible'));
+    const box=await visible.evaluate(el=>el.getBoundingClientRect().toJSON());
     assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=(width===1440?901:845),
-     'control fits on screen: '+await button.textContent()+' '+JSON.stringify(box));
+     'control fits on screen: '+JSON.stringify(box));
     if(width<=390)assert.ok(box.height>=44&&box.width>=44,'phone action has a 44px target');
-    await button.click({trial:true});
-    await button.click();
+    await visible.click({trial:true});
+    await visible.click();
    };
 
    await page.goto(base+'/course/july-1997.html?lang='+language,{waitUntil:'domcontentloaded'});
