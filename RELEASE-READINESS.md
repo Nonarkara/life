@@ -9,7 +9,23 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Current state — 29 November 2026
+# Current state — 29 November 2026 · Road-stop and recap follow-through
+
+Build `a239a0ab7cb7` is the verified release tree. It keeps Advance reachable
+in Thai Extra, makes the stop picker visible on its first tap, and credits stops
+after play. The recap retains an open Life Card across late localization and
+restores the route before Score on a phone. The two affected paths now have
+rendered regression checks in the required CI smoke suite.
+
+Preflight evidence includes 660 unit tests, seven class geometry gates,
+5,400 simulated lives with zero invalid or unfinished runs, and independent
+visual review at 390 × 844, 844 × 390, 1024 × 768, and 1440 × 900.
+Dependency and secret scans were clean across the installed lockfile and the
+commits under review, respectively.
+
+---
+
+# Earlier release — 29 November 2026
 
 Build `df9781431b9a` is live at https://life.nonarkara.org (Cloudflare Pages project
 `life`, branch `main`). 659 tests and 17/17 browser probes pass (`46.8s` wall-clock,

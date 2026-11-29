@@ -5,6 +5,31 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
+## 29 November 2026 · Road-stop and recap release follow-through (build a239a0ab7cb7)
+
+The live baseline `df9781431b9a` reproduced a cut-off Advance control and lost
+keyboard focus at age 30 in Thai Extra. The road picker now opens from beside
+Advance, reveals its field on the first tap, and retains the selection on reload.
+At 390 × 844 the independently reviewed open field ended at y=843 and Advance
+remained visible. At 844 × 390 Advance stays in the action column while the
+optional picker scrolls with the plan. Desktop and tablet keep the direct field.
+
+Road plans no longer earn score or Almanac credit at the review where they are
+made. The leisure-budget rule is checked when the chapter runs, and the next
+review records a completed stop. Earlier stops retain their credit. The event
+director reads the actual study or work pathway for the chapter.
+
+A late language pack previously rebuilt the recap while the browser probe was
+measuring it. The recap now tracks its rendered language, keeps the open Life Card
+and caption through that redraw, and restores the route ahead of Score at phone
+widths after resizing. The release probes wait for the rendered locale, take each
+geometry snapshot in one browser call, and run the shared-clipboard cases serially.
+The loopback preview serves its build tree and no longer looks for Playwright in
+another project. The road and ending probes run in the CI smoke gate.
+
+Physical-phone play, native copy review, and observed first-time completion remain
+open. The browser runs exercise their mechanics and layout.
+
 ## 29 November 2026 · Fast browser probes, AI-slop removal, ordinary-play goals & road stops, and human phone-playtest repairs (build df9781431b9a)
 
 Built directly on top of `2755f3e` (preserving the two-stack recap and DOM probes):
