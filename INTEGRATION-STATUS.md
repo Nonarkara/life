@@ -5,7 +5,7 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
-## 29 November 2026 · Road-stop and recap release follow-through (build a239a0ab7cb7)
+## 29 November 2026 · Road-stop and recap release follow-through (build 95099ffbbd0a)
 
 The live baseline `df9781431b9a` reproduced a cut-off Advance control and lost
 keyboard focus at age 30 in Thai Extra. The road picker now opens from beside
@@ -13,6 +13,7 @@ Advance, reveals its field on the first tap, and retains the selection on reload
 At 390 × 844 the independently reviewed open field ended at y=843 and Advance
 remained visible. At 844 × 390 Advance stays in the action column while the
 optional picker scrolls with the plan. Desktop and tablet keep the direct field.
+The native picker holds a 44 px tap target in Chromium and WebKit.
 
 Road plans no longer earn score or Almanac credit at the review where they are
 made. The leisure-budget rule is checked when the chapter runs, and the next

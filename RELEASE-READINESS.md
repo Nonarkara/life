@@ -11,7 +11,7 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 # Current state — 29 November 2026 · Road-stop and recap follow-through
 
-Build `a239a0ab7cb7` is the verified release tree. It keeps Advance reachable
+Build `95099ffbbd0a` is the verified release tree. It keeps Advance reachable
 in Thai Extra, makes the stop picker visible on its first tap, and credits stops
 after play. The recap retains an open Life Card across late localization and
 restores the route before Score on a phone. The two affected paths now have

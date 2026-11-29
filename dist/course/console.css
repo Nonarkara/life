@@ -617,6 +617,8 @@ body.has-plan .life-plan {
  font-size: calc(12px * var(--reading-scale));
 }
 .chapter-pathway select {
+ /* WebKit native menus use an intrinsic minimum. Give the tap target its height. */
+ height: 44px;
  min-height: 44px;
  min-width: 0;
  max-width: 100%;

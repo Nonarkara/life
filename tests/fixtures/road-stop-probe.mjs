@@ -7,7 +7,7 @@ import {choiceAvailable} from '../../dist/course/finance.js';
 import {STOPS} from '../../dist/course/journey-stops.js';
 import {translate} from '../../dist/course/i18n.js';
 
-const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4543';
 let state=begin(configureLife(newLife(11*7919),{class:'working_class',region:'samut-prakan',birthYear:1981,moves:null,sex:'male'}));
 for(let step=0;step<120;step++){
@@ -21,7 +21,9 @@ for(let step=0;step<120;step++){
 assert.ok(validate(state));
 assert.equal(state.age,30);
 
-const browser=await chromium.launch({headless:true,channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'});
+const browser=process.env.LIFE_ROAD_WEBKIT
+ ?await webkit.launch({headless:true})
+ :await chromium.launch({headless:true,channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'});
 const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
 page.setDefaultTimeout(8000);
 try{
