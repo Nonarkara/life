@@ -127,11 +127,12 @@ try{
  assert.deepEqual(await read(),ordinary);
  assert.equal(encodeBirth(await read()),code);
  assert.equal((await read('july-1997:'+SAVE_KEY)).age,20);
+ assert.deepEqual(errors,[],'no page errors during download, play, or reopen');
+ // WebKit reports the next deliberate cache miss as a service-worker error.
  const external=await page.evaluate(()=>Promise.all(['/build.json','/course/july-1997.css?not-downloaded'].map(
   path=>fetch(path).then(()=>true,()=>false)
  )));
  assert.deepEqual(external,[false,false],'the browser and its worker both have no network');
- assert.deepEqual(errors,[]);
  console.log('Interrupted and retried download, reopened both routes offline, replayed July, and recovered ordinary save.');
 }finally{
  await context.close();

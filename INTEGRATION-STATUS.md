@@ -5,6 +5,26 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
+## 29 November 2026 · Offline play and phone playtest protocol (build 7ede9041d37a)
+
+Settings offers an optional 26 MB download for July 1997 and ordinary play.
+The opening requests no offline kit resources. The service worker uses the network
+when available. An offline reload uses a complete cached release, including the
+selected language and world assets. Downloads never copy or replace save data.
+An interrupted download keeps the last complete copy eligible. A retry clears
+abandoned partial downloads on browsers with Web Locks.
+
+The release probe interrupts a download, retries with the keyboard, closes the tab,
+and opens the published July URL while offline. It plays to age 25, checks same-birth
+memory, and advances and reloads a separate ordinary save. Chromium runs in CI.
+WebKit uses a persistent test profile to match a normal browser tab.
+
+The [phone playtest protocol](PLAYTEST.md) records first stalls, players' accounts
+of the consequences, and voluntary replay or continuation. The active world
+paint probe measured 150 paints in five seconds on Chrome 158 with an M5 Max
+using Metal, with a 33.4 ms p95 interval. Physical phone sessions, native Thai
+review and the M3 measurement remain open.
+
 ## 29 November 2026 · Road-stop and recap release follow-through (build 95099ffbbd0a)
 
 The live baseline `df9781431b9a` reproduced a cut-off Advance control and lost

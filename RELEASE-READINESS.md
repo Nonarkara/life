@@ -9,9 +9,21 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Current state — 29 November 2026 · Road-stop and recap follow-through
+# Current release — 29 November 2026 · Offline play
 
-Build `95099ffbbd0a` is the verified release tree. It keeps Advance reachable
+Build `7ede9041d37a` adds an optional offline download in Settings for ordinary
+lives and July 1997. The probe covers interruption, retry, tab closure, offline
+reload, episode replay, and recovery of an independent ordinary save. Hosted
+Chromium and WebKit passed. Independent visual review verified fit, focus and
+retry in Thai Extra. See
+[INTEGRATION-STATUS.md](INTEGRATION-STATUS.md) for rollout scope and [PLAYTEST.md](PLAYTEST.md)
+for the physical phone, native Thai, and M3 pacing checks.
+
+---
+
+# Previous state — 29 November 2026 · Road-stop and recap follow-through
+
+Build `95099ffbbd0a` was the verified release tree. It keeps Advance reachable
 in Thai Extra, makes the stop picker visible on its first tap, and credits stops
 after play. The recap retains an open Life Card across late localization and
 restores the route before Score on a phone. The two affected paths now have
