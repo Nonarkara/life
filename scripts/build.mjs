@@ -1,6 +1,7 @@
 import {cpSync,mkdirSync,readdirSync,readFileSync,writeFileSync,mkdtempSync,existsSync,renameSync,rmSync,statSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {offlineWorkerSource,writeOfflineKit} from './offline-kit.mjs';
 import {versionReferences} from './asset-versions.mjs';
 import {buildCharacters} from './spritecast-build.mjs';
 const output=mkdtempSync('.life-build-');
@@ -75,7 +76,7 @@ function writeBenchFixture(){
 for(const f of readdirSync(output,{recursive:true}))if(f.endsWith('.DS_Store'))rmSync(output+'/'+f);// OS junk must not change the build id or ship
 function files(root){return readdirSync(root,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(root+'/'+e.name):[root+'/'+e.name]).sort();}
 const buildHash=createHash('sha256');
-for(const path of ['scripts/build.mjs','scripts/asset-versions.mjs'])buildHash.update(path).update('\0').update(readFileSync(path)).update('\0');
+for(const path of ['scripts/build.mjs','scripts/asset-versions.mjs','scripts/offline-kit.mjs',offlineWorkerSource])buildHash.update(path).update('\0').update(readFileSync(path)).update('\0');
 for(const path of files(output))buildHash.update(path.slice(output.length+1)).update('\0').update(readFileSync(path)).update('\0');
 const buildId=buildHash.digest('hex').slice(0,12);
 for(const path of files(output).filter(p=>/\.(html|js)$/.test(p))){
@@ -87,7 +88,7 @@ for(const path of files(output).filter(p=>/\.(html|js)$/.test(p))){
 writeFileSync(output+'/build.json',JSON.stringify({version:'2026.1',build:buildId})+'\n');
 // Entry documents must be fetched again on navigation; versioned assets keep
 // their normal cache policy. An already-open older document still needs reload.
-writeFileSync(output+'/_headers',['/','/*.html','/course/','/start/','/intake/','/build.json']
+writeFileSync(output+'/_headers',['/','/*.html','/course/','/start/','/intake/','/build.json','/offline-kit.json','/offline-worker.js']
  .map(path=>path+'\n  Cache-Control: no-store').join('\n\n')+
  '\n\n/language/*\n  Cache-Control: public, max-age=31536000, immutable\n');
 console.log('Versioned module graph: '+buildId);
@@ -113,6 +114,8 @@ if(existsSync(manifestPath)){
  writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
  console.log('Stage art versioned with the build.');
 }
+
+writeOfflineKit(output,buildId);
 
 // Promote only a complete build. The previous directory is our generated output.
 const previous=output+'.previous';

@@ -1,3 +1,4 @@
+import {initOfflineOption} from './offline-option.js';
 import {cacheTranslations} from './translation-cache.js';
 import {kinLine} from './kin.js';
 import {isSfxEnabled,setSfxEnabled,playSfx} from './sfx.js';
@@ -151,5 +152,6 @@ export function initSettings(){
   const lang=dialog.querySelector('#setting-language'),size=dialog.querySelector('#setting-size'),sfx=dialog.querySelector('#setting-sfx'),motion=dialog.querySelector('#setting-motion'),stage=dialog.querySelector('#setting-stage');lang.value=preferences.language;size.value=preferences.size;sfx.checked=isSfxEnabled();motion.checked=preferences.motion;stage.value=preferences.stage;
   lang.onchange=()=>applyPreferences({language:lang.value});size.onchange=()=>applyPreferences({size:size.value});sfx.onchange=()=>{setSfxEnabled(sfx.checked);if(sfx.checked)playSfx('choose');};motion.onchange=()=>applyPreferences({motion:motion.checked});stage.onchange=()=>applyPreferences({stage:stage.value});
   document.querySelectorAll('[data-settings]').forEach(button=>button.addEventListener('click',()=>{dialog.showModal();window.dispatchEvent(new CustomEvent('life-settings-open'));}));
+  initOfflineOption(dialog,t);
   localise();new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;localise();});}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }

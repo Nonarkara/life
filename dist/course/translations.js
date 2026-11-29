@@ -22,6 +22,11 @@ import {BANK_PHRASES} from './bank-copy.js';
 import {ERA_SCENARIO_PHRASES} from './era-scenario-copy.js';
 // English source phrases; columns: Thai, Simplified Chinese, Japanese, Korean.
 export const phrases=`
+Download for offline play|ดาวน์โหลดไว้เล่นออฟไลน์|下载以离线游玩|オフラインで遊ぶためにダウンロード|오프라인 플레이용 다운로드
+Downloading the offline copy…|กำลังดาวน์โหลดเกม…|正在下载离线游戏…|オフライン用データをダウンロード中…|오프라인용 게임을 다운로드하는 중…
+Ready for offline play on this device.|เล่นออฟไลน์บนอุปกรณ์นี้ได้แล้ว|此设备已可离线游玩。|この端末でオフラインで遊べます。|이 기기에서 오프라인으로 플레이할 수 있습니다.
+Offline download failed. Reload online and try again.|ดาวน์โหลดไม่สำเร็จ เชื่อมต่ออินเทอร์เน็ตแล้วลองโหลดหน้าใหม่|离线下载失败。请联网重新加载后重试。|ダウンロードできませんでした。ネットに接続してページを再読み込みし、もう一度試してください。|다운로드에 실패했습니다. 인터넷에 연결해 페이지를 새로고침한 후 다시 시도하세요.
+About {n} MB on this device|ใช้พื้นที่ประมาณ {n} MB บนอุปกรณ์นี้|在此设备上约占 {n} MB|この端末で約 {n} MB 使用|이 기기에서 약 {n} MB 사용
 This life changed in another tab. Reload to continue from the saved version.|ชีวิตนี้เปลี่ยนไปในอีกแท็บ โหลดหน้าใหม่เพื่อเล่นต่อจากที่บันทึกไว้|这一人生已在另一个标签页更新。请重新加载，从已保存的版本继续。|別のタブでこの人生が更新されました。再読み込みして保存済みの続きから進めてください。|다른 탭에서 이 삶이 변경됐습니다. 새로고침하면 저장된 버전에서 이어갈 수 있습니다.
 Your earlier life could not be opened. Its original save is still in this browser.|เปิดชีวิตก่อนหน้าไม่ได้ ข้อมูลเดิมยังอยู่ในเบราว์เซอร์นี้|之前的人生无法打开，原始存档仍在此浏览器中。|以前の人生を開けませんでした。元のセーブはこのブラウザに残っています。|이전 삶을 열 수 없습니다. 원본 저장은 이 브라우저에 남아 있습니다.
 The earlier life could not be archived. It is still the active save.|เก็บชีวิตก่อนหน้าเข้าคลังไม่ได้ ชีวิตนั้นยังเป็นรายการที่เปิดอยู่|之前的人生无法归档，目前仍是当前存档。|以前の人生を保管できませんでした。そのセーブが現在も有効です。|이전 삶을 보관할 수 없었습니다. 여전히 현재 저장으로 남아 있습니다.

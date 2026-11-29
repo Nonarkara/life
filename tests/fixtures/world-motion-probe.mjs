@@ -29,17 +29,20 @@ try{
  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- await page.addInitScript(life=>{
+ const pacing=process.env.LIFE_PACING==='1';
+ await page.addInitScript(({life,pacing})=>{
   localStorage.setItem('life-course-v2',JSON.stringify(life));
   localStorage.setItem('life-preferences-v1',JSON.stringify({language:'th',motion:false}));
   let frameTime,paintedAt;
   const schedule=window.requestAnimationFrame;
   window.requestAnimationFrame=callback=>schedule(time=>{frameTime=time;callback(time);});
   window.worldFrames=0;
+  if(pacing)window.worldFrameTimes=[];
   function painted(){
    if(frameTime===paintedAt)return;
    paintedAt=frameTime;
    window.worldFrames++;
+   if(pacing)window.worldFrameTimes.push(frameTime);
   }
   const clear=WebGL2RenderingContext.prototype.clear;
   WebGL2RenderingContext.prototype.clear=function(...args){
@@ -51,7 +54,7 @@ try{
    if(this.canvas.id==='world')painted();
    return draw.apply(this,args);
   };
- },adultReview());
+ },{life:adultReview(),pacing});
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
  await page.locator('#load-state').waitFor({state:'detached'});
  await page.waitForFunction(()=>/อายุ 20/.test(document.querySelector('#age').textContent));
@@ -76,6 +79,19 @@ try{
  assert.ok(motion.frames>=12,'the world kept painting during review');
  assert.equal(motion.age,motion.current,'review motion does not advance the calendar');
  assert.ok(motion.changes<=2,'unchanged age track stays quiet while the world draws: '+JSON.stringify(motion));
+ if(pacing){
+  const result=await page.evaluate(async()=>{
+   const times=window.worldFrameTimes;
+   times.length=0;
+   await new Promise(resolve=>setTimeout(resolve,5_000));
+   const intervals=times.slice(1).map((time,i)=>time-times[i]).sort((a,b)=>a-b);
+   const percentile=share=>intervals[Math.ceil(intervals.length*share)-1];
+   return {renderer:document.querySelector('.world-renderer')?.getClientRects().length?'3D':'2D',
+    paints:times.length,p50:percentile(.5),p95:percentile(.95),over50ms:intervals.filter(ms=>ms>50).length};
+  });
+  assert.ok(result.paints>1,'pacing sample must include active world paints');
+  console.log('Five-second active review paint sample',JSON.stringify(result));
+ }
  await page.locator('.transport-pause:enabled').click();
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const before=await page.evaluate(()=>window.worldFrames);

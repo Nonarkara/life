@@ -2,6 +2,11 @@
 // Per-language translation pack for 한국어 (ko).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Download for offline play", "오프라인 플레이용 다운로드"],
+  ["Downloading the offline copy…", "오프라인용 게임을 다운로드하는 중…"],
+  ["Ready for offline play on this device.", "이 기기에서 오프라인으로 플레이할 수 있습니다."],
+  ["Offline download failed. Reload online and try again.", "다운로드에 실패했습니다. 인터넷에 연결해 페이지를 새로고침한 후 다시 시도하세요."],
+  ["About {n} MB on this device", "이 기기에서 약 {n} MB 사용"],
   ["This life changed in another tab. Reload to continue from the saved version.", "다른 탭에서 이 삶이 변경됐습니다. 새로고침하면 저장된 버전에서 이어갈 수 있습니다."],
   ["Your earlier life could not be opened. Its original save is still in this browser.", "이전 삶을 열 수 없습니다. 원본 저장은 이 브라우저에 남아 있습니다."],
   ["The earlier life could not be archived. It is still the active save.", "이전 삶을 보관할 수 없었습니다. 여전히 현재 저장으로 남아 있습니다."],

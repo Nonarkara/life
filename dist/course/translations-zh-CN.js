@@ -2,6 +2,11 @@
 // Per-language translation pack for 简体中文 (zh-CN).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Download for offline play", "下载以离线游玩"],
+  ["Downloading the offline copy…", "正在下载离线游戏…"],
+  ["Ready for offline play on this device.", "此设备已可离线游玩。"],
+  ["Offline download failed. Reload online and try again.", "离线下载失败。请联网重新加载后重试。"],
+  ["About {n} MB on this device", "在此设备上约占 {n} MB"],
   ["This life changed in another tab. Reload to continue from the saved version.", "这一人生已在另一个标签页更新。请重新加载，从已保存的版本继续。"],
   ["Your earlier life could not be opened. Its original save is still in this browser.", "之前的人生无法打开，原始存档仍在此浏览器中。"],
   ["The earlier life could not be archived. It is still the active save.", "之前的人生无法归档，目前仍是当前存档。"],

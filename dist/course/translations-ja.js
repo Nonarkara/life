@@ -2,6 +2,11 @@
 // Per-language translation pack for 日本語 (ja).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Download for offline play", "オフラインで遊ぶためにダウンロード"],
+  ["Downloading the offline copy…", "オフライン用データをダウンロード中…"],
+  ["Ready for offline play on this device.", "この端末でオフラインで遊べます。"],
+  ["Offline download failed. Reload online and try again.", "ダウンロードできませんでした。ネットに接続してページを再読み込みし、もう一度試してください。"],
+  ["About {n} MB on this device", "この端末で約 {n} MB 使用"],
   ["This life changed in another tab. Reload to continue from the saved version.", "別のタブでこの人生が更新されました。再読み込みして保存済みの続きから進めてください。"],
   ["Your earlier life could not be opened. Its original save is still in this browser.", "以前の人生を開けませんでした。元のセーブはこのブラウザに残っています。"],
   ["The earlier life could not be archived. It is still the active save.", "以前の人生を保管できませんでした。そのセーブが現在も有効です。"],

@@ -2,6 +2,11 @@
 // Per-language translation pack for ไทย (th).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Download for offline play", "ดาวน์โหลดไว้เล่นออฟไลน์"],
+  ["Downloading the offline copy…", "กำลังดาวน์โหลดเกม…"],
+  ["Ready for offline play on this device.", "เล่นออฟไลน์บนอุปกรณ์นี้ได้แล้ว"],
+  ["Offline download failed. Reload online and try again.", "ดาวน์โหลดไม่สำเร็จ เชื่อมต่ออินเทอร์เน็ตแล้วลองโหลดหน้าใหม่"],
+  ["About {n} MB on this device", "ใช้พื้นที่ประมาณ {n} MB บนอุปกรณ์นี้"],
   ["This life changed in another tab. Reload to continue from the saved version.", "ชีวิตนี้เปลี่ยนไปในอีกแท็บ โหลดหน้าใหม่เพื่อเล่นต่อจากที่บันทึกไว้"],
   ["Your earlier life could not be opened. Its original save is still in this browser.", "เปิดชีวิตก่อนหน้าไม่ได้ ข้อมูลเดิมยังอยู่ในเบราว์เซอร์นี้"],
   ["The earlier life could not be archived. It is still the active save.", "เก็บชีวิตก่อนหน้าเข้าคลังไม่ได้ ชีวิตนั้นยังเป็นรายการที่เปิดอยู่"],

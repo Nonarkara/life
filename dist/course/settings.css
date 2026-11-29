@@ -71,3 +71,7 @@ h1{font-size:calc(32px * var(--reading-scale))}h2,.world-head strong{font-size:c
 #recap .reading-turns{list-style:none;margin:0 0 16px;padding:0}.reading-turns li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.reading-turns small{display:block;color:var(--muted)}
 
 #birth-map{width:min(84vw,400px);height:min(62svh,440px)}#birth-map svg{width:100%;height:100%;display:block}#arrival [hidden]{display:none}#arrival-choice{min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}#map-credit{color:#baae99}
+
+.offline-option{margin-block-start:4px}
+#settings-dialog .offline-option button{min-height:44px;text-align:start}
+.offline-option p{margin:4px 0 0}
