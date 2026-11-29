@@ -33,7 +33,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
  const roadToggle=el('button','chapter-watch chapter-road-toggle');
  switcher.type=watchButton.type=roadToggle.type='button';
  roadToggle.setAttribute('aria-controls','chapter-road-field');
- roadToggle.onclick=()=>{local.roadOpen=!local.roadOpen;draw();roadToggle.focus({preventScroll:true});};
+ roadToggle.onclick=()=>{
+  local.roadOpen=!local.roadOpen;
+  draw();
+  if(local.roadOpen)document.getElementById('chapter-stop')?.scrollIntoView({block:'nearest',behavior:'instant'});
+  roadToggle.focus({preventScroll:true});
+ };
  watchButton.onclick=watch;
  const tools=el('div','chapter-tools'),memory=el('details','chapter-memory'),summary=el('summary',undefined,'Remembered events');
  const cue=el('p','replay-foreknowledge');cue.id='replay-foreknowledge';

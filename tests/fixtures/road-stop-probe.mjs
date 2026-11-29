@@ -53,6 +53,7 @@ try{
  if(process.env.LIFE_ROAD_SHOTS)await page.screenshot({path:process.env.LIFE_ROAD_SHOTS+'/road-stop-closed.png'});
  assert.ok(await stop.isHidden());
  await launcher.click();
+ await hit(stop);
  await stop.focus();
  assert.ok(await stop.locator('option[value="g_school"]').count());
  await stop.selectOption('g_school');
