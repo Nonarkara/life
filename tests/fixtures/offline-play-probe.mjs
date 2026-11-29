@@ -109,10 +109,25 @@ try{
  const commit=page.locator('#commit:visible:enabled');
  const plan=page.locator('.chapter-choice:visible').first();
  const moment=page.locator('#next-moment:visible');
- for(let step=0;step<35&&(await read())?.age<10;step++){
-  const controls=[next,chooseOrdinary,plan,moment,commit];
-  const action=controls.reduce((any,control)=>any.or(control));
-  await action.first().waitFor();
+ const controls=[next,chooseOrdinary,plan,moment,commit];
+ for(let step=0;step<35;step++){
+  // Read the save and the controls in one browser task. A transition can land
+  // on the target review between a localStorage read and a Playwright action.
+  try{
+   await page.waitForFunction(key=>{
+    const life=JSON.parse(localStorage.getItem(key));
+    if(life?.age>=10)return true;
+    const actions='#year-event-continue,#decision-continue,#child-continue,'+
+     '.decision-dialog[open] :is(.pivot-option,.encounter-choice),.chapter-choice,#next-moment,#commit';
+    return [...document.querySelectorAll(actions)].some(el=>!el.disabled&&
+     el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+   },SAVE_KEY);
+  }catch(error){
+   const life=await read();
+   console.error({age:life?.age,stage:life?.stage,errors,screen:(await page.locator('body').innerText()).slice(-1400)});
+   throw error;
+  }
+  if((await read())?.age>=10)break;
   for(const control of controls){
    if(!await control.count())continue;
    await control.first().click();
