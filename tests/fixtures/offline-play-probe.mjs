@@ -1,20 +1,28 @@
 import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {configureLife,newLife,validate} from '../../dist/course/sim.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {SAVE_KEY} from '../../dist/course/save.js';
 import {translate} from '../../dist/course/i18n.js';
 
-const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const browser=await chromium.launch({channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'});
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const channel=process.env.LIFE_BROWSER_CHANNEL||'chrome';
 const base=process.env.BASE||'http://127.0.0.1:4219';
-const context=await browser.newContext({
- viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'
-});
+const profile=channel==='webkit'?await mkdtemp(join(tmpdir(),'life-offline-webkit-')):null;
+const browser=profile?null:await chromium.launch({channel});
+const options={viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'};
+const context=profile?await webkit.launchPersistentContext(profile,options):await browser.newContext(options);
 try{
- const page=await context.newPage();
- page.setDefaultTimeout(15_000);
  const errors=[];
- page.on('pageerror',error=>errors.push(error.message));
+ async function newTab(){
+  const tab=await context.newPage();
+  tab.setDefaultTimeout(15_000);
+  tab.on('pageerror',error=>errors.push(error.message));
+  return tab;
+ }
+ let page=await newTab();
  let downloads=0;
  page.on('request',request=>{
   if(new URL(request.url()).pathname==='/offline-kit.json')downloads++;
@@ -34,26 +42,40 @@ try{
  await download.waitFor();
  assert.equal(downloads,0,'opening the game and Settings downloads no offline assets');
  assert.equal(await page.evaluate(async()=>!!await navigator.serviceWorker.getRegistration()),false);
+ const bounds=await download.boundingBox(),modalWidth=(await form.boundingBox()).width;
+ await download.focus();
+ assert.ok(bounds.height>=44&&bounds.y>=0&&bounds.y+bounds.height<=844,'download fits above the fold at Thai Extra');
+ await page.evaluate(async()=>{
+  if(navigator.locks)await caches.open('life-offline-kit-abandoned');
+ });
  const blocked='**/language/ja-*.js';
  await page.route(blocked,route=>route.abort(),{times:1});
- await download.click();
+ await download.press('Enter');
  await shown('Offline download failed. Reload online and try again.');
+ assert.equal(await download.evaluate(element=>element===document.activeElement),true);
+ assert.equal((await form.boundingBox()).width,modalWidth);
  assert.deepEqual(await page.evaluate(()=>caches.keys()),[],'an interrupted download leaves no partial copy');
- await download.click();
+ await download.press('Enter');
  await shown('Ready for offline play on this device.');
+ assert.equal(await download.evaluate(element=>element===document.activeElement),true);
+ assert.equal(await download.getAttribute('aria-disabled'),'true');
+ assert.equal((await form.boundingBox()).width,modalWidth);
  assert.equal(downloads,2);
  assert.ok(await page.evaluate(()=>!!navigator.serviceWorker.controller));
  assert.equal(await read(),null,'downloading alone creates no ordinary save');
  await form.getByRole('button',{name:t('Close'),exact:true}).click();
 
+ await page.close();
  await context.setOffline(true);
+ page=await newTab();
+ const offlineLaunch=page.getByRole('link',{name:t('Play the Yaowarat episode →')});
  // Cloudflare's public route is extensionless. The bookmarked .html link works too.
  for(const path of ['/course/july-1997','/course/july-1997.html']){
   const response=await go(path+'?lang=th');
   assert.ok(response.fromServiceWorker());
-  await launch.waitFor();
+  await offlineLaunch.waitFor();
  }
- await launch.click();
+ await offlineLaunch.click();
  const dialog=page.locator('.decision-dialog[open]');
  await dialog.getByRole('heading',{name:offer}).waitFor();
  const choose=async label=>{
@@ -105,7 +127,14 @@ try{
  assert.deepEqual(await read(),ordinary);
  assert.equal(encodeBirth(await read()),code);
  assert.equal((await read('july-1997:'+SAVE_KEY)).age,20);
- assert.equal(await page.evaluate(async()=>fetch('/build.json').then(()=>true,()=>false)),false);
+ const external=await page.evaluate(()=>Promise.all(['/build.json','/course/july-1997.css?not-downloaded'].map(
+  path=>fetch(path).then(()=>true,()=>false)
+ )));
+ assert.deepEqual(external,[false,false],'the browser and its worker both have no network');
  assert.deepEqual(errors,[]);
  console.log('Interrupted and retried download, reopened both routes offline, replayed July, and recovered ordinary save.');
-}finally{await browser.close();}
+}finally{
+ await context.close();
+ if(browser)await browser.close();
+ if(profile)await rm(profile,{recursive:true,force:true});
+}

@@ -21,7 +21,7 @@ button small{display:block;font-weight:400;font-size:.87em}
 .july-person,.july-fiction{font-size:.88em;color:#4e5c4d}
 aside{margin-top:20px;border-left:3px solid #9a642f;padding-inline-start:12px}
 :focus-visible{outline:2px solid #80551d;outline-offset:3px}
-dialog{max-width:min(400px,calc(100% - 36px));color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+dialog{box-sizing:border-box;width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
 dialog form{display:grid;gap:8px}
 .settings-head{display:flex;justify-content:space-between;gap:8px}
 .settings-head h2{font-size:1.3em}
@@ -41,4 +41,6 @@ header a{display:inline-flex;align-items:center;min-height:44px}
 .july-start{display:inline-flex;align-items:center;min-height:44px;margin-block-end:16px;padding-inline:12px;background:#233933;color:#f4efe1;font-weight:650;text-decoration:none}
 #july-story h2{margin-block:4px 0;font-size:calc(22px * var(--reading-scale))}
 .july-story-choice strong{text-decoration:underline;text-underline-offset:3px}
+#settings-dialog .offline-option button{text-decoration:underline;text-underline-offset:4px}
+#settings-dialog .offline-option button[aria-disabled=true]{cursor:default}
 .offline-option p{margin:4px 0 0}

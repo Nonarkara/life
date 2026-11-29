@@ -48,7 +48,7 @@ On each phone, separately test Settings in a normal browser tab. Choose **Downlo
 for offline play**, wait for the ready message, close the tab fully, turn on
 airplane mode, and reopen the bookmarked page. Resume a decision and reload
 again. Repeat in ordinary play. Record whether the browser retained the download
-and save. Private mode or cleared site data can remove them.
+and save. Private mode, cleared site data or a storage eviction can remove them.
 
 Measure active rendering separately from interface timing. On an M3 Mac with
 Chrome installed, build this checkout and run the command below with the browser

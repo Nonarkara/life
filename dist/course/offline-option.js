@@ -41,11 +41,16 @@ async function ready(build){
   await caches.match('/course/',{cacheName:current.cache});
 }
 
-async function download(build){
+async function download(build,serialized=false){
+ const previous=await selection();
+ if(serialized){
+  // A closed tab can abandon a download before its failure handler runs.
+  const abandoned=(await caches.keys()).filter(name=>name.startsWith(PREFIX)&&name!==previous?.cache);
+  await Promise.all(abandoned.map(name=>caches.delete(name)));
+ }
  if(await ready(build))return;
  const kit=await (await fetchFresh('/offline-kit.json')).json();
  if(kit.build!==build||!Array.isArray(kit.urls)||!kit.urls.length)throw Error('Offline kit does not match this page');
- const previous=await selection();
  const cacheName=PREFIX+build+'-'+crypto.randomUUID();
  const cache=await caches.open(cacheName);
  try{
@@ -91,7 +96,7 @@ export function initOfflineOption(dialog,t){
  let phase='';
  function paint(){
   button.textContent=t('Download for offline play');
-  button.disabled=phase==='downloading'||phase==='ready';
+  button.setAttribute('aria-disabled',String(phase==='downloading'||phase==='ready'));
   status.textContent=phase==='downloading'?t('Downloading the offline copy…'):
    phase==='ready'?t('Ready for offline play on this device.'):
    phase==='failed'?t('Offline download failed. Reload online and try again.'):
@@ -103,9 +108,10 @@ export function initOfflineOption(dialog,t){
   }
  }).catch(()=>{});
  button.onclick=async()=>{
+  if(phase==='downloading'||phase==='ready')return;
   phase='downloading';paint();
   try{
-   if(navigator.locks)await navigator.locks.request('life-offline-download',()=>download(build));
+   if(navigator.locks)await navigator.locks.request('life-offline-download',()=>download(build,true));
    else await download(build);
    phase='ready';
   }catch{phase='failed';}

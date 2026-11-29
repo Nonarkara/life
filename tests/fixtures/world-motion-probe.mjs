@@ -46,7 +46,13 @@ try{
   }
   const clear=WebGL2RenderingContext.prototype.clear;
   WebGL2RenderingContext.prototype.clear=function(...args){
-   if(this.canvas.classList.contains('world-renderer'))painted();
+   if(this.canvas.classList.contains('world-renderer')){
+    if(pacing&&!window.worldGpu){
+     const info=this.getExtension('WEBGL_debug_renderer_info');
+     window.worldGpu=info?this.getParameter(info.UNMASKED_RENDERER_WEBGL):'WebGL2';
+    }
+    painted();
+   }
    return clear.apply(this,args);
   };
   const draw=CanvasRenderingContext2D.prototype.drawImage;
@@ -86,7 +92,7 @@ try{
    await new Promise(resolve=>setTimeout(resolve,5_000));
    const intervals=times.slice(1).map((time,i)=>time-times[i]).sort((a,b)=>a-b);
    const percentile=share=>intervals[Math.ceil(intervals.length*share)-1];
-   return {renderer:document.querySelector('.world-renderer')?.getClientRects().length?'3D':'2D',
+   return {renderer:window.worldGpu??'Canvas2D',
     paints:times.length,p50:percentile(.5),p95:percentile(.95),over50ms:intervals.filter(ms=>ms>50).length};
   });
   assert.ok(result.paints>1,'pacing sample must include active world paints');
