@@ -103,7 +103,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    option.dataset.chapterPlan=plan.id;
    option.setAttribute('aria-pressed',String(active));
    option.title=AXES.map(a=>t(axisName(a))+' '+plan.effort[a.key]).join(' · ');
-   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>t(axisName(a))+' '+plan.effort[a.key]).join(' · ')));
+   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>(a.key==='iq'||a.key==='eq'?axisName(a):t(axisName(a)))+' '+plan.effort[a.key]).join(' · ')));
    option.onclick=()=>{
     readEffort(plan);
     apply({...getState(),effort:plan.effort,profile:plan.profile,chapterChoiceAge:s.age});
