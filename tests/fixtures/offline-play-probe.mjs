@@ -29,7 +29,19 @@ try{
  });
  const go=path=>page.goto(base+path,{waitUntil:'domcontentloaded'});
  const t=text=>translate(text,'th');
- const shown=status=>page.getByRole('status').filter({hasText:t(status)}).waitFor();
+ async function shown(status){
+  try{
+   await page.getByRole('status').filter({hasText:t(status)}).waitFor({timeout:110_000});
+  }catch(error){
+   const progress=await page.evaluate(async()=>{
+    const keys=await caches.keys();
+    return {message:document.querySelector('.offline-option [role=status]')?.textContent,
+     cached:await Promise.all(keys.map(async key=>(await (await caches.open(key)).keys()).length))};
+   });
+   console.error('Offline Settings',progress);
+   throw error;
+  }
+ }
  const read=(key=SAVE_KEY)=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  const offer=t('A finance company offers nearly a third more pay for a job starting in 1996.');
  await go('/course/july-1997.html?lang=th');
@@ -48,7 +60,9 @@ try{
  await page.evaluate(async()=>{
   if(navigator.locks)await caches.open('life-offline-kit-abandoned');
  });
- const blocked='**/language/ja-*.js';
+ // The ordinary entry is in the first batch. Interrupt it without first
+ // waiting for the CDN to transfer nearly the entire offline copy.
+ const blocked=url=>url.pathname==='/course/';
  await page.route(blocked,route=>route.abort(),{times:1});
  await download.press('Enter');
  await shown('Offline download failed. Reload online and try again.');
