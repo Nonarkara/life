@@ -5,14 +5,15 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
-## 1 December 2026 · Ordinary childhood replay (build a585e759d448)
+## 1 December 2026 · Ordinary childhood replay (build cb849ae8e1da)
 
 The public ordinary birth `5-fl75-13141` now shows the school decision's
 recorded consequence at age 25. Giving up the school place led to vocational
 work in the trace. Asking the teacher on replay kept a route to college open.
 The later exam remained a separate decision and the recorded merit award cost
 the household buffer ฿2,000. The first run ended at 65. The browser reopens
-that ending and the replay at 25 through the local notebook.
+that ending and the replay at 25 through the local notebook. A Thai link
+keeps its language through both reopening actions.
 
 The first preview reproduced a second defect in enlarged Thai. The expanded
 review hid chapter choices. The age-25 review now opens on demand. Enlarged

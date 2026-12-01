@@ -115,9 +115,14 @@ function archive(){
  shelf.hidden=!turns.length;
  $('turning-list').replaceChildren(...turns.map(entry=>{
   const li=document.createElement('li'),title=document.createElement('b'),meta=document.createElement('span'),link=document.createElement('a');
-  title.textContent=t(entry.title);
-  meta.textContent=t('Age {n}').replace('{n}',entry.state.age)+' · '+t(entry.state.birth.place)+' · '+t(entry.answer);
-  link.href=turningPointURL(entry.id);link.textContent=t(entry.state.stage==='recap'?'Open the ending':turningPointScene(entry)?.startsWith('resume-')?'Resume':'Choose again');
+  const ended=entry.state.stage==='recap';
+  const resumes=turningPointScene(entry)?.startsWith('resume-');
+  title.textContent=t(ended?'The life you made.':entry.title);
+  meta.textContent=[t('Age {n}').replace('{n}',entry.state.age),t(entry.state.birth.place),...(!resumes?[t(entry.answer)]:[])].join(' · ');
+  const url=new URL(turningPointURL(entry.id),location.href);
+  if(new URLSearchParams(location.search).has('lang'))url.searchParams.set('lang',preferences.language);
+  link.href=url.href;
+  link.textContent=t(ended?'Open the ending':resumes?'Resume':'Choose again');
   li.append(title,meta,link);
   return li;
  }));
