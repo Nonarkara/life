@@ -5,7 +5,7 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
-## 1 December 2026 · Ordinary childhood replay (build d8c9cff223aa)
+## 1 December 2026 · Ordinary childhood replay (build f3b7769ca86d)
 
 The public ordinary birth `5-fl75-13141` now shows the school decision's
 recorded consequence at age 25. Giving up the school place led to vocational

@@ -121,10 +121,15 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
     await remembered.waitFor();
     assert.match(await remembered.innerText(),/20/);
     if(width>height&&height<=550&&width<=1279){
+     await shot('child-memory-opening');
      await page.waitForFunction(()=>{
       const note=document.querySelector('.child-replay-memory[open] p');
       const reading=note?.closest('.child-reading');
-      return reading&&note.getBoundingClientRect().bottom<=reading.getBoundingClientRect().bottom+1;
+      if(!reading)return false;
+      const rect=note.getBoundingClientRect();
+      const pane=reading.getBoundingClientRect();
+      return rect.top>=pane.top-1&&rect.bottom<=Math.min(pane.bottom,innerHeight)+1&&
+       note.contains(document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2));
      });
     }
     await shot('child-memory');

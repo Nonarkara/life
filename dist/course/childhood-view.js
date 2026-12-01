@@ -67,9 +67,9 @@ export function initChildhoodView({onChoose,onContinue,getState}){
       .replace('{n}',education.from).replace('{path}',t(PATHWAYS[education.pathway].label)));
      memory.append(consequence);
      memory.addEventListener('toggle',()=>{
-      if(!memory.open||reading.scrollHeight<=reading.clientHeight)return;
-      const overflow=consequence.getBoundingClientRect().bottom-reading.getBoundingClientRect().bottom;
-      if(overflow>0)reading.scrollTop+=overflow;
+      if(memory.open&&matchMedia('(max-width:1279px) and (max-height:550px) and (orientation:landscape)').matches){
+       requestAnimationFrame(()=>consequence.scrollIntoView({block:'nearest',behavior:'instant'}));
+      }
      });
      reading.append(memory);
     }

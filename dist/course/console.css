@@ -723,7 +723,7 @@ body.has-plan .life-plan {
  .decision-dialog #child-choice:has(.child-replay-memory) { display:flex; flex-direction:column; height:100%; }
  .decision-dialog #child-choice:has(.child-replay-memory) .child-body { display:block; flex:1; min-height:0; }
  .decision-dialog .child-left:has(.child-replay-memory) {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; height:100%;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr); gap:12px; height:100%;
  }
  .decision-dialog .child-left:has(.child-replay-memory) > * { min-height:0; overflow:auto; }
 }
