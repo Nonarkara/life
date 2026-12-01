@@ -5,6 +5,30 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
+## 1 December 2026 · Ordinary childhood replay (build a585e759d448)
+
+The public ordinary birth `5-fl75-13141` now shows the school decision's
+recorded consequence at age 25. Giving up the school place led to vocational
+work in the trace. Asking the teacher on replay kept a route to college open.
+The later exam remained a separate decision and the recorded merit award cost
+the household buffer ฿2,000. The first run ended at 65. The browser reopens
+that ending and the replay at 25 through the local notebook.
+
+The first preview reproduced a second defect in enlarged Thai. The expanded
+review hid chapter choices. The age-25 review now opens on demand. Enlarged
+portrait shows memory with context and actions on the choice page. Short
+landscape places the remembered context and actions in adjoining columns.
+
+The branch check traced the crisis and playable interiors to integration commit
+`f3ff8ca`. The standalone building inspector is branch-only. The existing
+geometry and play probes remain the release controls for those surfaces.
+
+The school costs and eligibility in the review come from the simulation ledger.
+The other ordinary browser traces cover a middle-income apartment household and
+a working-class riverside household. The [playtest protocol](PLAYTEST.md) adds
+a reproducible follow-up for the school branch. First-time physical phone
+sessions, native Thai review, and an M3 sample remain open.
+
 ## 29 November 2026 · Offline play and phone playtest protocol (build 7ede9041d37a)
 
 Settings offers an optional 26 MB download for July 1997 and ordinary play.
