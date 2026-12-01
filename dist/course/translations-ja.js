@@ -41,6 +41,7 @@ export default new Map([
   ["At twenty: {before} → {now}.", "20歳のとき：{before} → {now}。"],
   ["Work earnings: {cash}.", "仕事の収入：{cash}。"],
   ["Before, at nine, you chose “{choice}”.", "前の人生の9歳では「{choice}」を選んだ。"],
+  ["Open the ending", "人生の結末を開く"],
   ["Open the first run", "最初の人生を開く"],
   ["Open the replay", "やり直した人生を開く"],
   ["Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.", "壁越しに大人たちの話が聞こえる。もう一年学校に通わせるお金は一人分しかない。大人たちは、いとこを通わせるべきだと思っている。"],

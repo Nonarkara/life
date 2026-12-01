@@ -1,7 +1,7 @@
 import {roadPlans,visitedStops} from './journey-stops.js';
 import {renderJulyDemo} from './july-demo-view.js';
 import {crisisRecord} from './crisis-chapter.js';
-import {schoolReview} from './school-preview.js';
+import {isSchoolPreviewLife,schoolReview} from './school-preview.js';
 // The next five years, decided left to right. One card per decision, nothing bleeding off a
 // card; each choice moves you to the next card, and the far right card lives the years.
 import {formatForeknowledge,foreknowledgeForChapter} from './replay-echoes.js';
@@ -152,18 +152,21 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    const review=el('section','school-review');
    const title=el('h2',undefined,t('What changed by twenty-five?'));
    title.tabIndex=-1;
-   const action=el('button','chapter-watch school-replay',t('Replay this childhood →'));
-   action.type='button';action.onclick=replaySchoolReview;
    review.append(title,el('p',undefined,[school.choice,school.outcome||school.offer].join(' ')));
    const path=school.road||school.path;
    if(school.split)review.append(el('p',undefined,school.split));
    if(path||school.earnings)review.append(el('p',undefined,[path,school.earnings].filter(Boolean).join(' · ')));
-   const actions=el('div','school-review-actions');actions.append(action);
-   if(otherSchoolReview?.()){
-    const other=el('button','chapter-watch',t(s.previous?'Open the first run':'Open the replay'));
-    other.type='button';other.onclick=()=>otherSchoolReview(true);actions.append(other);
+   if(isSchoolPreviewLife(s)){
+    const actions=el('div','school-review-actions');
+    const action=el('button','chapter-watch school-replay',t('Replay this childhood →'));
+    action.type='button';action.onclick=replaySchoolReview;actions.append(action);
+    if(otherSchoolReview?.()){
+     const other=el('button','chapter-watch',t(s.previous?'Open the first run':'Open the replay'));
+     other.type='button';other.onclick=()=>otherSchoolReview(true);actions.append(other);
+    }
+    review.append(actions);
    }
-   review.append(actions);quick.prepend(review);
+   quick.prepend(review);
   }
   const selects=el('div','chapter-selects');
   if(!quick.hidden&&routes.length>1){

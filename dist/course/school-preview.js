@@ -28,19 +28,21 @@ export function isSchoolPreviewLife(state){
   Object.entries(START).every(([key,value])=>state.intake?.[key]===value);
 }
 
+const educationChapter=life=>life?.history?.find(row=>row.from===20&&row.age===25);
 export function schoolOutcomeRow(state){
  if(!isSchoolPreviewLife(state)||state.stage!=='review'||state.age!==25)return;
- return state.history.find(row=>row.from===20&&row.age===25);
+ return educationChapter(state);
 }
 
 export function schoolReview(state,t){
- const row=schoolOutcomeRow(state);
+ if(state.stage!=='review'||state.age!==25)return null;
+ const row=educationChapter(state);
  const option=choices.find(o=>o.id===state.childhood?.choices.find(c=>c.age===9)?.choice);
  if(!option||!row)return null;
  const funding=row.pivots?.find(record=>record.pivot==='college-cost');
  const cash=funding?.effects?.cash;
  const path=PATH_NAMES[row.pathway];
- const previous=state.previous?.history.find(r=>r.from===20&&r.age===25);
+ const previous=educationChapter(state.previous);
  const before=PATH_NAMES[previous?.pathway];
  const split=replayComparison(state)?.split;
  return {

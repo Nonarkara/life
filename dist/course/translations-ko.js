@@ -41,6 +41,7 @@ export default new Map([
   ["At twenty: {before} → {now}.", "스무 살 때: {before} → {now}."],
   ["Work earnings: {cash}.", "일해서 번 돈: {cash}."],
   ["Before, at nine, you chose “{choice}”.", "지난 삶의 아홉 살 때는 ‘{choice}’를 골랐다."],
+  ["Open the ending", "삶의 결말 열기"],
   ["Open the first run", "첫 번째 삶 열기"],
   ["Open the replay", "다시 산 삶 열기"],
   ["Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.", "벽 너머로 어른들이 하는 말이 들린다. 한 사람만 학교에 일 년 더 보낼 돈이 있다. 어른들은 네 사촌이 가야 한다고 생각한다."],

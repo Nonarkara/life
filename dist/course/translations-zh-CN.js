@@ -41,6 +41,7 @@ export default new Map([
   ["At twenty: {before} → {now}.", "二十岁时：{before} → {now}。"],
   ["Work earnings: {cash}.", "工作收入：{cash}。"],
   ["Before, at nine, you chose “{choice}”.", "上一世九岁时，你选择了「{choice}」。"],
+  ["Open the ending", "打开人生结局"],
   ["Open the first run", "打开第一次人生"],
   ["Open the replay", "打开重来的人生"],
   ["Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.", "隔着墙，你听见大人们在说话。钱只够供一个人再上一年学。他们觉得应该让你的表亲去上学。"],

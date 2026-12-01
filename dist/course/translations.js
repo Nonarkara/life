@@ -61,6 +61,7 @@ From twenty to twenty-five: {path}|ช่วงอายุ 20 ถึง 25 ป�
 At twenty: {before} → {now}.|ตอนอายุ 20: {before} → {now}|二十岁时：{before} → {now}。|20歳のとき：{before} → {now}。|스무 살 때: {before} → {now}.
 Work earnings: {cash}.|รายได้จากงาน {cash}|工作收入：{cash}。|仕事の収入：{cash}。|일해서 번 돈: {cash}.
 Before, at nine, you chose “{choice}”.|ชีวิตรอบก่อน ตอนเก้าขวบ คุณเลือก “{choice}”|上一世九岁时，你选择了「{choice}」。|前の人生の9歳では「{choice}」を選んだ。|지난 삶의 아홉 살 때는 ‘{choice}’를 골랐다.
+Open the ending|เปิดบทสรุปชีวิต|打开人生结局|人生の結末を開く|삶의 결말 열기
 Open the first run|กลับไปชีวิตรอบแรก|打开第一次人生|最初の人生を開く|첫 번째 삶 열기
 Open the replay|เปิดชีวิตที่เล่นซ้ำ|打开重来的人生|やり直した人生を開く|다시 산 삶 열기
 Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.|คุณได้ยินผู้ใหญ่คุยกันอีกฝั่งของผนัง เงินพอส่งเรียนอีกปีได้แค่คนเดียว พวกเขาคิดว่าควรให้ลูกพี่ลูกน้องของคุณไปเรียน|隔着墙，你听见大人们在说话。钱只够供一个人再上一年学。他们觉得应该让你的表亲去上学。|壁越しに大人たちの話が聞こえる。もう一年学校に通わせるお金は一人分しかない。大人たちは、いとこを通わせるべきだと思っている。|벽 너머로 어른들이 하는 말이 들린다. 한 사람만 학교에 일 년 더 보낼 돈이 있다. 어른들은 네 사촌이 가야 한다고 생각한다.

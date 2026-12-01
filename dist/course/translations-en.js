@@ -40,6 +40,7 @@ export default new Map([
   ["At twenty: {before} → {now}.", "At twenty: {before} → {now}."],
   ["Work earnings: {cash}.", "Work earnings: {cash}."],
   ["Before, at nine, you chose “{choice}”.", "Before, at nine, you chose “{choice}”."],
+  ["Open the ending", "Open the ending"],
   ["Open the first run", "Open the first run"],
   ["Open the replay", "Open the replay"],
   ["Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.", "Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go."],

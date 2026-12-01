@@ -1,5 +1,5 @@
 import {isSchoolPreview,isSchoolPreviewLife,schoolPreviewBirth,schoolPreviewParam} from '../course/school-preview.js';
-import {keepDisplacedLife,readTurningPoints,turningPointURL} from '../course/turning-points.js';
+import {keepDisplacedLife,readTurningPoints,turningPointURL,turningPointScene} from '../course/turning-points.js';
 import {AXES,balanced,transfer,validate,CLASS_TIERS,CLASS_KEYS} from '../course/sim.js';
 import {CLASS_WEIGHTS} from '../course/backgrounds.js';
 import {HISTORICAL_COHORTS,thaiEraForYear} from '../course/thai-history.js';
@@ -117,7 +117,7 @@ function archive(){
   const li=document.createElement('li'),title=document.createElement('b'),meta=document.createElement('span'),link=document.createElement('a');
   title.textContent=t(entry.title);
   meta.textContent=t('Age {n}').replace('{n}',entry.state.age)+' · '+t(entry.state.birth.place)+' · '+t(entry.answer);
-  link.href=turningPointURL(entry.id);link.textContent=t('Choose again');
+  link.href=turningPointURL(entry.id);link.textContent=t(entry.state.stage==='recap'?'Open the ending':turningPointScene(entry)?.startsWith('resume-')?'Resume':'Choose again');
   li.append(title,meta,link);
   return li;
  }));

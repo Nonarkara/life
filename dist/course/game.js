@@ -11,7 +11,7 @@ import {renderEncounterChoices} from './encounter-view.js';
 import {SET_CLOSE} from './market-moments.js';
 import {initLifePlan} from './life-plan.js';
 import {initTopConsole} from './top-console.js';
-import {dailyDateFor} from './birthcode.js';
+import {dailyDateFor,encodeBirth} from './birthcode.js';
 import {journeySnapshot,nextJourneyEvent} from './journey.js';
 import {initLifeEventView} from './life-event-view.js';
 import {enableLifeEvents} from './life-events.js';
@@ -284,6 +284,12 @@ function charts(){
 
 function replayBirth(fromChoice=false){
  const featured=isSchoolPreviewLife(state);
+ if(!july&&!featured&&state.stage==='recap'&&!keepDisplacedLife(store,state,familiarIds())){
+  const status=$('save-status');
+  status.hidden=false;
+  status.textContent=t('The earlier life could not be archived. It is still the active save.');
+  return;
+ }
  setFamiliar(metFor(store,state.seed,state)??familiarIds());
  state=enableLifeEvents(replay(state));
  age=0;speed=1;childResult=null;travelEvent=null;decisionOutcome=null;dismissedDecision=null;childView=null;mode='world';paused=false;tab='priorities';
@@ -329,7 +335,10 @@ function renderRewind(root){
  replayChildhood.textContent=t('Replay this childhood →');
  replayChildhood.onclick=()=>replayBirth(true);
  (root.querySelector('.ending-verdict')??root.firstElementChild).prepend(replayChildhood);
- const savedTurn=readTurningPoints(store).find(point=>point.state.seed===state.seed);
+ const birthCode=encodeBirth(state);
+ const savedTurn=readTurningPoints(store).find(point=>
+  point.state.stage==='review'&&encodeBirth(point.state)===birthCode&&
+  (birthCode||point.state.seed===state.seed)&&!turningPointScene(point)?.startsWith('resume-'));
  if(savedTurn){
   const link=document.createElement('a');
   link.className='saved-turn-link';
