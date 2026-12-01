@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {keepTurningPoint,readTurningPoints,loadTurningPoint} from '../../dist/course/turning-points.js';
+import {keepDisplacedLife,keepTurningPoint,readTurningPoints,loadTurningPoint} from '../../dist/course/turning-points.js';
 import {begin,configureLife,live,newLife,validate} from '../../dist/course/sim.js';
 import {encounterById,offerEncounter,resolveEncounter,storyContext} from '../../dist/course/encounters.js';
 import {familyGuardians} from '../../dist/course/family-record.js';
@@ -38,6 +38,26 @@ test('archived points restore a valid exact review after a new birth and preserv
  assert.deepEqual(point.met,['friend']);
  for(let i=0;i<10;i++)keepTurningPoint(box,second,{...record,scene:'fork'+i});
  assert.ok(loadTurningPoint(box,id,validate),'a single other birth cannot crowd out the original');
+});
+
+test('recent completed lives remain reopenable while the same birth makes new choices',()=>{
+ function finish(seed){
+  let state=birth(seed);
+  for(let step=0;step<25&&state.stage==='review';step++){
+   state=live({...state,story:{...state.story,pending:null}});
+  }
+  assert.equal(state.stage,'recap');
+  return state;
+ }
+ const box=storage(),first=finish(5);
+ const ending=keepDisplacedLife(box,first);
+ assert.ok(ending);
+ assert.equal(keepDisplacedLife(box,{...first,progressAge:first.age}),ending);
+ for(let i=0;i<10;i++)keepTurningPoint(box,birth(5),{scene:'choice-'+i,title:'Decision',answer:'Answer',met:[]});
+ assert.equal(loadTurningPoint(box,ending,validate)?.state.stage,'recap');
+ const later=Array.from({length:5},(_,i)=>keepDisplacedLife(box,finish(i+6)));
+ assert.equal(loadTurningPoint(box,ending,validate),null);
+ assert.deepEqual(readTurningPoints(box).filter(point=>point.state.stage==='recap').map(point=>point.id),later.slice(1).reverse());
 });
 
 test('a new point dropped under quota cannot return a successful ID',()=>{

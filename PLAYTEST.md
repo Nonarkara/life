@@ -32,6 +32,14 @@ in separate columns. Avoid prompting for the response you expected.
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
+## Ordinary replay follow-up
+
+After recording the uncoached result, use the [1975 riverside birth](https://life.nonarkara.org/intake/?birth=5-fl75-13141)
+to observe the school decision and its age-25 review. Ask the player what each
+route gave them and what the household still had to cover. If time permits,
+replay from the ending and let the player discover the remembered answer before
+choosing. Record this follow-up separately from the first-time session.
+
 ## Thai language review
 
 Have a native Thai reader play July through both branches in order. Ask them to

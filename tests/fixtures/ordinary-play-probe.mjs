@@ -44,8 +44,14 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
   await page.locator('#birth-card[open] #birth-begin').click();
   await page.locator('#arrival-choice:visible').click();
   let review,replayed=false,replayReview,ending,watched=false,lastAge,target;
-  const receipt=page.locator('.school-review');
-  const reviewReady=()=>receipt.getByRole('heading',{name:t('What changed by twenty-five?'),exact:true}).waitFor();
+  const receipt=page.locator('.ordinary-school-review');
+  async function reviewReady(shotName){
+   const disclosure=receipt.locator('summary').filter({hasText:t('What changed by twenty-five?')});
+   await disclosure.waitFor();
+   if(shotName)await shot(shotName+'-closed');
+   if(await receipt.getAttribute('open')===null)await disclosure.press('Enter');
+   await receipt.locator('p:visible').first().waitFor();
+  }
   for(let step=0;step<240;step++){
    const life=await read();
    if(life.stage==='recap'){
@@ -67,7 +73,7 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
      assert.equal(row.pathway,'college');
      const award=row.pivots.find(p=>p.pivot==='college-cost'&&p.choice==='merit');
      assert.equal(award.effects.cash,-2000);
-     await reviewReady();
+     await reviewReady('replay');
      const reviewText=await receipt.innerText();
      for(const phrase of [t(award.note),t(school.options[0].label),t(school.options[2].label),'−฿2,000']){
       assert.ok(reviewText.includes(phrase),phrase);
@@ -97,28 +103,31 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
     review=row;
     if(seed===5){
      assert.equal(row.pathway,'vocational');
-     await reviewReady();
+     await reviewReady('first');
      assert.ok((await receipt.innerText()).includes(t('At twenty, this life had no college-funding choice.')));
      await shot('first');
+     await receipt.locator('summary').press('Enter');
     }
     if(!toEnd)break;
    }
    if(await next.count()){await next.click();continue;}
+   const childTitle=dialog.locator('#child-title');
+   const isSchool=await childTitle.count()&&await childTitle.textContent()===t(school.title);
+   const memory=dialog.locator('.child-replay-memory:visible');
+   if(replayed&&isSchool&&await memory.count()&&await memory.getAttribute('open')===null){
+    await dialog.locator('.decision-rehearse').filter({hasText:t(school.options[0].label)}).waitFor();
+    await memory.locator('summary').click();
+    const remembered=memory.locator('p');
+    await remembered.waitFor();
+    assert.match(await remembered.innerText(),/20/);
+    await shot('child-memory');
+   }
    const pager=dialog.locator('.decision-pager:visible');
    if(await pager.count()&&await dialog.getAttribute('data-reading-stage')==='context'){await pager.click();continue;}
    if(await options.count()){
-    const childTitle=dialog.locator('#child-title');
-    const schoolQuestion=await childTitle.count()?await childTitle.textContent():null;
-    if(seed===5&&schoolQuestion===t(school.title)){
+    if(seed===5&&isSchool){
      const answer=school.options.find(o=>o.id===(replayed?'school_ask_teacher':'school_say'));
-     if(replayed){
-      await dialog.locator('.decision-rehearse').filter({hasText:t(school.options[0].label)}).waitFor();
-      await dialog.locator('.child-replay-memory summary').click();
-      const remembered=dialog.locator('.child-replay-memory p');
-      await remembered.waitFor();
-      assert.match(await remembered.innerText(),/20/);
-      await shot('child-memory');
-     }
+     if(replayed)await shot('child-choices');
      await options.filter({hasText:t(answer.label)}).click();continue;
     }
     const pivot=await dialog.locator('#pivot-title').count()?pendingPivots(life)[0]:null;

@@ -130,6 +130,9 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   if(receipt&&before&&s.previous.restartedAt!==undefined){
    receipt.textContent+= ' · '+t('Before the replay')+' · '+t('Health')+' '+signed(before.health)+' · '+t('Wellbeing')+' '+signed(before.wellbeing);
   }
+  const previousSchoolReview=quick.querySelector('.ordinary-school-review');
+  const schoolOpen=previousSchoolReview?.open;
+  const schoolFocused=previousSchoolReview?.querySelector('summary')===document.activeElement;
   quick.replaceChildren(heading,cost,choices);
   const crisis=quick.hidden?null:crisisRecord(s);
   if(crisis){
@@ -149,14 +152,16 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   }
   const school=quick.hidden?null:schoolReview(s,t);
   if(school){
-   const review=el('section','school-review');
-   const title=el('h2',undefined,t('What changed by twenty-five?'));
-   title.tabIndex=-1;
+   const featured=isSchoolPreviewLife(s);
+   const review=featured?el('section','school-review'):el('details','school-review ordinary-school-review');
+   const title=el(featured?'h2':'summary',undefined,t('What changed by twenty-five?'));
+   if(featured)title.tabIndex=-1;
+   else review.open=!!schoolOpen;
    review.append(title,el('p',undefined,[school.choice,school.outcome||school.offer].join(' ')));
    const path=school.road||school.path;
    if(school.split)review.append(el('p',undefined,school.split));
    if(path||school.earnings)review.append(el('p',undefined,[path,school.earnings].filter(Boolean).join(' · ')));
-   if(isSchoolPreviewLife(s)){
+   if(featured){
     const actions=el('div','school-review-actions');
     const action=el('button','chapter-watch school-replay',t('Replay this childhood →'));
     action.type='button';action.onclick=replaySchoolReview;actions.append(action);
@@ -167,6 +172,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
     review.append(actions);
    }
    quick.prepend(review);
+   if(schoolFocused)title.focus({preventScroll:true});
   }
   const selects=el('div','chapter-selects');
   if(!quick.hidden&&routes.length>1){
