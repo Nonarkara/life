@@ -120,6 +120,13 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
     const remembered=memory.locator('p');
     await remembered.waitFor();
     assert.match(await remembered.innerText(),/20/);
+    if(width>height&&height<=550&&width<=1279){
+     await page.waitForFunction(()=>{
+      const note=document.querySelector('.child-replay-memory[open] p');
+      const reading=note?.closest('.child-reading');
+      return reading&&note.getBoundingClientRect().bottom<=reading.getBoundingClientRect().bottom+1;
+     });
+    }
     await shot('child-memory');
    }
    const pager=dialog.locator('.decision-pager:visible');

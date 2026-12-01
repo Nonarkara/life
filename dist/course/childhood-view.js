@@ -63,8 +63,14 @@ export function initChildhoodView({onChoose,onContinue,getState}){
      const memory=el('details',undefined,'child-replay-memory');
      memory.append(el('summary',t('What happened afterward')));
      const decision=education.pivots?.find(p=>p.pivot==='college-cost'||p.pivot==='three-roads');
-     memory.append(el('p',decision?.note??t('At age {n}, your path was “{path}”.')
-      .replace('{n}',education.from).replace('{path}',t(PATHWAYS[education.pathway].label))));
+     const consequence=el('p',decision?.note??t('At age {n}, your path was “{path}”.')
+      .replace('{n}',education.from).replace('{path}',t(PATHWAYS[education.pathway].label)));
+     memory.append(consequence);
+     memory.addEventListener('toggle',()=>{
+      if(!memory.open||reading.scrollHeight<=reading.clientHeight)return;
+      const overflow=consequence.getBoundingClientRect().bottom-reading.getBoundingClientRect().bottom;
+      if(overflow>0)reading.scrollTop+=overflow;
+     });
      reading.append(memory);
     }
    }
