@@ -619,7 +619,9 @@ function available(option,state){
   return true;
 }
 export const openOptions=(pivot,state)=>{
- const year=birthYearOf(state),open=pivot.options.filter(option=>available(option,state)&&(option.from===undefined||year===null||year+state.age>=option.from));
+ const lead=pivot.id==='college-cost'?state.childhood?.choices?.find(choice=>choice.age===9)?.schoolLead:undefined;
+ const year=birthYearOf(state),open=pivot.options.filter(option=>
+  (option.id!=='merit'||lead===undefined||lead==='teacher')&&available(option,state)&&(option.from===undefined||year===null||year+state.age>=option.from));
  // A question with no answer would be a dead end. If the circumstances close
  // every door, the question is asked plainly instead.
  return open.length?open:pivot.options;

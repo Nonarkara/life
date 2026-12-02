@@ -37,7 +37,8 @@ export function schoolOutcomeRow(state){
 export function schoolReview(state,t){
  if(state.stage!=='review'||state.age!==25)return null;
  const row=educationChapter(state);
- const option=choices.find(o=>o.id===state.childhood?.choices.find(c=>c.age===9)?.choice);
+ const childhood=state.childhood?.choices.find(c=>c.age===9);
+ const option=choices.find(o=>o.id===childhood?.choice);
  if(!option||!row)return null;
  const funding=row.pivots?.find(record=>record.pivot==='college-cost');
  const cash=funding?.effects?.cash;
@@ -47,6 +48,8 @@ export function schoolReview(state,t){
  const split=replayComparison(state)?.split;
  return {
   choice:t('At nine, you chose “{choice}”.').replace('{choice}',t(option.label)),
+  family:childhood.schoolLead==='cousin'?t('Your cousin took the school place that spring.'):
+   childhood.schoolLead==='teacher'?t('You learned about the exam from your teacher.'):'',
   offer:t(funding?'At twenty, you faced a choice about paying for college.':'At twenty, this life had no college-funding choice.'),
   outcome:[funding?.note?t(funding.note):'',Number.isFinite(cash)&&cash!==0?
    t('Household buffer change: {cash}.').replace('{cash}',(cash<0?'−':'+')+'฿'+Math.abs(cash).toLocaleString('en')):'']

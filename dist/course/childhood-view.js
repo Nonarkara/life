@@ -2,7 +2,7 @@ import {choiceSymbol} from './choice-symbols.js';
 import {PATHWAYS} from './pathways.js';
 import {CHILD_CHOICES} from './childhood-choices.js';
 import {localise,t} from './i18n.js';
-export function initChildhoodView({onChoose,onContinue,getState}){
+export function initChildhoodView({onChoose,onContinue,onVisit,getState}){
  const root=document.createElement('section');root.id='child-choice';root.className='child-choice';root.hidden=true;document.body.append(root);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const changes=effects=>[['health','Health'],['wellbeing','Mood'],['cash','Household buffer']].filter(([k])=>effects[k]).map(([k,label])=>t(label)+' '+(effects[k]>0?'+':'')+effects[k]).concat(Object.entries(effects.skills??{}).map(([k,v])=>t({iq:'IQ',eq:'EQ',craft:'Creativity',drive:'Drive',physique:'Physique'}[k])+' +'+v)).join(' · ');
@@ -44,19 +44,21 @@ export function initChildhoodView({onChoose,onContinue,getState}){
  return {root,hide(){root.hidden=true;},show(question,result){
   const state=getState?.();
   root.replaceChildren();root.hidden=false;root.className='child-choice'+(result?' child-result':'');
-  const heading=el('h2',result?.label??question.title);heading.id='child-title';root.append(heading);
+  const visiting=!result&&state?.childhood?.visitingTeacher;
+  root.classList.toggle('school-conversation',!!visiting||!!question?.options.some(o=>o.id==='school_ask_teacher')||!!result&&state.childhood?.choices.at(-1)?.choice.startsWith('school_'));
+  const heading=el('h2',visiting?'After class':result?.label??question.title);heading.id='child-title';root.append(heading);
   const body=el('div',undefined,'child-body');
   const left=el('div',undefined,'child-left');
   if(result){left.append(el('p',result.note,'decision-context'),el('p',changes(result.effects),'pivot-cost'));const next=el('button','Continue →');next.type='button';next.id='child-continue';next.onclick=onContinue;left.append(next);}
   else{const reading=el('div',undefined,'child-reading');
-   reading.append(el('p',question.context,'decision-context'));
+   reading.append(el('p',visiting?'The others have gone. Your teacher is putting the books away.':question.context,'decision-context'));
    const before=state?.previous?.childhood?.choices?.find(choice=>choice.age===question.age);
    const remembered=question.options.find(option=>option.id===before?.choice);
-   if(remembered){
+   if(remembered&&!visiting){
     const memory=el('p',t('Last time you chose “{answer}”.').replace('{answer}',t(remembered.label)),'decision-rehearse');
     reading.append(memory);
    }
-   if(question.age===9&&remembered){
+   if(question.age===9&&remembered&&!visiting){
     const history=state.previous.history;
     const education=history.find(r=>r.from===20&&PATHWAYS[r.pathway])??history.find(r=>r.from===15&&PATHWAYS[r.pathway]);
     if(education){
@@ -75,7 +77,19 @@ export function initChildhoodView({onChoose,onContinue,getState}){
     }
    }
    left.append(reading);
-   const options=el('div',undefined,'pivot-options');for(const o of question.options){const b=el('button',undefined,'pivot-option');b.type='button';b.append(choiceSymbol(o.symbol),el('span',o.label,'pivot-label'));if(o.hint)b.append(el('span',o.hint,'pivot-cost'));b.onclick=()=>onChoose(question,o);options.append(b);}left.append(options);}
+   const options=el('div',undefined,'pivot-options');for(const o of question.options){
+    const teacher=o.id==='school_ask_teacher';
+    if(visiting&&!teacher)continue;
+    const b=el('button',undefined,'pivot-option');b.type='button';b.append(choiceSymbol(o.symbol),el('span',teacher&&!visiting?'Stay after class':o.label,'pivot-label'));if(o.hint)b.append(el('span',o.hint,'pivot-cost'));b.onclick=teacher&&!visiting?()=>onVisit(true):()=>onChoose(question,o);
+    if(teacher&&visiting)b.id='ask-teacher';
+    options.append(b);
+   }
+   if(visiting){
+    const back=el('button',undefined,'pivot-option');
+    back.append(choiceSymbol('home'),el('span','Back to the family table','pivot-label'));
+    back.type='button';back.onclick=()=>onVisit(false);options.append(back);
+   }
+   left.append(options);}
   body.append(left);
   if(state&&!result)body.append(snapshot(state));
   root.append(body);

@@ -1,4 +1,4 @@
-import {INTERIORS,SCHOOL_SEAT,inInterior,wallEdges} from './interior-layout.js';
+import {conversationPose,INTERIORS,SCHOOL_SEAT,inInterior,wallEdges} from './interior-layout.js';
 import {scenes} from './scene-registry.js';
 export {showPaintedCanvas} from './scene-registry.js';
 import * as T from 'three';
@@ -242,10 +242,12 @@ function createScene(original){
  let lost=false;canvas.addEventListener('webglcontextlost',()=>{lost=true;});
  const hour={sky:new T.Color(),sun:new T.Color(),hs:new T.Color(),hg:new T.Color(),i:1,h:1,el:1,lit:0};
  const focus3=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster(),mood=new T.Color(),shadowM=new T.Matrix4(),shadowScale=new T.Vector3(),sunDir=new T.Vector3();
+ const resizeObserver=new ResizeObserver(()=>{if(document.querySelector('.school-conversation'))window.dispatchEvent(new Event('life-stage-art'));});
+ resizeObserver.observe(canvas);
  let lastFrame=0,frameSum=0,frames=0,quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
  const post=createPost(renderer,scene,camera);
  const cam={x:5.3,z:5.3,span:8},pinAt=new T.Vector3();
- function update(state,age,time,{homeFrame=false,tour=false,pick=null,animating=true,focusSchoolOutcome=false,camera:cameraView="follow"}={}){
+ function update(state,age,time,{homeFrame=false,tour=false,pick=null,animating=true,focusSchoolOutcome=false,schoolRoom=null,approach=1,projectTeacher,camera:cameraView="follow"}={}){
   if(lost)throw new Error('Graphics context lost');
   const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
   if(w!==width||h!==height){width=w;height=h;const dpr=devicePixelRatio||1;renderer.setPixelRatio(Math.min(dpr,[1,1.5,2][quality],Math.sqrt(2.6e6/(w*h))));renderer.setSize(w,h,false);post.setSize(w,h,renderer.getPixelRatio());camera.aspect=w/h;lastSignature='';}
@@ -254,25 +256,35 @@ function createScene(original){
   if(lastSeed===state.seed&&lastHere&&here!==lastHere&&!quietMotion)studio.leave(lastHere,here);else if(lastSeed!==state.seed)studio.cancel();lastHere=here;lastSeed=state.seed;
   if(mirrored!==!!plan.mirror){mirrored=!!plan.mirror;board.matrix.copy(mirrored?MIRROR:new T.Matrix4());board.matrixWorldNeedsUpdate=true;renderer.shadowMap.needsUpdate=true;shadowStep=null;lastSignature='';}
   if(!world||appliedKey!==plan.key){appliedKey=plan.key;buildWorld(plan);scenery.update(plan);lastLooks='';camReady=false;shadowStep=null;}
-  const looks=[appliedKey,state.seed,state.birth?.household,state.intake?.sex,Math.floor(age/5),family.partner,family.child,castReady].join('/');
-  if(looks!==lastLooks){lastLooks=looks;applyLooks(state,age,here,born,plan,family,time);}
+  const looks=[schoolRoom,appliedKey,state.seed,state.birth?.household,state.intake?.sex,Math.floor(age/5),family.partner,family.child,castReady].join('/');
+  if(looks!==lastLooks){lastLooks=looks;applyLooks(state,age,here,born,plan,family,time);
+   if(schoolRoom){
+    const speaker=actors.partner,atSchool=schoolRoom==='school',key=atSchool?'teacher':'cousin',years=atSchool?36:10;
+    speaker.setLook(appearance(rand,state.seed,key,here,{sex:'female'}));
+    dressActor(speaker,key,'female',state,years,plan.year,{place:plan.place,headScale:headFor(years)});
+   }
+  }
   const label=original.getAttribute('aria-label')??'Your growing world';
   if(canvas.getAttribute('aria-label')!==label)canvas.setAttribute('aria-label',label);
   const context=routineContext(state,age),goal=state.profiles.at(-1)?.profile.aim??'balance',t=((time%60)+60)%60;
-  const activity=routine('player',age,time,goal,context),focus=homeFrame?{...activity,x:context.residence.origin[0],y:context.residence.origin[1],moving:false,pose:'eat'}:activity;
+  const activity=schoolRoom?conversationPose(schoolRoom,'child',approach):routine('player',age,time,goal,context),focus=homeFrame?{...activity,x:context.residence.origin[0],y:context.residence.origin[1],moving:false,pose:'eat'}:activity;
   // Cast placement ----------------------------------------------------------------
   const P=plan,manualWork=context.pathway==='vocational'&&age>=15&&age<60;
   let shadowCount=0;
   const place=(a,act,opts,y)=>{a.root.visible=true;a.update(act,age,time,{...opts,world:FIGURE});const px=act.x,pz=act.y,fy=y??floorAt(px,pz);a.root.position.y=fy;if(shadowCount<MAX_SHADOWS){const sca=opts.scale??1,len=fy>.1?.55*sca:Math.min(2.2,.6/Math.max(.28,Math.tan(hour.el)))*sca+.25,[sx,sz]=W(sunDir.x,sunDir.z),L=Math.hypot(sx,sz)||1;shadowM.makeRotationY(Math.atan2(-sz,sx));shadowM.scale(shadowScale.set(len*1.3,1,.36*sca));shadowM.setPosition(px-sx/L*len*.5,fy+.012,pz-sz/L*len*.5);decals.setMatrixAt(shadowCount++,shadowM);}};
-  const walkEnv=name=>routine(name,age,time,goal,context);
+  const walkEnv=name=>schoolRoom==='home'&&name===(family.mother?'mother':'father')?conversationPose('home','other'):routine(name,age,time,goal,context);
   const parentsHere=here===homeRegion(state.birth,age)||childhoodAway(state.birth,age);
   for(const name of ['mother','father']){const a=actors[name];if(!(parentsHere&&family[name])){a.root.visible=false;continue;}place(a,relabel(walkEnv(name),P,name),{elder:age+28>=60||!!household(state.birth)[name]?.elder||childhoodAway(state.birth,age),scale:1});}
   if(age>=1)place(actors.player,relabel(activity,P,'player'),{elder:age>=60,scale:statureOf(age)});else actors.player.root.visible=false;
   // A partner shares the player's mornings and evenings at home; by day they are out.
   const [roomX,roomZ]=context.residence.base,familyHome=context.residence.id==='family';
-  if(family.partner&&(t<8||t>=46))place(actors.partner,familyHome?{x:roomX+.82,y:roomZ+2.45,dx:0,dy:0,moving:false,facing:-Math.PI/2,pose:'cook'}:{x:roomX+3.35,y:roomZ+1.95,dx:0,dy:0,moving:false,facing:Math.PI,pose:'rest'},{elder:age>=62,scale:.98});else actors.partner.root.visible=false;
+  if(schoolRoom){
+   const speaker=schoolRoom==='school'?conversationPose('school','other'):{...conversationPose('home','other'),x:6.38,y:5.75};
+   place(actors.partner,speaker,{scale:schoolRoom==='school'?1:statureOf(10)});
+  }else if(family.partner&&(t<8||t>=46))place(actors.partner,familyHome?{x:roomX+.82,y:roomZ+2.45,dx:0,dy:0,moving:false,facing:-Math.PI/2,pose:'cook'}:{x:roomX+3.35,y:roomZ+1.95,dx:0,dy:0,moving:false,facing:Math.PI,pose:'rest'},{elder:age>=62,scale:.98});else actors.partner.root.visible=false;
   if(family.child){const a=t*.3;place(actors.kid,{x:roomX+1.2+Math.cos(a)*.22,y:roomZ+2.5+Math.sin(a)*.18,dx:-Math.sin(a),dy:Math.cos(a),distance:t*.2,moving:family.childAge>=1,pose:family.childAge<2?'crawl':family.childAge<4?'toddle':'walk'},{scale:statureOf(family.childAge)});}else actors.kid.root.visible=false;
-  crowd.forEach((a,i)=>{const row=roster[i];if(!row){a.root.visible=false;return;}const act=crowdActivity(row,time,P);if(!act){a.root.visible=false;return;}place(a,act,{elder:row.elder,scale:row.youth?statureOf(row.age):row.scale??1},act.moving?(act.x>=7.2&&act.x<=9?CROSS_STREET_SURFACE:STREET_SURFACE):undefined);});
+  crowd.forEach((a,i)=>{
+   const row=roster[i];if(!row){a.root.visible=false;return;}const act=crowdActivity(row,time,P);if(!act){a.root.visible=false;return;}place(a,act,{elder:row.elder,scale:row.youth?statureOf(row.age):row.scale??1},act.moving?(act.x>=7.2&&act.x<=9?CROSS_STREET_SURFACE:STREET_SURFACE):undefined);});
   // The other homes: only the ones the camera can reach are posed.
   lots.forEach((a,i)=>{const row=lotRoster[i],act=row&&Math.hypot(row.lot[0]+1.8-cam.x,row.lot[1]+1.7-cam.z)<cam.span*1.15?lotActivity(row,age,time,P.year):null;if(!act){a.root.visible=false;return;}place(a,act,{elder:row.age>=60,scale:row.who==='young'?statureOf(row.age):1},LOT_FLOOR+lotLift(P,row.rung));});
   // Town objects -------------------------------------------------------------------
@@ -286,7 +298,7 @@ function createScene(original){
   if(world.bus.visible&&shadowCount<MAX_SHADOWS){shadowM.identity().scale(new T.Vector3(2.6,1,1.05)).setPosition(world.bus.position.x+1,.012,world.bus.position.z+.35);decals.setMatrixAt(shadowCount++,shadowM);}
   decals.count=shadowCount;decals.instanceMatrix.needsUpdate=true;
   // Light --------------------------------------------------------------------------
-  hourAt(t,hour);
+  hourAt(schoolRoom==='school'?26:schoolRoom==='home'?40:t,hour);
   const palette=currentPalette(),moodName=palette?.name??lifeMoodAt(state,age),chord=palette?.world??MOOD_CHORDS[moodName],hard=palette?.mood==='difficult'||moodName==='difficult';
   scene.background.copy(hour.sky);if(chord?.sky)scene.background.lerp(mood.set(chord.sky),.14);
   sun.color.copy(hour.sun);sun.intensity=hour.i*(hard?.86:1);hemi.color.copy(hour.hs);if(chord?.sky)hemi.color.lerp(mood.set(chord.sky),.2);hemi.groundColor.copy(hour.hg);hemi.intensity=hour.h*(hard?.92:1);
@@ -310,10 +322,11 @@ function createScene(original){
   let span=stop?(stop.kind==='town'?(pick?(w/h>=1.2?20:29/Math.min(1,w/h)):phone?26:17):(phone?6.6:7.6)):age<1?(phone?4.6:5.6):age<5?(phone?5.4+age*.55:6.6+age*.65):still?(phone?5.6:7.4):(phone?7.8:10.5);
   if(!stop&&cameraView==='follow'&&activity.pose==='study'&&inInterior(INTERIORS.school.bounds,focus.x,focus.y))span*=.86;
   if(!stop&&focusSchoolOutcome&&['study','craft'].includes(activity.pose))span*=.8;
+  if(schoolRoom&&!stop)span=phone?3.8:5.2;
   if(!phone&&w/h>1.6&&age>=5)span*=1.08;
   const changedView=cam.view!==cameraView;cam.view=cameraView;
   const dt=lastTime===null?1:Math.max(0,Math.min(1,time-lastTime));lastTime=time;
-  const follow=stop?{x:stop.x,y:stop.z}:age<4?{x:5.2,y:5.2}:focus;
+  const follow=stop?{x:stop.x,y:stop.z}:schoolRoom?conversationPose(schoolRoom,'child'):age<4?{x:5.2,y:5.2}:focus;
   // An arrival must be framed even while the life clock is held by a decision.
   const ease=camReady&&animating&&!changedView?1-Math.exp(-dt*2.6):1;camReady=true;
   cam.x+=(follow.x-cam.x)*ease;cam.z+=(follow.y-cam.z)*ease;cam.span+=(span-cam.span)*ease;
@@ -322,9 +335,16 @@ function createScene(original){
   {const [fx,fz]=W(cam.x,cam.z);focus3.set(fx,.45,fz);}
   const fit=tall?1.05:1,dist=(cam.span*fit/2)/Math.tan(T.MathUtils.degToRad(FOV/2));
   eye.copy(focus3).addScaledVector(VIEW,dist);camera.position.copy(eye);camera.near=Math.max(1,dist-40);camera.far=dist+(glide?glide.far:60);camera.lookAt(focus3);
-  if(dock)camera.setViewOffset(w,h,dock/2,0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();
+  const sideReader=schoolRoom&&matchMedia('(max-width:1279px) and (max-height:550px) and (orientation:landscape)').matches;
+  if(sideReader)camera.setViewOffset(w,h,w*.26,0,w,h);
+  else if(dock)camera.setViewOffset(w,h,dock/2,0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();
   // Cutaways keep the protagonist readable through foreground buildings.
   scene.updateMatrixWorld();camera.updateMatrixWorld(true);
+  if(schoolRoom==='school'&&projectTeacher){
+   const head=actors.partner.anchors.head.getWorldPosition(pinAt).project(camera);
+   const rect=canvas.getBoundingClientRect();
+   projectTeacher(rect.left+(head.x+1)*w/2,rect.top+(1-head.y)*h/2);
+  }
   // Where each house sits on the screen, for the labels the birth form puts over them.
   if(pick){const H=h;pick([{rung:P.rung,x:5,z:4.8},...othersOf(P.rung).map(({rung,lot})=>({rung,x:lot[0]+lot[2]/2,z:lot[1]+lot[3]/2}))].map(h=>{const [px,pz]=W(h.x,h.z),v=pinAt.set(px,2.8,pz).project(camera);return {rung:h.rung,x:(v.x+1)/2*w,y:(1-v.y)/2*H};}));}
   if(age>=1&&(changedView||cutTick++%4===0||!hidden.size)){const open=stop?.kind==='town'?[...new Set(lotRoster.map(r=>r.lot))].map(([x,z,w,d])=>anchorAt(x+w/2,z+d/2)):(stop?.kind==='lot'||stop?.kind==='home')?[[-1.4,-1.3],[1.4,-1.3],[-1.4,1.3],[1.4,1.3],[0,0]].map(([a,e])=>anchorAt(stop.x+a,stop.z+e)):Object.values(actors.player.anchors);hidden=obscuringBuildings(camera,open,buildings.map(b=>b.group),ray);}
@@ -334,11 +354,11 @@ function createScene(original){
   // A phone that cannot hold the frame rate gives up sharpness before it gives up motion.
   const now=performance.now();if(lastFrame){frameSum+=Math.min(120,now-lastFrame);if(++frames===60){const avg=frameSum/59;frames=0;frameSum=0;if(avg>44&&quality>0){quality--;width=0;}else if(avg<26&&quality<2&&++calm>=4){quality++;calm=0;width=0;}}}lastFrame=now;
   // Nothing moved: keep the last picture, spend nothing.
-  const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
+  const signature=[w,h,schoolRoom,approach,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
   post.setNight(hour.lit>.5);post.render();
  }
- return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
+ return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;resizeObserver.disconnect();disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
  }catch(error){disposeScene(scene,renderer,canvas);throw error;}
 }
 function drawBus(b,plan){

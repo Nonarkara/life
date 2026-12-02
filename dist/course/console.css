@@ -786,3 +786,31 @@ body:has(.decision-dialog[open] #year-event.crisis-event) .top-world{display:non
   min-height:44px;padding:4px 8px;background:var(--amber);color:#17110a;
  }
 }
+
+#teacher-in-room {
+ position:fixed; inset:auto; margin:0; transform:translate(-50%,-50%);
+ width:44px; height:44px; padding:0; border:0; background:transparent;
+ color:var(--ink); cursor:pointer; overflow:visible;
+}
+#teacher-in-room:popover-open {
+ display:grid; place-items:start end;
+}
+#teacher-in-room:popover-open::after {
+ content:'…'; align-self:start; justify-self:end; padding:0 3px;
+ background:var(--paper); color:var(--ink); border:1px solid currentColor;
+ font:700 12px/13px sans-serif; text-shadow:none;
+}
+@media(max-width:1279px) and (max-height:550px) and (orientation:landscape){
+ body.birth-stage:has(.decision-dialog[open] .school-conversation) main {
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ body.birth-stage:has(.decision-dialog[open] .school-conversation) .rpg-dock {display:none}
+ body.birth-stage:has(.decision-dialog[open] .school-conversation) .world-bottom {max-width:48vw}
+ .decision-dialog[open]:has(.school-conversation) {
+  inset:auto 0 0 auto; width:52vw; height:auto; max-height:100dvh;
+ }
+ .decision-dialog[open]:has(.school-conversation) .child-left:has(.child-replay-memory) {
+  display:flex; flex-direction:column;
+ }
+ .decision-dialog[open]:has(.school-conversation) .decision-content {overflow-y:auto}
+}

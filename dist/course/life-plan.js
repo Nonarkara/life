@@ -157,7 +157,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    const title=el(featured?'h2':'summary',undefined,t('What changed by twenty-five?'));
    if(featured)title.tabIndex=-1;
    else review.open=!!schoolOpen;
-   review.append(title,el('p',undefined,[school.choice,school.outcome||school.offer].join(' ')));
+   review.append(title,el('p',undefined,[school.choice,school.family,school.outcome||school.offer].filter(Boolean).join(' ')));
    const path=school.road||school.path;
    if(school.split)review.append(el('p',undefined,school.split));
    if(path||school.earnings)review.append(el('p',undefined,[path,school.earnings].filter(Boolean).join(' · ')));

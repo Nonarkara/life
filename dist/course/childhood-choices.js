@@ -70,7 +70,7 @@ CHILD_CHOICES.push(
  {age:9,classes:['low_class','working_class'],title:'Only one of you can go on',context:'There is money for one more year of school, and your cousin is cleverer than you. You heard them through the wall.',options:[
   option('school_say','Say your cousin should go','You were told you were a good child. You went to work in April.',{skills:{eq:2},wellbeing:-2},'people'),
   option('school_work','Study all night until they notice','You came first once. It was not enough, and then it was.',{skills:{iq:2},wellbeing:-1},'book'),
-  option('school_ask_teacher','Ask a teacher what other ways there are','The teacher told you about a scholarship. The family still had to decide what it could afford.',{skills:{iq:1,eq:1}},'book','A scholarship could help. Your family still has to work out what it can afford.'),
+  option('school_ask_teacher','Ask a teacher what other ways there are','The teacher told you about a scholarship. The family still had to decide what it could afford.',{skills:{iq:1,eq:1}},'book'),
   option('school_none','Pretend you did not hear','You still do not know who decided.',{wellbeing:-1},'home')]},
  {age:9,title:'The new radio',context:'Your father has brought a radio home and says only he may touch it. It is alone in the room, and you know where the screws are.',options:[
   option('radio_open','Open it and look','You put it back with one screw left over. You have never told him.',{skills:{craft:2}},'tools'),
@@ -101,14 +101,23 @@ export function pendingChildChoice(state,age){
  return {...question,options:question.options.filter(option=>['school',work,'ask'].includes(option.id))};
 }
 export function nextChildAge(state){const spine=childSpine(state);return CHILD_CHOICES.find(q=>spine.includes(q.age)&&q.age>=(state.childhood?.startsAt??6)&&!(state.childhood?.choices??[]).some(r=>r.age===q.age))?.age??10;}
+// Old childhood records predate the playable conversation. Their college rules stay valid.
+const schoolLead={school_ask_teacher:'teacher',school_say:'cousin',school_work:'study',school_none:'unheard'};
+export function visitSchool(state,age,visiting){
+ const question=pendingChildChoice(state,age);
+ if(!question?.options.some(o=>o.id==='school_ask_teacher')||!state.childhood)return state;
+ const {visitingTeacher,...childhood}=state.childhood;
+ return {...state,progressAge:9,childhood:visiting?{...childhood,visitingTeacher:true}:childhood};
+}
 export function chooseChild(state,age,id){
  const q=pendingChildChoice(state,age);if(!q||q.age!==age)return state;const o=q.options.find(o=>o.id===id);if(!o)return state;
  const childhood=state.childhood??{origin:{cash:state.cash,health:state.health,wellbeing:state.wellbeing},choices:[]},skills={...state.skills},e=o.effects;
+ const {visitingTeacher,...settled}=childhood;
  for(const[k,v]of Object.entries(e.skills??{}))skills[k]+=v;
- return {...state,progressAge:age,cash:state.cash+(e.cash??0),health:Math.max(0,Math.min(100,state.health+(e.health??0))),wellbeing:Math.max(0,Math.min(100,state.wellbeing+(e.wellbeing??0))),skills,childhood:{...childhood,awaiting:age,choices:[...childhood.choices,{age,choice:id,note:o.note}]}};
+ return {...state,progressAge:age,cash:state.cash+(e.cash??0),health:Math.max(0,Math.min(100,state.health+(e.health??0))),wellbeing:Math.max(0,Math.min(100,state.wellbeing+(e.wellbeing??0))),skills,childhood:{...settled,awaiting:age,choices:[...childhood.choices,{age,choice:id,note:o.note,...(schoolLead[id]?{schoolLead:schoolLead[id]}:{})}]}};
 }
 export function skipChildIntro(state){return {...state,childhood:{...(state.childhood??{origin:{cash:state.cash,health:state.health,wellbeing:state.wellbeing},choices:[]}),skipped:true}};}
-export function validChildhood(state){const c=state.childhood;if(c===undefined)return true;if(!c||!c.origin||!['cash','health','wellbeing'].every(k=>Number.isFinite(c.origin[k]))||!Array.isArray(c.choices)||c.choices.length>4||c.skipped!==undefined&&typeof c.skipped!=='boolean'||c.startsAt!==undefined&&(!Number.isInteger(c.startsAt)||c.startsAt<6||c.startsAt>10))return false;if(c.awaiting!==undefined&&!c.choices.some(r=>r.age===c.awaiting))return false;return new Set(c.choices.map(r=>r?.age)).size===c.choices.length&&c.choices.every(r=>{const q=CHILD_CHOICES.find(q=>q.age===r?.age&&q.options.some(o=>o.id===r.choice))??CHILD_CHOICES.find(q=>q.age===r?.age),o=q?.options.find(o=>o.id===r.choice);return o&&r.note===o.note&&r.age<=Math.max(state.age,state.progressAge??0);});}
+export function validChildhood(state){const c=state.childhood;if(c===undefined)return true;if(!c||!c.origin||!['cash','health','wellbeing'].every(k=>Number.isFinite(c.origin[k]))||!Array.isArray(c.choices)||c.choices.length>4||c.skipped!==undefined&&typeof c.skipped!=='boolean'||c.startsAt!==undefined&&(!Number.isInteger(c.startsAt)||c.startsAt<6||c.startsAt>10))return false;if(c.visitingTeacher!==undefined&&(c.visitingTeacher!==true||state.stage!=='birth'||!pendingChildChoice(state,state.progressAge)?.options.some(o=>o.id==='school_ask_teacher')))return false;if(c.awaiting!==undefined&&!c.choices.some(r=>r.age===c.awaiting))return false;return new Set(c.choices.map(r=>r?.age)).size===c.choices.length&&c.choices.every(r=>{const q=CHILD_CHOICES.find(q=>q.age===r?.age&&q.options.some(o=>o.id===r.choice))??CHILD_CHOICES.find(q=>q.age===r?.age),o=q?.options.find(o=>o.id===r.choice);return o&&(r.schoolLead===undefined||Object.hasOwn(schoolLead,r.choice)&&r.schoolLead===schoolLead[r.choice])&&r.note===o.note&&r.age<=Math.max(state.age,state.progressAge??0);});}
 export const CHILD_TUTORIAL=[
  ['Learn the controls','Pause to read, or use fast-forward to move ahead. Try You and World as the years pass. You can skip straight to your first choice.'],
  ['Get to know yourself','You holds your body, mood, skills and personality. These are game values, not test results.'],

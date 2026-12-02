@@ -56,11 +56,14 @@ try{
   await seen.locator('#child-title').waitFor();
   await openChoices();
   const option=child.options.find(o=>o.id===id);
-  await seen.locator('.pivot-option').filter({hasText:t(option.label)}).click();
+  if(id==='school_ask_teacher'){
+   await seen.getByRole('button',{name:t('Stay after class')}).click();
+   await page.locator('#teacher-in-room:popover-open').click();
+  }else await seen.locator('.pivot-option').filter({hasText:t(option.label)}).click();
   await seen.locator('#child-continue').click();
  }
 
- async function reachReview(watchFinal=false){
+ async function reachReview(watchFinal=false,fundingChoice='merit'){
   const snapshots=[];
   let watching=false;
   for(let step=0;step<65;step++){
@@ -79,7 +82,7 @@ try{
     const pivot=await seen.locator('#pivot-title').count()?pendingPivots(state)[0]:null;
     if(pivot){
      const options=openOptions(pivot,state);
-     const answer=options.find(o=>['merit','apprentice','out','stay'].includes(o.id))??options[0];
+     const answer=(pivot.id==='college-cost'?options.find(o=>o.id===fundingChoice):options.find(o=>['apprentice','out','stay'].includes(o.id)))??options[0];
      snapshots.push(pivot.id);
      await seen.locator('.pivot-option:visible').filter({hasText:t(answer.label)}).first().click();
     }else await seen.locator('.encounter-choice:visible:enabled').first().click();
@@ -109,10 +112,8 @@ try{
  assert.equal(await seen.locator('.child-replay-memory').count(),0);
  assert.equal(await review.count(),0,'the first childhood does not reveal the adult result');
  await openChoices();
- const teacher=child.options.find(o=>o.id==='school_ask_teacher');
- const teacherAction=seen.locator('.pivot-option').filter({hasText:t(teacher.label)});
- assert.equal(await teacherAction.locator('.pivot-cost').innerText(),t('A scholarship could help. Your family still has to work out what it can afford.'));
- assert.equal(await seen.locator('.pivot-option .pivot-cost').count(),1);
+ await seen.getByRole('button',{name:t('Stay after class')}).waitFor();
+ assert.ok(!(await seen.innerText()).includes(t('A scholarship could help. Your family still has to work out what it can afford.')));
  if(width<=1024)assert.ok(await seen.locator('.pivot-option').evaluateAll(options=>
   options.every(option=>option.getBoundingClientRect().height>=44)),
  'the childhood choices have 44px touch targets');
@@ -176,6 +177,15 @@ try{
  await review.waitFor();
  assert.equal((await read()).childhood.choices[0].choice,'school_ask_teacher');
  assert.equal(await review.innerText(),record);
+ await review.locator('.school-replay').click();
+ await answer('school_ask_teacher');
+ const declined=await reachReview(false,'work');
+ const third=declined.state.history.at(-1);
+ const wages=third.pivots.find(p=>p.pivot==='college-cost');
+ assert.equal(third.pathway,'work');
+ assert.equal(wages.choice,'work');
+ assert.equal(wages.effects.cash,15000);
+ assert.ok((await review.innerText()).includes(t(wages.note)));
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({language,width,firstPath:first.state.history.at(-1).pathway,
   replayPath:replay.state.history.at(-1).pathway,firstLearning:first.state.history.at(-1).pathwayLearning,

@@ -35,7 +35,7 @@ test('a random life can be born in every historical era',()=>{
 
 test('one childhood answer changes the education and cost of a replayed ordinary life',()=>{
  const birth=configureLife(newLife(5),{birthYear:1975,class:'low_class',sex:'female'});
- function toAge25(state,answer){
+ function toAge25(state,answer,funding='merit'){
   for(const age of childSpine(state)){
    const question=pendingChildChoice(state,age);
    state=chooseChild(state,age,age===9?answer:question.options[0].id);
@@ -52,7 +52,7 @@ test('one childhood answer changes the education and cost of a replayed ordinary
     const pivot=pendingPivots(state)[0];
     if(!pivot)break;
     const options=openOptions(pivot,state);
-    state=applyPivot(state,pivot,(options.find(option=>option.id==='merit')??options[0]).id);
+    state=applyPivot(state,pivot,(options.find(option=>pivot.id==='college-cost'&&option.id===funding)??options[0]).id);
    }
    const plan=chapterPlans(state)[0];
    state=live({...state,effort:plan.effort,profile:plan.profile,pathway:age===15?'vocational':state.pathway});
@@ -63,6 +63,10 @@ test('one childhood answer changes the education and cost of a replayed ordinary
  const first=toAge25(birth,'school_say');
  const same=toAge25(replay(first),'school_say');
  const changed=toAge25(replay(first),'school_ask_teacher');
+ const declined=toAge25(replay(first),'school_ask_teacher','work');
+ const work=declined.history.at(-1);
+ assert.equal(work.pathway,'work');
+ assert.ok(work.pivots.some(p=>p.pivot==='college-cost'&&p.choice==='work'&&p.effects.cash===15000));
  assert.equal(encodeBirth(changed),encodeBirth(first));
  assert.deepEqual(same.history,first.history);
  assert.equal(first.history.at(-1).pathway,'vocational');

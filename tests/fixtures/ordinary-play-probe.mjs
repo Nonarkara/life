@@ -140,7 +140,16 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
     if(seed===5&&isSchool){
      const answer=school.options.find(o=>o.id===(replayed?'school_ask_teacher':'school_say'));
      if(replayed)await shot('child-choices');
-     await options.filter({hasText:t(answer.label)}).click();continue;
+     await options.filter({hasText:t(replayed?'Stay after class':answer.label)}).click();
+     if(replayed){
+      assert.equal((await read()).childhood.visitingTeacher,true);
+      await page.reload({waitUntil:'domcontentloaded'});
+      const ask=dialog.locator('#ask-teacher');
+      const viewChoices=dialog.locator('.decision-pager:visible');
+      if(await viewChoices.count()&&await dialog.getAttribute('data-reading-stage')==='context')await viewChoices.click();
+      await ask.press('Enter');
+     }
+     continue;
     }
     const pivot=await dialog.locator('#pivot-title').count()?pendingPivots(life)[0]:null;
     if(seed===5&&pivot){
