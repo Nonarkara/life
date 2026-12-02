@@ -70,3 +70,21 @@ npm ci
 npm run build
 VERBOSE=1 LIFE_PACING=1 LIFE_BROWSER_CHANNEL=chrome node scripts/probes.mjs world-motion
 ```
+
+## Classroom preview
+
+Use [the age-nine opening](https://b3d68c33.life-5wz.pages.dev/intake/?featured=school)
+for a five-person, first-time physical-phone session. The rooms are authored
+settings for a Khlong Toei life. The game models the scholarship and its costs.
+Keep the same tab for replay. The [ordinary birth](https://b3d68c33.life-5wz.pages.dev/intake/?birth=5-fl75-13141)
+also reaches this decision through childhood.
+
+Use the uncoached protocol above. Record which person or object the player
+looks for first, whether they enter the classroom, and whether they approach
+the teacher through the figure or the written choice. At twenty-five ask
+“What was possible for you then? When did you find out?” Record which
+consequence they attribute to themselves and which to another family member.
+Leave the replay action available and record what they do next. A player who
+stays with the cousin's route can explain that decision in their own terms.
+For a Thai reader, also ask how a child would understand the family's voice
+and the difference between finding out about the exam and winning the award.

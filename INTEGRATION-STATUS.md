@@ -5,6 +5,34 @@ DESIGN-RULES.md before merging another agent's report. Reports are leads to
 verify, not authority to overwrite current main. Read the actual diff and state
 what is confirmed, corrected or rejected.
 
+## 3 December 2026 · Schoolroom branch preview
+
+[Hosted age-nine opening](https://b3d68c33.life-5wz.pages.dev/intake/?featured=school)
+and [ordinary same-birth entry](https://b3d68c33.life-5wz.pages.dev/intake/?birth=5-fl75-13141).
+Preview build `07596771de01`, gameplay commit `3c57970`. The release remains
+on the preview branch for owner and player review.
+
+At nine the child can leave the family table, stay after class, approach the
+teacher and learn about the exam. Walking down the classroom aisle takes no
+simulation time. A reload restores the visit and the player can go back before
+committing. The figure and keyboard action write the same childhood decision.
+The age-twenty funding decision retains its aptitude, cost and commitment rules.
+The recorded teacher lead controls access to the merit option for this new
+childhood scenario. Existing saves keep their original options.
+
+The hosted browser traces cover the cousin's school place and vocational work,
+the teacher lead followed by a merit award (฿2,000 out of the household buffer),
+and the teacher lead followed by starting work (+฿15,000 in the modeled funding
+decision). The first life and ordinary replay can both be reopened. The
+featured trace runs to twenty-five in English, Thai, Chinese, Japanese and Korean.
+Geographic references now require both a matching scene and its actual region.
+
+Independent visual review checked [enlarged Thai on a phone viewport](review/school-room/thai-classroom.png)
+and [the classroom with WebGL unavailable](review/school-room/canvas-classroom.png),
+as well as landscape WebKit and desktop Chrome. On cold entry the HTML controls can
+appear briefly before the world paints. Five first-time phone sessions, native
+Thai review and an M3 sample remain open. See [PLAYTEST.md](PLAYTEST.md).
+
 ## 1 December 2026 · Ordinary childhood replay (build f3b7769ca86d)
 
 The public ordinary birth `5-fl75-13141` now shows the school decision's
