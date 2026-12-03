@@ -288,3 +288,10 @@ body.has-plan .latest-event{position:static;margin:0}
 }
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.top-tick{animation:none!important}.top-world{overflow:hidden}}
+
+/* Every disclosure row is a control, and a control the reader must hit.
+   The section rows the product styles already carry min-height 32/44px;
+   the ones nobody styled were inheriting a bare line box and measured
+   23px tall — under the 24px floor the Book sets for anything tappable.
+   One base rule, in the product's own idiom. */
+summary{min-height:32px;align-content:center}

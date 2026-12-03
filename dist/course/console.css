@@ -224,7 +224,7 @@ body.console-mode>header{flex:none}
 .console-mode.birth-stage #childhood-memory p{font-size:calc(12px * var(--reading-scale));line-height:1.4;margin:4px 0;color:var(--ink);text-align:left}
 .console-mode.birth-stage #childhood-memory #childhood-biology{font-size:calc(12px * var(--reading-scale));color:var(--muted);padding-left:7px}
 .console-mode.birth-stage #childhood-memory #family-income{font-size:calc(12px * var(--reading-scale));color:var(--muted);text-align:left}
-.childhood-guide-controls{display:flex;gap:12px;align-items:center;margin-top:3px}.childhood-guide-controls button{font-size:12px;padding:2px 0;border:0;border-bottom:1px solid var(--line);min-height:26px}
+.childhood-guide-controls{display:flex;gap:12px;align-items:center;margin-top:3px}.childhood-guide-controls button{font-size:12px;padding:2px 5px;border:0;border-bottom:1px solid var(--line);min-height:32px;min-width:32px}
 .console-mode.birth-stage[data-console-view="you"] .console-reader,.console-mode.birth-stage[data-console-view="world"] .console-reader{display:flex;flex:1;position:static;width:100%;max-height:none;min-height:0}
 .console-mode.birth-stage[data-console-view="you"] #childhood-memory,.console-mode.birth-stage[data-console-view="world"] #childhood-memory{display:none!important}
 .console-mode.decision-open .rpg-dock{visibility:hidden}
@@ -262,7 +262,7 @@ body.console-mode>header{flex:none}
    content — no fixed height, no void. */
 .child-body{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .child-left{flex:1;min-width:0}
-.child-snapshot{flex:0 1 auto;min-width:0;max-width:40ch}.child-snapshot summary{cursor:pointer;padding:3px 0}
+.child-snapshot{flex:0 1 auto;min-width:0;max-width:40ch}.child-snapshot summary{cursor:pointer;padding:3px 0;min-height:32px;align-content:center}
 .snapshot-head{font-size:calc(12px * var(--reading-scale));font-weight:600;margin:0 0 4px}
 .snapshot-stats{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0}
 .snapshot-stat{font-size:calc(12px * var(--reading-scale));font-weight:600}
@@ -544,6 +544,7 @@ body.has-plan .plan-card>.plan-key.plan-warning{flex:0 0 100%;max-width:none;opa
 .console-mode:not(.birth-stage):not(.recap-stage) .stage:has(.departure-scene:not([aria-hidden="true"])) #scene-caption{white-space:normal}
 /* Going back from the ending: one plain button and the age it returns to, boxes fitted to their words. */
 .ending-tools.ending-rewind-controls{align-items:center;gap:8px}
+.ending-rewind{min-height:32px;display:inline-flex;align-items:center}
 .ending-tools .ending-back{font-weight:600;min-height:32px}
 .ending-tools .ending-back-age{width:auto;min-height:32px;padding:4px 8px;font:inherit;font-size:calc(14px * var(--reading-scale));border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink)}
 .ending-backs{margin:8px 0 0;font-size:calc(14px * var(--reading-scale));color:var(--muted)}

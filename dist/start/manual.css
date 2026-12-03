@@ -11,7 +11,7 @@
 .pamphlet .brand b{font:600 20px/1 var(--head)}
 .pamphlet .brand span{font:var(--micro)/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pamphlet .menu{display:flex;gap:18px;flex:1;min-width:0}
-.pamphlet .menu button{font:inherit;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);white-space:nowrap;cursor:pointer}
+.pamphlet .menu button{font:inherit;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);white-space:nowrap;cursor:pointer;min-width:32px}
 .pamphlet .menu button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .pamphlet .bar-actions{display:flex;gap:16px;align-items:center;white-space:nowrap}
 .pamphlet .bar-actions button{font:inherit;padding:6px 0;background:none;border:0;cursor:pointer}
@@ -127,7 +127,7 @@
 .pamphlet main.folio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .pamphlet .langs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:4px 0 0;padding-top:14px}
 .pamphlet .langs .eyebrow{margin:0;flex-basis:100%}
-.pamphlet .langs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;min-height:32px;cursor:pointer;color:var(--muted)}
+.pamphlet .langs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;min-height:32px;min-width:24px;cursor:pointer;color:var(--muted)}
 .pamphlet .langs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .pamphlet .step-list li{align-items:start}.pamphlet .step-list svg{align-self:center}
 @media (max-width:720px){.pamphlet .hotline{padding:8px 10px;margin-bottom:6px}.pamphlet .detail-head p{margin-bottom:8px}.pamphlet .grid dd{padding:2px 0 8px}}

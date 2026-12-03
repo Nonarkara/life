@@ -52,7 +52,7 @@
 .condition-track{grid-column:1/-1;height:6px;background:#dbdccf;display:block}
 .condition-track i{display:block;height:6px;background:#526b60}
 .purpose-notes,.goal-notes{margin-top:6px;font-size:calc(11px * var(--reading-scale))}
-.purpose-notes summary,.goal-notes summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.purpose-notes summary,.goal-notes summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
 .purpose-notes p,.purpose-notes .focus-feedback p,.goal-notes p{font-size:calc(12px * var(--reading-scale));line-height:1.5;margin:5px 0}
 .purpose-notes .focus-feedback{margin:6px 0;padding-top:5px}.purpose-notes .focus-feedback h2{font-size:calc(11px * var(--reading-scale));margin:0}
 .purpose-facts p{font-size:calc(11px * var(--reading-scale))}
@@ -81,7 +81,7 @@
 .plan-pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 40px}
 .plan-pair .period-projection,.personal-console .plan-pair .period-projection{flex:1 1 24ch;max-width:44ch;margin:0;padding:4px 0}
 .personal-console .period-projection{padding:4px 0;border:0;background:none}
-.personal-console .period-projection summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.personal-console .period-projection summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
 .personal-console .period-projection details p{margin:5px 0;line-height:1.45;max-width:65ch}
 .personal-console .projection-line{font-size:calc(12px * var(--reading-scale));line-height:1.4;margin:1px 0;font-variant-numeric:tabular-nums;color:var(--ink)}
 .personal-console .axis-rate{flex:none;white-space:nowrap;font-size:calc(12px * var(--reading-scale));font-weight:600;color:var(--accent-ink,#875d2a)}
@@ -132,7 +132,8 @@
 .deck-key:focus-visible,.deck-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .deck-note{font-size:calc(12px * var(--reading-scale));line-height:1.35;margin:0;color:var(--deck-muted);overflow-wrap:anywhere}
 .deck-history,.deck-projection{font-size:calc(12px * var(--reading-scale));line-height:1.35}
-.deck-history summary,.deck-projection summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.deck-history summary,.deck-projection summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
+.life-album summary{cursor:pointer;padding:6px 0;min-height:32px;align-content:center}
 .deck-history p,.deck-projection p{margin-top:4px}
 .deck-hill .negative{fill:#df9b83}
 .deck-rows dt,.deck-rows dd{line-height:1.25}
@@ -385,7 +386,7 @@
 .echo-strip small{color:var(--muted,#55645c);font-style:italic}
 .replay-foreknowledge{margin:8px 0;padding:6px 0 6px 8px;border-left:2px solid var(--amber,#a35d00);font-size:calc(12.5px * var(--reading-scale));line-height:1.45;color:var(--ink,#192e2c)}
 .almanac-drawer{margin:8px 0;border-top:1px solid var(--line);padding-top:6px}
-.almanac-drawer>summary{cursor:pointer;font-size:calc(12.5px * var(--reading-scale));font-weight:500;padding:4px 0}
+.almanac-drawer>summary{cursor:pointer;font-size:calc(12.5px * var(--reading-scale));font-weight:500;padding:6px 0;min-height:32px}
 .almanac-body{padding:6px 0 4px}
 .almanac-body h3{font-size:calc(12px * var(--reading-scale));font-weight:600;margin:8px 0 4px;color:var(--muted,#55645c)}
 .almanac-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:3px 10px}
