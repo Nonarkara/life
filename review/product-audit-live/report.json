@@ -1,0 +1,67 @@
+{
+ "summary": {
+  "base": "https://life.nonarkara.org",
+  "when": "2026-11-21T03:27:56.762Z",
+  "counts": {
+   "high": 0,
+   "medium": 0,
+   "low": 9
+  }
+ },
+ "findings": [
+  {
+   "area": "performance",
+   "severity": "low",
+   "what": "one view costs 24 requests and 2045 kB",
+   "evidence": "{\"nodes\":1200,\"buttons\":116}"
+  },
+  {
+   "area": "performance",
+   "severity": "low",
+   "what": "frame pacing could not be measured in this browser",
+   "evidence": "{\"frames\":0,\"ms\":3003}"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B1 first-screen task passes",
+   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":799}]"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B2 chrome cost passes",
+   "evidence": "[{\"sel\":\"header\",\"h\":37},{\"sel\":\".world-bottom\",\"h\":40},{\"sel\":\".console-nav\",\"h\":35}]"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B3 box fit passes",
+   "evidence": "{\"sel\":\"console-panel console-card\",\"ratio\":0.84,\"boxH\":108,\"textH\":129}"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B4 void passes",
+   "evidence": "{\"from\":876,\"to\":888}"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B7 hierarchy passes",
+   "evidence": "[11,12,14,16,24,64]"
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B10 logos unboxed passes",
+   "evidence": ""
+  },
+  {
+   "area": "book",
+   "severity": "low",
+   "what": "B13 ship basics passes",
+   "evidence": "{\"noAlt\":0,\"unlabelled\":0,\"lang\":\"en\",\"viewport\":\"width=device-width,initial-scale=1\",\"title\":\"Life choices\"}"
+  }
+ ]
+}

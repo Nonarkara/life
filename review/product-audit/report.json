@@ -1,66 +1,968 @@
 {
  "summary": {
-  "base": "https://life.nonarkara.org",
-  "when": "2026-11-21T03:27:56.762Z",
+  "base": "http://127.0.0.1:53615",
+  "build": "4693c957dc98",
+  "when": "2026-12-03T18:02:59.842Z",
   "counts": {
    "high": 0,
    "medium": 0,
-   "low": 9
+   "low": 2
+  }
+ },
+ "measurements": {
+  "390": {
+   "vw": 390,
+   "vh": 844,
+   "chrome": {
+    "px": 113,
+    "share": 0.134,
+    "bands": [
+     {
+      "sel": "header",
+      "h": 69
+     },
+     {
+      "sel": ".world-bottom",
+      "h": 44
+     }
+    ],
+    "bandFit": [
+     {
+      "sel": "header",
+      "height": 69.390625,
+      "contentHeight": 63,
+      "ratio": 1.1
+     },
+     {
+      "sel": ".world-bottom",
+      "height": 44,
+      "contentHeight": 44,
+      "ratio": 1
+     }
+    ]
+   },
+   "boxes": {
+    "count": 4,
+    "fat": []
+   },
+   "caps": {
+    "logoBoxes": 0
+   },
+   "taps": [
+    {
+     "t": "Your card",
+     "w": 68,
+     "h": 44,
+     "area": 2992,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "top-slots",
+     "primary": false
+    },
+    {
+     "t": "Play",
+     "w": 44,
+     "h": 44,
+     "area": 1936,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-play",
+     "primary": false
+    },
+    {
+     "t": "Pause",
+     "w": 44,
+     "h": 44,
+     "area": 1936,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-pause",
+     "primary": false
+    },
+    {
+     "t": "Time stops until you choose.",
+     "w": 44,
+     "h": 44,
+     "area": 1936,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-fast",
+     "primary": false
+    },
+    {
+     "t": "⋯",
+     "w": 44,
+     "h": 44,
+     "area": 1936,
+     "dense": true,
+     "siblings": 5,
+     "onOneLine": 4,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "top-more",
+     "primary": false
+    },
+    {
+     "t": "Life course",
+     "w": 75,
+     "h": 44,
+     "area": 3320,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "overview",
+     "primary": false
+    },
+    {
+     "t": "Return to life",
+     "w": 59,
+     "h": 44,
+     "area": 2607,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "decision-set-aside",
+     "primary": false
+    },
+    {
+     "t": "Repair the house Every baht ",
+     "w": 362,
+     "h": 59,
+     "area": 21358,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Split it: repair half, keep ",
+     "w": 362,
+     "h": 59,
+     "area": 21358,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Keep the money and rebuild y",
+     "w": 362,
+     "h": 59,
+     "area": 21358,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    }
+   ],
+   "scrollers": [],
+   "pageScroller": "decision-dialog",
+   "voidBand": null,
+   "overlap": [],
+   "hero": 0.584,
+   "task": {
+    "primary": [
+     {
+      "label": "Play",
+      "top": 12
+     },
+     {
+      "label": "Answer 1 question →",
+      "top": 611
+     }
+    ],
+    "belowFold": 0
+   },
+   "preserve": [
+    {
+     "key": "world",
+     "what": "the world",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "title",
+     "what": "the chapter title",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "narrative",
+     "what": "the decision text",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "console",
+     "what": "the console navigation",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "reader",
+     "what": "the reading panel",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "age",
+     "what": "the age readout",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "save",
+     "what": "the saved-life notice",
+     "present": true,
+     "visible": false
+    }
+   ],
+   "controls": 140,
+   "basics": {
+    "noAlt": 0,
+    "unlabelled": 0,
+    "lang": "en",
+    "viewport": "width=device-width,initial-scale=1",
+    "title": "Life choices"
+   }
+  },
+  "1024": {
+   "vw": 1024,
+   "vh": 768,
+   "chrome": {
+    "px": 73,
+    "share": 0.095,
+    "bands": [
+     {
+      "sel": "header",
+      "h": 37
+     },
+     {
+      "sel": ".world-bottom",
+      "h": 36
+     }
+    ],
+    "bandFit": [
+     {
+      "sel": "header",
+      "height": 37,
+      "contentHeight": 28,
+      "ratio": 1.32
+     },
+     {
+      "sel": ".world-bottom",
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
+     }
+    ]
+   },
+   "boxes": {
+    "count": 3,
+    "fat": []
+   },
+   "caps": {
+    "logoBoxes": 0
+   },
+   "taps": [
+    {
+     "t": "Life2.0",
+     "w": 48,
+     "h": 24,
+     "area": 1145,
+     "dense": true,
+     "siblings": 8,
+     "onOneLine": 8,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "Your card",
+     "w": 68,
+     "h": 24,
+     "area": 1632,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "top-slots",
+     "primary": false
+    },
+    {
+     "t": "Play",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-play",
+     "primary": false
+    },
+    {
+     "t": "Pause",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-pause",
+     "primary": false
+    },
+    {
+     "t": "Time stops until you choose.",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-fast",
+     "primary": false
+    },
+    {
+     "t": "Settings",
+     "w": 48,
+     "h": 28,
+     "area": 1334,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "BUTTON",
+     "primary": false
+    },
+    {
+     "t": "New life",
+     "w": 51,
+     "h": 28,
+     "area": 1416,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "reset",
+     "primary": false
+    },
+    {
+     "t": "Music",
+     "w": 38,
+     "h": 28,
+     "area": 1056,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "music-toggle",
+     "primary": false
+    },
+    {
+     "t": "Life course",
+     "w": 55,
+     "h": 32,
+     "area": 1775,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "overview",
+     "primary": false
+    },
+    {
+     "t": "Return to life",
+     "w": 59,
+     "h": 24,
+     "area": 1422,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "decision-set-aside",
+     "primary": false
+    },
+    {
+     "t": "Repair the house Every baht ",
+     "w": 515,
+     "h": 58,
+     "area": 29895,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Split it: repair half, keep ",
+     "w": 515,
+     "h": 59,
+     "area": 30411,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Keep the money and rebuild y",
+     "w": 515,
+     "h": 59,
+     "area": 30411,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    }
+   ],
+   "scrollers": [],
+   "pageScroller": null,
+   "voidBand": null,
+   "overlap": [],
+   "hero": 0.752,
+   "task": {
+    "primary": [
+     {
+      "label": "Play",
+      "top": 4
+     },
+     {
+      "label": "Answer 1 question →",
+      "top": 658
+     }
+    ],
+    "belowFold": 0
+   },
+   "preserve": [
+    {
+     "key": "world",
+     "what": "the world",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "title",
+     "what": "the chapter title",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "narrative",
+     "what": "the decision text",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "console",
+     "what": "the console navigation",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "reader",
+     "what": "the reading panel",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "age",
+     "what": "the age readout",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "save",
+     "what": "the saved-life notice",
+     "present": true,
+     "visible": false
+    }
+   ],
+   "controls": 140,
+   "basics": {
+    "noAlt": 0,
+    "unlabelled": 0,
+    "lang": "en",
+    "viewport": "width=device-width,initial-scale=1",
+    "title": "Life choices"
+   }
+  },
+  "1440": {
+   "vw": 1440,
+   "vh": 900,
+   "chrome": {
+    "px": 77,
+    "share": 0.086,
+    "bands": [
+     {
+      "sel": "header",
+      "h": 37
+     },
+     {
+      "sel": ".world-bottom",
+      "h": 40
+     }
+    ],
+    "bandFit": [
+     {
+      "sel": "header",
+      "height": 37,
+      "contentHeight": 28,
+      "ratio": 1.32
+     },
+     {
+      "sel": ".world-bottom",
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
+     }
+    ]
+   },
+   "boxes": {
+    "count": 4,
+    "fat": []
+   },
+   "caps": {
+    "logoBoxes": 0
+   },
+   "taps": [
+    {
+     "t": "Life2.0",
+     "w": 48,
+     "h": 24,
+     "area": 1145,
+     "dense": true,
+     "siblings": 8,
+     "onOneLine": 8,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "Your card",
+     "w": 68,
+     "h": 24,
+     "area": 1632,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "top-slots",
+     "primary": false
+    },
+    {
+     "t": "Play",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-play",
+     "primary": false
+    },
+    {
+     "t": "Pause",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-pause",
+     "primary": false
+    },
+    {
+     "t": "Time stops until you choose.",
+     "w": 28,
+     "h": 28,
+     "area": 784,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "transport-key transport-fast",
+     "primary": false
+    },
+    {
+     "t": "Settings",
+     "w": 48,
+     "h": 28,
+     "area": 1334,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "BUTTON",
+     "primary": false
+    },
+    {
+     "t": "New life",
+     "w": 51,
+     "h": 28,
+     "area": 1416,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "reset",
+     "primary": false
+    },
+    {
+     "t": "Music",
+     "w": 38,
+     "h": 28,
+     "area": 1056,
+     "dense": true,
+     "siblings": 3,
+     "onOneLine": 3,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "music-toggle",
+     "primary": false
+    },
+    {
+     "t": "Life course",
+     "w": 55,
+     "h": 32,
+     "area": 1775,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "overview",
+     "primary": false
+    },
+    {
+     "t": "Return to life",
+     "w": 59,
+     "h": 24,
+     "area": 1422,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "decision-set-aside",
+     "primary": false
+    },
+    {
+     "t": "Repair the house Every baht ",
+     "w": 428,
+     "h": 59,
+     "area": 25252,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Split it: repair half, keep ",
+     "w": 428,
+     "h": 59,
+     "area": 25252,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    },
+    {
+     "t": "Keep the money and rebuild y",
+     "w": 428,
+     "h": 59,
+     "area": 25252,
+     "dense": false,
+     "siblings": 3,
+     "onOneLine": 1,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "pivot-option",
+     "primary": false
+    }
+   ],
+   "scrollers": [],
+   "pageScroller": null,
+   "voidBand": {
+    "from": 876,
+    "to": 888
+   },
+   "overlap": [],
+   "hero": 0.959,
+   "task": {
+    "primary": [
+     {
+      "label": "Play",
+      "top": 4
+     },
+     {
+      "label": "Answer 1 question →",
+      "top": 799
+     }
+    ],
+    "belowFold": 0
+   },
+   "preserve": [
+    {
+     "key": "world",
+     "what": "the world",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "title",
+     "what": "the chapter title",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "narrative",
+     "what": "the decision text",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "console",
+     "what": "the console navigation",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "reader",
+     "what": "the reading panel",
+     "present": true,
+     "visible": false
+    },
+    {
+     "key": "age",
+     "what": "the age readout",
+     "present": true,
+     "visible": true
+    },
+    {
+     "key": "save",
+     "what": "the saved-life notice",
+     "present": true,
+     "visible": false
+    }
+   ],
+   "controls": 142,
+   "basics": {
+    "noAlt": 0,
+    "unlabelled": 0,
+    "lang": "en",
+    "viewport": "width=device-width,initial-scale=1",
+    "title": "Life choices"
+   }
   }
  },
  "findings": [
   {
    "area": "performance",
    "severity": "low",
-   "what": "one view costs 24 requests and 2045 kB",
-   "evidence": "{\"nodes\":1200,\"buttons\":116}"
+   "what": "one view costs 23 requests and 4183 kB of code (3716 kB over the wire). Baseline 4183 kB.",
+   "evidence": "{\"weight\":{\"requests\":23,\"decoded\":4283863,\"transferred\":3805645},\"baseline\":{\"build\":\"4693c957dc98\",\"when\":\"2026-12-03T17:38:45.343Z\",\"decodedBytes\":4283863,\"requests\":23,\"chrome\":{\"390\":0.134,\"1024\":0.095,\"1440\":0.086},\"note\":\"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.\"},\"dom\":{\"nodes\":1207,\"buttons\":116}}"
   },
   {
    "area": "performance",
    "severity": "low",
    "what": "frame pacing could not be measured in this browser",
-   "evidence": "{\"frames\":0,\"ms\":3003}"
-  },
+   "evidence": "{\"frames\":0,\"ms\":3002}"
+  }
+ ],
+ "checks": [
   {
-   "area": "book",
-   "severity": "low",
-   "what": "B1 first-screen task passes",
+   "id": "B1 first-screen task",
+   "at": 1440,
+   "pass": true,
+   "what": "B1 first-screen task passes at 1440",
    "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":799}]"
   },
   {
-   "area": "book",
-   "severity": "low",
-   "what": "B2 chrome cost passes",
-   "evidence": "[{\"sel\":\"header\",\"h\":37},{\"sel\":\".world-bottom\",\"h\":40},{\"sel\":\".console-nav\",\"h\":35}]"
-  },
-  {
-   "area": "book",
-   "severity": "low",
-   "what": "B3 box fit passes",
-   "evidence": "{\"sel\":\"console-panel console-card\",\"ratio\":0.84,\"boxH\":108,\"textH\":129}"
-  },
-  {
-   "area": "book",
-   "severity": "low",
-   "what": "B4 void passes",
-   "evidence": "{\"from\":876,\"to\":888}"
-  },
-  {
-   "area": "book",
-   "severity": "low",
-   "what": "B7 hierarchy passes",
-   "evidence": "[11,12,14,16,24,64]"
-  },
-  {
-   "area": "book",
-   "severity": "low",
-   "what": "B10 logos unboxed passes",
+   "id": "B10 logos unboxed",
+   "at": 1440,
+   "pass": true,
+   "what": "B10 logos unboxed passes at 1440",
    "evidence": ""
   },
   {
-   "area": "book",
-   "severity": "low",
-   "what": "B13 ship basics passes",
+   "id": "B13 ship basics",
+   "at": 1440,
+   "pass": true,
+   "what": "B13 ship basics passes at 1440",
+   "evidence": "{\"noAlt\":0,\"unlabelled\":0,\"lang\":\"en\",\"viewport\":\"width=device-width,initial-scale=1\",\"title\":\"Life choices\"}"
+  },
+  {
+   "id": "B1 first-screen task",
+   "at": 1024,
+   "pass": true,
+   "what": "B1 first-screen task passes at 1024",
+   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":658}]"
+  },
+  {
+   "id": "B10 logos unboxed",
+   "at": 1024,
+   "pass": true,
+   "what": "B10 logos unboxed passes at 1024",
+   "evidence": ""
+  },
+  {
+   "id": "B13 ship basics",
+   "at": 1024,
+   "pass": true,
+   "what": "B13 ship basics passes at 1024",
+   "evidence": "{\"noAlt\":0,\"unlabelled\":0,\"lang\":\"en\",\"viewport\":\"width=device-width,initial-scale=1\",\"title\":\"Life choices\"}"
+  },
+  {
+   "id": "B1 first-screen task",
+   "at": 390,
+   "pass": true,
+   "what": "B1 first-screen task passes at 390",
+   "evidence": "[{\"label\":\"Play\",\"top\":12},{\"label\":\"Answer 1 question →\",\"top\":611}]"
+  },
+  {
+   "id": "B10 logos unboxed",
+   "at": 390,
+   "pass": true,
+   "what": "B10 logos unboxed passes at 390",
+   "evidence": ""
+  },
+  {
+   "id": "B13 ship basics",
+   "at": 390,
+   "pass": true,
+   "what": "B13 ship basics passes at 390",
    "evidence": "{\"noAlt\":0,\"unlabelled\":0,\"lang\":\"en\",\"viewport\":\"width=device-width,initial-scale=1\",\"title\":\"Life choices\"}"
   }
  ]

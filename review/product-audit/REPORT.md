@@ -1,39 +1,52 @@
 # Product audit · the Book's ship gate
 
-Base: https://life.nonarkara.org · 2026-11-21T03:27:56.768Z
+Base: http://127.0.0.1:53615 · build 4693c957dc98 · 2026-12-03T18:02:59.842Z
 
 Verdict: **PASS** (0 high, 0 medium)
 
 Auditor: the automated product audit (`scripts/audit-product.mjs`), run against the built page.
 Builder ≠ auditor: the page was built by other agents; this gate walks it, and a human walk is still required.
 
-## Measurements per viewport
+The budgets and the geometry measurement are shared with `scripts/msh-audit.mjs` (`scripts/lib/`), so one quantity has one answer.
 
-| Viewport | Chrome cost | Task visibility | Geometry | Hierarchy | Preservation |
+## The five measurements per viewport (THE-BOOK §5.6)
+
+| Viewport | Chrome cost (share / content-site reference) | Task visibility | Geometry | Hierarchy | Preservation |
 | --- | --- | --- | --- | --- | --- |
-| 390 | see findings | see findings | see findings | see findings | product features intact |
-| 1024 | see findings | see findings | see findings | see findings | product features intact |
-| 1440 | see findings | see findings | see findings | see findings | product features intact |
+| 1440 | 9% / 12% | 0 below the fold | void 12px | no title on screen | 7 kept, 3 on screen |
+| 1024 | 10% / 12% | 0 below the fold | no void | no title on screen | 7 kept, 4 on screen |
+| 390 | 13% / 18% | 0 below the fold | no void | no title on screen | 7 kept, 4 on screen |
+
+The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to content sites). It is reported, not gated; the gate is the Book's fit rule, the 56px phone nav, the ceiling and the ratchet.
 
 ## Findings
 
-- **low** · performance · one view costs 24 requests and 2045 kB  
-  {"nodes":1200,"buttons":116}
-- **low** · performance · frame pacing could not be measured in this browser  
-  {"frames":0,"ms":3003}
-- **low** · book · B1 first-screen task passes  
+- none.
+
+## Checks that passed
+
+- B1 first-screen task passes at 1440  
   [{"label":"Play","top":4},{"label":"Answer 1 question →","top":799}]
-- **low** · book · B2 chrome cost passes  
-  [{"sel":"header","h":37},{"sel":".world-bottom","h":40},{"sel":".console-nav","h":35}]
-- **low** · book · B3 box fit passes  
-  {"sel":"console-panel console-card","ratio":0.84,"boxH":108,"textH":129}
-- **low** · book · B4 void passes  
-  {"from":876,"to":888}
-- **low** · book · B7 hierarchy passes  
-  [11,12,14,16,24,64]
-- **low** · book · B10 logos unboxed passes
-- **low** · book · B13 ship basics passes  
+- B10 logos unboxed passes at 1440
+- B13 ship basics passes at 1440  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
+- B1 first-screen task passes at 1024  
+  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":658}]
+- B10 logos unboxed passes at 1024
+- B13 ship basics passes at 1024  
+  {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
+- B1 first-screen task passes at 390  
+  [{"label":"Play","top":12},{"label":"Answer 1 question →","top":611}]
+- B10 logos unboxed passes at 390
+- B13 ship basics passes at 390  
+  {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
+
+## Advisories
+
+- **low** · performance · one view costs 23 requests and 4183 kB of code (3716 kB over the wire). Baseline 4183 kB.  
+  {"weight":{"requests":23,"decoded":4283863,"transferred":3805645},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1207,"buttons":116}}
+- **low** · performance · frame pacing could not be measured in this browser  
+  {"frames":0,"ms":3002}
 
 ## Unverified
 

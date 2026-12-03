@@ -1,0 +1,12 @@
+{
+ "build": "4693c957dc98",
+ "when": "2026-12-03T17:38:45.343Z",
+ "decodedBytes": 4283863,
+ "requests": 23,
+ "chrome": {
+  "390": 0.134,
+  "1024": 0.095,
+  "1440": 0.086
+ },
+ "note": "Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."
+}
