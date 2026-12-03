@@ -57,7 +57,7 @@ is the open gap, not a claim of coverage.
 
 ## The deployed site
 
-The host serves build `f3b7769ca86d`; the tree on disk is `4693c957dc98`. They are not the same bytes (checked 2026-12-03T17:54:11.491Z).
+The host serves build `f3b7769ca86d`; the tree on disk is `8e34deafa83b`. They are not the same bytes (checked 2026-12-03T18:31:27.309Z).
 
 Live audit: last measured 2026-11-21T03:27:56.762Z — that capture carries no build id.
 The gates above measure the tree on disk. Until the deploy runs, the product
