@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       LIFE_PROBE_FAILURE_DIR: .life-probe-failures
     steps:
@@ -20,14 +20,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # One effective path. The probes, the product audit and the MSH audit are
+      # all inside `npm run verify`, so a pull request runs exactly what a push
+      # runs. There is no second, weaker path that only runs on main.
       - run: npm run verify
         env:
           LIFE_BROWSER_CHANNEL: chromium
-      - name: Run the complete preview browser suite
-        if: github.event_name != 'pull_request'
-        run: node scripts/probes.mjs
-        env:
-          LIFE_BROWSER_CHANNEL: chromium
+      # The deploy receipt compares the build id in the artefact with the one
+      # the host serves. It is a reporter: it never fails the job, but the
+      # readiness document cannot describe the deployed site without it.
+      - name: Take the deploy receipt
+        if: always()
+        continue-on-error: true
+        run: node scripts/deploy-receipt.mjs
+      # `npm run verify` already derives the readiness document from the gates
+      # it just ran. This step re-derives it when an earlier step failed, so a
+      # red run still leaves behind a document that says why.
+      - name: Derive the release readiness from the gates
+        if: failure()
+        run: npm run readiness
       - name: Preserve browser probe failure output
         if: failure()
         uses: actions/upload-artifact@v4
@@ -35,4 +46,18 @@ jobs:
           name: browser-probe-failures
           path: ${{ env.LIFE_PROBE_FAILURE_DIR }}
           include-hidden-files: true
+          if-no-files-found: ignore
+      - name: Preserve the product audit evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-audit
+          path: review/product-audit
+          if-no-files-found: ignore
+      - name: Preserve the MSH geometry evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: msh-geometry
+          path: review/msh-geometry
           if-no-files-found: ignore

@@ -58,8 +58,38 @@ Three "spatial hallucinations": layout MSH (unjustified space), geometry faults 
 `THE-BOOK.md`, `DESIGN-RULES.md` and `STYLE.md`. It resolves the chrome-cost, tap-target,
 box-fit, logo-boxing and page-height definitions that two instruments measured two ways,
 and names which existing instrument governs each rule. Read it before adding a check —
-this repo already owns three instruments, and a new report format is itself slop.
+this repo already owns the instruments, and a new report format is itself slop.
+
+**The budgets live in one place: `scripts/lib/`.** `gate-budgets.mjs` holds every
+number, `page-measure.mjs` holds the one measurement both instruments take in the
+browser, and `gate-rules.mjs` holds what a measurement means. `audit-product.mjs` and
+`msh-audit.mjs` both import all three. Never write a threshold into a script; two
+scripts with the same number in them is how a page passes one gate and fails another.
+
+**Every driver is classified in `scripts/instruments.json`** — gate, release record,
+reporter or tool — and `tests/course/instruments.test.mjs` checks that the
+classification is true of the code: a gate must be able to fail, a release record
+must prove its capture is current or say it is superseded, and a gate that claims to
+run in the release path must really be called by `npm run verify`. A driver that
+silently exits 0 is a gate that does not exist.
 
 **The one effective path is `npm run verify`.** A gate that is not in that script, and
-in `.github/workflows/verify.yml`, does not exist. `npm run probes` is not in CI.
+in `.github/workflows/verify.yml`, does not exist. It runs the build, the tests, the
+slop checker's own tests, the i18n guard, the browser probes, the product audit and
+the MSH audit — and the workflow calls nothing else, so a pull request runs exactly
+what a push runs.
+
+**Every rule must be seen red.** `tests/course/gate-rules.test.mjs` holds a fixture
+for each rule in `scripts/lib/gate-rules.mjs`: a measurement that must produce exactly
+the finding it is named for. A rule with no fixture, or a fixture that has never
+failed, is a rule that cannot fail — and a guard that cannot fail is worse than no
+guard, because it reads like a rule on the page. (Two such rules were found by
+reading the code, not by running it: the phone-nav rule read a budget that did not
+exist, and a shadowed array left the report's "checks that passed" permanently
+empty.) Read the rule you are about to trust; the number it reads must exist.
+
+**Local evidence and deployed evidence never overwrite each other.**
+`review/product-audit/` is the local gate's evidence; `review/product-audit-live/`
+is the deployed site's. A local run must never write over the record of what was
+published.
 

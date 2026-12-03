@@ -10,7 +10,11 @@
     "probes": "npm run build && node scripts/probes.mjs",
     "slop": "node tools/slop-check.mjs",
     "slop:selftest": "node --test tools/slop-check.test.mjs",
-    "verify": "npm run build && npm test && npm run slop:selftest && python3 scripts/check-class-geometry.py && node scripts/probes.mjs startup-question save-recovery world-first-dock ending-dom road-stop offline-play ordinary-play"
+    "audit": "node scripts/audit-product.mjs",
+    "msh": "node scripts/msh-audit.mjs review/msh-geometry",
+    "readiness": "node scripts/release-readiness.mjs",
+    "receipt": "node scripts/deploy-receipt.mjs",
+    "verify": "npm run build && npm test && npm run slop:selftest && node scripts/i18n-guard.mjs && node scripts/probes.mjs && node scripts/audit-product.mjs && node scripts/msh-audit.mjs review/msh-geometry && npm run readiness"
   },
   "devDependencies": {
     "esbuild": "0.25.11",

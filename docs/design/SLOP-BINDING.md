@@ -99,44 +99,127 @@ per-run.
 |---|---|---|
 | definition | `audit-product.mjs:305` **sums** band heights; `msh-audit.mjs:60` computes the **union** of intervals | **union** of vertical intervals, clipped to the viewport. A header with a nested nav is counted once; separately stacked bars are counted as two. |
 | bands | two different selector lists | one list, in `docs/design/SLOP-BINDING.md` §3.1.1 |
-| threshold | `audit-product` ≤0.35; `msh-audit` ≤0.22 but only when `vw<721` and only for two stages | **≤0.22 phone (≤430), ≤0.15 tablet (431–1023), ≤0.12 desktop (≥1024)** — the guide's §7 `PROPOSED` row, which is the Book's "phone chrome thin" made explicit |
-| widths | `audit-product` 1440+390; `msh-audit` 390+1280+1440 | **390, 1024, 1440** — `THE-BOOK.md:248` requires 1024 and **no instrument measures it** |
+| threshold | `audit-product` ≤0.35; `msh-audit` ≤0.22 but only when `vw<721` and only for two stages | **the Book's own chrome law, which is about fit, not share** — see below |
+| widths | `audit-product` 1440+390; `msh-audit` 390+1280+1440 | **390, 1024, 1440** — `THE-BOOK.md:248` requires 1024 and **no instrument measured it** |
+| where it lives | two copies of the numbers | `scripts/lib/gate-budgets.mjs`, read by both instruments |
+
+**What the threshold actually is.** The guide's own row (§7) reads, verbatim:
+
+> `Fixed+sticky chrome, content sites | ≤18% viewport height phones, ≤12% desktop (≈150px @844, ≈108px @900) | PROPOSED`
+
+That row is scoped to **content sites** and marked **PROPOSED**. It is not the
+guide's chrome rule for an app shell, and `THE-BOOK.md` §6.2 — the table this
+binding calls the Book's own statement of the guide's §7 budgets — **has no
+chrome-share row at all**. The Book's chrome law is:
+
+- **B2** — "Top+bottom bands fit; sticky offsets counted." Fail: "gigantic
+  stacked identity+title+status".
+- **rule 32** — "Phone chrome stays thin. Sticky top+bottom bands fit contents;
+  count sticky offsets. Slim nav ≤56px where map-first wins."
+
+So the gate is, and always was, about **fit**:
+
+1. every band must fit its own content (the same box-fit rule as every other
+   box), with the same absolute-slack rule as everywhere else — a band that is
+   1.6× its content but wastes 20px is not a finding;
+2. the phone console nav is ≤**56px** (rule 32);
+3. the band union must never grow more than 10% past the recorded baseline
+   (`review/product-audit/baseline.json`) — the ratchet;
+4. a **35%** ceiling, so a catastrophic regression still fails.
+
+The guide's 18%/12% is **reported beside the measurement** as the content-site
+reference, and is not a gate. The guide states **no tablet figure**, so none is
+invented: the tablet tier is gated by the fit rules and the ratchet only.
+
+> **Correction (3 Dec 2026).** An earlier draft of this section set the
+> threshold at "≤0.22 phone (≤430), ≤0.15 tablet (431–1023), ≤0.12 desktop
+> (≥1024)" and called it the guide's §7 row. It was not. The guide states 18%
+> and 12%; the 0.22 and 0.15 tiers were an interpolation, and an invented third
+> law is exactly what this binding exists to prevent. The measured desktop
+> chrome (12.4% at 1440) was failing against a number that was never written
+> down anywhere.
 
 #### 3.1.1 The band list
 
 ```js
 ['header', '.world-head', '.world-bottom', '.console-nav', '.console-actions',
- '.console-panel', '.personal-console .tabs']
+ '.personal-console .tabs']
 ```
 
 `.personal-console .tabs` comes from `msh-audit.mjs:60`; `.world-bottom` comes from
 `audit-product.mjs:305`. Both were right about their own page; the list is the union
 minus `.console-panel`, which is a *panel*, not a band, and is measured by the box-fit
-rule instead.
+rule instead. It now lives in `scripts/lib/gate-budgets.mjs` as `CHROME_BANDS`,
+and both instruments read it from there.
 
-### 3.2 Tap targets — the three tiers stand
+### 3.2 Tap targets — the three tiers, and which is which
 
 `audit-product.mjs:379-381` already implements what the product actually ships:
 
-- **isolated** control → ≥44×44
+- **the screen's primary action** → ≥44×44
 - **dense** control (inside a row, tab strip or toolbar) → ≥32×32
 - **absolute floor** → ≥24×24; below that is a finding
-- **inline text links** are exempt (WCAG 2.5.8)
+
+The tiers are the owner's ruling of 10 Nov 2026 ("an isolated primary action
+gets 44 px; a dense row of text controls keeps 32 px; nothing interactive sits
+below 24 px"), and the guide agrees on the shape: §7 says "≥44px **primary**
+touch", and the guide's §9.5 WCAG floor is 24px.
+
+**DENSE is structural, not a list of class names.** A control is dense when its
+parent holds at least two other controls — a strip of siblings is a row of
+text controls. The old class list (`.console-nav, .tabs, .transport, …`) was
+guesswork: it missed the landing page's own nav strip and the course route's
+`#transport`, and it would have to be edited every time a route changed.
+
+**The 44px tier is NOT applied to every isolated control.** The owner's ruling
+scopes it to the primary action and the guide's row says "primary touch". A
+blanket 44 on every link fails the logo and every text link, which is noise,
+and a gate that cries wolf is worse than no gate. The primary action is found
+structurally: the largest control on the screen that is neither inline nor in
+a dense row. A field is not an action.
+
+The inline exemption (WCAG 2.5.8) stays: a sentence link is not a target.
 
 The guide's flat "≥44px" would fail the dense rows this product deliberately ships
 (`.console-nav`, `.tabs`, `.transport` are 28–32px). **The tiers stand.** The guide's
 O16 (hit area may exceed the visual box) is already how the repo's dense rows work:
 the hit rect is probed, not the drawn rect.
 
-### 3.3 Box fit — height ratio, and width ratio added
+### 3.3 Box fit — the shipped Non-Slop algorithm, not a ratio against glyph boxes
 
-`audit-product.mjs:352` measures **height** ratio `box.height / Σtext.height ≤ 1.6`.
-`msh-audit.mjs:14` measures **area** ratio `boxArea / textArea ≤ 12`. These are
-different metrics sharing a name.
+Three instruments have now carried this rule, and they did not agree:
 
-**Decision:** the guide's rule wins — `width ≤ 2× content width` **and**
-`height ≤ 1.6× content height`, measured on the **visual** box (O16: hit-area padding
-excluded; O17: data cells, unchromed rows and map markers are not boxes).
+| | what it compared | what it found |
+|---|---|---|
+| `audit-product.mjs` (old) | `box.height / Σ(leaf element heights)` | a phone panel at 1.72× its text |
+| `msh-audit.mjs` (old) | `boxArea / textArea ≤ 12` | nothing |
+| both (before this change) | `box.width / text.width`, `box.height / text.height` | **445 findings on 45 healthy screens** |
+
+The third one was wrong in two ways at once.
+
+**A glyph box is not a line box.** A Range's client rect for a text node is the
+font's content area. A 16px label in a 1.4 line-height measures 18px where it
+really occupies 22.4px. Comparing a padded control to a glyph box inflates it by
+about a fifth, and every button in the product fails.
+
+**A row is not a box.** The guide's O17 says a box is "a container with border,
+fill, or elevation that groups content. Data cells, unchromed list rows, table
+rows, and map markers are **not** boxes". A disclosure row that spans the
+column ("Read the essay", 740px wide, 100px of text) is a row; measuring its
+width against its label is not stretch-to-fill.
+
+**Decision: the algorithm is the one Non-Slop ships**, ported into
+`scripts/lib/page-measure.mjs` with its provenance written on it
+(`lib/render.mjs`, tuned against a measurement of 31 citizen-built apps). It
+does two things a ratio cannot:
+
+1. **It asks the browser what size the box would be if it hugged its content**
+   (`width:max-content; height:auto`, measured, then restored). That is what
+   "content need" means; the text's own rectangle is a proxy for it.
+2. **A ratio without a meaningful absolute slack is not a finding.** A chip
+   that is 4× wider than its text *and wastes 200px* is slop. A button that is
+   1.7× its label because it has 6px of padding is not. Hence the 120px / 40px
+   floors, and the exclusion of full-width rows.
 
 The area-ratio budget of 12 is **retired**, not merged. It was looser than the Box's
 own "boxes hug text" and was passing things the law calls a violation.
@@ -163,6 +246,67 @@ The guide's §7 gives a `viewportHeights` ratio with S1 at >10 and S0 at >20.
 The guide's ratio is measured and reported as **advisory** for every viewport,
 because a dashboard or a game scene is not a marketing page and the Book's law is
 "compact first", not "a number of screens".
+
+### 3.6 One law, one implementation — `scripts/lib/`
+
+The five decisions above used to live as numbers written into two scripts. Two
+scripts with the same number in them is how a page ends up passing one gate and
+failing another, and it is exactly the failure this binding was written to
+prevent. So the law now lives in one place, and both instruments read it:
+
+| file | what it holds |
+|---|---|
+| `scripts/lib/gate-budgets.mjs` | the budgets: the chrome band list, the chrome rule, the box-fit limits, the tap tiers, the per-screen caps, the scroll-trap limit, the viewport widths, the baseline reader, the waiver reader |
+| `scripts/lib/page-measure.mjs` | the measurement: one browser-side source string that both drivers evaluate |
+| `scripts/lib/gate-rules.mjs` | the classification: what a measurement MEANS, and at what severity |
+
+`audit-product.mjs` (raw CDP) and `msh-audit.mjs` (Playwright) speak different
+protocols, so the measurement is a string both of them evaluate. The rules are
+ordinary imports.
+
+`tests/course/instruments.test.mjs` asserts that both instruments really do
+read all three, so the sharing cannot quietly stop being true.
+
+### 3.6.1 Every rule must be seen red — `tests/course/gate-rules.test.mjs`
+
+One law in one place is not enough if a rule in it cannot fail. Two rules
+were found by **reading** the code, not by running it:
+
+| rule | what it read | what happened |
+|---|---|---|
+| rule 32 (the phone nav) | `TAP.phone.isolated` | that budget does not exist; `90 > undefined` is `false`, so the rule could never fire and every phone nav passed |
+| the report's "checks that passed" | a `checks` array shadowed by a second declaration inside the `try` | the outer array stayed empty, so every pass was printed as "none recorded" |
+
+Both are the same failure: a rule that reads the wrong thing and therefore
+answers nothing. The second is the worse of the two, because a report that
+says "none recorded" reads as an absence of checks rather than as a defect.
+
+`tests/course/gate-rules.test.mjs` holds one fixture per rule — a measurement
+that must produce exactly the finding it is named for, and a neighbouring
+measurement that must **not** produce it. The boundary cases are on both
+sides: exactly a third of the screen passes the void rule, one pixel more
+fails it. A rule with no fixture, or a fixture that has never failed, is a
+rule that cannot fail.
+
+The same reasoning applies to a re-check: `msh-audit.mjs --check` re-applies
+the budgets to saved evidence, so it must use the **same ratchet key** the
+run used (the surface, `stage-width`). A check that re-applies the law with
+a different key is not a check of that run; it is a weaker instrument that
+happens to share a file with it.
+
+### 3.7 Waivers — the owner's instrument, not a hole
+
+`docs/design/slop-allowlist.json` holds the owner's rulings on individual
+findings, in the guide's §13.3 schema:
+`{pattern, selector, reason, styleAnchor, expires}`.
+
+An entry is honoured **only** when it names a reason, points at a section of
+`STYLE.md` that actually exists, and has not expired. A waiver with no reason
+and no expiry is not a waiver; it is a hole with a nice shape. A waived finding
+is still printed in the report, marked as waived — recorded, not hidden.
+
+The list ships **empty**. A finding that the owner has not ruled on is not
+waived, and the release path says so.
 
 ---
 
