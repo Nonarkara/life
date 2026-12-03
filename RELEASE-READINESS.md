@@ -1,415 +1,112 @@
-# Current release and integration record
-
-See [INTEGRATION-STATUS.md](INTEGRATION-STATUS.md) for the canonical integration
-inventory and latest source/build evidence. Historical sections below describe
-specific releases; their former open items and test counts are not the current
-state. Do not use an older handoff as a merge target without ancestry/diff review.
-
-Current audit evidence: [integration review](review/integration-oct28/REVIEW.md).
-
----
-
-# Current release — 29 November 2026 · Offline play
-
-Build `7ede9041d37a` adds an optional offline download in Settings for ordinary
-lives and July 1997. The probe covers interruption, retry, tab closure, offline
-reload, episode replay, and recovery of an independent ordinary save. Hosted
-Chromium and WebKit passed. Independent visual review verified fit, focus and
-retry in Thai Extra. See
-[INTEGRATION-STATUS.md](INTEGRATION-STATUS.md) for rollout scope and [PLAYTEST.md](PLAYTEST.md)
-for the physical phone, native Thai, and M3 pacing checks.
-
----
-
-# Previous state — 29 November 2026 · Road-stop and recap follow-through
-
-Build `95099ffbbd0a` was the verified release tree. It keeps Advance reachable
-in Thai Extra, makes the stop picker visible on its first tap, and credits stops
-after play. The recap retains an open Life Card across late localization and
-restores the route before Score on a phone. The two affected paths now have
-rendered regression checks in the required CI smoke suite.
-
-Preflight evidence includes 660 unit tests, seven class geometry gates,
-5,400 simulated lives with zero invalid or unfinished runs, and independent
-visual review at 390 × 844, 844 × 390, 1024 × 768, and 1440 × 900.
-Dependency and secret scans were clean across the installed lockfile and the
-commits under review, respectively.
-
----
-
-# Earlier release — 29 November 2026
-
-Build `df9781431b9a` is live at https://life.nonarkara.org (Cloudflare Pages project
-`life`, branch `main`). 659 tests and 17/17 browser probes pass (`46.8s` wall-clock,
-down from `373.5s`).
-
-This release builds on the 28 November two-stack recap (`2755f3e`): it closes the
-`school-preview` live timeout and slow-network birth-card stall, removes the
-remaining S-curve and ML-jargon widgets/copy from `ending.js` and `life-plan.js`,
-connects dealt CV life goals and Tokaido Thai road stops (`#chapter-stop`) into
-ordinary adult chapter play, and fixes five gameplay/narrative defects surfaced by
-a full birth-to-80 phone playthrough (92 unmapped `connection`/`school`/`study`
-encounter badges previously defaulting to `MONEY`, repeated back-to-back household
-TB/fever popups, undated mid-chapter market/league prompts, age-20 `three-roads`
-calling collisions, and the `฿0` log discontinuity in `lifeArc` twist selection).
-
-Measured on the served tree: 659/659 tests pass, 17/17 browser probes pass,
-geometry gates pass 7/7, `i18n-guard` checks 582 calls with 0 unserved,
-`event-gap` reads 995/0, `pack-coverage` reads 264/0, and live `audit-product.mjs`
-reports 0 high, 0 medium.
-
-Not certified, and carried forward as open work: touch input on a physical phone;
-frame rate on M3 hardware; multi-person human playtesting (including native Thai
-copy review).
-
----
-
-# Historical state — 28 November 2026
-
-Build `94392fd375fe` is live at https://life.nonarkara.org (Cloudflare Pages project
-`life`, branch `main`, deployment `5e9cf136`, source `5283b2f`). 656 tests pass.
-
-This release audits the commercial-polish release that shipped before it — the
-Almanac, the 16 sourced historical lives, the July 1997 episode — by running
-the closing screens in Thai, and fixes what the run found. The audited release
-passed its own gates (652/652 tests, 7/7 geometry, the MSH budgets, the truth
-prover); its guard simply could not see these faults, because a dictionary-level
-test cannot see a sentence the product assembles from pieces.
-
-What the run found on the closing screens: the record of a life was assembled
-from English sentences the dictionary never held (89 of 995 event strings across
-60 played lives); the console printed the literal word `road-list` on the page,
-because a class name was passed where the text belongs; the road not taken was
-named by its machine id ("instead of accept — money +0 ฿"); the console's reader
-kept the accessible name "History" while its button read Thai; and the canonical
-lives' source labels, the childhood skill labels and the ending's metric names
-never reached the dictionary at all. All fixed at the composition site and in the
-dictionary: 106 new phrases in Thai, Simplified Chinese, Japanese and Korean,
-8502 in all.
-
-Three guards, each of which can fail: `scripts/i18n-guard.mjs` checks that every
-translation the product asks for is one the four packs can serve and that no
-string reaches the screen without a route into the dictionary;
-`tests/course/i18n-closing.test.mjs` reads the closing sentences in four
-languages; `tests/course/i18n-narrative.test.mjs` plays lives and reads every
-record they show. `scripts/event-gap.mjs` measures the same gap from outside, so
-it can be watched rather than argued about.
-
-Measured on the served tree: 656/656 tests pass, 17/17 browser probes pass, the
-geometry gates pass 7/7, the MSH audit passes its budgets on hardware, the truth
-prover passes 4/4 on the live build, and a sweep of a whole life at the recap
-reads **0 English words** across the recap and all eight console sections, where
-the previous build showed 8, a machine id and a class name printed as text. The
-new surfaces read 0 as well.
-
-Since that release the recap itself has been rebuilt, and `ending.js` has its
-DOM test. The recap was read in one grid whose rows both columns shared: the
-verdict stood in the left column beside a score column 1,794 px tall, so the
-left half of the screen was empty from y=627 to y=2,109 — about 40 % of the
-width, for a full screen and a half. Now the life stands on the left, its
-numbers on the right, each an independent stack, and the lessons, the full
-record and the collection run as a full-width band under them. The collection,
-46 silhouettes of what you found, leaves the narrow column it was a ribbon in.
-When a long verdict or a many-stop life makes the two stacks disagree, the map
-of the life leaves them and takes the full width of the band, where a timeline
-of the life belongs anyway. Measured on rendered pixels across five lives at
-1024 and 1440, the two stacks now end within 8–141 px of each other, most lives
-under 40, against 188–1,467 px before.
-
-`tests/fixtures/ending-dom-probe.mjs` reads the tree the player reads: the two
-stacks and the law that they end together, the verdict beats, the metric names
-in the reader's language, the aria-label on every point of the chart, the
-goals, and the machine names that must never reach the page.
-
-Not certified, and carried forward as open work: touch input on a real phone;
-frame rate on M3 hardware; human playtesting. A person's name inside a narrative
-sentence stays in Latin on purpose, and a research citation names its source in
-the language it was published in, with the page label translated.
-
-Evidence for this release is in [INTEGRATION-STATUS.md](INTEGRATION-STATUS.md), the
-28 November 2026 section, and in `review/audit/`.
-
----
-
-# Current state — 26 November 2026
-
-Build `105baccb8325` is live at https://life.nonarkara.org (Cloudflare Pages project
-`life`, branch `main`). 645 tests pass.
-
-This release audits the Thai localization by running the product, and fixes what the
-audit found. The dictionary was already complete — every regional household phrase,
-every place, every family name, in Thai, Simplified Chinese, Japanese and Korean — but
-the sentence the product assembles from those pieces came out half Thai and half
-English, because the engine filled a template at the first "in" it found and because
-its fallback stitched translated fragments into untranslated ones. The engine now tries
-every reading of a template and lets the dictionary choose, and it refuses to show a
-sentence with English inside it: one whole sentence or the other.
-
-The guard is now the sentences themselves — every province, every household, four
-languages, plus every label a day can print — because a test of the dictionary cannot
-see a fault the engine makes. Measured on the served tree: 645/645 tests pass, the
-truth prover passes 4/4 on hardware, the MSH audit passes its budgets on hardware, and a
-sweep of a real life in Thai reads 0 English words where the previous build showed 5
-visible ones and a hybrid birth card.
-
-Not certified, and carried forward as open work: touch input on a real phone; frame
-rate on M3 hardware; human playtesting; the 1024 recap screen still leaves about 40% of
-its width empty for a full screen; five Playwright probes in `tests/fixtures/` still run
-in no script and `ending.js` still has no DOM test.
-
-Evidence for this release is in [INTEGRATION-STATUS.md](INTEGRATION-STATUS.md), the
-26 November 2026 section.
-
----
-
-# Current state — 19 November 2026
-
-Build `ecd5511e8cf8` is live at https://life.nonarkara.org (Cloudflare Pages project
-`life`, branch `main`, deployment `f48151db`). 598 tests pass.
-
-This release is the audit of six days of pooled agent work, followed by the fixes that
-measurement could prove. It carries: the intake entry view down from 7,602 kB to
-1,078 kB and the published output from 85 MB to 54 MB; the ending panel no longer
-prints rows of zeros; the "Latest event" disclosure hugs its words instead of spanning
-1,004 px; the preview server no longer drops module imports under parallel browser
-connections; the SpriteCast receipts and the classroom proof now tell the truth
-instead of asserting work that never ran.
-
-Not certified, and carried forward as open work: touch input on a real phone; frame
-rate on M3 hardware; human playtesting. (The browser probes in `tests/fixtures/` that
-once ran in no script now run with `npm run probes`: a fresh build, a local server, real
-Chrome; 7 of 7 pass on 23 November 2026, including a job offer read and answered in Thai.) The "dead rectangle" once reported in the childhood stage was
-closed as an artefact of the audit itself: the audit rendered through a software
-rasteriser, and on the real GPU the region is painted artwork. The audit now renders on
-hardware by default, records the renderer that drew the frame in `geometry.json`, and
-prints a warning when it has to fall back to software.
-
-Evidence for this release is in [INTEGRATION-STATUS.md](INTEGRATION-STATUS.md), the
-19 November 2026 section, with rendered pixels under `review/msh-nov20b/` (local build)
-and `review/msh-live/` (live site).
-
----
-
-# Release — 12 November 2026: a different life, a camera you can move
-
-Published source a036c2f, build 5b11e4b3887b, Cloudflare Pages deployment
-303074a8 (https://303074a8.life-5wz.pages.dev).
-Live at https://life.nonarkara.org/course/ .
-
-453 tests pass. The next life is drawn as a different household, class and era
-from the one just lived (300 varied draws, no collision, no failure); the
-ending offers "Start a different life" beside "Live this birth again"; the
-diorama has a player-controlled camera; answers open callings; the tour
-caption names the person before the place. Replaying a life keeps the house
-you were born in, including for saves from before the birth-class system,
-which used to come back in another one. Browser checks at 390 and 1440 and
-against the live site reach age 0 with no console warning or error; both public
-hosts serve this build.
-
-Not certified: touch input on a real phone, frame rate on M3 hardware, human
-playtesting, the camera on tablet widths.
-
----
-
-# Historical release — 28 October 2026: reviewed MiniMax continuation
-
-Codeafb8334 (main repair418ada2), buildb02dbd45afdc, deployment97ffbdab.
-Live:https://life.nonarkara.org/course/ and canonical Pages.
-227tests pass; independent source/pixel review closes inspected findings.
-23exactassetdigests match both hosts in3consecutivepasses. Actual public
-settings/profile/navigation/save verification has no console warnings/errors.
-Preserves172approved images and world-first composition; finishes palette pinning
-and fixes lifecycle/navigation/period units/contrast/geometry. Sparse and dense
-console states fit; full evidence and MSH receipts are in review/minimax-final.
-Physical touch and M3hardware performance are not certified.
-
----
-
-# Historical release — 28 October 2026: cockpit completion
-
-Implementation e766951 (console repair1791a8a), build4ba7e74e270f.
-Cloudflare deployment https://a70ec66f.life-5wz.pages.dev .
-Live at https://life.nonarkara.org/course/ .
-
-220tests pass with no failures or skips; independent cockpit and standing-art
-review cleared. Current financial plan, cash runway, signed/elapsed chart and
-five-language controls repaired. Six panels fit the measured laptop viewports;
-phone editing task comes first. Full geometry, negative fixture and exact public
-asset receipts are in review/deck-release.
-
-Art scope is two accepted male standing poses. The46-request batch and corrected
-walking cycle remain unfinished. Broader3D quality, M3performance and human
-playtesting are not certified by this release.
-
----
-
-# Historical release — 27 October 2026: shipping repair
-
-Published implementation8ef5303, builda3525000e796, Cloudflare deployment745f3c8f.
-Live at https://life.nonarkara.org/course/ .
-
-Preserves Gemini's30 questions, shared projection engine and childhood scenes.
-Repairs simultaneous effort commitment theft, default phone forecast occlusion,
-repeated forecast attributes, enlarged Thai number wrapping, swim entry/exit
-orientation and school bike teleport/desk clipping. Unsupported swimming/falling
-art keeps3D. Saved-life schema and existing history remain intact.
-
-213 tests pass. Independent source and pixel review cleared the bounded repair.
-Eight actual geometry cases pass; the prior oversized layout fails an isolated
-negative fixture. 13 assets match on three checks per public host. Public browser
-retained the existing age15 life and฿1,498; question navigation and childhood
-scene fixtures worked without warning/error logs. See review/shipping-oct27/RELEASE.md,
-geometry.json, geometry-falsification.json, screenshots and public-assets.json.
-
-This is not a certification of every artwork, hardware FPS or real-human playtest.
-Older release records below are historical.
-
-# Previous release — 26 October 2026: World Overhaul & Inhabited Life
-
-Published source 7f79c4c, build 67ec0f7a1bef, Cloudflare Pages deployment 7d9267ca (canonical preview https://7d9267ca.life-5wz.pages.dev and immutable https://6a396e1a.life-5wz.pages.dev).
-Live at production custom domain https://life.nonarkara.org/course/ .
-This release completes the World Overhaul Plan (phases 1–7):
-- Diverse birth regions across Thailand (Khlong Toei, Khon Kaen, Bang Na, Pak Phanang, Samut Prakan, Sukhumvit) and adult relocations abroad (Boston, London, Tokyo, Singapore).
-- Region conservation law: exactly one region at every age, preserved across pay, cost, housing and Three.js environments.
-- Articulated character diversity: sex roles, skin tone ranges, clothing, regional neighbour variants.
-- Phone hero presentation: 3D world takes 57% of screen height (481px / 844px), exceeding the >= 55% constraint, with single-line 40px Thai header with enlarged text.
-- Owner's Reference Life: childhood with grandparents in Isan, Bangkok schooling, college, Boston master's, London studies, living-apart partnership caring for parents, low-poly 3D dog adoption at porch/walkway, long novel project, and return to birth home.
-- Ending subway-style Route Map and 4-part Ikigai contentment readout.
-145 tests pass (0 failures). 3 consecutive SHA-256 byte-matching asset checks across canonical and custom domains. Live browser Chrome CDP headless verification at 390x844, 1024x768, and 1440x900 passed with 0 runtime errors.
-Evidence: review/world-overhaul/README.md and review/world-overhaul/*.png.
-The earlier records below are retained as history.
-
-## Previous release — 25 October 2026
-
-Published source bc278f9, build45c8e88b629d, Pagesbfcbfe4c. The current release
-adds conserved portfolio holdings, shared economic-world history, compact money
-controls, Palette material roles and the first inhabited-biography scene milestone.
-121tests pass; independent source/rendered review, actual public startup/trades/save
-retention and3matching asset probes per host completed.
-Evidence: review/biography/PUBLIC-RELEASE.md and review/economy/public-assets.json.
-The earlier records below are historical; their deployment/engine gaps are
-superseded only by the named evidence above. Overall product superiority and
-exhaustive original-game study remain unproven and unfinished.
-
-## Personal console release —25 October 2026
-
-Build `b58148524e8e`: OCEAN/Condition/Five-year goals, compact single-owner HUD,
-phone console tabs, original CC0 Music/Mute, effective-age independent residences
-and city work, richer miniature districts, and corrected cutaway shader
-invalidation.105 tests pass. Real browser chapter30–35, public preparation,
-responsive dimensions, five language controls, enlarged Thai, birth containment
-and remaining limits are recorded in `review/personal-console/README.md`.
-Ikigai is a completed-priority follow-through game proxy, not a psychological test.
-Code `dc3c25c` pushed; deployment https://7092d5c4.life-5wz.pages.dev. Canonical
-alias then custom domain each pass three consecutive complete served asset hashes
-(`review/personal-console/public-assets.json`). Existing/fresh public browser
-reloads report offline; public pixel/saved-life verification remains pending.
-Local responsive UI and chapter workflow are verified, not substituted for that
-missing public browser check. Earlier releases below are retained as history.
-
-## Public graphics release —25 October 2026
-
-Build `befd48c0d958` adds the locally bundled Three.js world, record-based routines,
-articulated actors, furniture support, dock-aware framing, architectural cutaways,
-compact desktop dock and Settings pause. 78 tests pass. Independent source and
-responsive still review cleared this bounded update. Browser workflow, evidence
-versions and remaining limits: `review/visual-upgrade/README.md`.
-
-Shipped code: `fc31ca5`; public build: `befd48c0d958`; immutable deployment:
-https://1ad434bf.life-5wz.pages.dev. Three consecutive byte-matching boot/bundle/CSS
-probes passed on the canonical alias, then https://life.nonarkara.org. The boot
-imports the versioned bundle. Bundle SHA-256:
-`253cc65ccba0251e6146836ec04865ef3c9e32c474d95caf5438e76cddc457fd`.
-An existing custom-domain browser retained its saved age-15 life and now shows a
-visible `world-renderer` with the legacy canvas hidden. Pause, overview and return
-to 3D were exercised. Reduced-motion screenshots match byte-for-byte while the
-unpaused review stays static; the preference was restored. Normal motion resumed
-and the caption reached walking home. No warning/error logs were captured.
-A fresh alias-origin random intake reached the newborn/family scene with both
-parents visible. Evidence: public-3d-verified.png and public-opening.png.
-The prior published status below is retained as history.
-
-## Current status —25October2026
-
-Public URL https://life.nonarkara.org is live on Cloudflare Pages. This supersedes
-older DNS/private-hosting blockers retained below as history. Buildde58e8f2adc5
-contains optional six-needs priorities and completed-chapter evidence;71tests pass.
-The direct Pages alias and custom domain report that build, public game bundle
-matches local output, and a public birth→10connectionfocus→15sharedstudy walkthrough
-shows one recordedsharedmoment. This does not prove full-game completion.
-
-Remaining: shared economic world/investments, relocation, explicit inaction/default
-outcomes, richer reciprocal relationships, native editorial review, full art/motion
-work and repeated human playtests. Detailed sequence: DISCUSSION-IMPROVEMENTS.md.
-
-# Life 2026 v1 — release evidence and remaining work
-
-23 October 2026. The full objective remains a free public game at
-life.nonarkara.org, rooted in the author's novel and stronger through play than
-its inspirations. A private review build is progress, not achievement of that goal.
-
-Verified in this build:
-- Black womb/countdown opening followed by an inhabited family scene.
-- Annual childhood chapters, authored household means and school decisions.
-- Previous-year viewing without rewriting outcomes; no allocations before ten.
-- Five-year effort reviews; age-gated education/work routes and real cash/learning effects.
-- Original character world, coherent daily routines, pause and time speeds.
-- Resource histories, named event symbols, modeled comparison and replay.
-- English, Thai, Chinese, Japanese and Korean phrase coverage; Thai route UI exercised.
-- Independent source and screenshot review at phone/tablet/desktop; rendered work/return frames.
-- 49 simulation/translation/path tests pass. Browser opening, memory viewing and independent-work loss exercised.
-
-Not yet achieved:
-- Public custom-domain deployment, anonymous access and live-domain verification.
-- Exhaustive original-game exploration: two complete original lives studied (91 and32); more branches remain.
-- Comprehensive event deck, relationships, family formation, disease/care, recovery and late-life systems.
-- Calibrated financial, health or psychological modeling; current values are authored game tuning.
-- Whole-life repeated human playtests proving the game compelling and stronger than the original.
-- Native editorial review of all five languages, enlarged-text checks across every state.
-- Full animation-quality and actor avoidance verification across all scenes.
-- Longer-term engine/graphics progression beyond this Canvas edition.
-
-Evidence: review/v1/childhood-source-review.md and its referenced screenshots.
-Files named failed-startup-* document the fault, never a visual pass.
-
-24 October increment:62tests pass. Personal ledger/budget, funded purchases,
-reserve transfer, housing/commute and evidence-derived CV added; nativeUI flow15
-allowance→book/comics/class→budget25%→20project→reserve transfer→near-workhousing
-verified. Tablet document1024x768 fits exactly; Thai extra phone inner scroll reaches
-last help while world/navigation persist. Screenshots in review/console; dock
-replaces owner-rejected oversized half-screen panel. This is not full-game or
-public-domain approval. Inherited opportunity/network/admissions mechanics remain
-specified rather than implemented. Graphic change is a bounded Canvas refinement.
-
-
-28October console-height correction:code1c51ae0,buildd62ccb2bf959,deployment261afa50.
-228tests,independent review,six-case geometry/restored-failure proof and actual
-public UI pass. Canonical and custom domain match25assets in3consecutivepasses.
-Dense row22.3%shorter;world+146.55px at1440×900. One action integratedwide,
-fallbacknarrow/otherstates; full methods accessible, fonts/saves preserved.
-MSH captured+recalled. Evidence:review/console-height/REVIEW.md. This acceptance
-covers console height; broader art quality, hardwareFPS and player testing are
-not newly certified by this release.
-
-## Round 3 preview verification
-
-Use the Node version in `.node-version` and install from the lockfile with `npm ci`.
-For the pinned browser, run `npx playwright install chromium` and set
-`LIFE_BROWSER_CHANNEL=chromium`. Locally the probes also accept Chrome via
-`LIFE_BROWSER_CHANNEL=chrome`. Run `npm run verify` for build, units, geometry,
-and recovery smoke. Run `npm run probes` before serving a release candidate.
-The runner prints its verified build identity and rejects a rebuild mid-run.
-After preview deploy, run `LIFE_PROBE_BASE=<preview origin> node scripts/probes.mjs`
-against that same build. The runner checks the hosted stamp before and between probes.
-
-For an opening comparison, run `BASE=<preview origin> node scripts/measure-opening.mjs`
-on each candidate in the same conditions. Output is JSON Lines with cold and warm
-measurements for each first-visit path. Thai runs report when a choice is usable
-and when Thai text is visible. Chromium records completed encoded transfers across
-the landing, intake and course navigations. Timings describe the test profile.
-Record actual phone timings and rendered review separately.
-
-Deploy only to the candidate branch, check the served build and critical assets,
-and retain the previous immutable deployment for rollback. Reopen representative
-older and candidate-written saves during the preview rollback check. Publish to
-production after approval of the release evidence.
+# Release readiness
+
+**Derived** by `node scripts/release-readiness.mjs` from the gates themselves.
+Do not edit this file by hand: it is made of `scripts/instruments.json`,
+`review/product-audit/report.json` and `review/msh-geometry/verdict.json`.
+The release HISTORY is a different file, and is hand-kept:
+[RELEASE-HISTORY.md](RELEASE-HISTORY.md).
+
+Build on disk: `4693c957dc98` · Verdict: **PASS**
+
+## The release path
+
+One effective path: `npm run verify`, and the workflow `.github/workflows/verify.yml`.
+It runs: build → tests → the slop checker's own tests → the i18n guard → the browser probes →
+the product audit → the MSH audit. A pull request runs exactly what a push runs.
+
+| gate | in the path | reads |
+| --- | --- | --- |
+| `build.mjs` | yes | the source tree |
+| `probes.mjs` | yes | the built tree, in a real browser |
+| `audit-product.mjs` | yes | the built tree, in a real browser, at 1440/1024/390 |
+| `msh-audit.mjs` | yes | the built tree, in a real browser, at nine stages and three widths |
+| `i18n-guard.mjs` | yes | the source tree |
+| `derive-era-table.mjs` | on demand | research/*.json and dist/course/*.js |
+| `verify-character.mjs` | on demand | the built tree and the character receipts |
+| `verify-live.mjs` | on demand | the deployed site |
+| `verify-console-height.py` | on demand | the deployed site |
+| `verify-deck-release.py` | on demand | the deployed site |
+| `verify-minimax-release.py` | on demand | the deployed site |
+| `verify-preview-freshness.py` | on demand | review/preview-freshness/ |
+| `verify-result-sharing.py` | on demand | the built tree |
+
+## What the gates say
+
+| instrument | build | verdict | high | medium |
+| --- | --- | --- | --- | --- |
+| product audit | 4693c957dc98 | PASS | 0 | 0 |
+| MSH audit | 4693c957dc98 | PASS | 0 | 0 |
+
+The MSH sweep read **en**. Thai, Chinese, Japanese and Korean lay out
+differently, and an English sweep does not speak for them. A trilingual sweep
+is the open gap, not a claim of coverage.
+
+### What blocks the release
+
+- Nothing. No high or medium finding.
+
+## The deployed site
+
+The host serves build `f3b7769ca86d`; the tree on disk is `4693c957dc98`. They are not the same bytes (checked 2026-12-03T17:54:11.491Z).
+
+Live audit: last measured 2026-11-21T03:27:56.762Z — that capture carries no build id.
+The gates above measure the tree on disk. Until the deploy runs, the product
+on the host is an older product than the one that passed them.
+
+## Release records
+
+These check a stored capture. They are evidence of the build that produced them,
+not of the build in front of you, so they are not gates on a pull request.
+Each one that can prove its currency was RUN for this document; the column says
+what it answered, not what it is described as answering.
+
+| record | reads | currency |
+| --- | --- | --- |
+| `check-class-geometry.py` | review/class-audit/*.json | superseded — scripts/audit-product.mjs and scripts/msh-audit.mjs measure the same quantities live, on the current build, at every width. |
+| `check-thai-studio-geometry.py` | review/thai-studio/geometry.json | RED — stale runtime: urgent-844 |
+| `check-console-height.mjs` | review/console-height/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-control-bench.mjs` | review/control-bench/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-deck-geometry.mjs` | review/deck-release/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-minimax-release.mjs` | review/minimax-final/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-palette-scenes.mjs` | review/palette-scenes/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-phone-composition.mjs` | review/phone-composition/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-preview-freshness.mjs` | review/preview-freshness/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+| `check-shipping-geometry.mjs` | review/shipping-oct27/*.json | historical — no build id in its capture; evidence of that audit, not of this build |
+
+## Reporters
+
+24 drivers print a measurement and exit 0 on purpose. Nothing may be
+released on the strength of a reporter:
+
+- `audit-anime-assets.py` — Prints what the anime assets look like. A reading.
+- `composed-sentences.mjs` — Lists every composed sentence and which language it stands in. A reading.
+- `event-gap.mjs` — Which of a played life's sentences are still English elsewhere. A reading.
+- `measure-app-transit.mjs` — How long the app takes to become usable. A reading.
+- `measure-contrast.mjs` — Contrast per element. A reading - the gate on contrast is measure-contrast inside audit-product.mjs.
+- `measure-entry-weight.mjs` — The weight of the entry graph. A reading - the weight gate is the ratchet in audit-product.mjs.
+- `measure-live-weight.mjs` — The weight of the deployed entry graph. A reading.
+- `measure-opening.mjs` — How the first screen opens. A reading.
+- `measure-scale-lab.mjs` — The scale lab's measurements. A reading.
+- `pack-coverage.mjs` — Every string the product asks to translate, checked against all four packs. A reading; the failing rule is i18n-guard.mjs.
+- `probe-almanac.mjs` — The almanac's behaviour. A reading.
+- `probe-gpu.mjs` — Which renderer answered. A reading - the renderer in a verdict is recorded by msh-audit.mjs.
+- `probe-i18n.mjs` — The shipped locales in a browser. A reading.
+- `probe-tap-target.mjs` — Asks the page which CSS rule is really governing one control: its computed size, min-height, padding and line-height. A reading - the gate on tap targets is the tap measurement inside audit-product.mjs and msh-audit.mjs.
+- `sweep-new-surfaces.mjs` — Sweeps the newer surfaces and prints what it sees. A reading.
+- `sweep-recap-th.mjs` — Sweeps the recap in Thai. A reading.
+- `sweep-thai.mjs` — Sweeps the Thai surfaces. A reading.
+- `variety-probe.mjs` — How varied the painted scenes are. A reading.
+- `verify-beats.mjs` — Captures the lived moments. Evidence, not a gate.
+- `verify-birth.mjs` — Captures the birth stage. Evidence, not a gate.
+- `verify-stage.mjs` — Captures the painted stage. Evidence, not a gate.
+- `verify-truth.mjs` — Proves two painted facts against a real browser. Evidence, not a gate.
+- `diagnose-stage.mjs` — Asks the running page what it managed to load. A reading.
+- `deploy-receipt.mjs` — Compares the build id baked into the artefact with the build id the host serves, and writes review/deploy-receipt.json. A reading - a network failure is not a product failure, so it exits 0 on purpose.
+
+## Unverified
+
+- The feel of motion on real hardware; only a live browser can judge it.
+- Native-reader certification for Thai, Chinese, Japanese and Korean.
+- Whether the history content is right: a wrong date is the real risk, and that is a human review.
+- An independent human walk of B1–B18 on the built page.
+- The trilingual layout sweep: the MSH audit reads one language per run.

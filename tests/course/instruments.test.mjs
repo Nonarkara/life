@@ -83,3 +83,31 @@ test('the two audit instruments share one law, not two', () => {
     assert.ok(/from '\.\/lib\/gate-rules\.mjs'/.test(src), file + ' does not read the shared rules');
   }
 });
+
+test('a generator writes only the file it owns', () => {
+  // The derived readiness document was pointed at RELEASE-READINESS.md, which
+  // held the hand-kept release history, and overwrote 415 lines of it. The
+  // history now lives in RELEASE-HISTORY.md; this rule stops the next
+  // generator from taking that file too.
+  const src = source('release-readiness.mjs');
+  const written = [...src.matchAll(/writeFileSync\(\s*([A-Za-z_$][\w$]*|'[^']+'|"[^"]+")/g)].map(m => m[1]);
+  assert.ok(written.length > 0, 'the readiness script must write something');
+  for (const target of written) {
+    assert.ok(target === 'OUT' || /RELEASE-READINESS\.md/.test(target),
+      'release-readiness.mjs writes ' + target + ' — it may only write the file it owns');
+  }
+});
+
+test('the hand-kept release history is not written by any script', () => {
+  const files = fs.readdirSync(new URL('scripts/', root), { withFileTypes: true })
+    .filter(d => d.isFile())
+    .map(d => d.name)
+    .filter(n => /\.(mjs|py|sh)$/.test(n));
+  for (const file of files) {
+    const src = source(file);
+    if (!/RELEASE-HISTORY/.test(src)) continue;
+    // The only mention allowed is a guard that refuses to write it.
+    const writes = [...src.matchAll(/writeFileSync\([^)]*RELEASE-HISTORY[^)]*\)/g)];
+    assert.equal(writes.length, 0, file + ' writes the hand-kept release history');
+  }
+});
