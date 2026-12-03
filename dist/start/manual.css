@@ -79,6 +79,10 @@
 .pamphlet .event-guide svg{width:14px;height:14px}
 /* The Hub's certification strip ties the pamphlet to the archive it comes from. */
 .pamphlet .hub{display:flex;gap:28px;padding:8px 24px;background:var(--hub);color:#d9dcd2;font:var(--micro)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
+/* The strip has a name at each end: the product line on the left, the archive
+   address on the right. The right-hand end used to be hidden between 721px and
+   1180px, which left a 1024px band holding one short line and 745px of
+   nothing — 12% filled, measured. The band is a band; it keeps both ends. */
 .pamphlet .hub .wide{margin-left:auto}
 /* Shorter laptop screens: same composition, tighter rhythm. */
 @media (max-height:820px) and (min-width:721px){.pamphlet .panel,.pamphlet .detail-head,.pamphlet .grid{padding-top:20px;padding-bottom:14px}.pamphlet .spec dt,.pamphlet .spec dd{padding:5px 0}.pamphlet .route-mini{max-height:110px}.pamphlet .grid dd{padding-bottom:8px}}
@@ -170,7 +174,7 @@ html:is([lang=th],[lang=zh-CN],[lang=ja],[lang=ko]) .pamphlet :is(.eyebrow,.spec
 html[lang=th] .pamphlet{line-break:strict;word-break:normal}
 html:is([lang=th],[lang=zh-CN],[lang=ja],[lang=ko]) .pamphlet :is(h1,.detail-head h2){line-height:1.35}
 html[lang=th] .pamphlet{--micro:12.5px}
-@media (max-width:1180px) and (min-width:721px){.pamphlet .spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pamphlet .spread .detail-head{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}.pamphlet .spread .detail-head .credits,.pamphlet .spread .detail-head .speed-diagram,.pamphlet .spread .detail-head .event-guide{display:none}.pamphlet .hub .wide{display:none}}
+@media (max-width:1180px) and (min-width:721px){.pamphlet .spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pamphlet .spread .detail-head{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}.pamphlet .spread .detail-head .credits,.pamphlet .spread .detail-head .speed-diagram,.pamphlet .spread .detail-head .event-guide{display:none}}
 @media (max-width:720px){.pamphlet .spread{display:block;overflow-y:auto}.pamphlet .spread .col{border-left:0;padding:14px 16px}.pamphlet .panel.hero .actions{margin-top:20px}.pamphlet .menu{padding-right:16px}}
 .pamphlet .detail-head .begin,.pamphlet .detail-head .quiet{margin-top:14px}
 @media (max-width:1180px) and (min-width:721px){
@@ -244,6 +248,17 @@ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .beg
 .pamphlet .cover .reel .age{font-size:clamp(22px,3vw,36px)}
 .pamphlet:has(.cover:not([hidden])) .bar-actions .begin{display:none}
 @media(max-width:720px){
- .pamphlet .cover .reel{flex:0 0 auto;height:clamp(190px,46dvh,390px)}
+ /* The reel takes the space the text does not use. It used to be a fixed 46dvh,
+    so a phone whose text ran short — Thai, where the motto is one line instead
+    of two — left a flat empty band under the cover: 312px of blank paper on a
+    390x844 screen, over the third-of-the-screen limit. The image is the hero;
+    it now fills to the text, and the text sits at the foot of the screen. */
+ .pamphlet .cover .reel{flex:1 1 30dvh;min-height:clamp(190px,46dvh,390px);height:auto}
  .pamphlet .cover .say{justify-content:flex-start;overflow:visible;padding:14px 16px}
+ /* The language buttons are hidden on a phone because the Settings dialog holds
+    the language selector (5562a32). That rule was written for the whole block,
+    but a later rule set .langs to display:flex at every width, so the eyebrow
+    survived with nothing under it — a label announcing a list that was not
+    there. Hide the block, as the intent was. */
+ .pamphlet .langs{display:none}
 }
