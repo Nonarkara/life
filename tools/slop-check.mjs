@@ -269,12 +269,17 @@ const MEASURE = async () => {
         spillBottom: Math.round(bottom - (box.bottom - paddingBottom)),
         text: element.textContent.trim().slice(0, 30)
       }, 'overflow-wrap:anywhere on user text; grapheme-safe truncation; never a fixed height on text');
-    } else if (spillsDown && (clips || lines > 1)) {
+    } else if (spillsDown && clips) {
       add('SP-12', 'S1', sel(element), {
         spillBottom: Math.round(bottom - (box.bottom - paddingBottom)),
-        lines, clips,
+        lines, clips: true,
         text: element.textContent.trim().slice(0, 30)
       }, 'the last line is cut: give the box the room its lines need');
+    } else if (spillsDown && lines > 1) {
+      // Not cut, but the lines are set so tight that the descenders of one
+      // line reach the ascenders of the next. That is a leading question, and
+      // whether it is a defect is the owner's: STYLE.md may name the setting.
+      note('SP-12', sel(element), {spillBottom: Math.round(bottom - (box.bottom - paddingBottom)), lines, clips: false, note: 'tight leading: the lines nearly touch'});
     } else if (spillsDown) {
       note('SP-12', sel(element), {spillBottom: Math.round(bottom - (box.bottom - paddingBottom)), lines, clips: false});
     }

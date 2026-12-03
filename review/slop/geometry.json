@@ -1,11 +1,11 @@
 {
- "target": "http://127.0.0.1:52405",
+ "target": "http://127.0.0.1:55136",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-03T16:13:35.092Z",
+ "generatedAt": "2026-12-03T16:17:43.858Z",
  "counts": {
   "S0": 0,
   "S1": 0,
@@ -128,9 +128,5 @@
    "consoleErrors": []
   }
  ],
- "shots": [
-  "review/slop/slop-390.png",
-  "review/slop/slop-1024.png",
-  "review/slop/slop-1440.png"
- ]
+ "shots": []
 }
