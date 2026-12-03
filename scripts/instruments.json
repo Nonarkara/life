@@ -1,0 +1,403 @@
+{
+  "note": "Every driver in scripts/ is classified here. The classification is checked by tests/course/instruments.test.mjs, so this file cannot drift from the code: a driver declared a gate must contain a failure path, a release record must prove its capture is current (or declare that it is superseded), and a gate that claims to run in the release path must actually be called by npm run verify.",
+  "roles": {
+    "gate": "Fails the process when a rule is broken. A gate that cannot fail is worse than no gate.",
+    "release-record": "Checks a stored capture. It is evidence of the build that produced it, not of the build in front of you. It must assert the build id of its capture, or declare that it is superseded.",
+    "reporter": "Prints a measurement and exits 0 on purpose. It is a reading, not a gate. Nothing may be released on the strength of a reporter.",
+    "tool": "Builds, serves, generates, or sweeps. Not a gate."
+  },
+  "releasePath": "npm run verify",
+  "instruments": [
+    {
+      "file": "build.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "cmd": "npm run build",
+      "reads": "the source tree",
+      "rule": "The build must produce a tree with a build id. Everything downstream is measured against it."
+    },
+    {
+      "file": "probes.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "reads": "the built tree, in a real browser",
+      "rule": "Nineteen browser probes over the shipped routes. They re-throw on failure."
+    },
+    {
+      "file": "audit-product.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "reads": "the built tree, in a real browser, at 1440/1024/390",
+      "rule": "The Book's ship gate: B1-B14, the five measurements, the ship basics, the weight ratchet. Exits non-zero on a high or a medium finding."
+    },
+    {
+      "file": "msh-audit.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "reads": "the built tree, in a real browser, at nine stages and three widths",
+      "rule": "The geometry half of the ship gate: chrome, box fit, caps, tap targets, scroll traps, void, occlusion. Shares its budgets and its measurement with audit-product.mjs."
+    },
+    {
+      "file": "i18n-guard.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "reads": "the source tree",
+      "rule": "The dictionary guard: a t() whose argument is one literal must be a key in all four packs."
+    },
+    {
+      "file": "derive-era-table.mjs",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "research/*.json and dist/course/*.js",
+      "rule": "The era table must be derived from the repo's own sourced records. --check fails on drift. Also covered by tests/course/era-table-derivation.test.mjs."
+    },
+    {
+      "file": "verify-character.mjs",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the built tree and the character receipts",
+      "rule": "A character must match what the build actually produced, not a hand-written receipt."
+    },
+    {
+      "file": "verify-live.mjs",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the deployed site",
+      "rule": "The deployed bytes must match the local build. Needs network access."
+    },
+    {
+      "file": "verify-console-height.py",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the deployed site",
+      "rule": "Console height at the live host."
+    },
+    {
+      "file": "verify-deck-release.py",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the deployed site",
+      "rule": "Deck release assets at the live host."
+    },
+    {
+      "file": "verify-minimax-release.py",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the deployed site",
+      "rule": "Minimax release assets at the live host."
+    },
+    {
+      "file": "verify-preview-freshness.py",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "review/preview-freshness/",
+      "rule": "The preview must not be stale."
+    },
+    {
+      "file": "verify-result-sharing.py",
+      "role": "gate",
+      "inVerify": false,
+      "reads": "the built tree",
+      "rule": "A shared life must replay identically."
+    },
+    {
+      "file": "check-class-geometry.py",
+      "role": "release-record",
+      "reads": "review/class-audit/*.json",
+      "rule": "Bounded task geometry for the class variant. Its capture carries no build id, and the rules it holds are about a fixed dock this product no longer has.",
+      "supersededBy": "scripts/audit-product.mjs and scripts/msh-audit.mjs measure the same quantities live, on the current build, at every width."
+    },
+    {
+      "file": "check-thai-studio-geometry.py",
+      "role": "release-record",
+      "reads": "review/thai-studio/geometry.json",
+      "rule": "The Thai studio's own bounds: the dialog inside the viewport, the first useful action not clipped, the fixed RPG budget. It asserts the build id of its capture, so it is RED whenever the capture is older than the build - which is the correct answer, not a bug."
+    },
+    {
+      "file": "check-console-height.mjs",
+      "role": "release-record",
+      "reads": "review/console-height/*.json",
+      "rule": "The console height measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-control-bench.mjs",
+      "role": "release-record",
+      "reads": "review/control-bench/*.json",
+      "rule": "The control bench measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-deck-geometry.mjs",
+      "role": "release-record",
+      "reads": "review/deck-release/*.json",
+      "rule": "Deck geometry measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-minimax-release.mjs",
+      "role": "release-record",
+      "reads": "review/minimax-final/*.json",
+      "rule": "Minimax release geometry measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-palette-scenes.mjs",
+      "role": "release-record",
+      "reads": "review/palette-scenes/*.json",
+      "rule": "Palette scene geometry measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-phone-composition.mjs",
+      "role": "release-record",
+      "reads": "review/phone-composition/*.json",
+      "rule": "Phone composition measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-preview-freshness.mjs",
+      "role": "release-record",
+      "reads": "review/preview-freshness/*.json",
+      "rule": "Preview freshness measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "check-shipping-geometry.mjs",
+      "role": "release-record",
+      "reads": "review/shipping-oct27/*.json",
+      "rule": "Shipping geometry measured in the browser.",
+      "historical": true,
+      "reason": "A capture taken once, for a surface measured at the time. It carries no build id, so it is evidence of that audit and not of the build in front of you; it is kept as the record of what was checked, and it is not a gate."
+    },
+    {
+      "file": "audit-anime-assets.py",
+      "role": "reporter",
+      "reads": "the art directory",
+      "rule": "Prints what the anime assets look like. A reading."
+    },
+    {
+      "file": "composed-sentences.mjs",
+      "role": "reporter",
+      "reads": "the translation packs",
+      "rule": "Lists every composed sentence and which language it stands in. A reading."
+    },
+    {
+      "file": "event-gap.mjs",
+      "role": "reporter",
+      "reads": "the translation packs",
+      "rule": "Which of a played life's sentences are still English elsewhere. A reading."
+    },
+    {
+      "file": "measure-app-transit.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "How long the app takes to become usable. A reading."
+    },
+    {
+      "file": "measure-contrast.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Contrast per element. A reading - the gate on contrast is measure-contrast inside audit-product.mjs."
+    },
+    {
+      "file": "measure-entry-weight.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "The weight of the entry graph. A reading - the weight gate is the ratchet in audit-product.mjs."
+    },
+    {
+      "file": "measure-live-weight.mjs",
+      "role": "reporter",
+      "reads": "the deployed site",
+      "rule": "The weight of the deployed entry graph. A reading."
+    },
+    {
+      "file": "measure-opening.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "How the first screen opens. A reading."
+    },
+    {
+      "file": "measure-scale-lab.mjs",
+      "role": "reporter",
+      "reads": "the scale lab",
+      "rule": "The scale lab's measurements. A reading."
+    },
+    {
+      "file": "pack-coverage.mjs",
+      "role": "reporter",
+      "reads": "the translation packs",
+      "rule": "Every string the product asks to translate, checked against all four packs. A reading; the failing rule is i18n-guard.mjs."
+    },
+    {
+      "file": "probe-almanac.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "The almanac's behaviour. A reading."
+    },
+    {
+      "file": "probe-gpu.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Which renderer answered. A reading - the renderer in a verdict is recorded by msh-audit.mjs."
+    },
+    {
+      "file": "probe-i18n.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "The shipped locales in a browser. A reading."
+    },
+    {
+      "file": "probe-tap-target.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Asks the page which CSS rule is really governing one control: its computed size, min-height, padding and line-height. A reading - the gate on tap targets is the tap measurement inside audit-product.mjs and msh-audit.mjs."
+    },
+    {
+      "file": "sweep-new-surfaces.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Sweeps the newer surfaces and prints what it sees. A reading."
+    },
+    {
+      "file": "sweep-recap-th.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Sweeps the recap in Thai. A reading."
+    },
+    {
+      "file": "sweep-thai.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Sweeps the Thai surfaces. A reading."
+    },
+    {
+      "file": "variety-probe.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "How varied the painted scenes are. A reading."
+    },
+    {
+      "file": "verify-beats.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Captures the lived moments. Evidence, not a gate."
+    },
+    {
+      "file": "verify-birth.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Captures the birth stage. Evidence, not a gate."
+    },
+    {
+      "file": "verify-stage.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Captures the painted stage. Evidence, not a gate."
+    },
+    {
+      "file": "verify-truth.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "Proves two painted facts against a real browser. Evidence, not a gate."
+    },
+    {
+      "file": "asset-versions.mjs",
+      "role": "tool",
+      "reads": "the source tree",
+      "rule": "Versioned entry points. A library the build calls."
+    },
+    {
+      "file": "fuzz-lives.mjs",
+      "role": "tool",
+      "reads": "the simulation",
+      "rule": "Fuzzes lives. Run on demand."
+    },
+    {
+      "file": "generate-character.mjs",
+      "role": "tool",
+      "reads": "the character definitions",
+      "rule": "Generates a character."
+    },
+    {
+      "file": "generate-missing-art.sh",
+      "role": "tool",
+      "reads": "the art directory",
+      "rule": "Generates missing art."
+    },
+    {
+      "file": "make-share-art.py",
+      "role": "tool",
+      "reads": "the built tree",
+      "rule": "Makes the share image."
+    },
+    {
+      "file": "offline-kit.mjs",
+      "role": "tool",
+      "reads": "the built tree",
+      "rule": "Builds the offline kit."
+    },
+    {
+      "file": "prepare-anime-assets.py",
+      "role": "tool",
+      "reads": "the art directory",
+      "rule": "Prepares the anime assets."
+    },
+    {
+      "file": "release-readiness.mjs",
+      "role": "tool",
+      "reads": "scripts/instruments.json, review/product-audit/report.json, review/msh-geometry/verdict.json, out/build.json",
+      "rule": "Derives RELEASE-READINESS.md from the gates. It is not a gate: it cannot fail a build, it can only report what the gates said."
+    },
+    {
+      "file": "pregenerate-lives.mjs",
+      "role": "tool",
+      "reads": "the simulation",
+      "rule": "Pre-generates lives for the offline kit."
+    },
+    {
+      "file": "scale-lab.html",
+      "role": "tool",
+      "reads": "nothing",
+      "rule": "A page for eyeballing the type scale."
+    },
+    {
+      "file": "serve.py",
+      "role": "tool",
+      "reads": "the built tree",
+      "rule": "The development preview server."
+    },
+    {
+      "file": "split-translations.mjs",
+      "role": "tool",
+      "reads": "the translation packs",
+      "rule": "Splits the translation packs."
+    },
+    {
+      "file": "spritecast-build.mjs",
+      "role": "tool",
+      "reads": "the art directory",
+      "rule": "Builds the sprite cast."
+    },
+    {
+      "file": "diagnose-stage.mjs",
+      "role": "reporter",
+      "reads": "the running page",
+      "rule": "Asks the running page what it managed to load. A reading."
+    },
+    {
+      "file": "deploy-receipt.mjs",
+      "role": "reporter",
+      "reads": "out/build.json and the deployed site's build.json",
+      "rule": "Compares the build id baked into the artefact with the build id the host serves, and writes review/deploy-receipt.json. A reading - a network failure is not a product failure, so it exits 0 on purpose."
+    }
+  ]
+}
