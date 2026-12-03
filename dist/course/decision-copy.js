@@ -34,7 +34,6 @@ Study · no saved life is read or changed|ฉากทดสอบ · ไม่�
 Review Thai decision|ทดสอบทางเลือกในชีวิตไทย|测试泰国人生选择|タイの人生の選択を確認|태국 삶의 선택 테스트
 Open decision|เปิดทางเลือก|打开选择|選択を開く|선택 열기
 Your life so far|ชีวิตที่ผ่านมา|你的人生至今|これまでの人生|지금까지의 삶
-Life2.0 — Session order|Life2.0 — เริ่มเซสชัน|Life2.0 — 开始体验|Life2.0 — セッションを始める|Life2.0 — 체험 시작
 Relationships|ความสัมพันธ์|关系|人間関係|관계
 Spiritual|ความหมายและจิตใจ|精神与意义|精神と意味|정신과 의미
 `.trim().split('\n').map(row=>row.split('|'));

@@ -21,6 +21,10 @@ The scene may use a miniature, game-like visual language; controls and statistic
 ## Ground
 Keep the owner-approved warm paper, dark green ink, vegetation, water and terracotta materials. Amber marks player agency. These colours are not claimed as a verified Wada plate. Preserve existing Jost/Prompt roles pending an actual typography proof; do not copy Palette's fonts merely to resemble Palette.
 
+**Typography proof — owner ruling, 4 December 2026.** One pipeline, one Latin voice, one Thai voice: **Jost** for Latin (display and text), **Prompt** for Thai, the region Noto faces for Chinese, Japanese and Korean. The manual used to load a second, render-blocking font stylesheet for Source Sans 3, JetBrains Mono and IBM Plex Sans Thai — a second pipeline and two more Latin voices for one product. The Latin body is now Jost as it is everywhere else, and the specification lines fall back to the system mono rather than pulling a third family over the wire. Every route loads the same non-blocking loader, `dist/course/fonts.js`; no route may add a render-blocking font link. The guide's O22 cap counts the Latin voice (display + text) and does not count script-coverage faces; this product now spends one of its two.
+
+One product name, and it is the motto: **Life2.0 — What if you could live your life all over again?** It is the document title on the manual, the setup page and the game, the name in every language's translation pack, and the social card's title. "A playable life", "A life is waiting for you" and "Session order" are not names of this product and do not appear in its metadata.
+
 ## Composition and time
 The growing world leads; the current decision follows; linked resource histories support reflection. At birth the family fills the view. The camera reveals school, neighbourhood and work with age. The retro course reference governs overview and recap, not a permanently distant opening scene.
 
@@ -45,6 +49,8 @@ Intent: explain play through four original line diagrams across a flat two-page 
 Colour relationships: improving periods use green / cream / carmine (Wada plate122); difficult periods use Lincoln Green / Ochraceous Salmon / Brown (plate121). Relationships cross-checked against Palette data/colors.json and the wada-colour-chords field guide. Device colours in events.js are authored material reconstructions, not exact printed swatches. Land and vegetation carry the scene; roofs supply a bounded warm interval; UI paper/ink and amber agency remain stable. Mood is explicitly named, never communicated through colour alone. Numeric history does not change with the palette. Cash axes remain adaptive.
 
 Native-script handling: document lang, Prompt for Thai, region-specific Noto SC/JP/KR, real400/600 weights, generous line-height, stored text scaling. Chinese currently means Simplified Chinese. Five-language editorial text is implemented; native-reader certification remains outstanding. Settings are shared by manual and game and stored only in this browser.
+
+**One line-height for every non-Latin script — 1.35 (owner ruling, 4 December 2026).** The manual's display headings ran at Latin's 1.04 in Chinese, Japanese and Korean, which sets CJK glyphs shoulder to shoulder; Thai already had its 1.35. All four scripts now hold 1.35 on the display headings, so a translated label is a layout and the layout is the same in every language.
 
 ##3D presentation —25October2026
 The owner requested a substantial graphics upgrade. The default world now uses

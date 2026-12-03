@@ -1,9 +1,18 @@
 /* The Hub's service pamphlet: one screen, turned sheet by sheet. Three sizes:
-   display (the sheet title), body, and micro (mono specification lines). */
+   display (the sheet title), body, and micro (mono specification lines).
+
+   OWNER RULING (4 Dec 2026): one font pipeline — Jost + Prompt, non-blocking.
+   The manual used to name Source Sans 3 for Latin body and JetBrains Mono for
+   the specification lines, and it loaded a second, render-blocking Google
+   Fonts stylesheet to get them. That was a second pipeline and a second Latin
+   voice for one product. The manual now uses the product's own faces: Jost for
+   Latin, Prompt for Thai, the Noto faces for Chinese, Japanese and Korean.
+   The mono role stays — it falls back to the system mono rather than pulling
+   a third family over the wire. */
 .pamphlet{--display:clamp(30px,3.4vw,46px);--body:15px;--micro:11.5px;--rule:#b4b9a9;--hub:#111614;
- --sans:'Source Sans 3','IBM Plex Sans Thai',Prompt,'Noto Sans SC','Noto Sans JP','Noto Sans KR',sans-serif;--head:Jost,'IBM Plex Sans Thai',Prompt,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+ --sans:Jost,Prompt,'Noto Sans SC','Noto Sans JP','Noto Sans KR',sans-serif;--head:Jost,Prompt,sans-serif;--mono:ui-monospace,monospace;
  height:100dvh;margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper);color:var(--ink);font:var(--body)/1.5 var(--sans);overflow:hidden}
-:lang(th) .pamphlet,.pamphlet:lang(th){--sans:'IBM Plex Sans Thai',Prompt,sans-serif;--head:'IBM Plex Sans Thai',Prompt,sans-serif}
+:lang(th) .pamphlet,.pamphlet:lang(th){--sans:Prompt,sans-serif;--head:Prompt,sans-serif}
 .pamphlet a{color:inherit}
 /* Bar: brand, the sheets, and the one action. Its height is its content. */
 .pamphlet .bar{display:flex;align-items:center;gap:24px;padding:10px 24px;border-bottom:1px solid var(--ink);background:var(--paper)}
@@ -152,9 +161,14 @@ html:is([lang=th],[lang=zh-CN],[lang=ja],[lang=ko]) .pamphlet :is(.eyebrow,.spec
 .pamphlet .begin{background:var(--amber);border:0;padding:10px 18px;color:#1b1f1c;font-weight:600}
 .pamphlet .bar .begin{padding:7px 14px}
 .pamphlet .langs{padding-top:16px}
-/* Thai breaks by dictionary, not spaces; tone marks need taller lines at display size. */
+/* Thai breaks by dictionary, not spaces; tone marks need taller lines at display size.
+   OWNER RULING (4 Dec 2026): one line-height for every non-Latin script — 1.35.
+   Thai already had it; Chinese, Japanese and Korean were on Latin's 1.04, which
+   sets CJK glyphs shoulder to shoulder at display size. The guide's TH-02
+   asks ≥1.5 for Thai BODY and ≥1.3 for a heading; this is the heading rule,
+   applied to every script that needs it rather than only Thai. */
 html[lang=th] .pamphlet{line-break:strict;word-break:normal}
-html[lang=th] .pamphlet :is(h1,.detail-head h2){line-height:1.35}
+html:is([lang=th],[lang=zh-CN],[lang=ja],[lang=ko]) .pamphlet :is(h1,.detail-head h2){line-height:1.35}
 html[lang=th] .pamphlet{--micro:12.5px}
 @media (max-width:1180px) and (min-width:721px){.pamphlet .spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pamphlet .spread .detail-head{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}.pamphlet .spread .detail-head .credits,.pamphlet .spread .detail-head .speed-diagram,.pamphlet .spread .detail-head .event-guide{display:none}.pamphlet .hub .wide{display:none}}
 @media (max-width:720px){.pamphlet .spread{display:block;overflow-y:auto}.pamphlet .spread .col{border-left:0;padding:14px 16px}.pamphlet .panel.hero .actions{margin-top:20px}.pamphlet .menu{padding-right:16px}}

@@ -1344,6 +1344,7 @@ Shaded interval: fastest cash growth.|ช่วงแรเงา: เงิน�
 Hide growing world|ซ่อนโลกที่เติบโต|隐藏成长世界|成長する世界を閉じる|성장하는 세계 숨기기
 Hide detailed comparisons|ซ่อนการเปรียบเทียบโดยละเอียด|隐藏详细比较|詳しい比較を閉じる|자세한 비교 숨기기
 What if you could live your life all over again?|ถ้าคุณได้ใช้ชีวิตใหม่อีกครั้งล่ะ?|如果你能重新过一遍人生呢？|もし、もう一度人生をやり直せるなら？|인생을 처음부터 다시 살 수 있다면?
+Life2.0 — What if you could live your life all over again?|Life2.0 — ถ้าคุณได้ใช้ชีวิตใหม่อีกครั้งล่ะ?|Life2.0 — 如果你能重新过一遍人生呢？|Life2.0 — もし、もう一度人生をやり直せるなら？|Life2.0 — 인생을 처음부터 다시 살 수 있다면?
 Life2.0 — Session setup|Life2.0 — ตั้งค่าชีวิต|Life2.0 — 人生设置|Life2.0 — セッション設定|Life2.0 — 세션 설정
 Life2.0 — Immersion instructions|Life2.0 — คู่มือเข้าสู่ชีวิตจำลอง|Life2.0 — 沉浸体验指南|Life2.0 — 没入体験の手引き|Life2.0 — 몰입 체험 안내
 Life2.0 · 2026 · Screen edition.|Life2.0 · 2026 · รุ่นหน้าจอ|Life2.0 · 2026 · 屏幕版|Life2.0 · 2026 · スクリーン版|Life2.0 · 2026 · 화면 버전
