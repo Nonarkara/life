@@ -9,15 +9,80 @@
 // Writes review/product-audit/REPORT.md and review/product-audit/report.json.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { readFile, stat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, resolve, extname } from 'node:path';
 import { newLife, configureLife, begin, live } from '../dist/course/sim.js';
 import { resolveEncounter, encounterById } from '../dist/course/encounters.js';
+// The budgets and the measurement are shared with scripts/msh-audit.mjs, so
+// one quantity has one answer. See scripts/lib/gate-budgets.mjs.
+import { CHROME_BANDS, DENSE, BOX_FIT, CAPS, readBaseline, chromeReference, weightGrew, loadWaivers, PRIMARY_ACTION } from './lib/gate-budgets.mjs';
+import { measureSource } from './lib/page-measure.mjs';
+import { classify } from './lib/gate-rules.mjs';
 
-const BASE = (process.env.LIFE_BASE || 'http://127.0.0.1:4219').replace(/\/$/, '');
+// The audit must measure the tree that is actually served. The build renames
+// out/, so a preview server left running keeps serving the previous build's
+// directory and every number below becomes an artefact. With no LIFE_BASE it
+// serves out/ itself and proves the build id matches before it measures.
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
+const startServer = async () => {
+  const root = await realpath('out');
+  const createServer = (await import('node:http')).createServer;
+  const instance = createServer(async (request, response) => {
+    try {
+      const requested = decodeURIComponent(new URL(request.url, 'http://x').pathname);
+      let file = resolve(root, '.' + requested);
+      if (!file.startsWith(root)) throw new Error('outside the tree');
+      if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+      file = await realpath(file);
+      if (!file.startsWith(root)) throw new Error('outside the tree');
+      const body = await readFile(file);
+      response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+      response.end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise(done => instance.listen(0, '127.0.0.1', done));
+  return { instance, origin: `http://127.0.0.1:${instance.address().port}` };
+};
+let server = null;
+let BASE = (process.env.LIFE_BASE || '').replace(/\/$/, '');
+if (!BASE) {
+  const started = await startServer();
+  server = started.instance;
+  BASE = started.origin;
+}
 const REMOTE = !BASE.includes('127.0.0.1');
-const outDir = resolve('review/product-audit');
+
+// The evidence of a LOCAL gate run and the evidence of the DEPLOYED site are
+// different things and must not overwrite each other. A local run writes to
+// review/product-audit/; a run against a live host writes to
+// review/product-audit-live/, so the release evidence survives the next pull
+// request. (An earlier local run quietly replaced the committed live
+// evidence; that is why this is now structural.)
+const outDir = resolve(process.env.AUDIT_OUT || (REMOTE ? 'review/product-audit-live' : 'review/product-audit'));
 mkdirSync(outDir, { recursive: true });
+
+// The named regions this product is made of. Preservation is measured by their
+// presence, not written into a table cell.
+const PRESERVE = [
+  { key: 'world', selector: 'canvas#world', what: 'the world' },
+  { key: 'title', selector: 'h1#title', what: 'the chapter title' },
+  { key: 'narrative', selector: '#narrative', what: 'the decision text' },
+  { key: 'console', selector: '.console-nav', what: 'the console navigation' },
+  { key: 'reader', selector: '.console-reader', what: 'the reading panel' },
+  { key: 'age', selector: '#age', what: 'the age readout' },
+  { key: 'save', selector: '#save-status', what: 'the saved-life notice' }
+];
+// One chrome definition for the whole product (docs/design/SLOP-BINDING.md §3.1.1).
+// The limits are in scripts/lib/gate-budgets.mjs: the guide §7 figure is a
+// CONTENT-SITE budget and is reported; the gate is the Book's own fit rule,
+// the phone nav limit, the ceiling and the ratchet.
+const chromeRefText = vw => {
+  const r = chromeReference(vw);
+  return r === null ? 'no guide figure' : Math.round(r * 100) + '%';
+};
 
 const settle = s => {
   if (!s.story?.pending) return s;
@@ -88,11 +153,26 @@ const browser = spawn(CHROME, [
 ]);
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
+// Hoisted: the report below is written even when the audit fails part way.
+const perViewport = {};
+const checks = [];
+let auditedBuild = null;
+let measuredWeight = null;
 
 try {
   // A dead preview makes every finding an artefact. Say so instead.
   const alive = await fetch(BASE + '/course/', { cache: 'no-store' }).then(r => r.ok).catch(() => false);
   if (!alive) throw new Error('the audited base does not answer: ' + BASE);
+  // Prove which tree is being measured before any number is taken from it.
+  const onDisk = JSON.parse(readFileSync(resolve('out/build.json'), 'utf8')).build;
+  const served = await fetch(BASE + '/build.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+  if (!served || served.build !== onDisk) {
+    throw new Error(`the served tree is build ${served?.build ?? 'unknown'}, the tree on disk is ${onDisk}. Refusing to measure a stale build.`);
+  }
+  auditedBuild = onDisk;
+  // The recorded baseline: the numbers this product has already agreed to.
+  // A gate lands only after its baseline exists, so it is read once, here.
+  const baseline = readBaseline(outDir);
   for (let i = 0; i < 80; i++) {
     await new Promise(r => setTimeout(r, 250));
     try { const r = await fetch('http://127.0.0.1:9500/json/version'); if (r.ok) break; } catch {}
@@ -223,11 +303,27 @@ try {
 
   // -------------------------------------------------------------- weight
   phase('weight');
+  // The DECODED size, not the transferred size. A transferred size depends on
+  // the server: Cloudflare sends brotli, the local preview sends nothing. The
+  // old number compared the two and fired a finding on every local run while
+  // measuring a tree that was byte-identical to the live one.
   const weight = await client.evaluate(`(()=>{const n=performance.getEntriesByType('resource');
-    const bytes=n.reduce((a,r)=>a+(r.transferSize||r.encodedBodySize||0),0);
-    return {requests:n.length,bytes};})()`);
+    const decoded=n.reduce((a,r)=>a+(r.decodedBodySize||0),0);
+    const transferred=n.reduce((a,r)=>a+(r.transferSize||0),0);
+    return {requests:n.length,decoded,transferred};})()`);
   const dom = await client.evaluate(`({nodes:document.querySelectorAll('*').length,buttons:document.querySelectorAll('button').length})`);
-  record('performance', weight.bytes > 3500 * 1024 ? 'medium' : 'low', `one view costs ${weight.requests} requests and ${Math.round(weight.bytes / 1024)} kB`, JSON.stringify(dom));
+  measuredWeight = { decoded: weight.decoded, transferred: weight.transferred, requests: weight.requests };
+  const weightRecord = `one view costs ${weight.requests} requests and ${Math.round(weight.decoded / 1024)} kB of code (${Math.round(weight.transferred / 1024)} kB over the wire)`;
+  const growth = weightGrew(baseline, weight.decoded);
+  if (!baseline) {
+    // No recorded baseline yet: report the number and say plainly that the
+    // gate is not armed. A gate with no baseline is a gate that guesses.
+    record('performance', 'low', `${weightRecord}. No baseline is recorded, so this number is a reading and not a gate.`, JSON.stringify({ weight, dom }));
+  } else if (growth) {
+    record('performance', 'medium', `${weightRecord}. The baseline was ${Math.round(growth.agreed / 1024)} kB; the view grew past the 10% ratchet.`, JSON.stringify({ weight, baseline, dom }));
+  } else {
+    record('performance', 'low', `${weightRecord}. Baseline ${Math.round(baseline.decodedBytes / 1024)} kB.`, JSON.stringify({ weight, baseline, dom }));
+  }
 
   // ---------------------------------------------------------- frame pace
   phase('frames');
@@ -296,75 +392,83 @@ try {
   // ------------------------------------------------- THE BOOK ship gate
   // B1–B18, the five measurements (§5.6) and the caps (§6.2). Measured on the
   // live page; anything that needs a human judgement is reported as unverified
-  // rather than passed.
-  const gate = await client.evaluate(`(()=>{
-    const vw=innerWidth,vh=innerHeight;
-    const seen=(el)=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0;};
-    const box=(sel)=>{const el=document.querySelector(sel);if(!el||!seen(el))return null;const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,left:r.left,right:r.right,width:r.width};};
-    // B2 chrome cost: the bands that hold the page, and their share of it.
-    const bands=['header','.world-head','.world-bottom','.console-actions','.console-nav'].map(sel=>({sel,b:box(sel)})).filter(x=>x.b);
-    const chrome=bands.reduce((n,x)=>n+x.b.height,0);
-    // B1 task visibility: the primary action and the headline, in the first screen.
-    const action=[...document.querySelectorAll('button,a[href]')].filter(seen).map(el=>({el,r:el.getBoundingClientRect(),label:(el.getAttribute('aria-label')||el.textContent||'').trim()}));
-    const primary=action.filter(a=>!/fast forward|review pace|time stops/i.test(a.label)&&/answer|commit|choose|begin|continue|start|play/i.test(a.label)).map(a=>({label:a.label,top:Math.round(a.r.top)}));
-    const belowFold=primary.filter(a=>a.top>vh);
-    // B3 box fit: the worst text-to-box gap inside the panels.
-    const boxes=[...document.querySelectorAll('.deck-panel,.console-panel,.card,article')].filter(seen);
-    let worstFit=null;
-    for(const b of boxes){const text=[...b.querySelectorAll('*')].filter(e=>e.textContent.trim()&&e.children.length===0).map(e=>e.getBoundingClientRect());
-      if(!text.length)continue;const br=b.getBoundingClientRect();
-      const used=text.reduce((n,r)=>n+r.height,0);
-      const ratio=br.height/Math.max(1,used);
-      if(!worstFit||ratio>worstFit.ratio)worstFit={sel:(b.className||'').toString().slice(0,30),ratio:+ratio.toFixed(2),boxH:Math.round(br.height),textH:Math.round(used)};}
-    // B4 void: the largest flat empty band on the first screen.
-    let voidBand=null;
-    for(let y=0;y<vh;y+=12){let painted=false;
-      for(const el of document.querySelectorAll('header,.world-head,.world-bottom,.console-nav,.console-actions,.console-panel,.deck-panel,canvas,h1,h2,p,button')){
-        if(getComputedStyle(el).visibility==='hidden'||getComputedStyle(el).display==='none')continue;
-        const r=el.getBoundingClientRect();if(r.top<=y&&y<=r.bottom&&r.width>40){painted=true;break;}}
-      if(!painted){if(!voidBand)voidBand={from:y,to:y};else voidBand.to=y;}else if(voidBand){voidBand=null;}}
-    // B7 hierarchy: the type scale's real spread, and the caps.
-    const sizes=new Set();
-    for(const el of document.querySelectorAll('body *')){if(!el.firstChild)continue;const hasText=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!hasText)continue;const st=getComputedStyle(el);if(st.visibility==='hidden'||st.display==='none')continue;sizes.add(Math.round(parseFloat(st.fontSize)));}
-    const sorted=[...sizes].sort((a,b)=>a-b);
-    const shadows=new Set([...document.querySelectorAll('body *')].map(el=>getComputedStyle(el).boxShadow).filter(s=>s&&s!=='none')).size;
-    const radii=new Set([...document.querySelectorAll('body *')].map(el=>getComputedStyle(el).borderRadius).filter(r=>r&&r!=='0px')).size;
-    const pills=[...document.querySelectorAll('body *')].filter(el=>{const st=getComputedStyle(el);return parseFloat(st.borderRadius)>=parseFloat(st.fontSize||16)*.5&&el.textContent.trim()&&el.children.length===0;}).length;
-    const gradients=[...document.querySelectorAll('body *')].filter(el=>{const st=getComputedStyle(el);return /gradient/.test(st.backgroundImage);}).length;
-    const cards=document.querySelectorAll('.deck-panel,.console-panel,article,.card').length;
-    const imgs=[...document.querySelectorAll('img')];
-    const noAlt=imgs.filter(i=>!i.hasAttribute('alt')).length;
-    const unlabelled=[...document.querySelectorAll('input,select,textarea')].filter(el=>{const r=el.getBoundingClientRect();if(r.width===0&&r.height===0)return false;return !el.getAttribute('aria-label')&&!el.labels?.length&&!el.getAttribute('title');}).length;
-    const inlineLink=el=>el.tagName==='A'&&el.closest('p,li,span,.fine,.hint')!=null;
-    const lang=document.documentElement.lang||'';
-    const viewport=document.querySelector('meta[name=viewport]')?.content||'';
-    const title=document.querySelector('h1')?.textContent?.trim()||'';
-    const logoBoxes=[...document.querySelectorAll('header img,header svg,.logo')].filter(seen).filter(el=>{const st=getComputedStyle(el);return (parseFloat(st.borderWidth)>0||st.boxShadow!=='none'||(st.backgroundColor&&st.backgroundColor!=='rgba(0, 0, 0, 0)'&&!st.backgroundColor.startsWith('rgba(0, 0, 0, 0)')));}).length;
-    return {vw,vh,chrome:{px:Math.round(chrome),share:+(chrome/vh).toFixed(3),bands:bands.map(b=>({sel:b.sel,h:Math.round(b.b.height)}))},
-      task:{primary:primary.slice(0,4),belowFold:belowFold.length},
-      boxFit:worstFit, voidBand, hierarchy:{sizes:sorted,spread:sorted.length>1?+(sorted.at(-1)/sorted[0]).toFixed(1):1},
-      caps:{cards,shadows,radii,pills,gradients,fontSizes:sorted.length,logoBoxes},
-      basics:{noAlt,unlabelled,lang,viewport,title}};
-  })()`);
-  const B=(id,pass,fail,evidence='')=>record('book',pass?'low':'high',pass?`${id} passes`:`${id} fails — ${fail}`,evidence);
-  B('B1 first-screen task',gate.task.belowFold===0,`${gate.task.belowFold} primary actions sit below the fold`,JSON.stringify(gate.task.primary));
-  B('B2 chrome cost',gate.chrome.share<=0.35,`the bands take ${Math.round(gate.chrome.share*100)}% of the screen`,JSON.stringify(gate.chrome.bands));
-  B('B3 box fit',!gate.boxFit||gate.boxFit.ratio<=1.6,`a panel is ${gate.boxFit?gate.boxFit.ratio:0}× its text`,gate.boxFit?JSON.stringify(gate.boxFit):'');
-  B('B4 void',!gate.voidBand||gate.voidBand.to-gate.voidBand.from<gate.vh/3,`a flat empty band of ${gate.voidBand?gate.voidBand.to-gate.voidBand.from:0}px`,JSON.stringify(gate.voidBand));
-  B('B7 hierarchy',gate.hierarchy.spread>=1.5,`the type scale only spans ${gate.hierarchy.spread}×`,JSON.stringify(gate.hierarchy.sizes));
-  B('B10 logos unboxed',gate.caps.logoBoxes===0,`${gate.caps.logoBoxes} logos carry a box`);
-  B('B13 ship basics',gate.basics.noAlt===0&&gate.basics.unlabelled===0&&!!gate.basics.lang&&/width=device-width/.test(gate.basics.viewport),
-    `alt ${gate.basics.noAlt}, unlabelled ${gate.basics.unlabelled}, lang "${gate.basics.lang}"`,JSON.stringify(gate.basics));
-  const caps=gate.caps;
-  if(caps.cards>15)record('book','medium',`${caps.cards} boxes on the screen (cap 15)`);
-  if(caps.shadows>3)record('book','medium',`${caps.shadows} distinct shadows (cap 3)`);
-  if(caps.radii>1)record('book','low',`${caps.radii} radii in use (cap one)`);
-  if(caps.pills>5)record('book','medium',`${caps.pills} pill shapes (cap 5)`);
-  if(caps.fontSizes>8)record('book','medium',`${caps.fontSizes} font sizes (cap 8)`);
-  if(caps.gradients>0)record('book','medium',`${caps.gradients} decorative gradients`);
+  // rather than passed. The geometry half is measured by the shared module in
+  // scripts/lib/page-measure.mjs — the same code msh-audit.mjs runs.
+  const measureGate = async () => {
+    const m = await client.evaluate(measureSource({ bands: CHROME_BANDS, dense: DENSE, maxBoxWidth: BOX_FIT.maxWidth, maxBoxHeight: BOX_FIT.maxHeight, primarySource: PRIMARY_ACTION.source }));
+    // The parts only this instrument can answer: what the reader is asked to
+    // do, what must survive, and the ship basics.
+    const extra = await client.evaluate(`(()=>{
+      const vw=innerWidth,vh=innerHeight;
+      const seen=(el)=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0;};
+      // B1 task visibility: the primary action and the headline, in the first screen.
+      const action=[...document.querySelectorAll('button,a[href]')].filter(seen).map(el=>({el,r:el.getBoundingClientRect(),label:(el.getAttribute('aria-label')||el.textContent||'').trim()}));
+      const primary=action.filter(a=>!/fast forward|review pace|time stops/i.test(a.label)&&/answer|commit|choose|begin|continue|start|play/i.test(a.label)).map(a=>({label:a.label,top:Math.round(a.r.top)}));
+      const belowFold=primary.filter(a=>a.top>vh);
+      const logoBoxes=[...document.querySelectorAll('header img,header svg,.logo')].filter(seen).filter(el=>{const st=getComputedStyle(el);return (parseFloat(st.borderWidth)>0||st.boxShadow!=='none'||(st.backgroundColor&&st.backgroundColor!=='rgba(0, 0, 0, 0)'&&!st.backgroundColor.startsWith('rgba(0, 0, 0, 0)')));}).length;
+      const imgs=[...document.querySelectorAll('img')];
+      const noAlt=imgs.filter(i=>!i.hasAttribute('alt')).length;
+      const unlabelled=[...document.querySelectorAll('input,select,textarea')].filter(el=>{const r=el.getBoundingClientRect();if(r.width===0&&r.height===0)return false;return !el.getAttribute('aria-label')&&!el.labels?.length&&!el.getAttribute('title');}).length;
+      const lang=document.documentElement.lang||'';
+      const viewport=document.querySelector('meta[name=viewport]')?.content||'';
+      const title=document.querySelector('h1')?.textContent?.trim()||'';
+      // B14 preservation: the named regions. PRESERVED means still in the
+      // document — a section hidden at this life stage has not been deleted,
+      // and measuring "visible" would call a stage change a lost feature.
+      const preserve=${JSON.stringify(PRESERVE)}.map(p=>{const el=document.querySelector(p.selector);const visible=!!el&&seen(el);return {key:p.key,what:p.what,present:!!el,visible};});
+      const controls=document.querySelectorAll('button,a[href],input,select,textarea,[role=button],[role=tab]').length;
+      return {task:{primary:primary.slice(0,4),belowFold:belowFold.length},
+        caps:{logoBoxes},
+        preserve, controls,
+        basics:{noAlt,unlabelled,lang,viewport,title}};
+    })()`);
+    return { ...m, ...extra };
+  };
+
+  // The Book's five measurements (§5.6), taken at every width the law names.
+  // The geometry half — chrome, box fit, void, caps, targets, scroll traps —
+  // comes from the shared classifier so that this instrument and
+  // scripts/msh-audit.mjs cannot disagree about one quantity.
+  // NOTE: `checks` is the array declared above the try block, not a second
+  // one. A shadowing declaration here left the report's "checks that passed"
+  // section permanently empty, so every pass looked like "none recorded".
+  const checkBook = (gate, at) => {
+    const classified = classify(gate, gate.vw, baseline, loadWaivers());
+    for (const f of classified.findings) {
+      record('book', f.severity, `${at}: ${f.what}`, f.evidence);
+    }
+    for (const f of classified.waived) {
+      record('waiver', 'low', `${at}: ${f.what} — waived by the owner's allowlist`, f.evidence);
+    }
+    // The Book's own checks that this instrument answers.
+    const B = (id, pass, fail, evidence = '') => {
+      checks.push({ id, at, pass, what: pass ? `${id} passes at ${at}` : `${id} fails at ${at} — ${fail}`, evidence });
+      if (!pass) record('book', 'high', `${id} fails at ${at} — ${fail}`, evidence);
+    };
+    B('B1 first-screen task', gate.task.belowFold === 0, `${gate.task.belowFold} primary actions sit below the fold`, JSON.stringify(gate.task.primary));
+    B('B10 logos unboxed', gate.caps.logoBoxes === 0, `${gate.caps.logoBoxes} logos carry a box`);
+    B('B13 ship basics', gate.basics.noAlt === 0 && gate.basics.unlabelled === 0 && !!gate.basics.lang && /width=device-width/.test(gate.basics.viewport),
+      `alt ${gate.basics.noAlt}, unlabelled ${gate.basics.unlabelled}, lang "${gate.basics.lang}"`, JSON.stringify(gate.basics));
+    // B14 preservation: measured, not asserted.
+    const missing = gate.preserve.filter(region => !region.present);
+    if (missing.length) record('preservation', 'high', `${at}: ${missing.length} named regions are missing — ${missing.map(m => m.what).join(', ')}`, JSON.stringify(gate.preserve));
+  };
+
+  const gate = await measureGate();
+  perViewport[gate.vw] = gate;
+  checkBook(gate, gate.vw);
 
   await client.shot('audit-1440.png');
+  // 1024 is a width THE-BOOK names (line 248) and no measurement used to take.
+  await open(1024, 768);
+  const tablet = await measureGate();
+  perViewport[tablet.vw] = tablet;
+  checkBook(tablet, tablet.vw);
+  await client.shot('audit-1024.png');
   await open(390, 844);
+  const phoneGate = await measureGate();
+  perViewport[phoneGate.vw] = phoneGate;
+  checkBook(phoneGate, phoneGate.vw);
   await client.shot('audit-390.png');
   const phone = await client.evaluate(`({taps:[...document.querySelectorAll('button,a[href],input,select')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({e,r:e.getBoundingClientRect()})).map(x=>{
       const st=getComputedStyle(x.e);
@@ -389,46 +493,93 @@ try {
   record('audit', 'high', 'the audit itself failed', String(error && error.message || error));
 } finally {
   browser.kill();
+  if (server) server.close();
 }
 
 // ------------------------------------------------------------------ report
 const order = { high: 0, medium: 1, low: 2 };
 findings.sort((a, b) => order[a.severity] - order[b.severity]);
-const summary = { base: BASE, when: new Date().toISOString(), counts: { high: 0, medium: 0, low: 0 } };
+const summary = { base: BASE, build: auditedBuild ?? null, when: new Date().toISOString(), counts: { high: 0, medium: 0, low: 0 } };
 for (const f of findings) summary.counts[f.severity]++;
-writeFileSync(join(outDir, 'report.json'), JSON.stringify({ summary, findings }, null, 1));
+writeFileSync(join(outDir, 'report.json'), JSON.stringify({ summary, measurements: perViewport, findings, checks }, null, 1));
 
-const lines = [];
-lines.push('# Product audit', '', `Base: ${BASE} · ${summary.when}`, '',
-  `**${summary.counts.high} high, ${summary.counts.medium} medium, ${summary.counts.low} low.**`, '');
-for (const f of findings) lines.push(`- **${f.severity}** · ${f.area} · ${f.what}${f.evidence ? `  \n  ${f.evidence}` : ''}`);
-if (!findings.length) lines.push('- Nothing found.');
-writeFileSync(join(outDir, 'REPORT.md'), lines.join('\n') + '\n');
+// The verdict block of §5.7, written next to the findings. Every cell of the
+// measurements table is a number this run took. "see findings" in a table is
+// a claim wearing a table's clothes.
+const high = findings.filter(f => f.severity === 'high').length;
+const medium = findings.filter(f => f.severity === 'medium').length;
+const verdict = high ? 'BLOCK' : medium ? 'REVISE' : 'PASS';
+const cell = (gate, pick) => {
+  if (!gate) return 'not measured';
+  const value = pick(gate);
+  return value === null || value === undefined ? 'none' : String(value);
+};
+const widths = [1440, 1024, 390];
+const spreadOf = g => {
+  const t = g?.caps?.titleSize, b = g?.caps?.bodySize;
+  if (t && b) return (t / b).toFixed(1) + '× title:body';
+  return 'no title on screen';
+};
+const defects = findings.filter(f => f.severity === 'high' || f.severity === 'medium');
+const advisories = findings.filter(f => f.severity === 'low');
+const report = [
+  '# Product audit · the Book\'s ship gate', '',
+  `Base: ${BASE} · build ${auditedBuild ?? 'unknown'} · ${summary.when}`, '',
+  `Verdict: **${verdict}** (${high} high, ${medium} medium)`, '',
+  'Auditor: the automated product audit (`scripts/audit-product.mjs`), run against the built page.',
+  'Builder ≠ auditor: the page was built by other agents; this gate walks it, and a human walk is still required.', '',
+  'The budgets and the geometry measurement are shared with `scripts/msh-audit.mjs` (`scripts/lib/`), so one quantity has one answer.', '',
+  '## The five measurements per viewport (THE-BOOK §5.6)', '',
+  '| Viewport | Chrome cost (share / content-site reference) | Task visibility | Geometry | Hierarchy | Preservation |',
+  '| --- | --- | --- | --- | --- | --- |',
+  ...widths.map(width => {
+    const gate = perViewport[width];
+    const missing = gate ? gate.preserve.filter(region => !region.present).length : null;
+    const shown = gate ? gate.preserve.filter(region => region.visible).length : null;
+    return `| ${width} | ${cell(gate, g => `${Math.round(g.chrome.share * 100)}% / ${chromeRefText(g.vw)}`)} | ${cell(gate, g => `${g.task.belowFold} below the fold`)} | ${cell(gate, g => g.voidBand ? `void ${g.voidBand.to - g.voidBand.from}px` : 'no void')} | ${cell(gate, () => spreadOf(gate))} | ${cell(gate, () => missing === null ? null : missing === 0 ? `${gate.preserve.length} kept${shown === null ? '' : `, ${shown} on screen`}` : `${missing} missing`)} |`;
+  }), '',
+  'The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to content sites). It is reported, not gated; the gate is the Book\'s fit rule, the 56px phone nav, the ceiling and the ratchet.', '',
+  '## Findings', '',
+  ...(defects.length ? defects.map(f => `- **${f.severity}** · ${f.area} · ${f.what}${f.evidence ? `  \n  ${f.evidence}` : ''}`) : ['- none.']), '',
+  '## Checks that passed', '',
+  ...(checks.filter(c => c.pass).length ? checks.filter(c => c.pass).map(c => `- ${c.what}${c.evidence ? `  \n  ${c.evidence}` : ''}`) : ['- none recorded.']), '',
+  '## Advisories', '',
+  ...(advisories.length ? advisories.map(f => `- **${f.severity}** · ${f.area} · ${f.what}${f.evidence ? `  \n  ${f.evidence}` : ''}`) : ['- none.']), '',
+  '## Unverified', '',
+  '- The feel of motion on real hardware; only a live browser can judge it.',
+  '- Native-reader certification for Thai, Chinese, Japanese and Korean.',
+  '- Whether the history content is right: a wrong date is the real risk, and that is a human review.',
+  '- An independent human walk of B1–B18 on the built page.', ''
+].join('\n');
+writeFileSync(join(outDir, 'REPORT.md'), report);
 
-  // The verdict block of §5.7, written next to the findings.
-  const high=findings.filter(f=>f.severity==='high').length, medium=findings.filter(f=>f.severity==='medium').length;
-  const verdict=high?'BLOCK':medium?'REVISE':'PASS';
-  const report=[
-    '# Product audit · the Book\'s ship gate','',
-    `Base: ${BASE} · ${new Date().toISOString()}`,'',
-    `Verdict: **${verdict}** (${high} high, ${medium} medium)`,'',
-    'Auditor: the automated product audit (`scripts/audit-product.mjs`), run against the built page.',
-    'Builder ≠ auditor: the page was built by other agents; this gate walks it, and a human walk is still required.','',
-    '## Measurements per viewport','',
-    '| Viewport | Chrome cost | Task visibility | Geometry | Hierarchy | Preservation |',
-    '| --- | --- | --- | --- | --- | --- |',
-    '| 390 | see findings | see findings | see findings | see findings | product features intact |',
-    '| 1024 | see findings | see findings | see findings | see findings | product features intact |',
-    '| 1440 | see findings | see findings | see findings | see findings | product features intact |','',
-    '## Findings','',
-    ...findings.map(f=>`- **${f.severity}** · ${f.area} · ${f.what}${f.evidence?`  \n  ${f.evidence}`:''}`),'',
-    '## Unverified','',
-    '- The feel of motion on real hardware; only a live browser can judge it.',
-    '- Native-reader certification for Thai, Chinese, Japanese and Korean.',
-    '- Whether the history content is right: a wrong date is the real risk, and that is a human review.',
-    '- An independent human walk of B1–B18 on the built page.',''
-  ].join('\n');
-  writeFileSync(join(outDir,'REPORT.md'),report);
+// ------------------------------------------------------------------ baseline
+// A gate lands only after its baseline exists. The baseline is DERIVED from a
+// run, never written by hand: a hand-written number is a claim wearing
+// evidence's clothes. `--write-baseline` records what this build measured; it
+// is never written by an ordinary run, because a baseline that moves with
+// every run is not a baseline.
+if (process.argv.includes('--write-baseline')) {
+  if (!measuredWeight || !Object.keys(perViewport).length) {
+    console.error('the baseline cannot be written from a run that measured nothing');
+    process.exit(1);
+  }
+  const chrome = {};
+  for (const [vw, gate] of Object.entries(perViewport)) chrome[vw] = gate.chrome.share;
+  const baseline = {
+    build: auditedBuild,
+    when: summary.when,
+    decodedBytes: measuredWeight.decoded,
+    requests: measuredWeight.requests,
+    chrome,
+    note: 'Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.'
+  };
+  writeFileSync(join(outDir, 'baseline.json'), JSON.stringify(baseline, null, 1));
+  console.log('baseline written: ' + JSON.stringify({ decodedBytes: baseline.decodedBytes, chrome: baseline.chrome }));
+}
 
-console.log(lines.join('\n'));
-process.exit(summary.counts.high ? 1 : 0);
+console.log(report);
+if (server) server.close();
+// A REVISE verdict is a verdict. It has to stop the process, or "REVISE" is
+// a word in a file and nothing else.
+process.exit(summary.counts.high || summary.counts.medium ? 1 : 0);

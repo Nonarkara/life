@@ -1,0 +1,182 @@
+// RELEASE-READINESS.md is DERIVED, not written.
+//
+// It reads the manifest of instruments, the two gate verdicts and the build
+// stamp, and it writes what they say. A readiness document written by hand is
+// a claim wearing a document's clothes: it goes stale the moment the code
+// moves, and nothing notices. This one cannot disagree with the gates,
+// because it is made of them.
+//
+//   node scripts/release-readiness.mjs
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const read = (path, fallback = null) => {
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
+};
+
+const manifest = read('scripts/instruments.json', { instruments: [], roles: {} });
+const build = read('out/build.json', null);
+const product = read('review/product-audit/report.json', null);
+const msh = read('review/msh-geometry/verdict.json', null);
+const live = read('review/product-audit-live/report.json', null);
+const receipt = read('review/deploy-receipt.json', null);
+
+const gates = manifest.instruments.filter(i => i.role === 'gate');
+const inPath = gates.filter(i => i.inVerify);
+const records = manifest.instruments.filter(i => i.role === 'release-record');
+const reporters = manifest.instruments.filter(i => i.role === 'reporter');
+
+// A verdict is only a verdict if the evidence is the current build.
+const current = id => !!build && !!id && id === build.build;
+const productCurrent = current(product?.summary?.build);
+const mshCurrent = current(msh?.build);
+
+// A release record is CURRENT only if it can prove it. A record whose capture
+// carries no build id cannot prove anything about the build in front of you;
+// it is a record of what was checked on the day, and it says so.
+//
+// A record that DOES assert its capture's build id is run, so this document
+// reports what the record says rather than what it is described as saying.
+// A description of a check is not a check.
+const runRecord = r => {
+  if (r.supersededBy || r.historical) return null;
+  const run = r.file.endsWith('.py')
+    ? spawnSync('python3', ['scripts/' + r.file], { encoding: 'utf8', timeout: 120_000 })
+    : spawnSync('node', ['scripts/' + r.file], { encoding: 'utf8', timeout: 120_000 });
+  if (run.error) return { state: 'could not run', detail: run.error.message };
+  const output = ((run.stdout || '') + (run.stderr || '')).trim();
+  if (run.status === 0) return { state: 'passes', detail: output.split('\n').filter(Boolean).slice(-1)[0] || '' };
+  const why = (output.split('\n').filter(Boolean).slice(-1)[0] || '').replace(/^AssertionError:\s*/, '');
+  return { state: 'RED', detail: why };
+};
+const recordRuns = new Map(records.map(r => [r.file, runRecord(r)]));
+const recordCurrency = r => {
+  if (r.supersededBy) return 'superseded — ' + r.supersededBy;
+  if (r.historical) return 'historical — no build id in its capture; evidence of that audit, not of this build';
+  const run = recordRuns.get(r.file);
+  const state = run ? run.state : 'not run';
+  const detail = run?.detail ? ' — ' + run.detail : '';
+  return `${state}${detail}`;
+};
+
+const verdict = !product || !msh
+  ? 'NOT MEASURED'
+  : (productCurrent && mshCurrent)
+    ? (product.summary.counts.high || msh.counts.high ? 'BLOCK'
+      : (product.summary.counts.medium || msh.counts.medium ? 'REVISE' : 'PASS'))
+    : 'STALE';
+
+const blockers = [
+  ...(product && !productCurrent ? ['the product audit was taken against build ' + (product.summary?.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
+  ...(msh && !mshCurrent ? ['the MSH audit was taken against build ' + (msh.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
+  ...(product?.findings || []).filter(f => f.severity === 'high').map(f => 'high · product audit · ' + f.what),
+  ...(msh?.findings || []).filter(f => f.severity === 'high').map(f => 'high · MSH audit · ' + f.what),
+  ...(product?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · product audit · ' + f.what),
+  ...(msh?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · MSH audit · ' + f.what)
+];
+
+// The language the MSH sweep actually read. Thai, Chinese, Japanese and
+// Korean lay out differently; a verdict that does not name its language is a
+// verdict about nothing in particular.
+const mshLang = msh?.lang ?? 'not recorded';
+
+// The deployed site. The gates measure the tree on disk; until the bytes
+// reach the host, the two are different products. The receipt is derived by
+// `node scripts/deploy-receipt.mjs`, which compares the build id baked into
+// the artefact against the one the host serves.
+const liveBuild = live?.summary?.build ?? null;
+const liveNote = !live
+  ? 'not measured — the live audit has not been run'
+  : liveBuild
+    ? `measured against build ${liveBuild}${liveBuild === build?.build ? ' (the same build as this tree)' : ' (an older build than the tree on disk)'}`
+    : `last measured ${live.summary?.when ?? 'at an unknown time'} — that capture carries no build id`;
+
+const deployState = receipt?.state ?? 'not checked';
+const deployLine = !receipt
+  ? 'The deploy receipt has not been taken. Run `node scripts/deploy-receipt.mjs`.'
+  : deployState === 'current'
+    ? `The host serves build \`${receipt.remote}\` — the same bytes that passed the gates (checked ${receipt.when}).`
+    : deployState === 'behind'
+      ? `The host serves build \`${receipt.remote}\`; the tree on disk is \`${receipt.local}\`. They are not the same bytes (checked ${receipt.when}).`
+      : `The host could not be read (${receipt.reason ?? 'no reason recorded'}). Nothing is claimed about what is deployed.`;
+
+const lines = [
+  '# Release readiness',
+  '',
+  '**Derived** by `node scripts/release-readiness.mjs` from the gates themselves.',
+  'Do not edit this file by hand: it is made of `scripts/instruments.json`,',
+  '`review/product-audit/report.json` and `review/msh-geometry/verdict.json`.',
+  '',
+  `Build on disk: \`${build?.build ?? 'unknown'}\` · Verdict: **${verdict}**`,
+  '',
+  '## The release path',
+  '',
+  'One effective path: `npm run verify`, and the workflow `.github/workflows/verify.yml`.',
+  'It runs: build → tests → the slop checker\'s own tests → the i18n guard → the browser probes →',
+  'the product audit → the MSH audit. A pull request runs exactly what a push runs.',
+  '',
+  '| gate | in the path | reads |',
+  '| --- | --- | --- |',
+  ...gates.map(g => `| \`${g.file}\` | ${g.inVerify ? 'yes' : 'on demand'} | ${g.reads} |`),
+  '',
+  '## What the gates say',
+  '',
+  '| instrument | build | verdict | high | medium |',
+  '| --- | --- | --- | --- | --- |',
+  `| product audit | ${product?.summary?.build ?? 'not run'} | ${product ? (product.summary.counts.high ? 'BLOCK' : product.summary.counts.medium ? 'REVISE' : 'PASS') : '—'} | ${product?.summary?.counts?.high ?? 0} | ${product?.summary?.counts?.medium ?? 0} |`,
+  `| MSH audit | ${msh?.build ?? 'not run'} | ${msh?.verdict ?? '—'} | ${msh?.counts?.high ?? 0} | ${msh?.counts?.medium ?? 0} |`,
+  '',
+  `The MSH sweep read **${mshLang}**. Thai, Chinese, Japanese and Korean lay out`,
+  'differently, and an English sweep does not speak for them. A trilingual sweep',
+  'is the open gap, not a claim of coverage.',
+  '',
+  ...(blockers.length
+    ? ['### What blocks the release', '', ...blockers.map(b => `- ${b}`), '']
+    : ['### What blocks the release', '', '- Nothing. No high or medium finding.', '']),
+  '## The deployed site',
+  '',
+  deployLine,
+  '',
+  liveNote === 'not measured — the live audit has not been run' ? '' : `Live audit: ${liveNote}.`,
+  deployState === 'current' ? '' : 'The gates above measure the tree on disk. Until the deploy runs, the product',
+  deployState === 'current' ? 'The gates above and the host agree.' : 'on the host is an older product than the one that passed them.',
+  '',
+  '## Release records',
+  '',
+  'These check a stored capture. They are evidence of the build that produced them,',
+  'not of the build in front of you, so they are not gates on a pull request.',
+  'Each one that can prove its currency was RUN for this document; the column says',
+  'what it answered, not what it is described as answering.',
+  '',
+  '| record | reads | currency |',
+  '| --- | --- | --- |',
+  ...records.map(r => `| \`${r.file}\` | ${r.reads} | ${recordCurrency(r)} |`),
+  '',
+  '## Reporters',
+  '',
+  `${reporters.length} drivers print a measurement and exit 0 on purpose. Nothing may be`,
+  'released on the strength of a reporter:',
+  '',
+  ...reporters.map(r => `- \`${r.file}\` — ${r.rule}`),
+  '',
+  '## Unverified',
+  '',
+  '- The feel of motion on real hardware; only a live browser can judge it.',
+  '- Native-reader certification for Thai, Chinese, Japanese and Korean.',
+  '- Whether the history content is right: a wrong date is the real risk, and that is a human review.',
+  '- An independent human walk of B1–B18 on the built page.',
+  '- The trilingual layout sweep: the MSH audit reads one language per run.',
+  ''
+];
+
+writeFileSync('RELEASE-READINESS.md', lines.join('\n'));
+console.log('RELEASE-READINESS.md written — verdict ' + verdict + ' · ' + blockers.length + ' blocking entries');
+// Readiness is a DERIVATION, not a gate: the verdict lives in the document and
+// the gates that produced it already fail the build. So it exits 0 whenever it
+// managed to write the document — including when the verdict is BLOCK or when
+// nothing was measured, because "NOT MEASURED" is a finding, not a crash.
+// It exits non-zero only when it could not do its job at all.
+if (!existsSync('out/build.json')) {
+  console.log('note: out/build.json is missing — the verdict above is NOT MEASURED');
+}

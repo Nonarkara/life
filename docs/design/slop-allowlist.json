@@ -1,0 +1,4 @@
+{
+  "note": "The owner's waivers. The guide's §13.3 schema: {pattern, selector, reason, styleAnchor, expires}. An entry is honoured only when it names a reason, points at a section of STYLE.md that exists, and has not expired. A waiver with no reason and no expiry is not a waiver; it is a hole with a nice shape. The pattern is the rule name from the finding (e.g. 'AX-02 tap target'); the selector is matched against the element the finding names.",
+  "entries": []
+}

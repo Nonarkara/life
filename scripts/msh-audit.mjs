@@ -1,98 +1,226 @@
-// MSH audit on rendered pixels. Playwright is not a project dependency: point PLAYWRIGHT_FROM at a folder that has it.
-// node scripts/msh-audit.mjs <outdir> [stages]   BASE=http://localhost:4220  UI_LANG=th
-// node scripts/msh-audit.mjs --check <geometry.json>   re-applies the budgets to saved measurements
-import {createRequire} from 'node:module';import fs from 'node:fs';
-// Budgets are a ratchet: lower them as screens compact, never raise them.
-const BUDGET={chromeShare:{review15:.22,review40:.22},maxFonts:8,maxBoxToText:12,minReadingUse:.6};
-function failures(res){
- const bad=[];
- for(const[k,m]of Object.entries(res)){
-  const stage=k.split('-')[0];
-  if(m.errs?.length)bad.push(k+': page error '+m.errs[0]);
-  if(m.vw<721&&BUDGET.chromeShare[stage]&&m.chromeBand/m.vh>BUDGET.chromeShare[stage])bad.push(k+': chrome '+Math.round(m.chromeBand/m.vh*100)+'% of the screen');
-  if(m.fontSizes.length>BUDGET.maxFonts)bad.push(k+': '+m.fontSizes.length+' type sizes');
-  for(const f of m.fat)if(f.ax>BUDGET.maxBoxToText)bad.push(k+': "'+f.t+'" box is '+f.ax+'x its text');
-  if(m.ageContrast!==null&&m.ageContrast!==undefined&&m.ageContrast<4.5)bad.push(k+': age label contrast '+m.ageContrast);
-  if(m.overlap.length)bad.push(k+': overlap '+JSON.stringify(m.overlap[0]));
-  if(stage==='recap'&&m.vw>=1100&&m.readingUse<BUDGET.minReadingUse)bad.push(k+': reading uses '+Math.round(m.readingUse*100)+'% of its width');
- }
- return bad;
+// MSH audit on rendered pixels — the geometry half of the release gate.
+//
+//   node scripts/msh-audit.mjs <outdir> [stages]   BASE=http://localhost:4220 UI_LANG=th SIZES=390x844,1024x768
+//   node scripts/msh-audit.mjs --check <geometry.json>   re-applies the budgets to saved measurements
+//
+// The budgets live in `scripts/lib/gate-budgets.mjs` and the measurement in
+// `scripts/lib/page-measure.mjs`, both shared with `audit-product.mjs`. Two
+// instruments that answer the same question two ways are how a page passes
+// one gate and fails another.
+import { createServer } from 'node:http';
+import fs from 'node:fs';
+import { readFile, stat, realpath } from 'node:fs/promises';
+import { dirname, extname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CHROME_BANDS, DENSE, BOX_FIT, VIEWPORTS, readBaseline, loadWaivers, PRIMARY_ACTION } from './lib/gate-budgets.mjs';
+import { measureSource } from './lib/page-measure.mjs';
+import { classify } from './lib/gate-rules.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const MEASURE_OPTS = { bands: CHROME_BANDS, dense: DENSE, maxBoxWidth: BOX_FIT.maxWidth, maxBoxHeight: BOX_FIT.maxHeight, primarySource: PRIMARY_ACTION.source };
+
+// ---------------------------------------------------------------- -- check mode
+// Re-apply the budgets to measurements that were taken earlier. This is the
+// mode a reviewer runs to ask "does the saved evidence still pass?" — it must
+// be able to fail, or it is decoration.
+if (process.argv[2] === '--check') {
+  try {
+    const saved = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+    // The baseline that belongs to this evidence sits beside it.
+    const baseline = readBaseline(dirname(resolve(process.argv[3])));
+    const waivers = loadWaivers();
+    const rows = saved.measurements || saved;
+    const all = [];
+    for (const [key, m] of Object.entries(rows)) {
+      // The same ratchet key the run used: the SURFACE (stage-width). A check
+      // that re-applies the budgets with a different key is not a check of
+      // that run — it is a weaker instrument that happens to share a file.
+      const { findings, waived } = classify(m, m.vw, baseline, waivers, key);
+      for (const f of findings) all.push(`${key}: ${f.severity} · ${f.rule} — ${f.what}${f.evidence ? '  ' + f.evidence : ''}`);
+      for (const f of waived) all.push(`${key}: waived · ${f.rule} — ${f.what}`);
+    }
+    const blocking = all.filter(l => l.includes(' high · ') || l.includes(' medium · '));
+    console.log(all.join('\n') || 'BUDGETS_PASS');
+    console.log(`${blocking.length} blocking, ${all.length - blocking.length} advisory`);
+    process.exit(blocking.length ? 1 : 0);
+  } catch (error) {
+    console.error('msh-audit --check failed: ' + (error?.message ?? error));
+    process.exit(1);
+  }
 }
-if(process.argv[2]==='--check'){const bad=failures(JSON.parse(fs.readFileSync(process.argv[3])));console.log(bad.join('\n')||'BUDGETS_PASS');process.exit(bad.length?1:0);}
-const require=createRequire((process.env.PLAYWRIGHT_FROM??'/Users/nonarkara/Projects/palette')+'/');const {chromium}=require('playwright');
-const out=process.argv[2];fs.mkdirSync(out,{recursive:true});const only=process.argv[3];
-const BASE=process.env.BASE??'http://localhost:4220',UI=process.env.UI_LANG??'en';
-const SIZES=process.env.SIZES?process.env.SIZES.split(',').map(s=>s.split('x').map(Number)):[[390,844],[1440,900],[1280,720]];
-// build a saved state in-page
-const build=async(page,stage)=>page.evaluate(async stage=>{
- const v=new URL(document.querySelector('script[src*=boot]').src).search;const I=m=>import('/course/'+m+'.js'+v);
- const [{newLife,begin,live},{encounterById,resolveEncounter},{choiceAvailable},{pendingPivots,applyPivot,openOptions}]=await Promise.all(['sim','encounters','finance','pivots'].map(I));
- const seed=11*7919;let s=newLife(seed);
- if(stage==='childhood')return {...s,progressAge:6.05,childhood:{origin:{cash:s.cash,health:s.health,wellbeing:s.wellbeing},choices:[],startsAt:6}};
- if(stage==='birth')return {...s,progressAge:2.5};
- s=begin(s);
- const target={review15:15,review40:40,question:20,encounter:25}[stage]??99;
- while(s.stage==='review'&&s.age<target){s=live(s);if(s.stage!=='review')break;if(s.age>=target&&stage!=='review15'&&stage!=='review40')break;
-  for(const p of pendingPivots(s)){if(stage==='question'&&s.age>=target)break;const o=openOptions(p,s)[0];if(o)s=applyPivot(s,p,o.id);}
-  const ps=s.story?.pending;if(ps&&!(stage==='encounter'&&s.age>=target)){s=resolveEncounter(s,encounterById(ps.id).options.find(o=>choiceAvailable(s,o)).id,.2);}}
- if(stage==='encounter'){if(!s.story.pending){let g=0;while(!s.story.pending&&g++<8&&s.stage==='review'){for(const p of pendingPivots(s)){const o=openOptions(p,s)[0];if(o)s=applyPivot(s,p,o.id);}s=live(s);}}for(const p of pendingPivots(s)){const o=openOptions(p,s)[0];if(o)s=applyPivot(s,p,o.id);}}
- if(stage==='review15'||stage==='review40'){for(const p of pendingPivots(s)){const o=openOptions(p,s)[0];if(o)s=applyPivot(s,p,o.id);}if(s.story?.pending)s=resolveEncounter(s,encounterById(s.story.pending.id).options.find(o=>choiceAvailable(s,o)).id,.2);}
- if(stage==='question'&&s.story?.pending)s={...s,story:{...s.story,pending:null}};
- return s;
-},stage);
-const measure=()=>{
- const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;};
- // A control below the fold is still a control the reader will reach by scrolling.
- // The fold test above is for chrome and scrollers; geometry is measured on
- // everything that is laid out, or the audit is blind to what is just off-screen.
- const laid=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none';};
- const R=r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)];
- const textRect=e=>{const g=document.createRange();g.selectNodeContents(e);const r=g.getBoundingClientRect();return r;};
- const controls=[...document.querySelectorAll('button,a,select,summary,input[type=number],[role=button]')].filter(laid).filter(e=>!e.closest('svg'));
- const fat=controls.map(e=>{const b=e.getBoundingClientRect(),t=textRect(e);if(!t.width||!(e.innerText||'').trim())return null;return {t:(e.innerText||'').trim().slice(0,28),box:[Math.round(b.width),Math.round(b.height)],text:[Math.round(t.width),Math.round(t.height)],ax:+((b.width*b.height)/(t.width*t.height)).toFixed(1)};}).filter(Boolean).sort((a,b)=>b.ax-a.ax).slice(0,8);
- const small=controls.map(e=>({t:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,20),h:Math.round(e.getBoundingClientRect().height),w:Math.round(e.getBoundingClientRect().width)})).filter(c=>c.h<32||c.w<24).slice(0,8);
- const scrollers=[document.scrollingElement,...document.querySelectorAll('*')].filter(e=>{const c=getComputedStyle(e);return e===document.scrollingElement||(/(auto|scroll)/.test(c.overflowY)&&vis(e));}).filter(e=>e.scrollHeight>e.clientHeight+2).map(e=>({e:e.id||e.className||e.tagName,client:e.clientHeight,scroll:e.scrollHeight,screens:+(e.scrollHeight/e.clientHeight).toFixed(2)})).slice(0,5);
- const chrome=[...document.querySelectorAll('header,nav,.console-nav,.life-header,#transport,.transport,.age-bar,footer')].filter(vis).map(e=>({e:(e.id||e.className||e.tagName).toString().slice(0,30),r:R(e.getBoundingClientRect())}));
- const canvas=[...document.querySelectorAll('canvas')].filter(vis).map(e=>R(e.getBoundingClientRect())).slice(0,3);
- const blocks=[...document.querySelectorAll('h1,h2,p,dd,li,button,canvas,label')].filter(vis).filter(e=>!e.closest('summary'));
- const overlap=[];for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){const a=blocks[i],b=blocks[j];if(a.contains(b)||b.contains(a))continue;if(getComputedStyle(a).position==='static'&&getComputedStyle(b).position==='static'&&a.tagName!=='CANVAS'&&b.tagName!=='CANVAS')continue;const x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>6&&h>6&&a.tagName!=='CANVAS'&&b.tagName!=='CANVAS')overlap.push([(a.innerText||'').slice(0,18),(b.innerText||'').slice(0,18)]);if(overlap.length>5)break;}
- const fontSizes=[...new Set([...document.querySelectorAll('body *')].filter(vis).filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize)))].sort((a,b)=>a-b);
- const bands=[...document.querySelectorAll('body>header,.world-head,.console-nav,.console-actions,.personal-console .tabs')].filter(vis).map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)];}).sort((a,b)=>a[0]-b[0]);let chromeBand=0,end=-1;for(const[a,b]of bands){if(b<=end)continue;chromeBand+=b-Math.max(a,end);end=b;}
- const lr=document.querySelector('.life-reading'),readingUse=lr?[...lr.children].reduce((n,c)=>Math.max(n,c.getBoundingClientRect().right),0)/(lr.parentElement.getBoundingClientRect().right):null;
- const lum=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(n=>{n/=255;return n<=.03928?n/12.92:((n+.055)/1.055)**2.4;});return .2126*v[0]+.7152*v[1]+.0722*v[2];};
- const ageEl=document.getElementById('age'),head=ageEl?.closest('.world-head');let ageContrast=null;if(ageEl&&vis(ageEl)&&head){const a=lum(getComputedStyle(ageEl).color),b=lum(getComputedStyle(head).backgroundColor);ageContrast=+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2);}
- const h1=document.querySelector('h1');
- return {ageContrast,chromeBand,readingUse,vw:innerWidth,vh:innerHeight,page:[document.scrollingElement.scrollWidth,document.scrollingElement.scrollHeight],chrome,canvas,h1:h1&&vis(h1)?R(h1.getBoundingClientRect()):null,fat,small,scrollers,overlap,fontSizes,bodyClass:document.body.className};
-};
-// The pixels must come from the backend a player sees. A software rasteriser
-// (SwiftShader, llvmpipe) has known artefacts: it leaves the top-right of the
-// childhood frame unpainted where the real GPU paints artwork. Reading a visual
-// defect out of a software render is reading the rasteriser, not the product.
-// Hardware first; the renderer that answered is recorded in geometry.json.
-const GPU_ARGS=['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--enable-features=Vulkan,Metal'];
-const SOFT_ARGS=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'];
-const b=await chromium.launch({args:process.env.MSH_GL==='swiftshader'?SOFT_ARGS:GPU_ARGS});
-let renderer='unknown',software=false;
-const rendererOf=async page=>await page.evaluate(()=>{const c=document.querySelector('canvas');if(!c)return 'no canvas';const gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return 'no webgl';const ext=gl.getExtension('WEBGL_debug_renderer_info');return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);});
-const stages=['landing','intake','birth','childhood','review15','question','encounter','review40','recap'];
-const res={};
-for(const stage of stages){if(only&&!only.split(',').includes(stage))continue;
- for(const [w,h] of SIZES){
-  const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1});const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message));
-  await page.addInitScript(language=>{try{localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'normal',motion:false,stage:'painted',v:2}));}catch{}},UI);
-  if(stage==='landing')await page.goto(BASE+'/start/');else if(stage==='intake')await page.goto(BASE+'/intake/');
-  else{await page.goto(BASE+'/course/');await page.waitForTimeout(600);
-   let st;if(stage==='recap'){st=await page.evaluate(async()=>{const v=new URL(document.querySelector('script[src*=boot]').src).search;const I=m=>import('/course/'+m+'.js'+v);const [{newLife,begin,live},{encounterById,resolveEncounter},{choiceAvailable},{pendingPivots,applyPivot,openOptions}]=await Promise.all(['sim','encounters','finance','pivots'].map(I));let s=begin(newLife(3*7919));while(s.stage==='review'&&s.age<80){s=live(s);if(s.stage!=='review')break;for(const p of pendingPivots(s)){const os=openOptions(p,s);const o=os[3%os.length];if(o)s=applyPivot(s,p,o.id);}const ps=s.story?.pending;if(ps){const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[3%os.length].id,.2);}}return s;});}
-   else st=await build(page,stage);
-   await page.evaluate(s=>localStorage.setItem('life-course-v2',JSON.stringify(s)),st);
-   await page.goto(BASE+'/course/');await page.waitForTimeout(stage==='birth'||stage==='childhood'?2500:2000);}
-  await page.waitForTimeout(800);
-  const m=await page.evaluate(measure);m.errs=errs;
-  if(renderer==='unknown'){renderer=await rendererOf(page);software=/swiftshader|llvmpipe|software/i.test(renderer);m.renderer=renderer;m.software=software;}
-  await page.screenshot({path:`${out}/${stage}-${w}.png`});
-  res[stage+'-'+w]=m;await ctx.close();
- }}
-await b.close();fs.writeFileSync(out+'/geometry.json',JSON.stringify(res,null,1));
-console.log('renderer:',renderer,software?'(SOFTWARE — do not read visual defects from these shots)':'(hardware)');
-for(const[k,m]of Object.entries(res))console.log(k,'chrome',m.chromeBand,'canvas',JSON.stringify(m.canvas),'scroll',JSON.stringify(m.scrollers.map(s=>[String(s.e).slice(0,18),s.screens])),'fonts',m.fontSizes.length,'fat',JSON.stringify(m.fat.slice(0,2).map(f=>[f.t,f.ax])));
-const bad=failures(res);console.log(bad.join('\n')||'BUDGETS_PASS');process.exit(bad.length?1:0);
+
+// ---------------------------------------------------------------- -- self-host
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const out = process.argv[2] || 'review/msh-geometry';
+fs.mkdirSync(out, { recursive: true });
+const only = process.argv.slice(3).find(a => !a.startsWith('-'));
+const UI = process.env.UI_LANG ?? 'en';
+const SIZES = process.env.SIZES ? process.env.SIZES.split(',').map(s => s.split('x').map(Number)) : VIEWPORTS;
+
+// The build renames out/, so a preview server started before the build keeps
+// serving the previous directory: measure what is on disk, and prove it.
+const stamp = await readFile(join(ROOT, 'out', 'build.json'), 'utf8').catch(() => { throw new Error('out/build.json is missing — run npm run build first'); });
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.txt': 'text/plain' };
+const fileCache = new Map();
+async function serveAsset(root, p) {
+  let hit = fileCache.get(p);
+  if (hit) return hit;
+  let f = resolve(root, '.' + p);
+  if (f !== root && !f.startsWith(root + sep)) throw new Error('Outside preview');
+  if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
+  f = await realpath(f);
+  if (!f.startsWith(root + sep)) throw new Error('Outside preview');
+  hit = { type: TYPES[extname(f)] ?? 'application/octet-stream', body: await readFile(f) };
+  fileCache.set(p, hit);
+  return hit;
+}
+let server = null, BASE = process.env.BASE ?? null;
+if (!BASE) {
+  const OUT = await realpath(join(ROOT, 'out'));
+  server = createServer(async (req, res) => { try { const p = decodeURIComponent(new URL(req.url, 'http://x').pathname); const { type, body } = await serveAsset(OUT, p); res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); } catch { res.writeHead(404); res.end(); } });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  BASE = 'http://127.0.0.1:' + server.address().port;
+  const served = await fetch(BASE + '/build.json', { signal: AbortSignal.timeout(10_000) });
+  if (!served.ok || JSON.parse(await served.text()).build !== JSON.parse(stamp).build) throw new Error('the served build is not the build on disk — refusing to measure a stale tree');
+  console.log('Self-hosting out/ at ' + BASE + ' · build ' + JSON.parse(stamp).build);
+} else {
+  try { await fetch(BASE, { signal: AbortSignal.timeout(10_000) }); }
+  catch (error) { throw new Error('the audited base does not answer: ' + BASE + ' (' + (error?.message ?? error) + ')'); }
+}
+
+// ---------------------------------------------------------------- -- the state builder
+const build = async (page, stage) => page.evaluate(async stage => {
+  const v = new URL(document.querySelector('script[src*=boot]').src).search; const I = m => import('/course/' + m + '.js' + v);
+  const [{ newLife, begin, live }, { encounterById, resolveEncounter }, { choiceAvailable }, { pendingPivots, applyPivot, openOptions }] = await Promise.all(['sim', 'encounters', 'finance', 'pivots'].map(I));
+  const seed = 11 * 7919; let s = newLife(seed);
+  if (stage === 'childhood') return { ...s, progressAge: 6.05, childhood: { origin: { cash: s.cash, health: s.health, wellbeing: s.wellbeing }, choices: [], startsAt: 6 } };
+  if (stage === 'birth') return { ...s, progressAge: 2.5 };
+  s = begin(s);
+  const target = { review15: 15, review40: 40, question: 20, encounter: 25 }[stage] ?? 99;
+  while (s.stage === 'review' && s.age < target) { s = live(s); if (s.stage !== 'review') break; if (s.age >= target && stage !== 'review15' && stage !== 'review40') break; for (const p of pendingPivots(s)) { if (stage === 'question' && s.age >= target) break; const o = openOptions(p, s)[0]; if (o) s = applyPivot(s, p, o.id); } const ps = s.story?.pending; if (ps && !(stage === 'encounter' && s.age >= target)) { s = resolveEncounter(s, encounterById(ps.id).options.find(o => choiceAvailable(s, o)).id, .2); } }
+  if (stage === 'encounter') { if (!s.story.pending) { let g = 0; while (!s.story.pending && g++ < 8 && s.stage === 'review') { for (const p of pendingPivots(s)) { const o = openOptions(p, s)[0]; if (o) s = applyPivot(s, p, o.id); } s = live(s); } } for (const p of pendingPivots(s)) { const o = openOptions(p, s)[0]; if (o) s = applyPivot(s, p, o.id); } }
+  if (stage === 'review15' || stage === 'review40') { for (const p of pendingPivots(s)) { const o = openOptions(p, s)[0]; if (o) s = applyPivot(s, p, o.id); } if (s.story?.pending) s = resolveEncounter(s, encounterById(s.story.pending.id).options.find(o => choiceAvailable(s, o)).id, .2); }
+  if (stage === 'question' && s.story?.pending) s = { ...s, story: { ...s.story, pending: null } };
+  return s;
+}, stage);
+
+// ---------------------------------------------------------------- -- the run
+const GPU_ARGS = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-features=Vulkan,Metal'];
+const SOFT_ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
+const stages = ['landing', 'intake', 'birth', 'childhood', 'review15', 'question', 'encounter', 'review40', 'recap'];
+const res = {};
+let code = 1;
+try {
+  const b = await chromium.launch({ args: process.env.MSH_GL === 'swiftshader' ? SOFT_ARGS : GPU_ARGS });
+  let renderer = 'unknown', software = false;
+  const rendererOf = async page => await page.evaluate(() => { const c = document.querySelector('canvas'); if (!c) return 'no canvas'; const gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) return 'no webgl'; const ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
+  const go = async (page, url) => { const r = await page.goto(url); if (!r || !r.ok()) throw new Error('the page did not load: ' + url + ' (' + (r ? r.status() : 'no response') + ')'); };
+  for (const stage of stages) {
+    if (only && !only.split(',').includes(stage)) continue;
+    for (const [w, h] of SIZES) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+      const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+      await page.addInitScript(language => { try { localStorage.setItem('life-preferences-v1', JSON.stringify({ language, size: 'normal', motion: false, stage: 'painted', v: 2 })); } catch { } }, UI);
+      if (stage === 'landing') await go(page, BASE + '/start/');
+      else if (stage === 'intake') await go(page, BASE + '/intake/');
+      else {
+        await go(page, BASE + '/course/'); await page.waitForTimeout(600);
+        let st;
+        if (stage === 'recap') st = await page.evaluate(async () => { const v = new URL(document.querySelector('script[src*=boot]').src).search; const I = m => import('/course/' + m + '.js' + v); const [{ newLife, begin, live }, { encounterById, resolveEncounter }, { choiceAvailable }, { pendingPivots, applyPivot, openOptions }] = await Promise.all(['sim', 'encounters', 'finance', 'pivots'].map(I)); let s = begin(newLife(3 * 7919)); while (s.stage === 'review' && s.age < 80) { s = live(s); if (s.stage !== 'review') break; for (const p of pendingPivots(s)) { const os = openOptions(p, s); const o = os[3 % os.length]; if (o) s = applyPivot(s, p, o.id); } const ps = s.story?.pending; if (ps) { const os = encounterById(ps.id).options.filter(o => choiceAvailable(s, o)); s = resolveEncounter(s, os[3 % os.length].id, .2); } } return s; });
+        else st = await build(page, stage);
+        await page.evaluate(s => localStorage.setItem('life-course-v2', JSON.stringify(s)), st);
+        await go(page, BASE + '/course/'); await page.waitForTimeout(stage === 'birth' || stage === 'childhood' ? 2500 : 2000);
+      }
+      await page.waitForTimeout(800);
+      const m = await page.evaluate(measureSource(MEASURE_OPTS));
+      m.errs = errs;
+      // An instrument that measured nothing must not pass: a blank page is a
+      // failure of the run, not a clean screen.
+      if (!m || !m.chrome || (!m.taps.length && !m.boxes.count)) throw new Error('the page rendered nothing at ' + stage + ' ' + w + 'px');
+      if (renderer === 'unknown') { const r = await rendererOf(page); if (r && r !== 'no canvas') { renderer = r; software = /swiftshader|llvmpipe|software/i.test(renderer); } }
+      m.renderer = renderer; m.software = software;
+      await page.screenshot({ path: `${out}/${stage}-${w}.png` });
+      res[stage + '-' + w] = m; await ctx.close();
+    }
+  }
+  await b.close();
+  if (!Object.keys(res).length) throw new Error('nothing was measured — refusing to report a clean capture');
+  if (!process.env.BASE) { const now = await readFile(join(ROOT, 'out', 'build.json'), 'utf8'); if (now !== stamp) throw new Error('the build changed during the audit — the measurements are of two different trees'); }
+
+  // ------------------------------------------------------------- classify
+  const baseline = readBaseline(out);
+  const waivers = loadWaivers();
+  const findings = [];
+  const waived = [];
+  for (const [key, m] of Object.entries(res)) {
+    if (m.errs?.length) findings.push({ severity: 'high', rule: 'page error', what: key + ': ' + m.errs[0], evidence: '' });
+    // The ratchet key is the SURFACE, not just the width: the landing page and
+    // the review stage are different screens, and one screen's chrome says
+    // nothing about the other's.
+    const { findings: f, waived: w } = classify(m, m.vw, baseline, waivers, key);
+    for (const x of f) findings.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
+    for (const x of w) waived.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
+  }
+  const blocking = findings.filter(f => f.severity === 'high' || f.severity === 'medium');
+  fs.writeFileSync(out + '/geometry.json', JSON.stringify({ build: JSON.parse(stamp).build, when: new Date().toISOString(), renderer, software, measurements: res }, null, 1));
+  // The verdict, machine-readable, so the readiness document is derived from
+  // the gates and not written by hand.
+  const counts = { high: 0, medium: 0, low: 0 };
+  for (const f of findings) counts[f.severity] = (counts[f.severity] || 0) + 1;
+  fs.writeFileSync(out + '/verdict.json', JSON.stringify({
+    instrument: 'scripts/msh-audit.mjs',
+    build: JSON.parse(stamp).build,
+    when: new Date().toISOString(),
+    renderer, software,
+    // The language this sweep was measured in. A verdict that does not say
+    // which language it read is a verdict about nothing in particular:
+    // Thai, Chinese, Japanese and Korean lay out differently, and one
+    // English sweep does not speak for them.
+    lang: UI,
+    counts,
+    verdict: counts.high ? 'BLOCK' : counts.medium ? 'REVISE' : 'PASS',
+    findings, waived
+  }, null, 1));
+
+  const lines = [];
+  lines.push('renderer: ' + renderer + (software ? ' (SOFTWARE — do not read visual defects from these shots)' : renderer === 'unknown' ? ' (UNKNOWN — do not read visual defects from these shots)' : ' (hardware)'));
+  for (const [key, m] of Object.entries(res)) {
+    const ref = m.chrome ? (m.vw <= 430 ? '18%' : m.vw >= 1024 ? '12%' : 'n/a') : '?';
+    lines.push(`${key} · chrome ${m.chrome?.px}px (${Math.round((m.chrome?.share || 0) * 100)}%, content-site ref ${ref}) · boxes ${m.boxes?.count} · fonts ${m.caps?.fonts} · scroller ${m.pageScroller || 'document'}`);
+  }
+  lines.push('');
+  if (findings.length) for (const f of findings) lines.push(`- **${f.severity}** · ${f.rule} — ${f.what}${f.evidence ? '  ' + f.evidence : ''}`);
+  else lines.push('BUDGETS_PASS — no finding');
+  if (waived.length) {
+    lines.push('');
+    lines.push('Waived by the owner\'s allowlist (recorded, not hidden):');
+    for (const f of waived) lines.push(`- **waived** · ${f.rule} — ${f.what}`);
+  }
+  const report = ['# MSH audit', '', `Build ${JSON.parse(stamp).build} · ${new Date().toISOString()} · renderer ${renderer}`, '',
+    'The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).', '',
+    '## The run', '', ...lines.slice(0, Object.keys(res).length + 2), '', '## Findings', '', ...lines.slice(Object.keys(res).length + 2)].join('\n');
+  fs.writeFileSync(out + '/REPORT.md', report);
+  console.log(lines.join('\n'));
+  console.log(`${blocking.length} blocking, ${findings.length - blocking.length} advisory`);
+
+  // The baseline for this instrument is PER SURFACE: nine stages at three
+  // widths. A baseline that belongs to one screen cannot ratchet another.
+  // It is derived from a run, never written by hand.
+  if (process.argv.includes('--write-baseline')) {
+    const chrome = {};
+    for (const [key, m] of Object.entries(res)) chrome[key] = m.chrome.share;
+    const baseline = {
+      build: JSON.parse(stamp).build,
+      when: new Date().toISOString(),
+      chrome,
+      note: 'Recorded from this run by `node scripts/msh-audit.mjs review/msh-geometry --write-baseline`. The key is the surface (stage-width); the value is the chrome band union as a share of that viewport.'
+    };
+    fs.writeFileSync(join(out, 'baseline.json'), JSON.stringify(baseline, null, 1));
+    console.log('baseline written: ' + Object.keys(chrome).length + ' surfaces');
+  }
+  code = blocking.length ? 1 : 0;
+} catch (error) {
+  console.error('msh-audit failed: ' + (error?.message ?? error));
+  code = 1;
+} finally { if (server) server.close(); }
+process.exit(code);
