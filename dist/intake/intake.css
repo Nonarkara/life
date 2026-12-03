@@ -4,7 +4,12 @@
 .intake-page .overview.intake{grid-template-columns:1.1fr 1fr 1.1fr}
 .intake-page .conditions label{display:flex;gap:10px;align-items:baseline;font-weight:600;margin:4px 0 6px}
 .intake-page .n{font:500 var(--micro)/1 var(--mono);color:var(--muted)}
-.intake-page select{font:inherit;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);margin-bottom:8px}
+/* A focusable field must be 16px or larger. Safari on iOS zooms the whole
+   page when a field under 16px takes focus, and the zoomed page puts the
+   controls out of reach (guide FM-01, severity S1). The intake form inherits
+   the pamphlet's 15px body, so the fields are raised here rather than by
+   changing the whole pamphlet. */
+.intake-page select{font:inherit;font-size:max(1rem,16px);width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);margin-bottom:8px}
 .intake-page .fine{font-size:var(--body);color:var(--muted);margin:0 0 18px;max-width:52ch}
 .intake-page .conditions .disclaimer{margin-top:8px}
 .intake-page .starting-shape h2{display:flex;gap:10px;align-items:baseline}

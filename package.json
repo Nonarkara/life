@@ -14,7 +14,8 @@
     "msh": "node scripts/msh-audit.mjs review/msh-geometry",
     "readiness": "node scripts/release-readiness.mjs",
     "receipt": "node scripts/deploy-receipt.mjs",
-    "verify": "npm run build && npm test && npm run slop:selftest && node scripts/i18n-guard.mjs && node scripts/probes.mjs && node scripts/audit-product.mjs && node scripts/msh-audit.mjs review/msh-geometry && npm run readiness"
+    "slop:gate": "node scripts/slop-gate.mjs",
+    "verify": "npm run build && npm test && npm run slop:selftest && node scripts/i18n-guard.mjs && node scripts/probes.mjs && node scripts/audit-product.mjs && node scripts/msh-audit.mjs review/msh-geometry && npm run slop:gate && npm run readiness"
   },
   "devDependencies": {
     "esbuild": "0.25.11",

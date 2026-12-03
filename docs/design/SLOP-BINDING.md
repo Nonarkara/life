@@ -294,6 +294,43 @@ run used (the surface, `stage-width`). A check that re-applies the law with
 a different key is not a check of that run; it is a weaker instrument that
 happens to share a file with it.
 
+### 3.8 The shipped design-slop checker joins the release path
+
+The repo already shipped `tools/slop-check.mjs` — the guide's own reference
+checker, with its own tests. Nothing ran it. When it was finally run over
+the three shipped routes, it reported **seven S1 findings** that had been
+sitting unread:
+
+| route | finding | what it was |
+|---|---|---|
+| intake | FM-01 ×4 | four `<select>` fields at 15px; Safari on iOS zooms the whole page when a field under 16px takes focus, and the zoomed page puts the controls out of reach |
+| start | TH-01 ×3 | Thai and CJK language names in a block whose `lang` was `en`, so a screen reader pronounced them with the wrong voice |
+
+Both were repaired — the intake fields raised to `max(1rem,16px)`, and each
+language name given its own `lang` — and `scripts/slop-gate.mjs` now runs the
+checker over every route as part of `npm run verify`, failing on an S0 or an
+S1. The gate was seen red on a reintroduced defect before it was trusted.
+
+S2 and the advisories are printed, not gated. The guide calls S2 a "minor
+tell", and gating every tell is how a gate cries wolf.
+
+**This product's override.** The guide's rule 9 says to run the checker
+"locally (free; never spends Actions minutes)". The cost reason holds — three
+routes take about thirty seconds against a thirty-five minute budget — but the
+reason the rule gives does not survive contact with what happened here: run
+locally and by anyone, the findings sat unread for as long as the checker
+existed. The guide's own Appendix B instruction ("validate with Appendix B
+fixture before trusting it") is honoured by `npm run slop:selftest`, which is
+in the release path, so the checker that gates is the checker that has been
+validated against its fixture. Seven S1 findings that nobody acted on are
+worse than thirty seconds of Actions.
+
+The guide's §7 chrome row and §9 tap tiers are the rules this checker
+carries; the product's own measurements are in `scripts/lib/`. Two checkers
+that answer the same question two ways is how a page passes one and fails
+another, so the guide's checker is used for what only it can see — locale
+typography, print, focus zoom — and the shared classifier owns the geometry.
+
 ### 3.7 Waivers — the owner's instrument, not a hole
 
 `docs/design/slop-allowlist.json` holds the owner's rulings on individual

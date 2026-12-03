@@ -45,6 +45,14 @@
       "rule": "The dictionary guard: a t() whose argument is one literal must be a key in all four packs."
     },
     {
+      "file": "slop-gate.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "cmd": "npm run slop:gate",
+      "reads": "the built tree, in a real browser, on every shipped route",
+      "rule": "Runs the shipped design-slop checker over the start, intake and course routes and fails on an S0 or an S1. S2 tells and advisories are printed, not gated."
+    },
+    {
       "file": "derive-era-table.mjs",
       "role": "gate",
       "inVerify": false,
@@ -260,6 +268,12 @@
       "role": "reporter",
       "reads": "the built tree in a browser",
       "rule": "Asks the page which CSS rule is really governing one control: its computed size, min-height, padding and line-height. A reading - the gate on tap targets is the tap measurement inside audit-product.mjs and msh-audit.mjs."
+    },
+    {
+      "file": "probe-motto.mjs",
+      "role": "reporter",
+      "reads": "the built tree in a browser",
+      "rule": "The manual's motto in every shipped language: its size, line-height, line count and the ink it overhangs its own box by. A reading - the gate on Thai typography is the shipped design-slop checker, and native-reader certification is a human judgement."
     },
     {
       "file": "sweep-new-surfaces.mjs",

@@ -1,0 +1,196 @@
+{
+ "target": "http://127.0.0.1:56550",
+ "widths": [
+  390,
+  1024,
+  1440
+ ],
+ "generatedAt": "2026-12-03T18:30:38.729Z",
+ "counts": {
+  "S0": 0,
+  "S1": 0,
+  "S2": 6,
+  "advisory": 6
+ },
+ "findings": [
+  {
+   "pattern": "PR-01",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "atPage": false
+   },
+   "fix": "an @page size for the printed report",
+   "viewport": 390
+  },
+  {
+   "pattern": "PR-02",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "printMedia": false
+   },
+   "fix": "a @media print block: hide chrome, light tokens, keep the map",
+   "viewport": 390
+  },
+  {
+   "pattern": "PR-01",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "atPage": false
+   },
+   "fix": "an @page size for the printed report",
+   "viewport": 1024
+  },
+  {
+   "pattern": "PR-02",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "printMedia": false
+   },
+   "fix": "a @media print block: hide chrome, light tokens, keep the map",
+   "viewport": 1024
+  },
+  {
+   "pattern": "PR-01",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "atPage": false
+   },
+   "fix": "an @page size for the printed report",
+   "viewport": 1440
+  },
+  {
+   "pattern": "PR-02",
+   "severity": "S2",
+   "selector": "styles",
+   "evidence": {
+    "printMedia": false
+   },
+   "fix": "a @media print block: hide chrome, light tokens, keep the map",
+   "viewport": 1440
+  }
+ ],
+ "advisory": [
+  {
+   "pattern": "SP-12",
+   "selector": "article>h1:nth-child(2)",
+   "evidence": {
+    "spillBottom": 5,
+    "lines": 1,
+    "clips": false
+   },
+   "viewport": 390
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "section>h2:nth-child(2)",
+   "evidence": {
+    "spillBottom": 4,
+    "lines": 2,
+    "clips": false,
+    "note": "tight leading: the lines nearly touch"
+   },
+   "viewport": 390
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "article>h1:nth-child(2)",
+   "evidence": {
+    "spillBottom": 8,
+    "lines": 2,
+    "clips": false,
+    "note": "tight leading: the lines nearly touch"
+   },
+   "viewport": 1024
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "section>h2:nth-child(2)",
+   "evidence": {
+    "spillBottom": 6,
+    "lines": 1,
+    "clips": false
+   },
+   "viewport": 1024
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "article>h1:nth-child(2)",
+   "evidence": {
+    "spillBottom": 9,
+    "lines": 2,
+    "clips": false,
+    "note": "tight leading: the lines nearly touch"
+   },
+   "viewport": 1440
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "section>h2:nth-child(2)",
+   "evidence": {
+    "spillBottom": 6,
+    "lines": 1,
+    "clips": false
+   },
+   "viewport": 1440
+  }
+ ],
+ "pages": [
+  {
+   "viewport": 390,
+   "height": 844,
+   "vw": 390,
+   "vh": 844,
+   "overflowX": 0,
+   "lang": "en",
+   "pageHeight": 844,
+   "viewportHeights": 1,
+   "sweep": {
+    "monotonic": true,
+    "stalls": 0,
+    "reachedBottom": true,
+    "innerScrollers": []
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": 1024,
+   "height": 768,
+   "vw": 1024,
+   "vh": 768,
+   "overflowX": 0,
+   "lang": "en",
+   "pageHeight": 768,
+   "viewportHeights": 1,
+   "sweep": {
+    "monotonic": true,
+    "stalls": 0,
+    "reachedBottom": true,
+    "innerScrollers": []
+   },
+   "consoleErrors": []
+  },
+  {
+   "viewport": 1440,
+   "height": 900,
+   "vw": 1440,
+   "vh": 900,
+   "overflowX": 0,
+   "lang": "en",
+   "pageHeight": 900,
+   "viewportHeights": 1,
+   "sweep": {
+    "monotonic": true,
+    "stalls": 0,
+    "reachedBottom": true,
+    "innerScrollers": []
+   },
+   "consoleErrors": []
+  }
+ ],
+ "shots": []
+}

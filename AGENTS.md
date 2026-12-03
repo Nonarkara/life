@@ -73,6 +73,14 @@ must prove its capture is current or say it is superseded, and a gate that claim
 run in the release path must really be called by `npm run verify`. A driver that
 silently exits 0 is a gate that does not exist.
 
+**The shipped design-slop checker runs in the release path.** `scripts/slop-gate.mjs`
+runs `tools/slop-check.mjs` over every shipped route and fails on an S0 or an S1.
+It did not used to run at all, and the findings it reported — an intake form that
+made iOS zoom on focus, and Thai and CJK text in an English block — sat unread in a
+directory nobody opened. A checker whose findings nobody sees is a reporter
+wearing a gate's name. S2 tells and advisories are printed, not gated: the guide
+calls them tells, and gating every tell is how a gate cries wolf.
+
 **The one effective path is `npm run verify`.** A gate that is not in that script, and
 in `.github/workflows/verify.yml`, does not exist. It runs the build, the tests, the
 slop checker's own tests, the i18n guard, the browser probes, the product audit and

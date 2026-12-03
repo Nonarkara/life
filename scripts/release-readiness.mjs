@@ -21,6 +21,17 @@ const product = read('review/product-audit/report.json', null);
 const msh = read('review/msh-geometry/verdict.json', null);
 const live = read('review/product-audit-live/report.json', null);
 const receipt = read('review/deploy-receipt.json', null);
+// The design-slop checker's own evidence, one file per route. Its counts are
+// read from the file the checker wrote, not re-derived here.
+const SLOP_ROUTES = ['start', 'intake', 'course'];
+const slop = SLOP_ROUTES.map(route => ({ route, ...read('review/slop/' + route + '/geometry.json', {}) }));
+const slopCounts = slop.reduce((sum, s) => ({
+  S0: sum.S0 + (s.counts?.S0 ?? 0),
+  S1: sum.S1 + (s.counts?.S1 ?? 0),
+  S2: sum.S2 + (s.counts?.S2 ?? 0),
+  advisory: sum.advisory + (s.counts?.advisory ?? 0)
+}), { S0: 0, S1: 0, S2: 0, advisory: 0 });
+const slopMeasured = slop.every(s => s.counts);
 
 const gates = manifest.instruments.filter(i => i.role === 'gate');
 const inPath = gates.filter(i => i.inVerify);
@@ -73,7 +84,8 @@ const blockers = [
   ...(product?.findings || []).filter(f => f.severity === 'high').map(f => 'high · product audit · ' + f.what),
   ...(msh?.findings || []).filter(f => f.severity === 'high').map(f => 'high · MSH audit · ' + f.what),
   ...(product?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · product audit · ' + f.what),
-  ...(msh?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · MSH audit · ' + f.what)
+  ...(msh?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · MSH audit · ' + f.what),
+  ...(slopMeasured ? [] : ['the design-slop checker has not been run over every route — the evidence is missing'])
 ];
 
 // The language the MSH sweep actually read. Thai, Chinese, Japanese and
@@ -116,7 +128,8 @@ const lines = [
   '',
   'One effective path: `npm run verify`, and the workflow `.github/workflows/verify.yml`.',
   'It runs: build → tests → the slop checker\'s own tests → the i18n guard → the browser probes →',
-  'the product audit → the MSH audit. A pull request runs exactly what a push runs.',
+  'the product audit → the MSH audit → the design-slop gate → the readiness derivation.',
+  'A pull request runs exactly what a push runs.',
   '',
   '| gate | in the path | reads |',
   '| --- | --- | --- |',
@@ -128,6 +141,14 @@ const lines = [
   '| --- | --- | --- | --- | --- |',
   `| product audit | ${product?.summary?.build ?? 'not run'} | ${product ? (product.summary.counts.high ? 'BLOCK' : product.summary.counts.medium ? 'REVISE' : 'PASS') : '—'} | ${product?.summary?.counts?.high ?? 0} | ${product?.summary?.counts?.medium ?? 0} |`,
   `| MSH audit | ${msh?.build ?? 'not run'} | ${msh?.verdict ?? '—'} | ${msh?.counts?.high ?? 0} | ${msh?.counts?.medium ?? 0} |`,
+  '',
+  '### The design-slop checker',
+  '',
+  slopMeasured
+    ? `Run over every shipped route at 390, 1024 and 1440: **S0 ${slopCounts.S0} · S1 ${slopCounts.S1}** — ${slopCounts.S1 === 0 ? 'nothing major' : 'fix or waive in docs/design/slop-allowlist.json'}. S2 ${slopCounts.S2} and ${slopCounts.advisory} advisories are printed, not gated: the guide calls them tells, and gating every tell is how a gate cries wolf.`
+    : 'Not run over every route. The evidence is missing, so nothing is claimed.',
+  '',
+  ...slop.map(s => `- \`${s.route}\` — S0 ${s.counts?.S0 ?? '?'} · S1 ${s.counts?.S1 ?? '?'} · S2 ${s.counts?.S2 ?? '?'} · advisory ${s.counts?.advisory ?? '?'}`),
   '',
   `The MSH sweep read **${mshLang}**. Thai, Chinese, Japanese and Korean lay out`,
   'differently, and an English sweep does not speak for them. A trilingual sweep',
