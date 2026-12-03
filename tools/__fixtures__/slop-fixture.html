@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+/* This page plants one defect per rule the checker claims to measure.
+   tools/slop-check.test.mjs asserts that every one of them is found. */
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #111; }
+.thai { line-height: 1.1; font-size: 16px; }                 /* TH-02: too tight */
+.thai-tracked { letter-spacing: 0.12em; }                      /* TH-03: tracking */
+.wide { width: 1200px; height: 40px; background: #eee; }       /* SP-01: horizontal bleed */
+.spill { height: 20px; overflow: hidden; white-space: nowrap; }/* SP-12: text spills */
+input { font-size: 12px; }                                     /* FM-01: iOS focus zoom */
+</style>
+</head>
+<body>
+
+<!-- AX-07: no lang on <html> is absent here (lang="en" is set); TH-01 comes below. -->
+<!-- AX-04: two h1 and a skipped level -->
+<h1>Fixture page</h1>
+<h1>Second first-level heading</h1>
+<h3>A heading that skipped a level</h3>
+
+<!-- SP-01: a box wider than the viewport -->
+<div class="wide">This box is wider than the viewport.</div>
+
+<!-- SP-12: text in a fixed height that cannot hold it -->
+<p class="spill">A very long sentence that will certainly not fit inside twenty pixels of height at any viewport width.</p>
+
+<!-- TH-01: Thai text with no lang on it or any ancestor -->
+<p class="thai">สถานีตรวจวัดระดับน้ำลุ่มน้ำเจ้าพระยา</p>
+
+<!-- TH-03: tracking on Thai -->
+<p class="thai-tracked" lang="th">ตรวจวัดระดับน้ำ</p>
+
+<!-- FM-02: a placeholder used as a label. FM-03: a Thai field without autocapitalize -->
+<input type="text" placeholder="Your name">
+<input type="text" lang="th" placeholder="ชื่อ" value="ต้องการ">
+
+<!-- SP-03: two identical substantial sections -->
+<section>
+  <p>The river runs past the market every morning and the ferryman knows the tide by the colour of the water alone. Children swim here in the dry season and the vendors wash their produce in the shallows where the current slows. By the afternoon the heat has driven everyone indoors and the river keeps moving on its own schedule, indifferent to the town it carries.</p>
+</section>
+<section>
+  <p>The river runs past the market every morning and the ferryman knows the tide by the colour of the water alone. Children swim here in the dry season and the vendors wash their produce in the shallows where the current slows. By the afternoon the heat has driven everyone indoors and the river keeps moving on its own schedule, indifferent to the town it carries.</p>
+</section>
+
+</body>
+</html>

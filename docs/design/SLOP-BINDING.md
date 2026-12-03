@@ -1,0 +1,254 @@
+# SLOP binding — how the field guide binds to Life2.0
+
+Upstream guide: `docs/design/SLOP-FIELD-GUIDE.md` (vendored byte-for-byte, v2026.12-non.3).
+This file is the binding only. **It never restates the guide.** It says which guide rule
+is answered by which instrument already in this repo, which rule the repo's own canon
+overrides, and which rule is genuinely new.
+
+Read with: `THE-BOOK.md` (canon), `DESIGN-RULES.md` (release requirements),
+`STYLE.md` (protected choices), `AGENTS.md` (the three laws).
+
+Precedence, highest first:
+
+1. The human's task and the owner's stated contrast.
+2. `STYLE.md` — a named choice is style and is protected.
+3. `THE-BOOK.md` — the owner's design contract for this product.
+4. `DESIGN-RULES.md` — release requirements.
+5. `docs/design/SLOP-FIELD-GUIDE.md` — the shared law.
+6. Framework defaults.
+
+---
+
+## 1. The guide and this repo's canon say the same numbers
+
+`THE-BOOK.md` §6.2 (lines 330–341) already states the guide's §7 budgets. They agree.
+No reconciliation is needed; the guide is the machine-checkable restatement of the
+Book's own table.
+
+| Quantity | `THE-BOOK.md` §6.2 | Guide §7 | Status |
+|---|---|---|---|
+| Drop shadows | ≤3 | ≤3 | agree |
+| Boxes / cards | ≤15 | ≤15 | agree |
+| Pills / badges | ≤5 | ≤5 | agree |
+| Type sizes | ≤8, steps 1.5–2× | ≤8, step ≥1.5× | agree |
+| Radius | one, on < half the boxes | one base + pills (O18) | agree |
+| Emoji as icons | 0 | 0 | agree |
+| Stretch-to-fill | ≤2× width / 1.6× height | same (O16) | agree |
+| First-load wall | none | none | agree |
+| Void on first screen | no flat >⅓ | no flat >⅓ | agree |
+| Prose measure | ≤65ch | ~60–70 Latin ch | agree |
+| Touch targets | ≥44px | ≥44 primary, 24 floor | agree — see §3.2 |
+
+**Consequence:** the guide is not a new aesthetic. It is the Book's law with pattern
+IDs, measurement algorithms and repair runbooks attached.
+
+---
+
+## 2. Which instrument already answers which rule
+
+The guide's Appendix A proposes a runtime checker. **This repo already owns three
+instruments.** The guide must extend them, not fork them. A second report format is
+itself a form of slop.
+
+| Guide family | Existing instrument in this repo | Status |
+|---|---|---|
+| SP-01 overflow | `audit-product.mjs` phone overflow; `check-deck-geometry.mjs:6` `pageW===c.w` | covered |
+| SP-02 page height | `audit-product.mjs:376` (any overflow at 390 is `high`) | covered, different severity — see §3.5 |
+| SP-04 occlusion | `msh-audit.mjs:58` pairwise overlap (only when one element is non-static) | partial — see §4 |
+| SP-11 media | `audit-product.mjs` asset checks | covered |
+| SP-13 phantom interactives | `audit-product.mjs` keyboard + dialog checks | covered |
+| SP-17 assets / 4xx | `audit-product.mjs` console + resilience | covered |
+| ST-01…ST-18 slop | `non-slop render` in the Non-Slop package (stack detectors) | covered elsewhere |
+| ST-01…ST-18 static | `non-slop scan` (zero-dependency, `STYLE.md` aware) | covered elsewhere |
+| LG-01 logo boxing | `audit-product.mjs:342,355` (`caps.logoBoxes`) | covered — see §3.4 |
+| MSH-02 box fit | `audit-product.mjs:352` (height ratio ≤1.6) | covered — see §3.3 |
+| MSH-03 void | `audit-product.mjs:353` (`voidBand < vh/3`) | covered |
+| MSH-07 hierarchy | `audit-product.mjs:326-329,354` (spread ≥1.5) | covered |
+| CH-01 chrome cost | `audit-product.mjs:305,351` **and** `msh-audit.mjs:60,12` | **two answers — see §3.1** |
+| AX-01 contrast | `measure-contrast.mjs`, `audit-product.mjs` | covered |
+| AX-02 tap targets | `audit-product.mjs:379-384` (3-tier) | covered — see §3.2 |
+| AX-03 focus | `audit-product.mjs` keyboard checks | covered |
+| AX-04 heading hierarchy | — | **gap** |
+| AX-06 viewport meta | `audit-product.mjs:340` (checks `width=device-width` only) | partial |
+| AX-07 lang | `audit-product.mjs:340` reports `lang` | partial |
+| MO-07 reduced motion | — (JS honours it; there is no CSS block) | **gap** |
+| SP-03 duplicate sections | — | **gap** |
+| SP-12 text spill | — | **gap** |
+| SP-14 scroll sweep / traps | `msh-audit.mjs:54` measures `scrollers` but never gates it | **gap** |
+| TH-01/02/03 Thai typography | — | **gap — the biggest one** |
+| TH-05 rendered Thai face | — | **gap** |
+| FM-01…FM-07 forms | — | **gap** |
+| DV-01…DV-08 data-viz | — | **gap** (this product has charts) |
+| PR-01…PR-08 print | — | **gap** (the owner ships physical reports) |
+| SP-18 spacing entropy | — | gap (signal only) |
+
+**The gap is not the generic slop detectors. The gap is the trilingual, form, chart
+and print law — the families that only bite a product like this one.**
+
+---
+
+## 3. The five contradictions, resolved
+
+Two instruments measured the same thing two ways. Until this table existed, a page
+could pass one and fail the other. These are the decisions; they are not negotiable
+per-run.
+
+### 3.1 Chrome cost — one definition, one number, three widths
+
+| | before | after |
+|---|---|---|
+| definition | `audit-product.mjs:305` **sums** band heights; `msh-audit.mjs:60` computes the **union** of intervals | **union** of vertical intervals, clipped to the viewport. A header with a nested nav is counted once; separately stacked bars are counted as two. |
+| bands | two different selector lists | one list, in `docs/design/SLOP-BINDING.md` §3.1.1 |
+| threshold | `audit-product` ≤0.35; `msh-audit` ≤0.22 but only when `vw<721` and only for two stages | **≤0.22 phone (≤430), ≤0.15 tablet (431–1023), ≤0.12 desktop (≥1024)** — the guide's §7 `PROPOSED` row, which is the Book's "phone chrome thin" made explicit |
+| widths | `audit-product` 1440+390; `msh-audit` 390+1280+1440 | **390, 1024, 1440** — `THE-BOOK.md:248` requires 1024 and **no instrument measures it** |
+
+#### 3.1.1 The band list
+
+```js
+['header', '.world-head', '.world-bottom', '.console-nav', '.console-actions',
+ '.console-panel', '.personal-console .tabs']
+```
+
+`.personal-console .tabs` comes from `msh-audit.mjs:60`; `.world-bottom` comes from
+`audit-product.mjs:305`. Both were right about their own page; the list is the union
+minus `.console-panel`, which is a *panel*, not a band, and is measured by the box-fit
+rule instead.
+
+### 3.2 Tap targets — the three tiers stand
+
+`audit-product.mjs:379-381` already implements what the product actually ships:
+
+- **isolated** control → ≥44×44
+- **dense** control (inside a row, tab strip or toolbar) → ≥32×32
+- **absolute floor** → ≥24×24; below that is a finding
+- **inline text links** are exempt (WCAG 2.5.8)
+
+The guide's flat "≥44px" would fail the dense rows this product deliberately ships
+(`.console-nav`, `.tabs`, `.transport` are 28–32px). **The tiers stand.** The guide's
+O16 (hit area may exceed the visual box) is already how the repo's dense rows work:
+the hit rect is probed, not the drawn rect.
+
+### 3.3 Box fit — height ratio, and width ratio added
+
+`audit-product.mjs:352` measures **height** ratio `box.height / Σtext.height ≤ 1.6`.
+`msh-audit.mjs:14` measures **area** ratio `boxArea / textArea ≤ 12`. These are
+different metrics sharing a name.
+
+**Decision:** the guide's rule wins — `width ≤ 2× content width` **and**
+`height ≤ 1.6× content height`, measured on the **visual** box (O16: hit-area padding
+excluded; O17: data cells, unchromed rows and map markers are not boxes).
+
+The area-ratio budget of 12 is **retired**, not merged. It was looser than the Box's
+own "boxes hug text" and was passing things the law calls a violation.
+
+### 3.4 Logo boxing — `STYLE.md` is the allowlist
+
+`audit-product.mjs:342` fails B10 when any logo carries a border, shadow or
+background, with no escape hatch. The owner has a protected style and the guide has
+§13.3.
+
+**Decision:** B10 keeps failing by default. The escape hatch is a per-repo allowlist
+file, `docs/design/slop-allowlist.json`, in the guide's §13.3 schema:
+`{pattern, selector, reason, styleAnchor, expires}`. An entry without `styleAnchor`
+pointing at a `STYLE.md` section, or without an `expires` date, is ignored.
+`STYLE.md` remains the source of truth; the allowlist only names which paragraph
+authorises a given logo.
+
+### 3.5 Page height — `high` stays `high`, the guide's ratio is advisory
+
+`audit-product.mjs:376` records **any** vertical overflow at 390 as a `high` finding.
+The guide's §7 gives a `viewportHeights` ratio with S1 at >10 and S0 at >20.
+
+**Decision:** the repo's rule stands for the phone (any overflow at 390 is `high`).
+The guide's ratio is measured and reported as **advisory** for every viewport,
+because a dashboard or a game scene is not a marketing page and the Book's law is
+"compact first", not "a number of screens".
+
+---
+
+## 4. What is genuinely new, and therefore what a new instrument must measure
+
+Nine families have no instrument anywhere in this repo. They are also the families
+that bite hardest here, because the product is **trilingual** (th, en, zh-CN, ja, ko),
+**form-heavy**, **chart-bearing** and **ships as physical reports**.
+
+| Gap | Why it bites this product |
+|---|---|
+| TH-01/02/03 Thai typography | `dist/course/course.css` sets a Thai font stack but has **no** line-height, letter-spacing or font-style rule for `:lang(th)`. `STYLE.md:47` asks for "generous line-height" and gives no number. The guide gives one: ≥1.5 body, ≥1.3 heading. |
+| TH-05 rendered Thai face | A computed font stack is not the face the reader sees. The guide §18.9 requires CDP `CSS.getPlatformFontsForNode`. Nothing implements it. A missing Thai subset is **tofu**, and tofu is a hallucination of a script. |
+| FM-01 iOS focus zoom | Safari zooms any focusable field under 16px and the layout bleeds. The game has a birth form and a settings dialog. |
+| FM-02/03/04 labels, input mode, error state | The intake and settings surfaces are forms. Placeholder-as-label is a silent defect. |
+| DV-01…DV-08 data-viz | The recap graphs and the economy screens claim numbers. A truncated axis or a missing unit is a false claim, which is law 3. |
+| PR-01…PR-08 print | The owner ships A4/A5 reports and PDF handouts. Chrome and map controls must not print; Thai must not tofu in the PDF. |
+| SP-03 duplicate sections | The content-wave pattern (19 `-copy.js` files, 7 `-encounters.js`) makes repeated sections a live risk. |
+| SP-12 text spill | Thai strings are long and unbroken. A spilled tone mark is a clipped character. |
+| SP-14 scroll sweep / traps | `msh-audit.mjs:54` measures `scrollers` and then never gates it. |
+| AX-04 heading hierarchy | One h1, no skipped levels. Cheap, and the guide states it. |
+| MO-07 reduced motion | The product honours `prefers-reduced-motion` in JS in 8+ places but has **no CSS media block**. |
+
+---
+
+## 5. Where the guide is superseded by this repo
+
+The guide is a general law for any product. This repo already holds stricter or
+different rules. Where they differ, **the repo wins** and the guide is read as
+background.
+
+| Guide | Repo | Which wins |
+|---|---|---|
+| ≥60% map share of the first screen (MP-01) | This is not a map product. `check-preview-freshness.mjs:13` requires the **world** to be ≥70% of the width at ≥1280; `check-control-bench.mjs:13` requires the bench ≤35% of the world height | Repo. The world is the hero (`STYLE.md:3`). |
+| Top/bottom bar ≤56px (MP-02) | The Book's chrome-share band (§3.1) | Repo |
+| Emoji as icons = 0 (ST-07) | `STYLE.md` keeps the owner's marks (`✓ ★ ✗ ↑↓`) | Guide §9.5 — named marks are not emoji |
+| Inter and friends banned (NG-05) | `STYLE.md:22` fixes Jost (Latin) and Prompt (Thai) and says "Preserve existing Jost/Prompt roles pending an actual typography proof" | Repo, and the guide's O22 script-face exemption applies |
+| ≤2 font families | `STYLE.md` names five: Jost, Prompt, Noto SC/JP/KR, and the root route loads Source Sans 3 + JetBrains Mono + IBM Plex Sans Thai | Repo for the named ones; the root route's extras are an **open item** (see the plan) |
+| Map MSH (pins, centroids, depth) | Not a map product | n/a |
+| "Score /100, ship ≥85" (O2) | The Book's verdict block: PASS / REVISE / BLOCK | Guide O2 — no scores, ever |
+
+---
+
+## 6. The ratchet rule
+
+The Book's `msh-audit.mjs:5` says it: *"Budgets are a ratchet: lower them as screens
+compact, never raise them."* This binding inherits that and adds the part that was
+missing.
+
+1. **A threshold is a finding until it has been seen red.** A new check must be run
+   against a fixture with the defect planted and against a fixture without it, and
+   both results recorded. A check that has never failed is not a check.
+2. **A threshold is never raised to make a page pass.** If a page fails, the page
+   changes or the owner writes a waiver (`{pattern, selector, reason, styleAnchor,
+   expires, owner, auditor}` — the guide's §13.1 schema).
+3. **A gate lands only after its baseline exists.** The nine gap families in §4 have
+   no baseline yet. They land as a **report** first — they emit into
+   `review/<topic>/` — and become a **gate** only once the owner has seen the
+   baseline and agreed the number. A gate introduced on a page that has never been
+   measured is a gate that blocks everything for no reason.
+4. **The one effective path is `npm run verify`** (`package.json:11`) and its
+   workflow `.github/workflows/verify.yml`. `npm run probes` is **not** in CI.
+   A new gate that is not in `verify` does not exist.
+
+---
+
+## 7. The drop-in block
+
+`AGENTS.md` carries the guide's block verbatim between
+`<!-- slop-field-guide:v3 -->` and `<!-- /slop-field-guide:v3 -->`, with one line
+added that names this binding:
+
+> Full guide: `docs/design/SLOP-FIELD-GUIDE.md`. Binding to this product:
+> `docs/design/SLOP-BINDING.md`. Read both before any UI work or review.
+
+The markers let a script find the block and upgrade it, the same convention as
+Non-Slop's `decision-geometry:v1`.
+
+---
+
+## 8. Provenance
+
+Guide: "DESIGN-SLOP & LAYOUT-HALLUCINATION FIELD GUIDE — Dr Non Arkara's edition",
+v2026.12-non.3, 3 December 2026. Vendored byte-for-byte; the guide's own §16 holds
+its credits and provenance, including Mitchell Romney's eight giveaways and the
+designers he cites, Damir Sokolovsky's unslop methods, and Dr Non Arkaraprasertkul's
+MSH, glance path and kinetic grids.
+
+This binding is Life2.0's. It is a product decision, not the guide's.

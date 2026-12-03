@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The negative control. Every rule the checker claims to measure is satisfied
+   here, so the checker must find nothing. A checker that flags everything is
+   as useless as one that flags nothing. */
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #111; line-height: 1.5; }
+:lang(th) { line-height: 1.6; letter-spacing: 0; font-style: normal; }
+input { font-size: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media print {
+  header, nav, footer { display: none !important; }
+  body { background: #fff; color: #111; }
+}
+@page { size: A4; margin: 18mm; }
+</style>
+</head>
+<body>
+
+<header><h1>A page that satisfies every rule the checker measures</h1></header>
+
+<main>
+<section>
+  <h2>First section</h2>
+  <p>The ferry leaves the market jetty twice a day, and the people who use it know the
+  schedule by the angle of the light on the water rather than by a clock.</p>
+  <p lang="th">เรือข้ามฟากออกจากท่าเรือตลาดวันละสองรอบ และผู้ใช้บริการรู้ตารางเวลาจากแสงบนผิวน้ำมากกว่าจากนาฬิกา</p>
+  <label for="name">Your name</label>
+  <input id="name" type="text" lang="th" autocapitalize="off">
+</section>
+
+<section>
+  <h2>Second section</h2>
+  <p>Beyond the last landing the channel widens, and the evening boats run later than
+  the printed timetable suggests they will.</p>
+</section>
+</main>
+
+<footer><p>End of the control page.</p></footer>
+
+</body>
+</html>

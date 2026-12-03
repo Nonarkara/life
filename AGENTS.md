@@ -30,3 +30,36 @@ previous build's directory, and a render or a probe then measures stale bytes.
 After `npm run build`, restart the server and assert the subject exists before
 measuring it. The build id in `build.json` is a content hash of the output:
 compare it with the live `build.json` to prove which tree is deployed.
+
+<!-- slop-field-guide:v3 -->
+## Design slop & layout hallucination (Non's law)
+Edition: Dr Non Arkara's edition · linkedin.com/in/drnon · canonical Nonarkara/Non-Slop.
+Full guide: `docs/design/SLOP-FIELD-GUIDE.md`. Binding to this product:
+`docs/design/SLOP-BINDING.md`. Read both before any UI work or review.
+Precedence: human task & contrast > repo STYLE.md > Non-Slop MSH.md / ANTI-SPATIAL-HALLUCINATION.md > this guide > framework defaults.
+Slop = a default nobody chose. Style = a choice somebody made. Never strip Non's voice, humour, colour or signature.
+Three "spatial hallucinations": layout MSH (unjustified space), geometry faults (overflow/occlusion), map MSH (invented lat/lng). Never mix.
+1. Render it. Geometry is never judged from source. Capture 320, 390, 768, 1024, 1440 (+1920 --wide).
+2. Finding = pattern ID + selector + measurement (or file:line, or screenshot region). "Looks generic" is not a finding.
+3. Compact first: task fits first screen; scroll only for interesting detail; symbols over prose; boxes fit content (≤2× width, ≤1.6× height).
+4. Map/data: map ≥60% first screen, top/bottom bars ≤56px each, nothing covers map on load.
+5. Logos sit directly on the page surface: no box, border, chip, pill, shadow or backing panel, ever.
+6. Eight giveaways banned unless STYLE.md names them (NG-01…08, Romney specimens §6.2). Banned faces: NG-05. House: Jost/Josefin Sans/League Spartan; Thai Prompt/Kanit.
+7. Subtract before add: ≤15 boxes, ≤3 shadows, one radius system, ≤5 pills, ≤8 type sizes, no emoji icons, no decorative gradient/glass, no first-load modal.
+8. Thai/Chinese first-class: lang per block, Thai line-height ≥1.5, no tracking/italics on Thai/CJK, grapheme-safe truncation, ~1.5× English length for Thai.
+9. Run `node tools/slop-check.mjs <url> [--map] [--wide] [--shots]` locally (free; never spends Actions minutes). Reference build: Appendix A; validate with Appendix B.
+10. Builder ≠ auditor. Different agent (msh-auditor) reports Verdict PASS/REVISE/BLOCK, auditor, URL, widths, langs, findings, kept-on-purpose, unverified.
+11. Never invent data/proof, rename product, reorder sections, or "fix" by deleting earned content. Handwriting credited "Dr Non's own handwriting".
+12. No scores, quotas or AI-likeness percentages. Evidence + independent reviewer decide. Repairs follow runbooks (§17); measurements follow §18.
+13. Resolutions O16–O23: hit-area ≠ visual box; script faces don't count toward ≤2 families; data cells aren't boxes; consent = slim band; shipped-locale stress = real (S1).
+<!-- /slop-field-guide:v3 -->
+
+**This product's overrides.** `docs/design/SLOP-BINDING.md` binds the guide to
+`THE-BOOK.md`, `DESIGN-RULES.md` and `STYLE.md`. It resolves the chrome-cost, tap-target,
+box-fit, logo-boxing and page-height definitions that two instruments measured two ways,
+and names which existing instrument governs each rule. Read it before adding a check —
+this repo already owns three instruments, and a new report format is itself slop.
+
+**The one effective path is `npm run verify`.** A gate that is not in that script, and
+in `.github/workflows/verify.yml`, does not exist. `npm run probes` is not in CI.
+
