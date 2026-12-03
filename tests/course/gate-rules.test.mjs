@@ -12,7 +12,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { classify } from '../../scripts/lib/gate-rules.mjs';
+import { classify, chipLike } from '../../scripts/lib/gate-rules.mjs';
 import { CHROME, TAP, BOX_FIT } from '../../scripts/lib/gate-budgets.mjs';
 
 // A screen that passes every rule. Every fixture below is this screen with
@@ -71,6 +71,40 @@ test('rule 32 does not fire on a desktop nav', () => {
 test('B3 box fit fires on a stretched box', () => {
   const m = clean({ boxes: { count: 3, fat: [{ kind: 'stretch', label: 'Panel', sel: 'p', box: [700, 120], content: [200, 60], widthRatio: 3.5, heightRatio: 2, waste: [500, 60] }] } });
   assert.ok(rules(m).includes('B3 box fit'), 'the box-fit rule must be able to fire');
+});
+
+// The chip law: one short label in a box much wider than it is.
+//
+// These three are the falsifier for the fix that came out of the Chinese and
+// Korean sweeps: the same seven-tab strip is 47 characters in English and 25
+// in Chinese, and the old guard read the character count alone — so only the
+// Chinese one was measured as a chip, and the English one was never seen.
+const chip = over => ({ labels: 1, text: 6, width: 700, height: 32, contentWidth: 36, parentWidth: 1000, ...over });
+
+test('the chip law fires on one short label stretched across a band', () => {
+  assert.equal(chipLike(chip()), true, 'a chip must be able to be slop');
+});
+
+test('the chip law does not fire on a row of seven short labels', () => {
+  // The console nav: a full-width strip of seven tabs. It is a row, and its
+  // items are measured on their own — not a chip stretched to 1440px.
+  assert.equal(chipLike(chip({ labels: 7, text: 25, width: 1440, contentWidth: 428 })), false,
+    'a row of tabs is not a chip, in any language');
+});
+
+test('the chip law still fires on a row of three short labels', () => {
+  // Non-Slop's own sparse-row detector calls ≤3 items in a wide row the
+  // suspicious case. Excluding rows must not lose that.
+  assert.equal(chipLike(chip({ labels: 3, text: 18, width: 1000, contentWidth: 120 })), true,
+    'a few items stranded in a wide band must still be caught');
+});
+
+test('the chip law is the same in every language', () => {
+  // The same strip, measured in two languages: the labels are the same, so
+  // the verdict must be the same. Only the character count used to differ.
+  const english = chip({ labels: 7, text: 47, width: 1440, contentWidth: 428 });
+  const chinese = chip({ labels: 7, text: 25, width: 1440, contentWidth: 428 });
+  assert.equal(chipLike(english), chipLike(chinese), 'one language must not see what another cannot');
 });
 
 test('the tap floor fires on a control under 24px', () => {

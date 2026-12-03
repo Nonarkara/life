@@ -45,11 +45,29 @@
 //    `main` being 90% of the viewport in an app shell is the page scrolling.
 //    A trap is a second scroller inside it.
 
+import { chipLike } from './gate-rules.mjs';
+
 export const measureSource = (opts = {}) => `(() => {
   const OPT = ${JSON.stringify(opts)};
+  // The chip law lives in scripts/lib/gate-rules.mjs, next to the other rules,
+  // and is inlined here so there is ONE implementation of it. A second copy of
+  // this test is how one instrument stops seeing what the other sees.
+  const chipLike = ${chipLike.toString()};
   const VW = innerWidth, VH = innerHeight, vw = VW, vh = VH;
   const docTopLimit = VH * 2;
   const PRIMARY = new RegExp(OPT.primarySource || 'a^', 'i');
+
+  // How many labels a box holds. A chip is one; a row of tabs is many. The
+  // count has to be of LABELS, not of characters: the same seven-tab strip is
+  // 47 characters in English and 25 in Chinese.
+  const labelCount = el => {
+    let n = 0;
+    for (const node of el.childNodes) {
+      const s = node.nodeType === 1 ? (node.textContent || '') : (node.nodeValue || '');
+      if (s.trim()) n++;
+    }
+    return n;
+  };
 
   const shown = el => {
     const r = el.getBoundingClientRect(), c = getComputedStyle(el);
@@ -185,7 +203,11 @@ export const measureSource = (opts = {}) => `(() => {
     if (txtOnly && area > 6000 && fill < 0.12 && (emptyH > 4 * lh || emptyW > 12 * lh)) {
       push({ key, kind: 'inflated', label, sel: (b.el.id || b.el.className || b.el.tagName).toString().slice(0, 40), box: [Math.round(b.r.width), Math.round(b.r.height)], fill: +fill.toFixed(3), empty: Math.round(Math.max(emptyW, emptyH)) });
     }
-    if (b.text > 0 && b.text <= 24 && b.r.height < 56 && b.r.width > Math.max(3 * cb.w, cb.w + 140) && b.el.parentElement && b.r.width > 0.5 * b.el.parentElement.getBoundingClientRect().width) {
+    if (chipLike({
+      labels: labelCount(b.el), text: b.text,
+      width: b.r.width, height: b.r.height, contentWidth: cb.w,
+      parentWidth: b.el.parentElement ? b.el.parentElement.getBoundingClientRect().width : 0
+    })) {
       push({ key, kind: 'wide-chip', label, sel: (b.el.id || b.el.className || b.el.tagName).toString().slice(0, 40), box: [Math.round(b.r.width), Math.round(b.r.height)], content: Math.round(cb.w) });
     }
     if (txtOnly && emptyH > Math.max(60, 3 * lh) && cb.h < 0.4 * ih) {

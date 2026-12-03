@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import { readFile, stat, realpath } from 'node:fs/promises';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CHROME_BANDS, DENSE, BOX_FIT, VIEWPORTS, readBaseline, loadWaivers, PRIMARY_ACTION } from './lib/gate-budgets.mjs';
+import { CHROME_BANDS, DENSE, BOX_FIT, VIEWPORTS, LANGUAGES, readBaseline, loadWaivers, PRIMARY_ACTION } from './lib/gate-budgets.mjs';
 import { measureSource } from './lib/page-measure.mjs';
 import { classify } from './lib/gate-rules.mjs';
 
@@ -108,19 +108,33 @@ const build = async (page, stage) => page.evaluate(async stage => {
 const GPU_ARGS = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-features=Vulkan,Metal'];
 const SOFT_ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
 const stages = ['landing', 'intake', 'birth', 'childhood', 'review15', 'question', 'encounter', 'review40', 'recap'];
-const res = {};
+// THE LANGUAGES THIS PRODUCT SHIPS.
+//
+// A sweep that reads one language and calls the result a verdict is a verdict
+// about nothing in particular: Thai, Chinese, Japanese and Korean lay out
+// differently, and the same geometry can be slop in one and clean in another.
+// The Chinese sweep found a 312px void under the landing page and a 31px tap
+// target on the recap that the English sweep could not see at all.
+//
+// UI_LANG narrows the sweep to one language, for a quick look.
+const LANGS = (process.env.UI_LANG ?? LANGUAGES.join(',')).split(',').map(s => s.trim()).filter(Boolean);
+const summaries = [];
 let code = 1;
 try {
   const b = await chromium.launch({ args: process.env.MSH_GL === 'swiftshader' ? SOFT_ARGS : GPU_ARGS });
   let renderer = 'unknown', software = false;
   const rendererOf = async page => await page.evaluate(() => { const c = document.querySelector('canvas'); if (!c) return 'no canvas'; const gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) return 'no webgl'; const ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
   const go = async (page, url) => { const r = await page.goto(url); if (!r || !r.ok()) throw new Error('the page did not load: ' + url + ' (' + (r ? r.status() : 'no response') + ')'); };
-  for (const stage of stages) {
+  for (const lang of LANGS) {
+   const langOut = join(out, lang);
+   fs.mkdirSync(langOut, { recursive: true });
+   const res = {};
+   for (const stage of stages) {
     if (only && !only.split(',').includes(stage)) continue;
     for (const [w, h] of SIZES) {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
       const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
-      await page.addInitScript(language => { try { localStorage.setItem('life-preferences-v1', JSON.stringify({ language, size: 'normal', motion: false, stage: 'painted', v: 2 })); } catch { } }, UI);
+      await page.addInitScript(language => { try { localStorage.setItem('life-preferences-v1', JSON.stringify({ language, size: 'normal', motion: false, stage: 'painted', v: 2 })); } catch { } }, lang);
       if (stage === 'landing') await go(page, BASE + '/start/');
       else if (stage === 'intake') await go(page, BASE + '/intake/');
       else {
@@ -139,86 +153,103 @@ try {
       if (!m || !m.chrome || (!m.taps.length && !m.boxes.count)) throw new Error('the page rendered nothing at ' + stage + ' ' + w + 'px');
       if (renderer === 'unknown') { const r = await rendererOf(page); if (r && r !== 'no canvas') { renderer = r; software = /swiftshader|llvmpipe|software/i.test(renderer); } }
       m.renderer = renderer; m.software = software;
-      await page.screenshot({ path: `${out}/${stage}-${w}.png` });
+      await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
       res[stage + '-' + w] = m; await ctx.close();
     }
   }
+   if (!Object.keys(res).length) throw new Error('nothing was measured in ' + lang + ' — refusing to report a clean capture');
+
+   // ------------------------------------------------------------- classify
+   // The baseline belongs to the language it was measured in: Thai chrome is
+   // not English chrome, and a ratchet that compares them is noise.
+   const baseline = readBaseline(langOut);
+   const waivers = loadWaivers();
+   const findings = [];
+   const waived = [];
+   for (const [key, m] of Object.entries(res)) {
+     if (m.errs?.length) findings.push({ severity: 'high', rule: 'page error', what: key + ': ' + m.errs[0], evidence: '' });
+     // The ratchet key is the SURFACE, not just the width: the landing page and
+     // the review stage are different screens, and one screen's chrome says
+     // nothing about the other's.
+     const { findings: f, waived: w } = classify(m, m.vw, baseline, waivers, key);
+     for (const x of f) findings.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
+     for (const x of w) waived.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
+   }
+   const blocking = findings.filter(f => f.severity === 'high' || f.severity === 'medium');
+   fs.writeFileSync(langOut + '/geometry.json', JSON.stringify({ build: JSON.parse(stamp).build, when: new Date().toISOString(), renderer, software, lang, measurements: res }, null, 1));
+   // The verdict, machine-readable, so the readiness document is derived from
+   // the gates and not written by hand.
+   const counts = { high: 0, medium: 0, low: 0 };
+   for (const f of findings) counts[f.severity] = (counts[f.severity] || 0) + 1;
+   fs.writeFileSync(langOut + '/verdict.json', JSON.stringify({
+     instrument: 'scripts/msh-audit.mjs',
+     build: JSON.parse(stamp).build,
+     when: new Date().toISOString(),
+     renderer, software,
+     // The language this sweep was measured in. A verdict that does not say
+     // which language it read is a verdict about nothing in particular:
+     // Thai, Chinese, Japanese and Korean lay out differently, and one
+     // English sweep does not speak for them.
+     lang,
+     counts,
+     verdict: counts.high ? 'BLOCK' : counts.medium ? 'REVISE' : 'PASS',
+     findings, waived
+   }, null, 1));
+
+   const lines = [];
+   lines.push('renderer: ' + renderer + (software ? ' (SOFTWARE — do not read visual defects from these shots)' : renderer === 'unknown' ? ' (UNKNOWN — do not read visual defects from these shots)' : ' (hardware)'));
+   for (const [key, m] of Object.entries(res)) {
+     const ref = m.chrome ? (m.vw <= 430 ? '18%' : m.vw >= 1024 ? '12%' : 'n/a') : '?';
+     lines.push(`${key} · chrome ${m.chrome?.px}px (${Math.round((m.chrome?.share || 0) * 100)}%, content-site ref ${ref}) · boxes ${m.boxes?.count} · fonts ${m.caps?.fonts} · scroller ${m.pageScroller || 'document'}`);
+   }
+   lines.push('');
+   if (findings.length) for (const f of findings) lines.push(`- **${f.severity}** · ${f.rule} — ${f.what}${f.evidence ? '  ' + f.evidence : ''}`);
+   else lines.push('BUDGETS_PASS — no finding');
+   if (waived.length) {
+     lines.push('');
+     lines.push('Waived by the owner\'s allowlist (recorded, not hidden):');
+     for (const f of waived) lines.push(`- **waived** · ${f.rule} — ${f.what}`);
+   }
+   const report = ['# MSH audit — ' + lang, '', `Build ${JSON.parse(stamp).build} · ${new Date().toISOString()} · renderer ${renderer}`, '',
+     'The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).', '',
+     '## The run', '', ...lines.slice(0, Object.keys(res).length + 2), '', '## Findings', '', ...lines.slice(Object.keys(res).length + 2)].join('\n');
+   fs.writeFileSync(langOut + '/REPORT.md', report);
+   console.log('=== ' + lang + ' ===');
+   console.log(lines.join('\n'));
+   console.log(`${blocking.length} blocking, ${findings.length - blocking.length} advisory`);
+
+   // The baseline for this instrument is PER SURFACE, and per language: nine
+   // stages at three widths, in the language the screen was read in. A
+   // baseline that belongs to one screen cannot ratchet another.
+   // It is derived from a run, never written by hand.
+   if (process.argv.includes('--write-baseline')) {
+     const chrome = {};
+     for (const [key, m] of Object.entries(res)) chrome[key] = m.chrome.share;
+     const record = {
+       build: JSON.parse(stamp).build,
+       when: new Date().toISOString(),
+       lang,
+       chrome,
+       note: 'Recorded from this run by `node scripts/msh-audit.mjs review/msh-geometry --write-baseline`. The key is the surface (stage-width); the value is the chrome band union as a share of that viewport, in ' + lang + '.'
+     };
+     fs.writeFileSync(join(langOut, 'baseline.json'), JSON.stringify(record, null, 1));
+     console.log('baseline written for ' + lang + ': ' + Object.keys(chrome).length + ' surfaces');
+   }
+   summaries.push({ lang, build: JSON.parse(stamp).build, when: new Date().toISOString(), verdict: counts.high ? 'BLOCK' : counts.medium ? 'REVISE' : 'PASS', counts, blocking: blocking.length, advisory: findings.length - blocking.length });
+  }
   await b.close();
-  if (!Object.keys(res).length) throw new Error('nothing was measured — refusing to report a clean capture');
   if (!process.env.BASE) { const now = await readFile(join(ROOT, 'out', 'build.json'), 'utf8'); if (now !== stamp) throw new Error('the build changed during the audit — the measurements are of two different trees'); }
 
-  // ------------------------------------------------------------- classify
-  const baseline = readBaseline(out);
-  const waivers = loadWaivers();
-  const findings = [];
-  const waived = [];
-  for (const [key, m] of Object.entries(res)) {
-    if (m.errs?.length) findings.push({ severity: 'high', rule: 'page error', what: key + ': ' + m.errs[0], evidence: '' });
-    // The ratchet key is the SURFACE, not just the width: the landing page and
-    // the review stage are different screens, and one screen's chrome says
-    // nothing about the other's.
-    const { findings: f, waived: w } = classify(m, m.vw, baseline, waivers, key);
-    for (const x of f) findings.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
-    for (const x of w) waived.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
-  }
-  const blocking = findings.filter(f => f.severity === 'high' || f.severity === 'medium');
-  fs.writeFileSync(out + '/geometry.json', JSON.stringify({ build: JSON.parse(stamp).build, when: new Date().toISOString(), renderer, software, measurements: res }, null, 1));
-  // The verdict, machine-readable, so the readiness document is derived from
-  // the gates and not written by hand.
-  const counts = { high: 0, medium: 0, low: 0 };
-  for (const f of findings) counts[f.severity] = (counts[f.severity] || 0) + 1;
-  fs.writeFileSync(out + '/verdict.json', JSON.stringify({
+  // The roll-up of every language this sweep read. The readiness document is
+  // derived from this, so it cannot claim a language it never measured.
+  fs.writeFileSync(join(out, 'verdicts.json'), JSON.stringify({
     instrument: 'scripts/msh-audit.mjs',
     build: JSON.parse(stamp).build,
     when: new Date().toISOString(),
     renderer, software,
-    // The language this sweep was measured in. A verdict that does not say
-    // which language it read is a verdict about nothing in particular:
-    // Thai, Chinese, Japanese and Korean lay out differently, and one
-    // English sweep does not speak for them.
-    lang: UI,
-    counts,
-    verdict: counts.high ? 'BLOCK' : counts.medium ? 'REVISE' : 'PASS',
-    findings, waived
+    languages: summaries
   }, null, 1));
-
-  const lines = [];
-  lines.push('renderer: ' + renderer + (software ? ' (SOFTWARE — do not read visual defects from these shots)' : renderer === 'unknown' ? ' (UNKNOWN — do not read visual defects from these shots)' : ' (hardware)'));
-  for (const [key, m] of Object.entries(res)) {
-    const ref = m.chrome ? (m.vw <= 430 ? '18%' : m.vw >= 1024 ? '12%' : 'n/a') : '?';
-    lines.push(`${key} · chrome ${m.chrome?.px}px (${Math.round((m.chrome?.share || 0) * 100)}%, content-site ref ${ref}) · boxes ${m.boxes?.count} · fonts ${m.caps?.fonts} · scroller ${m.pageScroller || 'document'}`);
-  }
-  lines.push('');
-  if (findings.length) for (const f of findings) lines.push(`- **${f.severity}** · ${f.rule} — ${f.what}${f.evidence ? '  ' + f.evidence : ''}`);
-  else lines.push('BUDGETS_PASS — no finding');
-  if (waived.length) {
-    lines.push('');
-    lines.push('Waived by the owner\'s allowlist (recorded, not hidden):');
-    for (const f of waived) lines.push(`- **waived** · ${f.rule} — ${f.what}`);
-  }
-  const report = ['# MSH audit', '', `Build ${JSON.parse(stamp).build} · ${new Date().toISOString()} · renderer ${renderer}`, '',
-    'The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).', '',
-    '## The run', '', ...lines.slice(0, Object.keys(res).length + 2), '', '## Findings', '', ...lines.slice(Object.keys(res).length + 2)].join('\n');
-  fs.writeFileSync(out + '/REPORT.md', report);
-  console.log(lines.join('\n'));
-  console.log(`${blocking.length} blocking, ${findings.length - blocking.length} advisory`);
-
-  // The baseline for this instrument is PER SURFACE: nine stages at three
-  // widths. A baseline that belongs to one screen cannot ratchet another.
-  // It is derived from a run, never written by hand.
-  if (process.argv.includes('--write-baseline')) {
-    const chrome = {};
-    for (const [key, m] of Object.entries(res)) chrome[key] = m.chrome.share;
-    const baseline = {
-      build: JSON.parse(stamp).build,
-      when: new Date().toISOString(),
-      chrome,
-      note: 'Recorded from this run by `node scripts/msh-audit.mjs review/msh-geometry --write-baseline`. The key is the surface (stage-width); the value is the chrome band union as a share of that viewport.'
-    };
-    fs.writeFileSync(join(out, 'baseline.json'), JSON.stringify(baseline, null, 1));
-    console.log('baseline written: ' + Object.keys(chrome).length + ' surfaces');
-  }
-  code = blocking.length ? 1 : 0;
+  code = summaries.some(s => s.counts.high || s.counts.medium) ? 1 : 0;
 } catch (error) {
   console.error('msh-audit failed: ' + (error?.message ?? error));
   code = 1;

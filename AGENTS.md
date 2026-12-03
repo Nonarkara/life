@@ -87,6 +87,25 @@ slop checker's own tests, the i18n guard, the browser probes, the product audit 
 the MSH audit — and the workflow calls nothing else, so a pull request runs exactly
 what a push runs.
 
+**The geometry sweep reads every language this product ships.** Thai, Chinese,
+Japanese and Korean lay out differently, and an English sweep does not speak for
+them: the Chinese sweep found a 312px void under the landing page and a 31px tap
+target on the recap, both invisible to the English sweep on the same build.
+`scripts/msh-audit.mjs` therefore sweeps all five (`LANGUAGES` in
+`scripts/lib/gate-budgets.mjs`), each language with its own baseline under
+`review/msh-geometry/<lang>/`, and the roll-up `review/msh-geometry/verdicts.json`
+says which languages were read at all. A language nobody looked at is **NOT
+MEASURED**, never a pass.
+
+**A translated label is a layout, so no measurement may be language-dependent.**
+The chip test used to count *characters* to decide whether a box was a chip: the
+same seven-tab strip is 47 characters in English and 25 in Chinese, so only the
+Chinese one was measured as a chip stretched across the screen. It now counts
+*labels* — the box's text-bearing children — and the law lives in
+`scripts/lib/gate-rules.mjs` (`chipLike`), so both instruments and the tests ask
+the same question. One label is a chip, two or three stranded items are a sparse
+row, four or more is a row whose items are measured on their own.
+
 **Every rule must be seen red.** `tests/course/gate-rules.test.mjs` holds a fixture
 for each rule in `scripts/lib/gate-rules.mjs`: a measurement that must produce exactly
 the finding it is named for. A rule with no fixture, or a fixture that has never

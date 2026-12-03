@@ -34,8 +34,8 @@
       "file": "msh-audit.mjs",
       "role": "gate",
       "inVerify": true,
-      "reads": "the built tree, in a real browser, at nine stages and three widths",
-      "rule": "The geometry half of the ship gate: chrome, box fit, caps, tap targets, scroll traps, void, occlusion. Shares its budgets and its measurement with audit-product.mjs."
+      "reads": "the built tree, in a real browser, at nine stages and three widths, in every language the product ships",
+      "rule": "The geometry half of the ship gate: chrome, box fit, caps, tap targets, scroll traps, void, occlusion. Shares its budgets and its measurement with audit-product.mjs. It reads all five languages, because the same geometry can be slop in one and clean in another: the Chinese sweep found a 312px void and a 31px tap target that the English sweep could not see."
     },
     {
       "file": "i18n-guard.mjs",

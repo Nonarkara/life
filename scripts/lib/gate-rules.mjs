@@ -22,6 +22,30 @@ const round2 = n => Math.round(n * 100) / 100;
 // the measurement; it never becomes a finding.
 export const chromeReferenceFor = vw => chromeReference(vw);
 
+// MSH-02's chip test, as a law, so both instruments and the tests ask the
+// same question.
+//
+// "A chip is a short label in a box much wider than it." Two guards keep that
+// from firing on things that are not chips:
+//
+//   - HOW MANY LABELS the box holds. A chip is one. A row of a few items is a
+//     sparse row, and Non-Slop's own detector calls ≤3 items in a wide row
+//     the suspicious case. A row of four or more is a row: its items are
+//     measured on their own, and the container is not the offender.
+//
+//   - HOW LONG the labels are. The ported detector used the total character
+//     count alone, which is a language-dependent proxy: the same seven-tab
+//     strip is 47 characters in English and 25 in Chinese, so only the
+//     Chinese one was measured as a chip. The count is now per label, so the
+//     same geometry is judged the same in every language.
+//
+// `b` carries: labels (how many labels the box holds), text (total
+// characters), width, height, contentWidth and parentWidth.
+export const chipLike = b =>
+  b.labels >= 1 && b.labels <= 3 && b.text > 0 && b.text <= 24 * b.labels &&
+  b.height < 56 && b.width > Math.max(3 * b.contentWidth, b.contentWidth + 140) &&
+  b.parentWidth > 0 && b.width > 0.5 * b.parentWidth;
+
 // Classify one viewport's measurement.
 //   m      — the object `page-measure.mjs` returned
 //   vw     — the viewport width it was taken at

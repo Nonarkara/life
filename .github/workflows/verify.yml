@@ -9,7 +9,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # The path runs the geometry sweep in every language the product ships:
+    # five languages × nine stages × three widths. Measured on an M5 Max that
+    # is ten minutes, and the whole path is about fifteen. The budget is forty
+    # five so a slower runner finishes and leaves its evidence behind, instead
+    # of being cut off half way through.
+    timeout-minutes: 45
     env:
       LIFE_PROBE_FAILURE_DIR: .life-probe-failures
     steps:

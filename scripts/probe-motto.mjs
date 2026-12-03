@@ -52,6 +52,7 @@ for (const lang of ['en', 'th', 'zh-CN', 'ja', 'ko']) {
       : null;
     return {
       text: (h1.innerText || '').trim().slice(0, 60),
+      title: document.title,
       fontSize: Math.round(fs),
       lineHeight: cs.lineHeight,
       ratio: +(parseFloat(cs.lineHeight) / fs).toFixed(2),

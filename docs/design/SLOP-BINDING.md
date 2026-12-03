@@ -224,6 +224,32 @@ does two things a ratio cannot:
 The area-ratio budget of 12 is **retired**, not merged. It was looser than the Box's
 own "boxes hug text" and was passing things the law calls a violation.
 
+#### 3.3.1 The chip test counts LABELS, not characters
+
+The ported `wide-chip` detector guarded itself with `b.text <= 24` — the total
+character count of the box. That is a proxy for "a chip is one short label",
+and it is a **language-dependent** proxy: the course's seven-tab console strip is
+47 characters in English and 25 in Chinese. So the Chinese sweep read the strip
+as a chip stretched across 1440px and the English sweep did not — the same
+geometry, two verdicts.
+
+**Decision:** the guard counts the box's **labels** (its text-bearing children),
+not its characters, and the law lives in `scripts/lib/gate-rules.mjs`
+(`chipLike`) so both instruments and the tests ask the same question:
+
+- **≤3 labels** → the chip test applies. One label is a chip; two or three
+  items stranded in a wide band are the sparse-row case Non-Slop's own detector
+  calls suspicious (`row.length <= 3`).
+- **4 or more labels** → a row, not a chip. The container is not the offender;
+  its items are measured on their own, and a stretched item is found on the
+  item.
+
+The character count survives only as a per-label average (`text <= 24 × labels`),
+so a long prose box is still not a chip. Four fixtures in
+`tests/course/gate-rules.test.mjs` hold the law: it must fire on a stretched
+chip, must not fire on the seven-tab strip, must still fire on three stranded
+items, and must answer the same in two languages. Each was seen red.
+
 ### 3.4 Logo boxing — `STYLE.md` is the allowlist
 
 `audit-product.mjs:342` fails B10 when any logo carries a border, shadow or
@@ -344,6 +370,38 @@ is still printed in the report, marked as waived — recorded, not hidden.
 
 The list ships **empty**. A finding that the owner has not ruled on is not
 waived, and the release path says so.
+
+### 3.9 The geometry sweep reads every language the product ships
+
+The MSH audit read one language per run, and the release path ran it in
+English. This product ships five (th, en, zh-CN, ja, ko), and they lay out
+differently — a translated label is a layout. **A PASS in English is not a PASS
+on the Thai page.**
+
+What the other languages found, on the same build and the same nine stages at
+three widths:
+
+| language | what the English sweep could not see |
+|---|---|
+| th | a **312px flat empty band** under the landing page at 390px — the Thai motto is one line instead of two, so the fixed-height reel left the bottom third of the screen blank (B4 void, over the limit) |
+| zh-CN | the same band, plus the recap's three action buttons at **31px** in a dense row (the dense tier is 32) |
+| ja | the same three recap buttons at 31px |
+| ko | the same band and the same three buttons |
+
+**Decision:** `scripts/msh-audit.mjs` sweeps **every shipped language**
+(`LANGUAGES` in `scripts/lib/gate-budgets.mjs`) in the release path. Each
+language writes its own evidence under `review/msh-geometry/<lang>/` with its
+own baseline — Thai chrome is not English chrome, and a ratchet that compares
+them is noise — and the roll-up `review/msh-geometry/verdicts.json` says which
+languages were read at all. The readiness document is derived from that
+roll-up, and a language that was not measured is **NOT MEASURED**, not a pass.
+
+The cost is real and is paid: five languages take about ten minutes against
+the thirty-five minute budget. It buys the two defects above, which an English
+sweep would have shipped.
+
+The product audit — the Book's ship gate on the course route — still reads
+English only. That is stated in the readiness document rather than hidden.
 
 ---
 

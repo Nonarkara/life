@@ -114,6 +114,14 @@ export const SCROLL = { maxInnerShare: 0.5 };
 // 320 as a phone width to prove.
 export const VIEWPORTS = [[390, 844], [1024, 768], [1440, 900]];
 
+// ---------------------------------------------------------------- languages
+// The five languages this product ships. The geometry sweep reads every one of
+// them: Thai, Chinese, Japanese and Korean lay out differently, and the same
+// geometry can be slop in one language and clean in another. The Chinese sweep
+// found a 312px void under the landing page and a 31px tap target on the recap
+// that the English sweep could not see at all.
+export const LANGUAGES = ['en', 'th', 'zh-CN', 'ja', 'ko'];
+
 // ---------------------------------------------------------------- waivers
 //
 // The owner's instrument for ruling on a finding without editing code (the

@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { LANGUAGES } from './lib/gate-budgets.mjs';
 
 const read = (path, fallback = null) => {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -18,7 +19,19 @@ const read = (path, fallback = null) => {
 const manifest = read('scripts/instruments.json', { instruments: [], roles: {} });
 const build = read('out/build.json', null);
 const product = read('review/product-audit/report.json', null);
-const msh = read('review/msh-geometry/verdict.json', null);
+// The geometry sweep reads every language this product ships. The roll-up says
+// which languages were read; each language's own verdict file holds its
+// findings. A language that was never read is not a clean screen — it is a
+// screen nobody looked at.
+const mshRoll = read('review/msh-geometry/verdicts.json', null);
+const mshLangs = (mshRoll?.languages ?? []).map(l => ({ ...l, detail: read('review/msh-geometry/' + l.lang + '/verdict.json', null) }));
+const mshMissing = LANGUAGES.filter(lang => !mshLangs.some(l => l.lang === lang));
+const mshCounts = mshLangs.reduce((sum, l) => ({
+  high: sum.high + (l.counts?.high ?? 0),
+  medium: sum.medium + (l.counts?.medium ?? 0),
+  low: sum.low + (l.counts?.low ?? 0)
+}), { high: 0, medium: 0, low: 0 });
+const mshFindings = mshLangs.flatMap(l => (l.detail?.findings ?? []).map(f => ({ ...f, what: l.lang + ': ' + f.what })));
 const live = read('review/product-audit-live/report.json', null);
 const receipt = read('review/deploy-receipt.json', null);
 // The design-slop checker's own evidence, one file per route. Its counts are
@@ -41,7 +54,27 @@ const reporters = manifest.instruments.filter(i => i.role === 'reporter');
 // A verdict is only a verdict if the evidence is the current build.
 const current = id => !!build && !!id && id === build.build;
 const productCurrent = current(product?.summary?.build);
-const mshCurrent = current(msh?.build);
+const mshCurrent = current(mshRoll?.build);
+
+const verdict = !product || !mshRoll
+  ? 'NOT MEASURED'
+  : mshMissing.length
+    ? 'NOT MEASURED'
+    : (productCurrent && mshCurrent)
+      ? (product.summary.counts.high || mshCounts.high ? 'BLOCK'
+        : (product.summary.counts.medium || mshCounts.medium ? 'REVISE' : 'PASS'))
+      : 'STALE';
+
+const blockers = [
+  ...(product && !productCurrent ? ['the product audit was taken against build ' + (product.summary?.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
+  ...(mshRoll && !mshCurrent ? ['the MSH audit was taken against build ' + (mshRoll.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
+  ...mshMissing.map(lang => 'the MSH sweep did not read ' + lang + ' — a language nobody looked at is not a clean screen'),
+  ...(product?.findings || []).filter(f => f.severity === 'high').map(f => 'high · product audit · ' + f.what),
+  ...mshFindings.filter(f => f.severity === 'high').map(f => 'high · MSH audit · ' + f.what),
+  ...(product?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · product audit · ' + f.what),
+  ...mshFindings.filter(f => f.severity === 'medium').map(f => 'medium · MSH audit · ' + f.what),
+  ...(slopMeasured ? [] : ['the design-slop checker has not been run over every route — the evidence is missing'])
+];
 
 // A release record is CURRENT only if it can prove it. A record whose capture
 // carries no build id cannot prove anything about the build in front of you;
@@ -71,27 +104,12 @@ const recordCurrency = r => {
   return `${state}${detail}`;
 };
 
-const verdict = !product || !msh
-  ? 'NOT MEASURED'
-  : (productCurrent && mshCurrent)
-    ? (product.summary.counts.high || msh.counts.high ? 'BLOCK'
-      : (product.summary.counts.medium || msh.counts.medium ? 'REVISE' : 'PASS'))
-    : 'STALE';
-
-const blockers = [
-  ...(product && !productCurrent ? ['the product audit was taken against build ' + (product.summary?.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
-  ...(msh && !mshCurrent ? ['the MSH audit was taken against build ' + (msh.build ?? 'unknown') + ', not the build on disk (' + (build?.build ?? 'unknown') + ')'] : []),
-  ...(product?.findings || []).filter(f => f.severity === 'high').map(f => 'high · product audit · ' + f.what),
-  ...(msh?.findings || []).filter(f => f.severity === 'high').map(f => 'high · MSH audit · ' + f.what),
-  ...(product?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · product audit · ' + f.what),
-  ...(msh?.findings || []).filter(f => f.severity === 'medium').map(f => 'medium · MSH audit · ' + f.what),
-  ...(slopMeasured ? [] : ['the design-slop checker has not been run over every route — the evidence is missing'])
-];
-
 // The language the MSH sweep actually read. Thai, Chinese, Japanese and
 // Korean lay out differently; a verdict that does not name its language is a
 // verdict about nothing in particular.
-const mshLang = msh?.lang ?? 'not recorded';
+const mshLang = mshLangs.length
+  ? mshLangs.map(l => l.lang).join(', ')
+  : 'not recorded';
 
 // The deployed site. The gates measure the tree on disk; until the bytes
 // reach the host, the two are different products. The receipt is derived by
@@ -118,7 +136,7 @@ const lines = [
   '',
   '**Derived** by `node scripts/release-readiness.mjs` from the gates themselves.',
   'Do not edit this file by hand: it is made of `scripts/instruments.json`,',
-  '`review/product-audit/report.json` and `review/msh-geometry/verdict.json`.',
+  '`review/product-audit/report.json` and `review/msh-geometry/verdicts.json`.',
   'The release HISTORY is a different file, and is hand-kept:',
   '[RELEASE-HISTORY.md](RELEASE-HISTORY.md).',
   '',
@@ -128,7 +146,8 @@ const lines = [
   '',
   'One effective path: `npm run verify`, and the workflow `.github/workflows/verify.yml`.',
   'It runs: build → tests → the slop checker\'s own tests → the i18n guard → the browser probes →',
-  'the product audit → the MSH audit → the design-slop gate → the readiness derivation.',
+  'the product audit → the MSH audit, in every language this product ships → the design-slop gate →',
+  'the readiness derivation.',
   'A pull request runs exactly what a push runs.',
   '',
   '| gate | in the path | reads |',
@@ -140,7 +159,23 @@ const lines = [
   '| instrument | build | verdict | high | medium |',
   '| --- | --- | --- | --- | --- |',
   `| product audit | ${product?.summary?.build ?? 'not run'} | ${product ? (product.summary.counts.high ? 'BLOCK' : product.summary.counts.medium ? 'REVISE' : 'PASS') : '—'} | ${product?.summary?.counts?.high ?? 0} | ${product?.summary?.counts?.medium ?? 0} |`,
-  `| MSH audit | ${msh?.build ?? 'not run'} | ${msh?.verdict ?? '—'} | ${msh?.counts?.high ?? 0} | ${msh?.counts?.medium ?? 0} |`,
+  `| MSH audit (${mshLangs.length} languages) | ${mshRoll?.build ?? 'not run'} | ${mshLangs.length ? (mshCounts.high ? 'BLOCK' : mshCounts.medium ? 'REVISE' : 'PASS') : '—'} | ${mshCounts.high} | ${mshCounts.medium} |`,
+  '',
+  '### The geometry sweep, by language',
+  '',
+  'Thai, Chinese, Japanese and Korean lay out differently, and an English sweep',
+  'does not speak for them. The Chinese sweep is the one that found a 312px void',
+  'under the landing page and a 31px tap target on the recap — both invisible to',
+  'the English sweep. Nine stages at three widths, in each language:',
+  '',
+  '| language | verdict | high | medium | advisory |',
+  '| --- | --- | --- | --- | --- |',
+  ...LANGUAGES.map(lang => {
+    const l = mshLangs.find(x => x.lang === lang);
+    return l
+      ? `| ${lang} | ${l.verdict} | ${l.counts?.high ?? 0} | ${l.counts?.medium ?? 0} | ${l.advisory ?? 0} |`
+      : `| ${lang} | **not measured** | — | — | — |`;
+  }),
   '',
   '### The design-slop checker',
   '',
@@ -150,9 +185,7 @@ const lines = [
   '',
   ...slop.map(s => `- \`${s.route}\` — S0 ${s.counts?.S0 ?? '?'} · S1 ${s.counts?.S1 ?? '?'} · S2 ${s.counts?.S2 ?? '?'} · advisory ${s.counts?.advisory ?? '?'}`),
   '',
-  `The MSH sweep read **${mshLang}**. Thai, Chinese, Japanese and Korean lay out`,
-  'differently, and an English sweep does not speak for them. A trilingual sweep',
-  'is the open gap, not a claim of coverage.',
+  `The MSH sweep read **${mshLang}**${mshMissing.length ? ' — and it did not read ' + mshMissing.join(', ') : ''}.`,
   '',
   ...(blockers.length
     ? ['### What blocks the release', '', ...blockers.map(b => `- ${b}`), '']
@@ -189,7 +222,8 @@ const lines = [
   '- Native-reader certification for Thai, Chinese, Japanese and Korean.',
   '- Whether the history content is right: a wrong date is the real risk, and that is a human review.',
   '- An independent human walk of B1–B18 on the built page.',
-  '- The trilingual layout sweep: the MSH audit reads one language per run.',
+  '- The product audit — the ship gate on the course route — still reads English only;',
+  '  the geometry sweep is the instrument that reads all five languages.',
   ''
 ];
 
