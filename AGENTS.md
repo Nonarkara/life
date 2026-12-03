@@ -93,3 +93,8 @@ empty.) Read the rule you are about to trust; the number it reads must exist.
 is the deployed site's. A local run must never write over the record of what was
 published.
 
+**A generator writes only the file it owns.** `RELEASE-READINESS.md` is derived
+by `node scripts/release-readiness.mjs`; `RELEASE-HISTORY.md` is hand-kept,
+release by release, and no script may write it. Two tests hold that line, and
+both are seen red on a clobbering write before they are trusted.
+
