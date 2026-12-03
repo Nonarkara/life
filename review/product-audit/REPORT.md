@@ -1,6 +1,6 @@
 # Product audit · the Book's ship gate
 
-Base: http://127.0.0.1:54748 · build 8e34deafa83b · 2026-12-03T18:28:31.363Z
+Base: http://127.0.0.1:56412 · build b2f12d73acaa · 2026-12-03T19:30:13.890Z
 
 Verdict: **PASS** (0 high, 0 medium)
 
@@ -43,10 +43,10 @@ The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to c
 
 ## Advisories
 
-- **low** · performance · one view costs 23 requests and 4184 kB of code (3716 kB over the wire). Baseline 4183 kB.  
-  {"weight":{"requests":23,"decoded":4284539,"transferred":3804861},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1207,"buttons":116}}
+- **low** · performance · one view costs 23 requests and 4184 kB of code (3717 kB over the wire). Baseline 4183 kB.  
+  {"weight":{"requests":23,"decoded":4284824,"transferred":3805822},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1207,"buttons":116}}
 - **low** · performance · frame pacing could not be measured in this browser  
-  {"frames":0,"ms":3003}
+  {"frames":0,"ms":3001}
 
 ## Unverified
 

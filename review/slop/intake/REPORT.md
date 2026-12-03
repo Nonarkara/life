@@ -1,8 +1,8 @@
 # Slop check — the families this repo has no other instrument for
 
-Target: http://127.0.0.1:56550
+Target: http://127.0.0.1:60402
 Widths: 390, 1024, 1440
-Generated: 2026-12-03T18:30:38.729Z
+Generated: 2026-12-03T19:41:29.950Z
 
 **S0 0 · S1 0 · S2 6 · advisory 6**
 
