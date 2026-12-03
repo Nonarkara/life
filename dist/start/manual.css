@@ -95,6 +95,23 @@
  .pamphlet .grid dt{padding-top:10px}.pamphlet .grid dd{padding:4px 0 10px}
  .pamphlet .hub{display:none}
  .pamphlet .actions{margin-top:auto}
+ .pamphlet .langs{display:none}
+ .pamphlet .langs button{display:none}
+}
+@media (max-width:390px){
+ .pamphlet .menu{gap:8px;font-size:12px}
+ .pamphlet .menu button{padding:4px 0;min-height:32px}
+ .pamphlet .menu .long{display:none}
+ .pamphlet .menu .short{display:inline}
+}
+@media (min-width:391px) and (max-width:720px){
+ .pamphlet .menu .short{display:none}
+ .pamphlet .menu .long{display:inline}
+}
+@media (min-width:721px){
+ .pamphlet .langs{display:flex}
+ .pamphlet .menu .short{display:none}
+ .pamphlet .menu .long{display:inline}
 }
 /* The pamphlet is paper laid on a table: each sheet is as large as its content and
    sits centred, so no sheet invents empty space. Overview is the full spread. */
@@ -197,9 +214,12 @@ html[lang=th] .pamphlet{--micro:12.5px}
 /* The overview has its session action in the spread. */
 body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .begin{display:none}
 @media (max-width:720px){
- body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar{flex-wrap:nowrap;padding:0 16px;gap:12px}
- body:has(.menu button[data-sheet=overview][aria-pressed=true]) .menu{order:0;flex:1 1 0;padding:0;-webkit-mask-image:linear-gradient(to right,#000 84%,transparent);mask-image:linear-gradient(to right,#000 84%,transparent)}
- body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions{margin-left:0}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar{flex-wrap:wrap;gap:0 12px;padding:8px 16px 0}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .menu{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;gap:12px;padding-top:4px;font-size:14px;-webkit-mask-image:linear-gradient(to right,#000 84%,transparent);mask-image:linear-gradient(to right,#000 84%,transparent)}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .menu::-webkit-scrollbar{display:none}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .menu button{min-height:36px}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions{margin-left:auto}
+ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .begin{display:none}
 }
 
 /* Two-page cover: the playable scene opens the spread; the question and entry share its exit. */
