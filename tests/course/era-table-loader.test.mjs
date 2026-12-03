@@ -1,3 +1,9 @@
+// The era table loader's contract.
+//
+// The loader runs in the browser, so these tests import the same module the
+// bundle imports. A loader that needs node:fs passes a Node test and breaks
+// the page — tests/course/browser-module-safety.test.mjs is the other half of
+// that pair.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -14,122 +20,117 @@ import {
   conservationCheck
 } from '../../dist/course/era-table.js';
 
-test('era-table.js loads and exposes all exports', () => {
+test('the loader exposes the table it was generated from', () => {
   const table = getEraTable();
   assert.ok(table.meta);
   assert.ok(table.eras);
+  assert.ok(table.technology);
   assert.ok(table.modernEra);
 });
 
-test('getModernEraRows returns per-year array 1949–2026', () => {
+test('the per-year rows run 1949 to 2026 without a gap', () => {
   const rows = getModernEraRows();
-  assert.ok(Array.isArray(rows));
+  assert.equal(rows.length, 78);
   assert.equal(rows[0].year, 1949);
   assert.equal(rows.at(-1).year, 2026);
-  assert.equal(rows.length, 78); // 2026 - 1949 + 1
+  for (let i = 1; i < rows.length; i++) assert.equal(rows[i].year, rows[i - 1].year + 1);
 });
 
-test('getModernEraRow finds exact year and returns undefined out of range', () => {
-  const row1981 = getModernEraRow(1981);
-  assert.ok(row1981);
-  assert.equal(row1981.year, 1981);
-  assert.ok(row1981.exists);
-  assert.ok(Array.isArray(row1981.events));
+test('the table cannot be mutated through the loader', () => {
+  assert.throws(() => {
+    getEraTable().modernEra[0].year = 1900;
+  }, 'the table must be frozen');
+  assert.equal(getModernEraRow(1949).year, 1949);
+});
+
+test('a year outside the table has no row', () => {
   assert.equal(getModernEraRow(1948), undefined);
   assert.equal(getModernEraRow(2027), undefined);
+  assert.equal(getModernEraRow('nineteen'), undefined);
 });
 
-test('getAllEras merges pre-modern eras with THAI_ERAS', () => {
-  const all = getAllEras();
-  assert.ok(all.length >= 13); // 6 pre-modern + 7 THAI_ERAS
-  const ids = all.map(e => e.id);
-  assert.ok(ids.includes('prehistory'));
-  assert.ok(ids.includes('revolution_1932'));
-  assert.ok(ids.includes('canal-cinema'));
-  assert.ok(ids.includes('modern-aging'));
-});
-
-test('getEraForYear finds correct era for calendar years', () => {
-  // Pre-modern - note: 1000 falls in prehistory (-10000 to 1300) AND early_kingdoms (600 to 1350)
-  // find returns first match (prehistory). Use non-overlapping years for exact era testing.
-  assert.equal(getEraForYear(500).id, 'prehistory'); // only prehistory covers this
-  assert.equal(getEraForYear(1500).id, 'ayutthaya');
-  assert.equal(getEraForYear(1800).id, 'thao_phraya');
-  assert.equal(getEraForYear(1900).id, 'bowring_era');
-  assert.equal(getEraForYear(1940).id, 'revolution_1932');
-  // Modern (THAI_ERAS)
-  assert.equal(getEraForYear(1955).id, 'canal-cinema');
-  assert.equal(getEraForYear(1970).id, 'development-roads');
-  assert.equal(getEraForYear(1985).id, 'pre-skytrain-soi');
-  assert.equal(getEraForYear(1995).id, 'boom-modem');
-  assert.equal(getEraForYear(2000).id, 'tom-yum-goong');
-  assert.equal(getEraForYear(2010).id, 'flood-smartphones');
-  assert.equal(getEraForYear(2020).id, 'modern-aging');
-  assert.equal(getEraForYear(2100).id, 'modern-aging'); // falls back to latest
-});
-
-test('getEraProps returns exists flags for modern years', () => {
-  const props1981 = getEraProps(1981);
-  assert.ok(props1981.radio === true);
-  assert.ok(props1981.tv === true);
-  assert.ok(props1981.mobile === false); // 1981 pre-mobile
-  assert.ok(props1981.smartphone === false);
-  const props2020 = getEraProps(2020);
-  assert.ok(props2020.smartphone === true);
-  assert.ok(props2020.skytrain === true);
-  // Pre-modern fallback
-  const props1900 = getEraProps(1900);
-  assert.ok(typeof props1900.radio === 'boolean');
-});
-
-test('getEraEvents returns events array from modernEra row', () => {
-  const events1981 = getEraEvents(1981);
-  assert.ok(Array.isArray(events1981));
-  assert.ok(events1981.length >= 2); // data has at least 2 events
-  for (const e of events1981) {
-    assert.ok(e.name && typeof e.name === 'string');
-    assert.ok(e.source && typeof e.source === 'string');
+test('every era definition carries a span', () => {
+  const eras = getAllEras();
+  assert.ok(eras.length >= 13, 'pre-modern research eras plus the seven authored eras');
+  for (const era of eras) {
+    assert.ok(typeof era.id === 'string' && era.id);
+    assert.ok(Number.isFinite(era.from) && Number.isFinite(era.to));
+    assert.ok(era.from <= era.to, `${era.id} spans forwards`);
   }
-  assert.deepEqual(getEraEvents(1948), []); // pre-modern returns empty
 });
 
-test('getEraSnapshot returns demographic/economic data without events/exists', () => {
-  const snap = getEraSnapshot(1981);
-  assert.ok(snap);
-  assert.equal(snap.year, 1981);
-  assert.ok(snap.fertilityRate !== undefined);
-  assert.ok(snap.infantMortalityPer1000 !== undefined);
-  assert.ok(snap.lifeExpectancyMale !== undefined);
-  assert.ok(!snap.events);
-  assert.ok(!snap.exists);
+test('an uncovered year is null, not the newest era', () => {
+  // 1851–1854 fell between the end of the Thao Phraya era and the start of the
+  // Bowring era. The old fallback returned the newest era, so a year in that
+  // gap reported as 2020s Bangkok. The gap is closed and the fallback is gone.
+  assert.equal(getEraForYear(1852)?.id, 'thao_phraya');
+  assert.equal(getEraForYear(1855)?.id, 'bowring_era');
+  assert.equal(getEraForYear(1850)?.id, 'thao_phraya');
+  assert.equal(getEraForYear(1960)?.id, 'canal-cinema');
+  for (let year = 1800; year <= 1948; year++) {
+    const era = getEraForYear(year);
+    assert.ok(era, `${year} must be covered by an era`);
+    assert.notEqual(era.id, 'modern-aging', `${year} must not report as the newest era`);
+  }
 });
 
-test('eraGate checks calendarYear within [from, to]', () => {
-  assert.ok(eraGate(1981, 1976, 1986));
-  assert.ok(eraGate(1981, 1976));
-  assert.ok(eraGate(1981, undefined, 1986));
-  assert.ok(!eraGate(1975, 1976, 1986));
-  assert.ok(!eraGate(1987, 1976, 1986));
-  assert.ok(eraGate(null, 1976, 1986)); // non-finite returns true (no gate)
+test('a year outside every era has no era', () => {
+  assert.equal(getEraForYear(-20000), null);
+  assert.equal(getEraForYear('x'), null);
 });
 
-test('getTimeGrain returns era timeGrain', () => {
-  // Pre-modern eras
-  assert.equal(getTimeGrain(500), 'season'); // prehistory
-  assert.equal(getTimeGrain(1000), 'season'); // prehistory (first match)
-  assert.equal(getTimeGrain(1500), 'year'); // ayutthaya
-  // Modern THAI_ERAS all use 'year'
-  assert.equal(getTimeGrain(1955), 'year'); // canal-cinema
-  assert.equal(getTimeGrain(1985), 'year'); // pre-skytrain-soi
-  assert.equal(getTimeGrain(2020), 'year'); // modern-aging
+test('technology flags are read from the sourced records and never invented', () => {
+  const before = getEraProps(1949);
+  const after = getEraProps(2005);
+  assert.equal(before.flags.tv, true);
+  assert.equal(before.flags.smartphone, undefined, 'a flag that is not established is absent, not false');
+  assert.equal(after.flags.smartphone, true);
+  assert.equal(after.flags.mrts, true);
+  assert.equal(after.flags.vhs, true);
+  // The old loader answered true for a railway in 1500, a century before the
+  // first line opened.
+  assert.equal(getEraProps(1500).flags.rail, undefined);
 });
 
-test('conservationCheck validates age + birthYear === calendarYear', () => {
-  const state = {intake: {birthYear: 1981}, age: 10};
-  assert.ok(conservationCheck(state, 1991));
-  assert.ok(!conservationCheck(state, 1990));
-  assert.ok(!conservationCheck(state, 1992));
-  // Missing birthYear returns false
-  assert.ok(!conservationCheck({age: 10}, 1991));
-  assert.ok(!conservationCheck({intake: {}}, 1991));
+test('the era record is carried with the flags', () => {
+  const props = getEraProps(1998);
+  assert.equal(props.era.id, 'tom-yum-goong');
+  assert.ok(props.media.length > 0);
+  assert.ok(props.transport.length > 0);
+});
+
+test('events come from the repo event record, keyed by year', () => {
+  const events = getEraEvents(1997);
+  assert.ok(events.length > 0);
+  assert.ok(events.some(event => event.label.includes('baht')));
+  assert.deepEqual(getEraEvents(1901), []);
+});
+
+test('a snapshot names the observation year for every value it carries', () => {
+  const snapshot = getEraSnapshot(1971);
+  assert.equal(snapshot.lifeExpectancyYears.value, 56.47);
+  assert.equal(snapshot.lifeExpectancyYears.observedYear, 1970);
+  assert.ok(snapshot.lifeExpectancyYears.source.includes('worldbank.org'));
+  assert.equal(getEraSnapshot(1950).lifeExpectancyYears, null);
+  assert.equal(getEraSnapshot(2027), null, 'a year outside the table has no snapshot');
+});
+
+test('eraGate accepts an open-ended span', () => {
+  assert.equal(eraGate(1990, 1950, 2000), true);
+  assert.equal(eraGate(1940, 1950, 2000), false);
+  assert.equal(eraGate(1990, 1950, undefined), true);
+  assert.equal(eraGate(1990, undefined, 1980), false);
+  assert.equal(eraGate('x', 1950, 2000), true);
+});
+
+test('the time grain is seasonal only for a foraging era', () => {
+  assert.equal(getTimeGrain(-5000), 'season');
+  assert.equal(getTimeGrain(1990), 'year');
+});
+
+test('conservation rejects a cohort the game rejects', () => {
+  assert.equal(conservationCheck({intake: {birthYear: 1949}, age: 20}, 1969), true);
+  assert.equal(conservationCheck({intake: {birthYear: 1949}, age: 20}, 1970), false);
+  assert.equal(conservationCheck({intake: {birthYear: 1950}, age: 20}, 1970), false, '1950 is not a cohort the game allows');
+  assert.equal(conservationCheck({}, 1970), false);
 });

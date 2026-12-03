@@ -1,156 +1,122 @@
+// The era table's honesty rules.
+//
+// A table can pass every shape test and still be made up. These tests check
+// that each value came from an observation that exists in the repo's sourced
+// record, so a hand-drawn series cannot be committed under a real citation.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-test('era-table.json exists and is valid JSON', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  assert.ok(data.meta);
-  assert.ok(data.eras);
-  assert.ok(data.modernEra);
+const table = JSON.parse(readFileSync('research/era-table.json', 'utf8'));
+const cohort = JSON.parse(readFileSync('research/thailand-cohort-data.json', 'utf8'));
+
+const INDICATOR_FIELDS = {
+  lifeExpectancyYears: 'life_expectancy_at_birth',
+  infantMortalityPer1000: 'infant_mortality_per_1000',
+  fertilityRate: 'fertility_rate_births_per_woman',
+  urbanSharePct: 'urban_share_pct',
+  gdpPerCapitaConstantUsd: 'gdp_per_capita_constant_usd',
+  gdpPerCapitaGrowthPct: 'gdp_per_capita_growth_pct',
+  primaryGrossEnrolmentPct: 'primary_gross_enrolment_pct',
+  secondaryGrossEnrolmentPct: 'secondary_gross_enrolment_pct',
+  tertiaryGrossEnrolmentPct: 'tertiary_gross_enrolment_pct',
+  populationTotal: 'population_total',
+  crudeBirthRatePer1000: 'crude_birth_rate_per_1000'
+};
+
+test('the year spine is contiguous 1949–2026', () => {
+  const years = table.modernEra.map(row => row.year);
+  assert.equal(years.length, 78);
+  assert.equal(years[0], 1949);
+  assert.equal(years.at(-1), 2026);
+  for (let i = 1; i < years.length; i++) assert.equal(years[i], years[i - 1] + 1, `no gap before ${years[i]}`);
 });
 
-test('every modernEra row has required fields and source citations', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  for (const row of data.modernEra) {
-    assert.ok(typeof row.year === 'number', `year is number: ${row.year}`);
-    // Core demographic fields
-    assert.ok(row.fertilityRate !== undefined, `fertilityRate present: ${row.year}`);
-    assert.ok(row.fertilitySource && typeof row.fertilitySource === 'string', `fertilitySource string: ${row.year}`);
-    assert.ok(row.fertilityTier && ['primary','secondary','tertiary','reconstructed'].includes(row.fertilityTier), `fertilityTier valid: ${row.year}`);
-    assert.ok(row.infantMortalityPer1000 !== undefined, `infantMortality present: ${row.year}`);
-    assert.ok(row.infantMortalitySource && typeof row.infantMortalitySource === 'string', `infantMortalitySource string: ${row.year}`);
-    assert.ok(row.infantMortalityTier && ['primary','secondary','tertiary','reconstructed'].includes(row.infantMortalityTier), `infantMortalityTier valid: ${row.year}`);
-    assert.ok(row.lifeExpectancyMale !== undefined, `lifeExpectancyMale present: ${row.year}`);
-    assert.ok(row.lifeExpectancyFemale !== undefined, `lifeExpectancyFemale present: ${row.year}`);
-    // Source/tier required only when at least one LE value exists (1949 has neither — UN WPP starts 1950)
-    if (row.lifeExpectancyMale !== null || row.lifeExpectancyFemale !== null) {
-      assert.ok(row.lifeExpectancySource && typeof row.lifeExpectancySource === 'string', `lifeExpectancySource string: ${row.year}`);
-      assert.ok(row.lifeExpectancyTier && ['primary','secondary','tertiary','reconstructed'].includes(row.lifeExpectancyTier), `lifeExpectancyTier valid: ${row.year}`);
-    }
-    // Macro
-    if (row.gdpGrowthPct !== null) {
-      assert.ok(row.gdpGrowthSource && typeof row.gdpGrowthSource === 'string', `gdpGrowthSource string: ${row.year}`);
-      assert.ok(row.gdpGrowthTier && ['primary','secondary','tertiary','reconstructed'].includes(row.gdpGrowthTier), `gdpGrowthTier valid: ${row.year}`);
-    }
-    // Urban & household
-    if (row.urbanSharePct !== null) {
-      assert.ok(row.urbanShareSource && typeof row.urbanShareSource === 'string', `urbanShareSource string: ${row.year}`);
-      assert.ok(row.urbanShareTier && ['primary','secondary','tertiary','reconstructed'].includes(row.urbanShareTier), `urbanShareTier valid: ${row.year}`);
-    }
-    assert.ok(row.householdSize !== undefined, `householdSize present: ${row.year}`);
-    assert.ok(row.householdSizeSource && typeof row.householdSizeSource === 'string', `householdSizeSource string: ${row.year}`);
-    assert.ok(row.householdSizeTier && ['primary','secondary','tertiary','reconstructed'].includes(row.householdSizeTier), `householdSizeTier valid: ${row.year}`);
-    // Schooling (may be null for sparse years)
-    if (row.schoolingPrimaryGrossPct !== null) {
-      assert.ok(row.schoolingSource && typeof row.schoolingSource === 'string', `schoolingSource string: ${row.year}`);
-      assert.ok(row.schoolingTier && ['primary','secondary','tertiary','reconstructed'].includes(row.schoolingTier), `schoolingTier valid: ${row.year}`);
-    }
-    // Exists flags
-    assert.ok(row.exists && typeof row.exists === 'object', `exists object: ${row.year}`);
-    for (const flag of ['radio','tv','phoneLine','vhs','vcd','dialup','mobile','smartphone','skytrain','mrts','airport','rail']) {
-      assert.ok(typeof row.exists[flag] === 'boolean', `exists.${flag} boolean: ${row.year}`);
-    }
-    // Events array
-    assert.ok(Array.isArray(row.events), `events array: ${row.year}`);
-    for (const e of row.events) {
-      assert.ok(e.name && typeof e.name === 'string', `event.name string: ${row.year}`);
-      assert.ok(e.source && typeof e.source === 'string', `event.source string: ${row.year}`);
+test('every populated value names the year it was observed in and the source it came from', () => {
+  for (const row of table.modernEra) {
+    for (const [field, value] of Object.entries(row)) {
+      if (field === 'year') continue;
+      if (value === null) continue;
+      assert.equal(typeof value, 'object', `${row.year} ${field} is an object or null`);
+      assert.ok(typeof value.value === 'number', `${row.year} ${field} has a numeric value`);
+      assert.ok(Number.isInteger(value.observedYear), `${row.year} ${field} names an observedYear`);
+      assert.ok(value.observedYear <= row.year, `${row.year} ${field} observes no later than itself`);
+      assert.ok(value.tier, `${row.year} ${field} names a tier`);
+      assert.ok(value.source && value.source.length > 8, `${row.year} ${field} names a source`);
     }
   }
 });
 
-test('conservation: age + birthYear === calendarYear for all cohorts', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  const cohortYears = [1949, 1955, 1970, 1975, 1981, 1990, 1997, 2000, 2026];
-  for (const by of cohortYears) {
-    for (let age = 0; age <= 80; age += 5) {
-      const calYear = by + age;
-      const row = data.modernEra.find(r => r.year === calYear);
-      if (calYear >= 1949 && calYear <= 2026) {
-        assert.ok(row, `era-table has row for calendar year ${calYear} (birth ${by} + age ${age})`);
-      }
+test('no value is invented: every one is the last observation on or before the year', () => {
+  // This is the rule a hand-drawn series breaks. The observation years are
+  // fixed by research/thailand-cohort-data.json; the table may only carry a
+  // value from that set, and never a value that belongs to a different year.
+  for (const [field, seriesKey] of Object.entries(INDICATOR_FIELDS)) {
+    const observations = (cohort.series[seriesKey] ?? [])
+      .filter(point => point.value !== null && point.value !== undefined)
+      .map(point => ({year: point.year, value: point.value, source: point.source_url}));
+    for (const row of table.modernEra) {
+      const cell = row[field];
+      if (cell === null) continue;
+      const last = observations.filter(o => o.year <= row.year).at(-1);
+      assert.ok(last, `${row.year} ${field}: no observation at or before this year`);
+      assert.equal(cell.observedYear, last.year, `${row.year} ${field} observes the wrong year`);
+      assert.equal(cell.value, last.value, `${row.year} ${field} does not match the observation`);
+      assert.equal(cell.source, last.source, `${row.year} ${field} cites a different source`);
     }
   }
 });
 
-test('era definitions have required structure', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  for (const era of data.eras) {
-    assert.ok(era.id && typeof era.id === 'string');
-    assert.ok(era.name && typeof era.name === 'string');
-    assert.ok(typeof era.from === 'number');
-    assert.ok(typeof era.to === 'number');
-    assert.ok(era.timeGrain && ['season','year'].includes(era.timeGrain));
-    assert.ok(Array.isArray(era.verbs) && era.verbs.length > 0);
-    assert.ok(era.grade && typeof era.grade === 'string');
-    assert.ok(era.source && typeof era.source === 'string');
+test('the table is no denser than the observations it is drawn from', () => {
+  // A series with more distinct values than its source has observations was
+  // drawn by hand, whatever it is called.
+  for (const [field, seriesKey] of Object.entries(INDICATOR_FIELDS)) {
+    const sourceYears = new Set((cohort.series[seriesKey] ?? []).filter(p => p.value !== null && p.value !== undefined).map(p => p.year));
+    const tableYears = new Set(table.modernEra.map(row => row[field]).filter(cell => cell !== null).map(cell => cell.observedYear));
+    for (const year of tableYears) assert.ok(sourceYears.has(year), `${field}: ${year} is not an observation year in the source record`);
+    assert.ok(tableYears.size <= sourceYears.size, `${field}: ${tableYears.size} observed years from ${sourceYears.size} source observations`);
   }
 });
 
-test('meta fields present and honest', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  assert.ok(data.meta);
-  assert.ok(data.meta.sourceRule && data.meta.sourceRule.includes('citation'));
-  assert.ok(data.meta.tiers);
-  assert.ok(data.meta.tiers.primary && data.meta.tiers.secondary && data.meta.tiers.tertiary && data.meta.tiers.reconstructed);
-  assert.ok(Array.isArray(data.meta.gaps) && data.meta.gaps.length > 0);
-});
-
-test('no null source strings for non-null values', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  for (const row of data.modernEra) {
-    // If a value is present (not null), its source must be a non-empty string
-    const checks = [
-      { val: row.gdpGrowthPct, src: row.gdpGrowthSource, name: 'gdpGrowth' },
-      { val: row.fertilityRate, src: row.fertilitySource, name: 'fertilityRate' },
-      { val: row.infantMortalityPer1000, src: row.infantMortalitySource, name: 'infantMortality' },
-      { val: row.lifeExpectancyMale, src: row.lifeExpectancySource, name: 'lifeExpectancyMale' },
-      { val: row.lifeExpectancyFemale, src: row.lifeExpectancySource, name: 'lifeExpectancyFemale' },
-      { val: row.urbanSharePct, src: row.urbanShareSource, name: 'urbanShare' },
-      { val: row.householdSize, src: row.householdSizeSource, name: 'householdSize' },
-      { val: row.schoolingPrimaryGrossPct, src: row.schoolingSource, name: 'schooling' }
-    ];
-    for (const c of checks) {
-      if (c.val !== null && c.val !== undefined) {
-        assert.ok(c.src && typeof c.src === 'string' && c.src.length > 0, `${c.name} has source when value present: ${row.year}`);
-      }
-    }
+test('a year with no observation is null, not a guess', () => {
+  const pre1960 = table.modernEra.filter(row => row.year < 1960);
+  assert.ok(pre1960.length >= 11);
+  for (const row of pre1960) {
+    assert.equal(row.lifeExpectancyYears, null, `${row.year} life expectancy must be null`);
+    assert.equal(row.infantMortalityPer1000, null, `${row.year} infant mortality must be null`);
+    assert.equal(row.fertilityRate, null, `${row.year} fertility must be null`);
   }
 });
 
-test('pre-1960 macro explicitly null with reconstructed tier for demographics', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  for (const row of data.modernEra) {
-    if (row.year < 1960) {
-      // Macro from World Bank starts 1960
-      assert.equal(row.gdpGrowthPct, null, `gdpGrowthPct null before 1960: ${row.year}`);
-      assert.equal(row.gdpGrowthSource, null, `gdpGrowthSource null before 1960: ${row.year}`);
-      // Demographics from UN WPP (reconstructed tier)
-      if (row.fertilityRate !== null) {
-        assert.equal(row.fertilityTier, 'secondary', `fertilityTier secondary for UN WPP: ${row.year}`);
-      }
-      if (row.infantMortalityPer1000 !== null) {
-        assert.equal(row.infantMortalityTier, 'secondary', `infantMortalityTier secondary for UN WPP: ${row.year}`);
-      }
-    }
+test('the gaps list is present and names the real limits', () => {
+  assert.ok(Array.isArray(table.meta.gaps) && table.meta.gaps.length >= 5);
+  const text = table.meta.gaps.join(' ').toLowerCase();
+  assert.ok(text.includes('1960'), 'gaps must say the series start in 1960');
+  assert.ok(text.includes('observed'), 'gaps must say values are carried forward');
+});
+
+test('every technology flag names its era record and source', () => {
+  assert.ok(table.technology.length > 0);
+  for (const entry of table.technology) {
+    assert.ok(entry.key, 'flag has a key');
+    assert.ok(Number.isInteger(entry.from), `${entry.key} names the year it starts`);
+    assert.ok(entry.era, `${entry.key} names the era record that states it`);
+    assert.ok(entry.source, `${entry.key} names a source`);
+    assert.ok(entry.note, `${entry.key} explains what the record says`);
+    assert.ok(['primary', 'secondary', 'tertiary', 'reconstructed', 'authored'].includes(entry.tier), `${entry.key} names a known tier`);
   }
 });
 
-test('projected years (2025, 2026) marked with notes', () => {
-  const raw = readFileSync('research/era-table.json', 'utf8');
-  const data = JSON.parse(raw);
-  for (const row of data.modernEra) {
-    if (row.year >= 2025) {
-      assert.ok(row.notes && row.notes.toLowerCase().includes('projected'), `projected note for ${row.year}`);
-      assert.equal(row.fertilityTier, 'secondary', `fertilityTier secondary for projection: ${row.year}`);
-      assert.equal(row.infantMortalityTier, 'secondary', `infantMortalityTier secondary for projection: ${row.year}`);
-    }
+test('events are not restated here: era-events.js is their single source of truth', () => {
+  const rowsWithEvents = table.modernEra.filter(row => 'events' in row);
+  assert.deepEqual(rowsWithEvents.map(row => row.year), [], 'the table must not carry a second event list');
+});
+
+test('the pre-modern eras leave no gap before the modern ones', () => {
+  const eras = [...table.eras].sort((a, b) => a.from - b.from);
+  for (let i = 1; i < eras.length; i++) {
+    assert.ok(eras[i].from <= eras[i - 1].to + 1, `gap between ${eras[i - 1].id} and ${eras[i].id}`);
   }
+  assert.ok(eras.at(-1).to >= 1948, 'the pre-modern eras must reach the first modern year');
+  for (const era of eras) assert.ok(era.source, `${era.id} names its scholarly source`);
 });
