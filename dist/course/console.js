@@ -186,13 +186,15 @@ export function initConsole({july=false,getState,change,isMoving=()=>false,getAg
   const keep=p.querySelector('.world-now');
   p.replaceChildren(...(keep?[keep]:[]),element('h1','Around your life'));
   renderEconomy(p,s);
-  const room=roomRecord(s),record=element('details');record.append(element('summary','What the room remembers'));
-  if(room.possessions.length)record.append(element('p','The red school case stays with you when you move.'));
-  if(room.buyerNotes)record.append(element('p','The household bill and buyer notes stay on your shelf after that conversation.'));
+  const room=roomRecord(s),record=element('details');record.append(element('summary',`Room · ${room.possessions.length} item${room.possessions.length!==1?'s':''} · ${room.home.style}`));
+  if(room.possessions.length)record.append(element('p',t('The red school case stays with you when you move.')));
+  if(room.buyerNotes)record.append(element('p',t('The household bill and buyer notes stay on your shelf after that conversation.')));
+  if(room.books || room.comics)record.append(element('p',t('Books: {n} · Comics: {m}').replace('{n}',room.books).replace('{m}',room.comics)));
   record.append(element('p',room.home.label));
-  const commute=recordedCommute(s,s.age,s.history?.at(-1)?.pathway);if(commute!==null)record.append(element('p','Commute: {value} min / day. Longer journeys leave less time at home.'.replace('{value}',commute)));
-  if(room.remembered)record.append(element('p','A small remembrance follows a recorded loss.'));
-  record.append(element('p','Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.','console-note'));p.append(record);
+  const commute=recordedCommute(s,s.age,s.history?.at(-1)?.pathway);if(commute!==null)record.append(element('p',t('Commute: {value} min / day').replace('{value}',commute)));
+  if(room.remembered)record.append(element('p',t('A small remembrance follows a recorded loss.')));
+  if(room.recovering)record.append(element('p',t('Recovering from a health setback.')));
+  record.append(element('p',t('Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.'),'console-note'));p.append(record);
   p.append(element('h2','Society'),element('p','Born into '+s.birth.home+' · '+s.birth.place));for(const m of s.birth.moves??[])if(m.age<=s.age&&REGIONS[m.region])p.append(element('p','Moved to {place} at {n}'.replace('{place}',REGIONS[m.region].place).replace('{n}',m.age)));
   p.append(element('h2','Environment'));const flood=s.history.find(r=>eventsFor(r).some(e=>e.type==='flood'));p.append(element('p',flood?'Floodwater damages the family home. Repairs take money and time.':'No environmental event recorded yet.'));
  }

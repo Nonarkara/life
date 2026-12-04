@@ -1282,6 +1282,8 @@ export default new Map([
   ["Commute: {value} min / day. Longer journeys leave less time at home.", "통근: 하루 {value}분. 이동이 길수록 집에서 보내는 시간이 줄어듭니다."],
   ["A small remembrance follows a recorded loss.", "기록된 상실 이후 작은 추억의 물건이 남습니다."],
   ["Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.", "가상의 골목에서 영감을 받은 건축입니다. 물건은 기록된 선택을 반영하며 실제 가구 조사 결과가 아닙니다."],
+  ["Books: {n} · Comics: {m}", "책: {n} · 만화: {m}"],
+  ["Recovering from a health setback.", "건강 좌절에서 회복 중입니다."],
   ["Your own money", "내 돈"],
   ["Family savings", "가족 저축"],
   ["Amber: lived path · Dashed: age stations", "호박색: 살아온 길 · 점선: 나이의 이정표"],

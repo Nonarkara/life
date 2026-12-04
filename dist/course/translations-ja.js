@@ -1282,6 +1282,8 @@ export default new Map([
   ["Commute: {value} min / day. Longer journeys leave less time at home.", "通勤：1日{value}分。移動が長いほど家での時間が減ります。"],
   ["A small remembrance follows a recorded loss.", "記録された別れの後に、小さな記念品が残ります。"],
   ["Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.", "架空の路地を参考にした建築です。持ち物は記録された選択を反映し、実在の世帯の調査ではありません。"],
+  ["Books: {n} · Comics: {m}", "本: {n} · 漫画: {m}"],
+  ["Recovering from a health setback.", "健康の挫折から回復中です。"],
   ["Your own money", "自分のお金"],
   ["Family savings", "家族の貯金"],
   ["Amber: lived path · Dashed: age stations", "琥珀色：歩んだ道 · 破線：年齢の節目"],

@@ -1282,6 +1282,8 @@ export default new Map([
   ["Commute: {value} min / day. Longer journeys leave less time at home.", "เดินทาง: {value} นาทีต่อวัน ยิ่งเดินทางนาน เวลาที่บ้านยิ่งน้อย"],
   ["A small remembrance follows a recorded loss.", "ของที่ระลึกเล็ก ๆ หลังการสูญเสียที่บันทึกไว้"],
   ["Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.", "สถาปัตยกรรมซอยสมมติ สิ่งของสะท้อนทางเลือกที่บันทึกไว้ ไม่ใช่บ้านที่สำรวจจริง"],
+  ["Books: {n} · Comics: {m}", "หนังสือ: {n} เล่ม · มังงะ: {m} เล่ม"],
+  ["Recovering from a health setback.", "กำลังหายดีจากภาวะสุขภาพลดลง"],
   ["Your own money", "เงินของคุณเอง"],
   ["Family savings", "เงินออมของครอบครัว"],
   ["Amber: lived path · Dashed: age stations", "สีอำพัน: ทางที่ใช้ชีวิตจริง · เส้นประ: ช่วงวัย"],

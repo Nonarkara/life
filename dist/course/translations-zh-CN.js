@@ -1282,6 +1282,8 @@ export default new Map([
   ["Commute: {value} min / day. Longer journeys leave less time at home.", "通勤：每天{value}分钟。路程越长，在家时间越少。"],
   ["A small remembrance follows a recorded loss.", "记录中的丧亲之后，留下一件小小纪念物。"],
   ["Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.", "虚构的巷弄建筑；物品反映已记录的选择，并非实地家庭调查。"],
+  ["Books: {n} · Comics: {m}", "书籍：{n} · 漫画：{m}"],
+  ["Recovering from a health setback.", "正在从健康挫折中恢复。"],
   ["Your own money", "你自己的钱"],
   ["Family savings", "家庭存款"],
   ["Amber: lived path · Dashed: age stations", "琥珀色：走过的路 · 虚线：年龄节点"],

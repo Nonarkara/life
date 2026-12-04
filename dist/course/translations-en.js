@@ -1304,6 +1304,8 @@ export default new Map([
   ["Commute: {value} min / day. Longer journeys leave less time at home.", "Commute: {value} min / day. Longer journeys leave less time at home."],
   ["A small remembrance follows a recorded loss.", "A small remembrance follows a recorded loss."],
   ["Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household.", "Fictional soi-inspired architecture; possessions reflect recorded choices, not a surveyed household."],
+  ["Books: {n} · Comics: {m}", "Books: {n} · Comics: {m}"],
+  ["Recovering from a health setback.", "Recovering from a health setback."],
   ["Your own money", "Your own money"],
   ["Family savings", "Family savings"],
   ["Amber: lived path · Dashed: age stations", "Amber: lived path · Dashed: age stations"],
