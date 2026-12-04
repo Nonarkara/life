@@ -1,0 +1,427 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "cream-terracotta@review/LIFE_2026-11-09_DOC_thai-read.html",
+      "rule": "cream-terracotta",
+      "file": "review/LIFE_2026-11-09_DOC_thai-read.html",
+      "severity": "P1"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-child-m-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-child-m-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-child-m.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-child-m.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-child-x-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-child-x-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-child-x.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-child-x.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-elder-m.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-elder-m.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-elder-x.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-elder-x.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-father-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-father-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-grandmother.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-grandmother.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-mother-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-mother-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-m-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-m-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-m-bike.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-m-bike.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-m-c.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-m-c.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-m.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-m.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-x-b.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-x-b.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-x-bike.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-x-bike.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-x-c.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-x-c.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-player-x.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-player-x.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@art/sources/sheet-rival.png",
+      "rule": "heavy-image",
+      "file": "art/sources/sheet-rival.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/audit/msh/landing-1280.png",
+      "rule": "heavy-image",
+      "file": "review/audit/msh/landing-1280.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/audit/msh/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/audit/msh/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/beats/beat-bikes-on the way-1440.png",
+      "rule": "heavy-image",
+      "file": "review/beats/beat-bikes-on the way-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/beats/beat-bully-on the way-1440.png",
+      "rule": "heavy-image",
+      "file": "review/beats/beat-bully-on the way-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/beats/beat-coming home-1440.png",
+      "rule": "heavy-image",
+      "file": "review/beats/beat-coming home-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/beats/beat-evening-1440.png",
+      "rule": "heavy-image",
+      "file": "review/beats/beat-evening-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/beats/beat-on the way-1440.png",
+      "rule": "heavy-image",
+      "file": "review/beats/beat-on the way-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/class-audit/flux-rejected.png",
+      "rule": "heavy-image",
+      "file": "review/class-audit/flux-rejected.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/control-bench/before.png",
+      "rule": "heavy-image",
+      "file": "review/control-bench/before.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/gpu/childhood-angle-metal.png",
+      "rule": "heavy-image",
+      "file": "review/gpu/childhood-angle-metal.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/gpu/childhood-swiftshader.png",
+      "rule": "heavy-image",
+      "file": "review/gpu/childhood-swiftshader.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/en/landing-1024.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/en/landing-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/en/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/en/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/ja/landing-1024.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/ja/landing-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/ja/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/ja/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/ko/landing-1024.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/ko/landing-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/ko/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/ko/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/th/landing-1024.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/th/landing-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/th/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/th/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/zh-CN/landing-1024.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/zh-CN/landing-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-geometry/zh-CN/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-geometry/zh-CN/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-live/landing-1280.png",
+      "rule": "heavy-image",
+      "file": "review/msh-live/landing-1280.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/msh-live/landing-1440.png",
+      "rule": "heavy-image",
+      "file": "review/msh-live/landing-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/painted-default/painted-desktop.png",
+      "rule": "heavy-image",
+      "file": "review/painted-default/painted-desktop.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/product-audit-live/audit-1440.png",
+      "rule": "heavy-image",
+      "file": "review/product-audit-live/audit-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/scale/app-1342x961.png",
+      "rule": "heavy-image",
+      "file": "review/scale/app-1342x961.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/scale/scale-bedroom-1342x744.png",
+      "rule": "heavy-image",
+      "file": "review/scale/scale-bedroom-1342x744.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/scale/scale-home-1342x744.png",
+      "rule": "heavy-image",
+      "file": "review/scale/scale-home-1342x744.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/scale/scale-school-1342x744.png",
+      "rule": "heavy-image",
+      "file": "review/scale/scale-school-1342x744.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/scale/scale-work-1342x744.png",
+      "rule": "heavy-image",
+      "file": "review/scale/scale-work-1342x744.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/stage/birth-desktop-1440.png",
+      "rule": "heavy-image",
+      "file": "review/stage/birth-desktop-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/stage/stage-desktop-1440.png",
+      "rule": "heavy-image",
+      "file": "review/stage/stage-desktop-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/stage/stage-questions-1440.png",
+      "rule": "heavy-image",
+      "file": "review/stage/stage-questions-1440.png",
+      "severity": "P2"
+    },
+    {
+      "key": "heavy-image@review/stage/stage-tablet-1024.png",
+      "rule": "heavy-image",
+      "file": "review/stage/stage-tablet-1024.png",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/console-height/current.html",
+      "rule": "lang-th",
+      "file": "review/console-height/current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/console-height/restored.html",
+      "rule": "lang-th",
+      "file": "review/console-height/restored.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/deck-release/geometry-current.html",
+      "rule": "lang-th",
+      "file": "review/deck-release/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/deck-release/geometry-negative.html",
+      "rule": "lang-th",
+      "file": "review/deck-release/geometry-negative.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/minimax-final/geometry-current.html",
+      "rule": "lang-th",
+      "file": "review/minimax-final/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/minimax-final/geometry-negative.html",
+      "rule": "lang-th",
+      "file": "review/minimax-final/geometry-negative.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/shipping-oct27/geometry-current.html",
+      "rule": "lang-th",
+      "file": "review/shipping-oct27/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-th@review/shipping-oct27/geometry-prior-failure.html",
+      "rule": "lang-th",
+      "file": "review/shipping-oct27/geometry-prior-failure.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/console-height/current.html",
+      "rule": "lang-zh",
+      "file": "review/console-height/current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/console-height/restored.html",
+      "rule": "lang-zh",
+      "file": "review/console-height/restored.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/deck-release/geometry-current.html",
+      "rule": "lang-zh",
+      "file": "review/deck-release/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/deck-release/geometry-negative.html",
+      "rule": "lang-zh",
+      "file": "review/deck-release/geometry-negative.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/minimax-final/geometry-current.html",
+      "rule": "lang-zh",
+      "file": "review/minimax-final/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/minimax-final/geometry-negative.html",
+      "rule": "lang-zh",
+      "file": "review/minimax-final/geometry-negative.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/shipping-oct27/geometry-current.html",
+      "rule": "lang-zh",
+      "file": "review/shipping-oct27/geometry-current.html",
+      "severity": "P2"
+    },
+    {
+      "key": "lang-zh@review/shipping-oct27/geometry-prior-failure.html",
+      "rule": "lang-zh",
+      "file": "review/shipping-oct27/geometry-prior-failure.html",
+      "severity": "P2"
+    },
+    {
+      "key": "viewport@scripts/scale-lab.html",
+      "rule": "viewport",
+      "file": "scripts/scale-lab.html",
+      "severity": "P1"
+    }
+  ]
+}
