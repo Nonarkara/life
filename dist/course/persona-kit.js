@@ -211,13 +211,4 @@ export function getPersonaKit(life, age) {
   };
 }
 
-export default {
-  deriveWardrobeFromChord,
-  getWardrobeAtAge,
-  getFamilyFaceSeed,
-  deriveFamilyAppearance,
-  getFamilyAppearances,
-  getAgeingParams,
-  applyAgeing,
-  getPersonaKit
-};
+// All functions exported inline above. This file has no default export.

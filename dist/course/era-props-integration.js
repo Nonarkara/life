@@ -245,4 +245,4 @@ function createEraPropMesh(kind, x, z, w, d, plan, r) {
   }
 }
 
-export default {getEraPropsFor, getEraPropEntries, renderEraProps, createEraPropGroup};
+// All functions exported inline above. This file has no default export.

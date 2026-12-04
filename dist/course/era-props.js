@@ -213,4 +213,4 @@ export function eraLabelForYear(year) {
   return '1990s'; // default to modern
 }
 
-export {ERA_PROPS as default};
+// All functions/constants exported inline above. This file has no default export.
