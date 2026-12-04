@@ -119,7 +119,7 @@ function createScene(original){
   const chair=(x,z,angle=0,floor=0,parent=root)=>{const b=batchOf(parent),s=m(.42),w=s/2,c='#7d6a52';for(const dx of [-w+.02,w-.05])for(const dz of [-w+.02,w-.05])b.box(x+dx,z+dz,floor,.03,.03,seat,c);b.box(x-w,z-w,floor+seat,s,s,.03,'#9f9377');const q=Math.round(((angle%(Math.PI*2))+Math.PI*2)/(Math.PI/2))%4;if(q===0)b.box(x-w,z-w,floor+seat,s,.03,m(.42),c);else if(q===2)b.box(x-w,z+w-.03,floor+seat,s,.03,m(.42),c);else if(q===1)b.box(x-w,z-w,floor+seat,.03,s,m(.42),c);else b.box(x+w-.03,z-w,floor+seat,.03,s,m(.42),c);return {visibleKey:0,position:{x,y:floor,z}};};
   const table=(x,z,w=.75,parent=root)=>{const b=batchOf(parent);for(const dx of [0,w-.04])for(const dz of [0,.4])b.box(x+dx,z+dz,0,.04,.04,tableTop,'#77684f');b.box(x-.04,z-.04,tableTop,w+.08,.52,.04,'#a99773');};
   plinth(root,batchOf,plan);
-  const rooms=createInhabitedRooms({scene:root,box,round});
+  const rooms=createInhabitedRooms({scene:root,box,round,palette:plan.palette});
   const districts=createDistricts({scene:root,box,round,chair,table,tree,label(){},registerBuilding:register,palette:plan.palette});
   const home=furnishHome({root:up,batchOf,group:upGroup,box,round,chair,table,plan,register});
   const shell=buildHomeShell({root:up,batchOf,group:upGroup,plan,register});
