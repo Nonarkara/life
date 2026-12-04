@@ -4,6 +4,7 @@ import {lifeRandom} from './diorama-plan.js';
 import {crowdRoster} from './diorama-cast.js';
 import {LOTS,clearOfLots} from './housing-ladder.js';
 import {INTERIORS,SCHOOL_APPROACH} from './interior-layout.js';
+import {getEraPropEntries} from './era-props-integration.js';
 // The town on the board. Institutions keep their positions in every life (school, work,
 // market, clinic), so routes and seats never move; everything else is laid out here from the
 // life's seed, its place and its year. Free-standing props are plain data so tests can prove
@@ -597,6 +598,13 @@ export function createRegionScenery({scene,registerBuilding}){
    for(let i=0;i<14;i++){const x=-5+r()*23,z=(['lanna','isan','east'].includes(layout)?-2.4:-5)+r()*22;if(clearOfRoutes(x-.3,z-.3,.6,.6)&&clearOfLots(x-.3,z-.3,.6,.6)&&!(x>12.6&&z<7.2)&&!Object.values(FOOTPRINTS).some(([a,b,c,e])=>x>a-.4&&x<a+c+.4&&z>b-.4&&z<b+e+.4))bananas(open,x,z);}
   }
   for(const p of PROPS[layout==='river'?'market':style]??PROPS.market)if(has(marks,p[5])&&(plan.abroad||clearOfLots(p[1],p[2],p[3]??0,p[4]??0))&&!(plan.pondDx&&p[1]+(p[3]??0)>13.1&&p[1]<15.9&&p[2]+(p[4]??0)>8.3&&p[2]<10.6))prop(p,open,plan,r);
+  // Era-specific props (oil lamps, ox carts, samlors, poles, motorbikes, skytrain pillars)
+  for(const entry of getEraPropEntries(year,style,marks)){
+    const [kind,x,z,w,d,gate]=entry;
+    if(gate&&!marks[gate])continue;
+    if(!(plan.abroad||clearOfLots(x,z,w??0,d??0)))continue;
+    prop([kind,x,z,w,d],open,plan,r);
+  }
   // Whoever sits in this town has something to sit on.
   for(const row of crowdRoster(plan))if(row.role==='still'&&row.pose==='sit'){open.box(row.x-.13,row.z-.13,.235,.26,.26,.03,marks.stools?P.accent:'#8a7050');for(const [a,e] of [[-.11,-.11],[.08,-.11],[-.11,.08],[.08,.08]])open.box(row.x+a,row.z+e,0,.03,.03,.235,'#6b5a45');}
   // Wires between the poles once a place has mains.
