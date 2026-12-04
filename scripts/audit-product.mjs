@@ -186,26 +186,34 @@ async function resolveChrome() {
   throw new Error('no Chrome binary found; set LIFE_CHROME');
 }
 const CHROME = await resolveChrome();
-// Metal is the Mac GPU. On Linux it exits the GPU process, so the world never
-// paints. SwiftShader is the software GL a headless runner can actually use.
+// Metal is the Mac GPU. On Linux a forced ANGLE/SwiftShader switch crashes
+// Chrome for Testing before the DevTools port opens; --enable-unsafe-swiftshader
+// is what the probes pass, and Chrome then picks SwiftShader itself.
 const glArgs = process.platform === 'darwin'
   ? ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist']
-  : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  : ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+// The GitHub runner has no user namespace for the sandbox and a tiny /dev/shm.
+// Playwright adds these for every probe; without them this same binary crashes
+// and the port never opens.
+const runnerArgs = process.platform === 'darwin' ? [] : ['--no-sandbox', '--disable-dev-shm-usage'];
 const browser = spawn(CHROME, [
-  '--headless=new', '--remote-debugging-port=9500', '--window-size=1440,900',
+  '--headless=new', '--remote-debugging-port=9500', '--remote-debugging-address=127.0.0.1', '--window-size=1440,900',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'audit-')), '--no-first-run', '--no-default-browser-check',
   // A headless window that nobody can see is throttled: no animation frames, so the world never
   // paints and every measurement lands on the loading screen. Measure a page that is running.
   '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+  ...runnerArgs,
   ...glArgs,
-], { stdio: ['ignore', 'ignore', 'pipe'] });
+], { stdio: ['ignore', 'pipe', 'pipe'] });
 let spawnError = null;
-let browserStderr = '';
+let browserLog = '';
+const keepLog = (chunk) => {
+  browserLog += chunk;
+  if (browserLog.length > 12000) browserLog = browserLog.slice(-12000);
+};
 browser.on('error', (error) => { spawnError = error; });
-browser.stderr.on('data', (chunk) => {
-  browserStderr += chunk;
-  if (browserStderr.length > 8000) browserStderr = browserStderr.slice(-8000);
-});
+browser.stdout.on('data', keepLog);
+browser.stderr.on('data', keepLog);
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
 // Hoisted: the report below is written even when the audit fails part way.
@@ -235,7 +243,8 @@ try {
   }
   if (!devtools) {
     const why = spawnError ? spawnError.message : (browser.exitCode != null ? 'exited ' + browser.exitCode : 'DevTools port never opened');
-    const detail = browserStderr.trim().split('\n').slice(-8).join('\n');
+    const lines = browserLog.trim().split('\n').filter(line => line.trim());
+    const detail = (lines.length > 20 ? [...lines.slice(0, 12), '…', ...lines.slice(-4)] : lines).join('\n');
     throw new Error('could not start ' + CHROME + ' (' + why + ')' + (detail ? '\n' + detail : ''));
   }
   const targets = await (await fetch('http://127.0.0.1:9500/json/list')).json();
