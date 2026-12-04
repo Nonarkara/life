@@ -1322,6 +1322,7 @@ export default new Map([
   ["Cash reserve", "เงินออมสำรอง"],
   ["Debt", "หนี้"],
   ["Personal net worth", "ทรัพย์สินสุทธิส่วนตัว"],
+  ["Net worth (฿)", "มูลค่าสุทธิ (฿)"],
   ["Family allowance", "เงินจากครอบครัว"],
   ["Retirement income", "รายรับหลังเกษียณ"],
   ["Work income", "รายรับจากงาน"],

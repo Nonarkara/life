@@ -1322,6 +1322,7 @@ export default new Map([
   ["Cash reserve", "现金储备"],
   ["Debt", "债务"],
   ["Personal net worth", "个人净资产"],
+  ["Net worth (฿)", "净值 (฿)"],
   ["Family allowance", "家庭零用钱"],
   ["Retirement income", "退休收入"],
   ["Work income", "工作收入"],

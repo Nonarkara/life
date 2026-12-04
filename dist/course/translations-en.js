@@ -1344,6 +1344,7 @@ export default new Map([
   ["Cash reserve", "Cash reserve"],
   ["Debt", "Debt"],
   ["Personal net worth", "Personal net worth"],
+  ["Net worth (฿)", "Net worth (฿)"],
   ["Family allowance", "Family allowance"],
   ["Retirement income", "Retirement income"],
   ["Work income", "Work income"],

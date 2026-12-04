@@ -276,7 +276,7 @@ function charts(){
  $('cohort-note').textContent=t(comparable?'{count} / {total} alternate paths reached age {n}.'.replace('{count}',reference.count).replace('{total}',reference.total).replace('{n}',state.age):'A shared-world comparison is unavailable for a life that joined the economy later.');
  for(const key of ['health','wellbeing','cash']){const value=key==='cash'&&personal?reference.personalCash:reference[key],own=key==='cash'&&personal?netWorth(state.finance):state[key];$(key+'-reference').textContent=!comparable||value===null||state.age<=10||state.story?.pending?'':Math.round(value)===Math.round(own)?t('At modeled mean'):t('Modeled mean: {value}'.replace('{value}',key==='cash'?money(Math.round(value)):Math.round(value)+' / 100'));}
  $('health-value').textContent=Math.round(state.health)+t(' / 100');$('wellbeing-value').textContent=Math.round(state.wellbeing)+t(' / 100');
- $('cash-label').textContent=t(personal?'Personal net worth':'Household buffer');$('cash-value').textContent=money(personal?netWorth(state.finance):state.cash);
+ $('cash-label').textContent=t(personal?'Net worth (฿)':'Household buffer');$('cash-value').textContent=money(personal?netWorth(state.finance):state.cash);
  chart('health-chart','health',100);chart('wellbeing-chart','wellbeing',100);
  const rows=personal?state.history.map(r=>({...r,cash:r.finance?netWorth(r.finance):0})):state.history,values=[0,...rows.map(r=>r.cash)];chart('cash-chart','cash',Math.max(10000,...values)*1.12,Math.min(0,...values)*1.12,rows);
  $('family-history').hidden=!personal;if(personal){const family=[0,...state.history.map(r=>r.cash)];chart('family-cash-chart','cash',Math.max(10000,...family)*1.12,Math.min(0,...family)*1.12,state.history.map(r=>({...r,events:[],economy:undefined})));}

@@ -1322,6 +1322,7 @@ export default new Map([
   ["Cash reserve", "現金の備え"],
   ["Debt", "借金"],
   ["Personal net worth", "個人の純資産"],
+  ["Net worth (฿)", "純資産 (฿)"],
   ["Family allowance", "家族からのお小遣い"],
   ["Retirement income", "退職後の収入"],
   ["Work income", "仕事の収入"],

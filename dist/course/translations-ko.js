@@ -1322,6 +1322,7 @@ export default new Map([
   ["Cash reserve", "현금 예비 자금"],
   ["Debt", "빚"],
   ["Personal net worth", "개인 순자산"],
+  ["Net worth (฿)", "순자산 (฿)"],
   ["Family allowance", "가족에게 받는 용돈"],
   ["Retirement income", "은퇴 후 소득"],
   ["Work income", "근로 소득"],
