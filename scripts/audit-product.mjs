@@ -8,7 +8,7 @@
 //
 // Writes review/product-audit/REPORT.md and review/product-audit/report.json.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { readFile, stat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, extname } from 'node:path';
@@ -140,17 +140,72 @@ class CDP {
   close() { this.ws?.close(); }
 }
 
-// LIFE_CHROME overrides the browser; Chrome for Testing paints in a headless session where the
-// installed Chrome app can sit throttled, which makes every measurement land on the loading screen.
-const CHROME = process.env.LIFE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// The owner's machine measures with the installed Chrome app. A headless Chrome
+// for Testing session is throttled, and every measurement then lands on the
+// loading screen, so that app is the first choice when it is actually there.
+//
+// The verify workflow has no such app. It runs on Ubuntu, sets
+// LIFE_BROWSER_CHANNEL=chromium, and installs Playwright's Chromium — the same
+// browser the probes use. Spawning the macOS path there fails with ENOENT, the
+// DevTools port never opens, and the only thing the gate used to record was
+// "fetch failed".
+const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const LINUX_CHROMES = [
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/google-chrome',
+  '/opt/google/chrome/chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+];
+async function playwrightChromium() {
+  try {
+    const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+    const exe = chromium.executablePath();
+    return exe && existsSync(exe) ? exe : '';
+  } catch {
+    return '';
+  }
+}
+async function resolveChrome() {
+  const fromEnv = process.env.LIFE_CHROME;
+  if (fromEnv) {
+    if (!existsSync(fromEnv)) throw new Error('LIFE_CHROME does not exist: ' + fromEnv);
+    return fromEnv;
+  }
+  // The workflow names the browser. Use it, or the audit measures a different
+  // program from the probes that just passed.
+  if (process.env.LIFE_BROWSER_CHANNEL === 'chromium') {
+    const exe = await playwrightChromium();
+    if (exe) return exe;
+    throw new Error('LIFE_BROWSER_CHANNEL=chromium but Playwright Chromium is not installed');
+  }
+  if (existsSync(MAC_CHROME)) return MAC_CHROME;
+  for (const candidate of LINUX_CHROMES) if (existsSync(candidate)) return candidate;
+  const exe = await playwrightChromium();
+  if (exe) return exe;
+  throw new Error('no Chrome binary found; set LIFE_CHROME');
+}
+const CHROME = await resolveChrome();
+// Metal is the Mac GPU. On Linux it exits the GPU process, so the world never
+// paints. SwiftShader is the software GL a headless runner can actually use.
+const glArgs = process.platform === 'darwin'
+  ? ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist']
+  : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 const browser = spawn(CHROME, [
   '--headless=new', '--remote-debugging-port=9500', '--window-size=1440,900',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'audit-')), '--no-first-run', '--no-default-browser-check',
   // A headless window that nobody can see is throttled: no animation frames, so the world never
   // paints and every measurement lands on the loading screen. Measure a page that is running.
   '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
-  '--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist',
-]);
+  ...glArgs,
+], { stdio: ['ignore', 'ignore', 'pipe'] });
+let spawnError = null;
+let browserStderr = '';
+browser.on('error', (error) => { spawnError = error; });
+browser.stderr.on('data', (chunk) => {
+  browserStderr += chunk;
+  if (browserStderr.length > 8000) browserStderr = browserStderr.slice(-8000);
+});
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
 // Hoisted: the report below is written even when the audit fails part way.
@@ -173,9 +228,15 @@ try {
   // The recorded baseline: the numbers this product has already agreed to.
   // A gate lands only after its baseline exists, so it is read once, here.
   const baseline = readBaseline(outDir);
-  for (let i = 0; i < 80; i++) {
+  let devtools = false;
+  for (let i = 0; i < 80 && !spawnError && browser.exitCode == null; i++) {
     await new Promise(r => setTimeout(r, 250));
-    try { const r = await fetch('http://127.0.0.1:9500/json/version'); if (r.ok) break; } catch {}
+    try { const r = await fetch('http://127.0.0.1:9500/json/version'); if (r.ok) { devtools = true; break; } } catch {}
+  }
+  if (!devtools) {
+    const why = spawnError ? spawnError.message : (browser.exitCode != null ? 'exited ' + browser.exitCode : 'DevTools port never opened');
+    const detail = browserStderr.trim().split('\n').slice(-8).join('\n');
+    throw new Error('could not start ' + CHROME + ' (' + why + ')' + (detail ? '\n' + detail : ''));
   }
   const targets = await (await fetch('http://127.0.0.1:9500/json/list')).json();
   const client = new CDP((targets.find(t => t.type === 'page') || targets[0]).webSocketDebuggerUrl);
@@ -472,7 +533,7 @@ try {
   await client.shot('audit-390.png');
   const phone = await client.evaluate(`({taps:[...document.querySelectorAll('button,a[href],input,select')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({e,r:e.getBoundingClientRect()})).map(x=>{
       const st=getComputedStyle(x.e);
-      const dense=!!x.e.closest('.console-nav,.tabs,.transport,.plan-steps,.plan-seg,.plan-row,.plan-card,.plan-strip,.allocation-row,.event-list,.graphs,.snapshot-stats,.money-pane');
+      const dense=!!x.e.closest(${JSON.stringify(DENSE)});
       return {tag:x.e.tagName,id:x.e.id||'',label:(x.e.getAttribute('aria-label')||x.e.textContent||'').trim().slice(0,22),w:Math.round(x.r.width),h:Math.round(x.r.height),inline:x.e.tagName==='A'&&!!x.e.closest('p,li,details,.method,.fine,.hint,.focus-source'),dense};
     }).filter(x=>x.r===undefined||true).filter(x=>x.h>0),overflow:document.documentElement.scrollHeight-document.documentElement.clientHeight,
     overlap:(()=>{const s=document.querySelector('.stage').getBoundingClientRect(),r=document.querySelector('.console-reader').getBoundingClientRect();
