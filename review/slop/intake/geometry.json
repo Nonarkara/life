@@ -1,79 +1,18 @@
 {
- "target": "http://127.0.0.1:60402",
+ "target": "http://127.0.0.1:49778",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-03T19:41:29.950Z",
+ "generatedAt": "2026-12-07T05:49:26.684Z",
  "counts": {
   "S0": 0,
   "S1": 0,
-  "S2": 6,
+  "S2": 0,
   "advisory": 6
  },
- "findings": [
-  {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "atPage": false
-   },
-   "fix": "an @page size for the printed report",
-   "viewport": 390
-  },
-  {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "printMedia": false
-   },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
-   "viewport": 390
-  },
-  {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "atPage": false
-   },
-   "fix": "an @page size for the printed report",
-   "viewport": 1024
-  },
-  {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "printMedia": false
-   },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
-   "viewport": 1024
-  },
-  {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "atPage": false
-   },
-   "fix": "an @page size for the printed report",
-   "viewport": 1440
-  },
-  {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "printMedia": false
-   },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
-   "viewport": 1440
-  }
- ],
+ "findings": [],
  "advisory": [
   {
    "pattern": "SP-12",

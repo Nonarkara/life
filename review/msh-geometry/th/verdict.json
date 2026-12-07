@@ -1,47 +1,17 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:34:18.426Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:42:27.235Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
  "counts": {
   "high": 0,
   "medium": 0,
-  "low": 5
+  "low": 0
  },
+ "navRetries": 0,
  "verdict": "PASS",
- "findings": [
-  {
-   "severity": "low",
-   "rule": "B7 hierarchy",
-   "what": "childhood-390: 390px: the title is 16px and the body is 11px — a 1.45× step (advisory: the world is the hero at 58% of the screen)",
-   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":16,\"text\":\"การตัดสินใจเล็กๆ ครั้งแรก\"}],\"hero\":0.578}"
-  },
-  {
-   "severity": "low",
-   "rule": "B7 hierarchy",
-   "what": "childhood-1024: 1024px: the title is 16px and the body is 12px — a 1.33× step (advisory: the world is the hero at 65% of the screen)",
-   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":16,\"text\":\"การตัดสินใจเล็กๆ ครั้งแรก\"}],\"hero\":0.65}"
-  },
-  {
-   "severity": "low",
-   "rule": "B7 hierarchy",
-   "what": "childhood-1440: 1440px: the title is 16px and the body is 12px — a 1.33× step (advisory: the world is the hero at 90% of the screen)",
-   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":16,\"text\":\"การตัดสินใจเล็กๆ ครั้งแรก\"}],\"hero\":0.903}"
-  },
-  {
-   "severity": "low",
-   "rule": "B7 hierarchy",
-   "what": "question-390: 390px: the title is 17px and the body is 12px — a 1.42× step (advisory: the world is the hero at 51% of the screen)",
-   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":17,\"text\":\"ค่าเรียนมหาวิทยาลัยแพงเกินกว่า\"}],\"hero\":0.514}"
-  },
-  {
-   "severity": "low",
-   "rule": "B7 hierarchy",
-   "what": "encounter-390: 390px: the title is 17px and the body is 14px — a 1.21× step (advisory: the world is the hero at 54% of the screen)",
-   "evidence": "{\"headings\":[{\"tag\":\"H1\",\"size\":17,\"text\":\"ทองหนึ่งบาท\"}],\"hero\":0.537}"
-  }
- ],
+ "findings": [],
  "waived": []
 }

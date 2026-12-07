@@ -1,6 +1,6 @@
 {
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:39:01.336Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:46:47.065Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -588,7 +588,7 @@
      "t": "Life2.0 チェアセッション・サービス · スクリー",
      "w": 343,
      "h": 24,
-     "area": 8232,
+     "area": 8231,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -3410,8 +3410,8 @@
      11,
      12,
      14,
-     16,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3420,11 +3420,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "初めての小さな選択"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 11
    },
    "taps": [
@@ -3586,7 +3586,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.578,
+   "hero": 0.571,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3627,12 +3627,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3641,11 +3642,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "初めての小さな選択"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -3849,7 +3850,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.65,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3890,12 +3891,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3904,11 +3906,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "初めての小さな選択"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -5120,7 +5122,7 @@
      "t": "試験 IQ 5 · 意欲 3",
      "w": 79,
      "h": 51,
-     "area": 4008,
+     "area": 4007,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5135,7 +5137,7 @@
      "t": "スポーツ 身体能力 5 · 意欲 3",
      "w": 115,
      "h": 51,
-     "area": 5807,
+     "area": 5806,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5150,7 +5152,7 @@
      "t": "バンド活動 創造力 5 · EQ 3",
      "w": 95,
      "h": 51,
-     "area": 4794,
+     "area": 4793,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5165,7 +5167,7 @@
      "t": "20歳まで進む →",
      "w": 135,
      "h": 44,
-     "area": 5959,
+     "area": 5958,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5405,7 +5407,7 @@
      "t": "",
      "w": 107,
      "h": 17,
-     "area": 1818,
+     "area": 1819,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5912,8 +5914,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -5922,11 +5924,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 17,
+      "size": 21,
       "text": "大学の費用は家族に払える額を超えている。借金は十年ついて回る"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6103,7 +6105,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.492,
+   "hero": 0.481,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6707,8 +6709,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -6717,11 +6719,11 @@
     "headings": [
      {
       "tag": "H1",
-      "size": 17,
+      "size": 21,
       "text": "金一バーツ"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6898,7 +6900,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.54,
+   "hero": 0.534,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false

@@ -1,80 +1,50 @@
 {
- "target": "http://127.0.0.1:60452",
+ "target": "http://127.0.0.1:49845",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-03T19:41:39.747Z",
+ "generatedAt": "2026-12-07T05:49:33.495Z",
  "counts": {
   "S0": 0,
   "S1": 0,
-  "S2": 6,
-  "advisory": 0
+  "S2": 0,
+  "advisory": 3
  },
- "findings": [
+ "findings": [],
+ "advisory": [
   {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
+   "pattern": "SP-12",
+   "selector": "p#arrival-count",
    "evidence": {
-    "atPage": false
+    "spillBottom": 14,
+    "lines": 1,
+    "clips": false
    },
-   "fix": "an @page size for the printed report",
    "viewport": 390
   },
   {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
+   "pattern": "SP-12",
+   "selector": "p#arrival-count",
    "evidence": {
-    "printMedia": false
+    "spillBottom": 14,
+    "lines": 1,
+    "clips": false
    },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
-   "viewport": 390
-  },
-  {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "atPage": false
-   },
-   "fix": "an @page size for the printed report",
    "viewport": 1024
   },
   {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
+   "pattern": "SP-12",
+   "selector": "p#arrival-count",
    "evidence": {
-    "printMedia": false
+    "spillBottom": 14,
+    "lines": 1,
+    "clips": false
    },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
-   "viewport": 1024
-  },
-  {
-   "pattern": "PR-01",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "atPage": false
-   },
-   "fix": "an @page size for the printed report",
-   "viewport": 1440
-  },
-  {
-   "pattern": "PR-02",
-   "severity": "S2",
-   "selector": "styles",
-   "evidence": {
-    "printMedia": false
-   },
-   "fix": "a @media print block: hide chrome, light tokens, keep the map",
    "viewport": 1440
   }
  ],
- "advisory": [],
  "pages": [
   {
    "viewport": 390,

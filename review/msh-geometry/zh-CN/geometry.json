@@ -1,6 +1,6 @@
 {
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:36:42.073Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:44:37.970Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "zh-CN",
@@ -3404,8 +3404,8 @@
      11,
      12,
      14,
-     16,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3414,11 +3414,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "第一次小小的选择"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 11
    },
    "taps": [
@@ -3580,7 +3580,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.578,
+   "hero": 0.571,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3621,12 +3621,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3635,11 +3636,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "第一次小小的选择"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -3843,7 +3844,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.65,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3884,12 +3885,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3898,11 +3900,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "第一次小小的选择"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -5906,8 +5908,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -5916,11 +5918,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 17,
+      "size": 21,
       "text": "上大学的花销超出了家里的承受能力。贷款会跟你十年。"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6097,7 +6099,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.515,
+   "hero": 0.503,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6701,8 +6703,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -6711,11 +6713,11 @@
     "headings": [
      {
       "tag": "H1",
-      "size": 17,
+      "size": 21,
       "text": "一铢重的金子"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6892,7 +6894,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.54,
+   "hero": 0.534,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9953,7 +9955,7 @@
      "t": "试试另一个转折点 →",
      "w": 162,
      "h": 36,
-     "area": 5752,
+     "area": 5751,
      "dense": false,
      "siblings": 79,
      "onOneLine": 1,

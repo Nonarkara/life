@@ -124,7 +124,32 @@ try {
   const b = await chromium.launch({ args: process.env.MSH_GL === 'swiftshader' ? SOFT_ARGS : GPU_ARGS });
   let renderer = 'unknown', software = false;
   const rendererOf = async page => await page.evaluate(() => { const c = document.querySelector('canvas'); if (!c) return 'no canvas'; const gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) return 'no webgl'; const ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
-  const go = async (page, url) => { const r = await page.goto(url); if (!r || !r.ok()) throw new Error('the page did not load: ' + url + ' (' + (r ? r.status() : 'no response') + ')'); };
+  // The course route is 4.3 MB decoded over 24 requests and builds a three.js
+  // world. Under a loaded machine its `load` event can outrun Playwright's
+  // default 30 s, and the whole sweep then fails on a page that is fine — a
+  // gate that fails when nothing is wrong trains people to re-run until it
+  // passes. So: a longer budget, and one retry, but only for a timeout.
+  // A page that refuses or 404s still fails on the first try, and a page that
+  // never loads still throws after the second.
+  const NAV_TIMEOUT = 90_000, NAV_TRIES = 2;
+  let navRetries = 0;
+  const go = async (page, url) => {
+    let last;
+    for (let attempt = 1; attempt <= NAV_TRIES; attempt++) {
+      try {
+        const r = await page.goto(url, { timeout: NAV_TIMEOUT, waitUntil: 'load' });
+        if (!r || !r.ok()) throw new Error('the page did not load: ' + url + ' (' + (r ? r.status() : 'no response') + ')');
+        return r;
+      } catch (error) {
+        last = error;
+        const timedOut = /timeout/i.test(String(error?.message ?? error));
+        if (!timedOut || attempt === NAV_TRIES) break;
+        navRetries++;
+        console.log('  navigation timed out after ' + (NAV_TIMEOUT / 1000) + 's, retrying once: ' + url);
+      }
+    }
+    throw last;
+  };
   for (const lang of LANGS) {
    const langOut = join(out, lang);
    fs.mkdirSync(langOut, { recursive: true });
@@ -192,6 +217,9 @@ try {
      // English sweep does not speak for them.
      lang,
      counts,
+     // A run that needed a navigation retry is recorded as one. Evidence that
+     // hides how it was obtained is not evidence.
+     navRetries,
      verdict: counts.high ? 'BLOCK' : counts.medium ? 'REVISE' : 'PASS',
      findings, waived
    }, null, 1));
@@ -247,6 +275,7 @@ try {
     build: JSON.parse(stamp).build,
     when: new Date().toISOString(),
     renderer, software,
+    navRetries,
     languages: summaries
   }, null, 1));
   code = summaries.some(s => s.counts.high || s.counts.medium) ? 1 : 0;

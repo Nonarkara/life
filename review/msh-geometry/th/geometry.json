@@ -1,6 +1,6 @@
 {
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:34:18.425Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:42:27.234Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -3406,8 +3406,8 @@
      11,
      12,
      14,
-     16,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3416,11 +3416,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "การตัดสินใจเล็กๆ ครั้งแรก"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 11
    },
    "taps": [
@@ -3582,7 +3582,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.578,
+   "hero": 0.571,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3623,12 +3623,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3637,11 +3638,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "การตัดสินใจเล็กๆ ครั้งแรก"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -3845,7 +3846,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.65,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3886,12 +3887,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3900,11 +3902,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "การตัดสินใจเล็กๆ ครั้งแรก"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -5908,8 +5910,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -5918,11 +5920,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 17,
+      "size": 21,
       "text": "ค่าเรียนมหาวิทยาลัยแพงเกินกว่า"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6099,7 +6101,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.514,
+   "hero": 0.503,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6703,8 +6705,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -6713,11 +6715,11 @@
     "headings": [
      {
       "tag": "H1",
-      "size": 17,
+      "size": 21,
       "text": "ทองหนึ่งบาท"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -6894,7 +6896,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.537,
+   "hero": 0.533,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -10648,9 +10650,9 @@
     },
     {
      "t": "ย้อนกลับไปวัยเด็ก →",
-     "w": 145,
+     "w": 140,
      "h": 44,
-     "area": 6368,
+     "area": 6149,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -10693,9 +10695,9 @@
     },
     {
      "t": "การ์ดชีวิต",
-     "w": 83,
+     "w": 80,
      "h": 33,
-     "area": 2762,
+     "area": 2656,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,

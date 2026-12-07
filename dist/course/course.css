@@ -295,3 +295,18 @@ body.has-plan .latest-event{position:static;margin:0}
    23px tall — under the 24px floor the Book sets for anything tappable.
    One base rule, in the product's own idiom. */
 summary{min-height:32px;align-content:center}
+
+/* Print: a life record is a thing a person may want on paper. The controls and
+   the chrome go; the reading stays, in ink on white. This block is also what
+   the slop checker's PR-01/PR-02 look for — before it, no route had any print
+   rule at all, so printing a recap produced the dark game stage on paper. */
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ :root{--paper:#fff;--ink:#000;--muted:#333;--line:#999;--stage:#fff;--stage-text:#000;--deck:#fff;--deck-text:#000;--stage-accent:#000;--deck-accent:#000}
+ header,.menu,.bar-actions,.transport,.world-tools,.world-head,.console-nav,.console-actions,.tabs,#age-track,.hub,button,select{display:none!important}
+ html,body,main,.stage,.decision,.resources,.rpg-dock,.console-cards{background:#fff!important;color:#000!important}
+ .stage canvas,.world-bottom{display:none!important}
+ main{display:block!important;max-width:none!important}
+ .decision-dialog{position:static!important;width:auto!important;height:auto!important;max-height:none!important;border:0!important}
+ a{text-decoration:underline}
+}

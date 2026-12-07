@@ -13,3 +13,9 @@ node_modules
 
 # non-slop render screenshots
 non-slop-shots/
+
+# A scanner run that was handed a URL instead of a path writes its findings
+# under a directory named after the scheme. Nothing in this repository should
+# ever be written to a path built from a URL.
+http:/
+https:/

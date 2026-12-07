@@ -45,6 +45,14 @@
       "rule": "The dictionary guard: a t() whose argument is one literal must be a key in all four packs."
     },
     {
+      "file": "name-guard.mjs",
+      "role": "gate",
+      "inVerify": true,
+      "cmd": "npm run name",
+      "reads": "the built tree",
+      "rule": "One product, one name. The owner's ruling of 4 December 2026 retired three names, and a retired name survives in whatever tag nobody re-read: the ruling set the titles and left 'A playable life' in four social-description tags on the intake and course routes. This fails if a retired name ships anywhere in dist/, or if a route's <title>, og:title or twitter:title is not the one name. It was seen red before the tags were fixed."
+    },
+    {
       "file": "slop-gate.mjs",
       "role": "gate",
       "inVerify": true,

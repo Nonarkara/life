@@ -1,23 +1,17 @@
 # Slop check — the families this repo has no other instrument for
 
-Target: http://127.0.0.1:60452
+Target: http://127.0.0.1:49845
 Widths: 390, 1024, 1440
-Generated: 2026-12-03T19:41:39.747Z
+Generated: 2026-12-07T05:49:33.495Z
 
-**S0 0 · S1 0 · S2 6 · advisory 0**
+**S0 0 · S1 0 · S2 0 · advisory 3**
 
-- **S2 PR-01** @390 `styles` — {"atPage":false}
-  - an @page size for the printed report
-- **S2 PR-02** @390 `styles` — {"printMedia":false}
-  - a @media print block: hide chrome, light tokens, keep the map
-- **S2 PR-01** @1024 `styles` — {"atPage":false}
-  - an @page size for the printed report
-- **S2 PR-02** @1024 `styles` — {"printMedia":false}
-  - a @media print block: hide chrome, light tokens, keep the map
-- **S2 PR-01** @1440 `styles` — {"atPage":false}
-  - an @page size for the printed report
-- **S2 PR-02** @1440 `styles` — {"printMedia":false}
-  - a @media print block: hide chrome, light tokens, keep the map
+No finding. The measured families are clean at every width.
+
+## Advisory
+- SP-12 @390 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
+- SP-12 @1024 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
+- SP-12 @1440 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
 
 ## Unverified
 

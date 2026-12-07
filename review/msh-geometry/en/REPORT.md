@@ -1,6 +1,6 @@
 # MSH audit — en
 
-Build b2f12d73acaa · 2026-12-03T19:32:09.342Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+Build 9308d7471c27 · 2026-12-07T05:40:26.506Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
 
 The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).
 
@@ -17,8 +17,8 @@ birth-390 · chrome 91px (11%, content-site ref 18%) · boxes 2 · fonts 4 · sc
 birth-1024 · chrome 59px (8%, content-site ref 12%) · boxes 2 · fonts 4 · scroller childhood-memory
 birth-1440 · chrome 59px (7%, content-site ref 12%) · boxes 2 · fonts 4 · scroller document
 childhood-390 · chrome 119px (14%, content-site ref 18%) · boxes 3 · fonts 5 · scroller document
-childhood-1024 · chrome 87px (11%, content-site ref 12%) · boxes 3 · fonts 4 · scroller document
-childhood-1440 · chrome 87px (10%, content-site ref 12%) · boxes 2 · fonts 4 · scroller document
+childhood-1024 · chrome 87px (11%, content-site ref 12%) · boxes 3 · fonts 5 · scroller document
+childhood-1440 · chrome 87px (10%, content-site ref 12%) · boxes 2 · fonts 5 · scroller document
 review15-390 · chrome 146px (17%, content-site ref 18%) · boxes 37 · fonts 7 · scroller console-plan
 review15-1024 · chrome 114px (15%, content-site ref 12%) · boxes 41 · fonts 7 · scroller console-plan
 review15-1440 · chrome 124px (14%, content-site ref 12%) · boxes 6 · fonts 4 · scroller document
@@ -38,8 +38,4 @@ recap-1440 · chrome 72px (8%, content-site ref 12%) · boxes 1 · fonts 7 · sc
 
 ## Findings
 
-- **low** · B7 hierarchy — childhood-390: 390px: the title is 16px and the body is 14px — a 1.14× step (advisory: the world is the hero at 58% of the screen)  {"headings":[{"tag":"H2","size":16,"text":"Your first small choices"}],"hero":0.578}
-- **low** · B7 hierarchy — childhood-1024: 1024px: the title is 16px and the body is 14px — a 1.14× step (advisory: the world is the hero at 65% of the screen)  {"headings":[{"tag":"H2","size":16,"text":"Your first small choices"}],"hero":0.65}
-- **low** · B7 hierarchy — childhood-1440: 1440px: the title is 16px and the body is 14px — a 1.14× step (advisory: the world is the hero at 90% of the screen)  {"headings":[{"tag":"H2","size":16,"text":"Your first small choices"}],"hero":0.903}
-- **low** · B7 hierarchy — question-390: 390px: the title is 17px and the body is 12px — a 1.42× step (advisory: the world is the hero at 48% of the screen)  {"headings":[{"tag":"H2","size":17,"text":"College costs more than the fa"}],"hero":0.477}
-- **low** · B7 hierarchy — encounter-390: 390px: the title is 17px and the body is 14px — a 1.21× step (advisory: the world is the hero at 54% of the screen)  {"headings":[{"tag":"H1","size":17,"text":"One baht of gold"}],"hero":0.541}
+BUDGETS_PASS — no finding

@@ -1,6 +1,6 @@
 {
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:41:10.023Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:48:46.087Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ko",
@@ -3401,8 +3401,8 @@
      11,
      12,
      14,
-     16,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3411,11 +3411,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "처음 하는 작은 선택"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 11
    },
    "taps": [
@@ -3577,7 +3577,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.578,
+   "hero": 0.571,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3618,12 +3618,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3632,11 +3633,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "처음 하는 작은 선택"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -3840,7 +3841,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.65,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3881,12 +3882,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3895,11 +3897,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "처음 하는 작은 선택"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -5896,8 +5898,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -5906,11 +5908,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 17,
+      "size": 21,
       "text": "대학 비용은 집에서 낼 수 있는 것보다 크다. 대출은 "
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6087,7 +6089,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.492,
+   "hero": 0.481,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6691,8 +6693,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -6701,11 +6703,11 @@
     "headings": [
      {
       "tag": "H1",
-      "size": 17,
+      "size": 21,
       "text": "금 1바트"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -6882,7 +6884,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.54,
+   "hero": 0.534,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -10071,9 +10073,9 @@
     },
     {
      "t": "",
-     "w": 167,
+     "w": 166,
      "h": 24,
-     "area": 4006,
+     "area": 3990,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -10086,9 +10088,9 @@
     },
     {
      "t": "",
-     "w": 170,
+     "w": 169,
      "h": 24,
-     "area": 4087,
+     "area": 4055,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -10163,7 +10165,7 @@
      "t": "",
      "w": 166,
      "h": 24,
-     "area": 3990,
+     "area": 3974,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,

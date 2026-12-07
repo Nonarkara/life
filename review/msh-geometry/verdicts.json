@@ -1,74 +1,75 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:41:10.051Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:48:46.122Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
+ "navRetries": 0,
  "languages": [
   {
    "lang": "en",
-   "build": "b2f12d73acaa",
-   "when": "2026-12-03T19:32:09.343Z",
+   "build": "9308d7471c27",
+   "when": "2026-12-07T05:40:26.507Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
     "medium": 0,
-    "low": 5
+    "low": 0
    },
    "blocking": 0,
-   "advisory": 5
+   "advisory": 0
   },
   {
    "lang": "th",
-   "build": "b2f12d73acaa",
-   "when": "2026-12-03T19:34:18.426Z",
+   "build": "9308d7471c27",
+   "when": "2026-12-07T05:42:27.236Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
     "medium": 0,
-    "low": 5
+    "low": 0
    },
    "blocking": 0,
-   "advisory": 5
+   "advisory": 0
   },
   {
    "lang": "zh-CN",
-   "build": "b2f12d73acaa",
-   "when": "2026-12-03T19:36:42.074Z",
+   "build": "9308d7471c27",
+   "when": "2026-12-07T05:44:37.972Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
     "medium": 0,
-    "low": 5
+    "low": 0
    },
    "blocking": 0,
-   "advisory": 5
+   "advisory": 0
   },
   {
    "lang": "ja",
-   "build": "b2f12d73acaa",
-   "when": "2026-12-03T19:39:01.338Z",
+   "build": "9308d7471c27",
+   "when": "2026-12-07T05:46:47.068Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
     "medium": 0,
-    "low": 5
+    "low": 0
    },
    "blocking": 0,
-   "advisory": 5
+   "advisory": 0
   },
   {
    "lang": "ko",
-   "build": "b2f12d73acaa",
-   "when": "2026-12-03T19:41:10.025Z",
+   "build": "9308d7471c27",
+   "when": "2026-12-07T05:48:46.090Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
     "medium": 0,
-    "low": 5
+    "low": 0
    },
    "blocking": 0,
-   "advisory": 5
+   "advisory": 0
   }
  ]
 }

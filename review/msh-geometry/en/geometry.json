@@ -1,6 +1,6 @@
 {
- "build": "b2f12d73acaa",
- "when": "2026-12-03T19:32:09.341Z",
+ "build": "9308d7471c27",
+ "when": "2026-12-07T05:40:26.504Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
@@ -3404,8 +3404,8 @@
      11,
      12,
      14,
-     16,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3414,11 +3414,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "Your first small choices"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -3580,7 +3580,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.578,
+   "hero": 0.571,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3621,12 +3621,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3635,11 +3636,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "Your first small choices"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -3843,7 +3844,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.65,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3884,12 +3885,13 @@
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
      11,
      12,
      14,
-     16
+     16,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -3898,11 +3900,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 16,
+      "size": 21,
       "text": "Your first small choices"
      }
     ],
-    "titleSize": 16,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -5899,8 +5901,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -5909,11 +5911,11 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 17,
+      "size": 21,
       "text": "College costs more than the fa"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 12
    },
    "taps": [
@@ -6090,7 +6092,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.477,
+   "hero": 0.436,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6694,8 +6696,8 @@
      11,
      12,
      14,
-     17,
-     18
+     18,
+     21
     ],
     "shadows": 0,
     "radii": 0,
@@ -6704,11 +6706,11 @@
     "headings": [
      {
       "tag": "H1",
-      "size": 17,
+      "size": 21,
       "text": "One baht of gold"
      }
     ],
-    "titleSize": 17,
+    "titleSize": 21,
     "bodySize": 14
    },
    "taps": [
@@ -6885,7 +6887,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.541,
+   "hero": 0.535,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false

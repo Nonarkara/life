@@ -15,7 +15,8 @@
     "readiness": "node scripts/release-readiness.mjs",
     "receipt": "node scripts/deploy-receipt.mjs",
     "slop:gate": "node scripts/slop-gate.mjs",
-    "verify": "npm run build && npm test && npm run slop:selftest && node scripts/i18n-guard.mjs && node scripts/probes.mjs && node scripts/audit-product.mjs && node scripts/msh-audit.mjs review/msh-geometry && npm run slop:gate && npm run readiness",
+    "name": "node scripts/name-guard.mjs",
+    "verify": "npm run build && npm test && npm run slop:selftest && node scripts/i18n-guard.mjs && npm run name && node scripts/probes.mjs && node scripts/audit-product.mjs && node scripts/msh-audit.mjs review/msh-geometry && npm run slop:gate && npm run check:slop && npm run readiness",
     "check:slop": "node .non-slop/bin/non-slop.mjs scan . --baseline non-slop-baseline.json --fail-on=P1",
     "check": "npm run check:slop"
   },
