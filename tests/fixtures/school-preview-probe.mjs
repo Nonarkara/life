@@ -1,5 +1,6 @@
 // Follow the featured birth from landing through two real phone playthroughs.
 import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
 import {CHILD_CHOICES} from '../../dist/course/childhood-choices.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {pendingPivots,openOptions} from '../../dist/course/pivots.js';
@@ -67,7 +68,9 @@ try{
   await seen.locator('#child-title').waitFor();
   await openChoices();
   const option=child.options.find(o=>o.id===id);
-  await seen.locator('.pivot-option').filter({hasText:t(option.label)}).click();
+  const choice=seen.locator('.pivot-option').filter({hasText:t(option.label)});
+  if(width<=1024)await choice.tap();
+  else await choice.click();
   await seen.locator('#child-continue').click();
  }
 
@@ -190,11 +193,16 @@ try{
  assert.equal((await read()).childhood.choices[0].choice,'school_ask_teacher');
  assert.equal(await review.innerText(),record);
  assert.deepEqual(errors,[]);
+ if(filePrefix){
+  await writeFile(filePrefix+'-trade.json',JSON.stringify(first.state,null,2)+'\n');
+  await writeFile(filePrefix+'-college.json',JSON.stringify(replay.state,null,2)+'\n');
+ }
 
  // Loss of WebGL is supported through the same classroom action and save path.
  const fallback=await browser.newPage({viewport:{width,height},hasTouch:true,
   reducedMotion:'reduce',serviceWorkers:'block'});
  await fallback.addInitScript(()=>{
+  window.addEventListener('life-first-frame',()=>{window.firstWorldFrame=true;},{once:true});
   const getContext=HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext=function(type,...args){
    return type.startsWith('webgl')?null:getContext.call(this,type,...args);
@@ -202,10 +210,16 @@ try{
  });
  const fallbackErrors=[];
  fallback.on('pageerror',error=>fallbackErrors.push(error.message));
- const unavailable=fallback.waitForEvent('console',{predicate:message=>/3D unavailable/.test(message.text())});
- await fallback.goto(base+'/intake/?featured=school&lang='+language,{waitUntil:'domcontentloaded'});
+ const fallbackWarnings=[];
+ fallback.on('console',message=>{
+  if(/3D unavailable/.test(message.text()))fallbackWarnings.push(message.text());
+ });
+ await fallback.goto(base+'/?featured=school&lang='+language,{waitUntil:'domcontentloaded'});
+ const fallbackPlay=fallback.locator('#overview .actions .begin[href*="featured=school"]');
+ await fallbackPlay.click();
  await fallback.locator('#birth-card[open] #birth-begin').click();
- await unavailable;
+ await fallback.waitForFunction(()=>window.firstWorldFrame);
+ assert.equal(fallbackWarnings.length,1,'WebGL initialization selected the Canvas fallback');
  await fallback.locator('canvas#world:visible').waitFor();
  assert.ok(await fallback.locator('canvas.world-renderer').isHidden());
  const dialog=fallback.locator('.decision-dialog[open]');
