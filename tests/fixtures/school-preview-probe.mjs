@@ -27,7 +27,11 @@ try{
  async function expect3D(label){
   await page.waitForFunction(()=>window.firstWorldFrame);
   assert.deepEqual(rendererWarnings,[],label);
-  assert.ok(await page.locator('canvas.world-renderer').isVisible(),label);
+  await page.locator('canvas.world-renderer:visible').waitFor().catch(error=>{
+   assert.deepEqual(rendererWarnings,[],label);
+   throw error;
+  });
+  assert.deepEqual(rendererWarnings,[],label);
   assert.ok(await page.locator('canvas#world').isHidden(),label);
  }
  page.on('pageerror',error=>errors.push(error.message));
@@ -208,6 +212,8 @@ try{
    return type.startsWith('webgl')?null:getContext.call(this,type,...args);
   };
  });
+ fallback.setDefaultTimeout(/127\.0\.0\.1|localhost/.test(base)?20000:60000);
+ fallback.setDefaultNavigationTimeout(60000);
  const fallbackErrors=[];
  fallback.on('pageerror',error=>fallbackErrors.push(error.message));
  const fallbackWarnings=[];

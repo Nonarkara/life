@@ -37,7 +37,7 @@ export function furnishHome({root,batchOf,group,chair,plan}){
  // Bed: a mat for the poorest early lives, a real frame otherwise.
  const bed=furniture[0],bx=bed.x+.06,bz=bed.y+.1,bw=bed.w-.12,bd=bed.d-.25;
  if(!R.bed||plan.homeKind==='tatami'){b.box(bx,bz,FLOOR,bw,bd,.035,plan.homeKind==='tatami'?'#e4e0d0':'#b9a77c');b.box(bx+.05,bz+.05,FLOOR+.035,bw-.1,bd*.32,.04,'#e8e2cf');b.box(bx+.05,bz+bd*.4,FLOOR+.035,bw-.1,bd*.5,.02,'#956e57');if(plan.homeKind==='stilt'||plan.homeKind==='plank'){for(const [a,e] of [[0,0],[bw,0],[0,bd],[bw,bd]])b.box(bx+a,bz+e,FLOOR,.012,.012,m(1.5),'#d8d2c0');for(const [a,e,w,dd] of [[0,0,bw,.012],[0,bd,bw,.012],[0,0,.012,bd],[bw,0,.012,bd]])b.box(bx+a,bz+e,FLOOR+m(1.5),w,dd,.012,'#e6e0d0');}}
- else{const c=plan.tier>=3?'#5f4a38':'#7d6951',top=FLOOR+m(.45);b.box(bx,bz,FLOOR,bw,bd,m(.3),c);b.box(bx+.02,bz+.02,FLOOR+m(.3),bw-.04,bd-.04,m(.15),'#e4e0d0');b.box(bx+.05,bz+.08,top,bw-.1,bd*.22,.05,'#efe9d9');b.box(bx+.03,bz+bd*.36,top,bw-.06,bd*.62,.018,acc);b.box(bx,bz-.04,FLOOR,bw,.05,m(.85),c);}
+ else{const c=plan.tier>=3?'#5f4a38':'#7d6951',top=FLOOR+m(.45);b.box(bx,bz,FLOOR,bw,bd,m(.3),c);b.box(bx+.02,bz+.02,FLOOR+m(.3),bw-.04,bd-.04,m(.15),'#e4e0d0');b.box(bx+.05,bz+.08,top,bw-.1,bd*.22,.05,'#efe9d9');b.box(bx+.03,bz+bd*.36,top,bw-.06,bd*.62,.018,'#956e57');b.box(bx,bz-.04,FLOOR,bw,.05,m(.85),c);}
  // Desk, always where the desk route ends; its lamp and machine change with the decade.
  const desk=furniture[2],deskTop=FLOOR+furnishHome.metrics.tableTop;b.box(desk.x+.02,desk.y+.04,deskTop,desk.w-.04,desk.d-.08,.035,bare?'#b89b6a':'#b09a78');if(bare)b.box(desk.x+.1,desk.y+.12,FLOOR,desk.w-.2,desk.d-.24,deskTop-FLOOR,'#a58a5e');else for(const [a,e] of [[.04,.08],[desk.w-.09,.08],[.04,desk.d-.13],[desk.w-.09,desk.d-.13]])b.box(desk.x+a,desk.y+e,FLOOR,.04,.04,deskTop-FLOOR,'#8c795e');
  b.box(desk.x+.1,desk.y+.2,deskTop+.035,.2,.28,.012,'#ece5d5');if(R.computer){b.box(desk.x+.34,desk.y+.3,deskTop+.035,.28,.2,.015,'#44504f');b.box(desk.x+.34,desk.y+.48,deskTop+.05,.28,.015,.2,'#3a4648');}else if(R.oilLamp)b.cylinder(desk.x+.5,desk.y+.3,deskTop+.035,.05,.03,.2,'#b5a16d',8);
@@ -100,9 +100,8 @@ function storeys(b,plan,wall){
   else{for(let a=3.2;a<7;a+=.28)b.box(a,4.03,y+.03,.025,.025,.42,'#e6e0d0');b.box(3,4.03,y+.45,4,.03,.03,'#e6e0d0');}
   if(f>0||condo)b.box(3,4.03,y+.03,4,.02,.02,acc);
  }
- // A shophouse opens to the street: steel shutters folded back, a sign, the day's goods on the step.
- if(plan.homeKind==='shophouse'){for(const x of [3.02,5.9])for(let i=0;i<5;i++)b.box(x+i*.075,6.56,FLOOR,.06,.05,WALL,'#8d9290');b.box(3,6.54,FLOOR+WALL-m(.55),4,.05,m(.55),acc);b.box(3.3,6.53,FLOOR+WALL-m(.42),2.2,.012,m(.25),'#ece7da');
-  for(let i=0;i<4;i++){const x=3.12+i*.32;b.box(x,6.66,0,.28,.3,.18,'#8a6c4c');for(let k=0;k<3;k++)b.ball(x+.06+k*.08,.22,6.81,.05,.045,.05,['#d9a92e','#b5553c','#6f8a3f','#e6d9b8'][(i+k)%4],6);}}
+ // Keep the goods on the doorstep when the facade is cut away.
+ if(plan.homeKind==='shophouse'){for(let i=0;i<4;i++){const x=3.12+i*.32;b.box(x,6.66,0,.28,.3,.18,'#8a6c4c');for(let k=0;k<3;k++)b.ball(x+.06+k*.08,.22,6.81,.05,.045,.05,['#d9a92e','#b5553c','#6f8a3f','#e6d9b8'][(i+k)%4],6);}}
  const top=base+n*S;b.box(2.95,2.95,top,4.1,1.15,.08,'#a7a497');b.box(2.95,2.95,top,1.15,3.7,.08,'#a7a497');
 }
 const lifeR=seed=>{let h=(seed*2654435761)>>>0;return ()=>{h=(h+0x6d2b79f5)>>>0;let t=Math.imul(h^h>>>15,h|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};};
@@ -113,6 +112,11 @@ export function buildHomeShell({group,batchOf,plan,register}){
  if(K.shape==='sheet'){b.beam(5,H-.1,3.1,5,FLOOR+m(1.25),4.6,3.6,.02,plan.year>=1970?K.roof:'#8a8270');for(const x of [3.4,6.5])b.box(x,4.55,FLOOR,.03,.03,m(1.25),'#6b5236');register(g);return {group:g};}
  const [hx,hz,hw,hd]=INTERIORS.home.bounds,[left,right]=INTERIORS.home.opening;
  b.box(hx,hz+hd-.08,FLOOR,left-hx,.08,WALL,wall);b.box(hx+hw-.08,hz,FLOOR,.08,hd,WALL,wall);b.box(left,hz+hd-.08,FLOOR+m(2.1),right-left,.08,WALL-m(2.1),wall);
+ if(plan.homeKind==='shophouse'){
+  for(const x of [3.02,5.9])for(let i=0;i<5;i++)b.box(x+i*.075,6.56,FLOOR,.06,.05,WALL,'#8d9290');
+  b.box(3,6.54,H-m(.55),4,.05,m(.55),plan.palette.accent);
+  b.box(3.3,6.53,H-m(.42),2.2,.012,m(.25),'#ece7da');
+ }
  for(const x of [3.5,5])b.box(x,6.6,FLOOR+m(1),.9,.012,m(1.2),'#3e4e54',1);for(const z of [3.6,5.1])b.box(7,z,FLOOR+m(1),.012,.9,m(1.2),'#3e4e54',1);
  if(K.shape==='gable')b.gable(3,3,H,4,3.6,m(1.5),K.roof,{over:.18,along:'x',gableColor:wall});
  else if(K.shape==='hip'){const up=plan.homeKind==='villa'&&!plan.abroad?m(3):0;if(up)b.box(3,3,H,4,3.6,up,wall);b.hip(3,3,H+up,4,3.6,m(1.6),K.roof,.2);}
