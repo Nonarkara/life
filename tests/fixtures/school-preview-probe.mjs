@@ -125,6 +125,19 @@ try{
 
  await seen.getByRole('heading',{name:t(child.title),exact:true}).waitFor();
  await expect3D('opening classroom');
+ if(width===390&&height===844){
+  await page.setViewportSize({width:844,height:390});
+  const landscape=await page.evaluate(()=>{
+   const world=document.querySelector('.world-renderer').getBoundingClientRect();
+   const choice=document.querySelector('.decision-dialog[open]').getBoundingClientRect();
+   return {sceneHeight:world.height,sceneRight:world.right,choiceLeft:choice.left,
+    choiceBottom:choice.bottom,viewportHeight:innerHeight};
+  });
+  assert.ok(landscape.sceneHeight>=150,JSON.stringify(landscape));
+  assert.ok(landscape.sceneRight<=landscape.choiceLeft+1,JSON.stringify(landscape));
+  assert.ok(landscape.choiceBottom<=landscape.viewportHeight+1,JSON.stringify(landscape));
+  await page.setViewportSize({width,height});
+ }
  assert.equal(await seen.locator('.child-replay-memory').count(),0);
  assert.equal(await review.count(),0,'the first childhood does not reveal the adult result');
  await openChoices();
