@@ -12,7 +12,7 @@
 export const ERA_SCENARIO_PHRASES=`
 The letter home|จดหมายกลับบ้าน|给家里的信|家への手紙|집으로 보내는 편지
 You are working far from home. Your mother wants to know whether you are all right. The next letter leaves tonight.|คุณทำงานอยู่ไกลจากบ้าน แม่ของคุณอยากรู้ว่าคุณสบายดีไหม จดหมายฉบับต่อไปจะถูกส่งออกคืนนี้|你身在远方工作，母亲想知道你是否安好。下一封信今晚就要寄出。|あなたは遠く離れた土地で働き、母はあなたが無事かどうかを知ろうとしています。次の手紙は今夜出ます。|당신은 고향을 멀리 두고 일하고 있고, 어머니는 당신이 괜찮은지 알고 싶어 하십니다. 다음 편지는 오늘 밤에 나갑니다.
-What you write becomes what she knows for two weeks.|สิ่งที่คุณเขียน คือสิ่งที่เธอจะรู้ไปอีกสองสัปดาห์|你写下的东西，是她两周内所知道的一切。|書いたものは、二週間彼女が知るすべてになる。|당신이 쓴 것은 이 주일이她在 안게 되는 모든 것이다.
+What you write becomes what she knows for two weeks.|สิ่งที่คุณเขียน คือสิ่งที่เธอจะรู้ไปอีกสองสัปดาห์|你写下的东西，是她两周内所知道的一切。|書いたものは、二週間彼女が知るすべてになる。|당신이 쓴 것이 이 주일 동안 그녀가 알게 되는 전부다.
 Say all is well|บอกว่าสบายดี|说一切都好|全部良いと言う|다 잘 있다고 말하다
 She reads it and believes it, and keeps a worry she cannot put down.|เธออ่านแล้วเชื่อ แต่ยังเก็บความกังวลที่วางไม่ลงไว้|她读了，也信了，可那件担心她还是放不下。|彼女は読み、信じ、そして手のつかない不安を抱えたままにしました。|그녀는 그것을 읽고 믿었지만, 내려놓지 못하는 걱정은 그대로 안고 있었습니다.
 You said all was well. She believed you, and kept a worry she could not put down.|คุณบอกว่าสบายดี เธอเชื่อคุณ และเก็บความกังวลที่เธอวางไม่ลงไว้ไปตลอด|你说一切都好。她信了，却把那份放不下的担心一直藏着。|あなたは無事だと言った。彼女は信じ、そしてどうにもならない不安を抱えたままにしました。|당신은 다 잘 있다고 말했습니다. 그녀는 믿었고, 내려놓지 못하는 걱정은 계속 안고 있었습니다.
@@ -40,9 +40,9 @@ Every shop you try is a shop that does not have it.|ทุกร้านที�
 Search every source|หาทุกแหล่ง|找遍所有地方|あらゆる手掛かりを探す|모든 곳을 찾다
 You go everywhere. It costs what you have and it takes a long time.|คุณไปทุกที่ มันกินเงินที่คุณมี และใช้เวลานาน|你走了所有地方。它花掉了你所有的钱，也花掉了很长的时间。|あなたはあらゆる所を回った。お金を使い、長い時間がかかった。|당신은 어디를 다 돌아다녔습니다. 가진 돈을 다 쓰고, 오랫동안 걸렸습니다.
 You searched every source. It took most of what you had, and most of a year, and the list got shorter.|คุณหาทุกแหล่ง มันกินเงินเกือบทั้งหมดที่คุณมี และเกือบทั้งปี แต่รายการยาสั้นลง|你找遍了所有地方。它花掉了你几乎所有的钱，也花掉了将近一年，但清单变短了。|あらゆる所を探した。お金も時間もほとんど一整个年使ったが、リストは短くなった。|당신은 모든 곳을 찾아다녔습니다. 가진 돈의 대부분과 거의 일 년을 썼지만, 목록은 짧아졌습니다.
-Accept that this is the cost|ยอมรับว่านี่คือราคา|接受这就是代价|これが代价だと受け入れる|이것이 대가임을 받아들이다
+Accept that this is the cost|ยอมรับว่านี่คือราคา|接受这就是代价|これが代償だと受け入れる|이것이 대가임을 받아들이다
 You stop looking. You stay with her instead.|คุณเลิกหา คุณอยู่กับเธอแทน|你停止了寻找。你留下来陪她。|探すのをやめた。あなたは彼女のそばに残った。|당신은 찾기를 멈췄습니다. 대신 그녀 곁에 남았습니다.
-You accepted that this was the cost, and stopped looking, and stayed with her instead.|คุณยอมรับว่านี่คือราคา เลิกหา และอยู่กับเธอแทน|你接受这就是代价，停止了寻找，留下来陪她。|これが代价だと受け入れ、探すのをやめ、彼女のそばに残った。|이것이 대가임을 받아들이고, 찾기를 멈추고, 그녀 곁에 남았습니다.
+You accepted that this was the cost, and stopped looking, and stayed with her instead.|คุณยอมรับว่านี่คือราคา เลิกหา และอยู่กับเธอแทน|你接受这就是代价，停止了寻找，留下来陪她。|これが代償だと受け入れ、探すのをやめ、彼女のそばに残った。|이것이 대가임을 받아들이고, 찾기를 멈추고, 그녀 곁에 남았습니다.
 Sell something|ขายของ|卖掉一样东西|何かを売る|무언가를 팔다
 You sell something real to buy something real.|คุณขายของจริง เพื่อซื้อของจริง|你卖掉一件真实的东西，去买一件真实的东西。|本物のものを売り、本物のものを買った。|진짜 것을 팔아 진짜 것을 샀습니다.
 You sold something to buy something. The thing you sold is not in the house any more.|คุณขายของเพื่อซื้อของ สิ่งที่คุณขายไม่อยู่ในบ้านอีกแล้ว|你卖了东西去买东西。你卖掉的那件，已经不在这个家里了。|何かを売り何かを買った。売ったものはもう家にない。|무언가를 팔고 무언가를 샀습니다. 판 것은 이제 집에 없습니다.

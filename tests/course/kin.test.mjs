@@ -1,7 +1,7 @@
 // A life reads scenes written for a mother and a father as told for the household it has.
 import test from 'node:test';import assert from 'node:assert/strict';
 import {KIN_SCENES} from '../../dist/course/kin-plan.js';
-import {fillKin,kinEntry,kinGated,kinLine,kinLang,HOUSE} from '../../dist/course/kin.js';
+import {fillKin,kinEntry,kinGated,kinLine,kinLang,HOUSE,KIN_GATES} from '../../dist/course/kin.js';
 import {ENCOUNTERS,offerEncounter,eligibleEncounters} from '../../dist/course/encounters.js';
 import {ROUTE_DATA} from '../../dist/course/route-data.js';
 import {newLife,begin,live,configureLife,rand,validate,CLASS_KEYS} from '../../dist/course/sim.js';
@@ -136,4 +136,20 @@ test('a line already retold in English and copied elsewhere on the page is left 
  assert.equal(shown,kinLine(src,translate(src,'th'),'th',th,'GF'));assert.ok(!/[A-Za-z]{4,}/.test(shown),'no English left: '+shown);
  const file=readFileSync(new URL('../../dist/course/i18n.js',import.meta.url),'utf8');
  assert.ok(file.includes("language!=='en'&&order.includes(language)&&!packs.has(language)?text:kinLine("),'nothing is retold before the language pack has arrived');
+});
+
+test('the plan is fetched only for a household that needs it, and the offer gates do not wait for it',()=>{
+ const src=f=>readFileSync(new URL('../../dist/course/'+f,import.meta.url),'utf8'),kin=src('kin.js');
+ assert.ok(!/^import[^\n]*kin-plan/m.test(kin),'no static import of the plan');
+ assert.ok(kin.includes("import('./kin-plan.js')"));
+ assert.ok(kin.includes("if(current&&typeof window!=='undefined')loadKin()"),'a mother-and-father life never asks for it');
+ assert.ok(kin.includes('||!loaded)return said;'),'until it arrives, lines are shown as authored');
+ assert.ok(src('i18n.js').includes("onKinReady(()=>{if(typeof document!=='undefined'&&document.body)localise();});"),'and the page is retold when it lands');
+ assert.deepEqual(KIN_GATES,Object.fromEntries(Object.entries(KIN_SCENES).filter(([,sc])=>sc.gate?.length).map(([id,sc])=>[id,sc.gate])));
+});
+test('the mother is the one who goes to the back of the house, in every language',()=>{
+ const line='She went to the back of the house for a while.';
+ assert.equal(translate(line,'th'),'แม่เดินไปหลังบ้านอยู่พักหนึ่ง');assert.equal(translate(line,'ja'),'母はしばらく家の裏へ行っていた。');assert.equal(translate(line,'ko'),'어머니는 한동안 집 뒤편으로 가 있었다.');
+ assert.ok(!/[\u4e00-\u9fff]/.test(translate('What you write becomes what she knows for two weeks.','ko')),'no Chinese left in the Korean');
+ assert.ok(!translate('Accept that this is the cost','ja').includes('代价'));
 });

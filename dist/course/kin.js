@@ -4,7 +4,8 @@
 // pronouns (read scene by scene, so another person's he or she is left alone), the households a
 // scene must not be offered to, and exact text where a filled template would read wrong.
 // The parents household is never touched: its text is the authored text.
-import {KIN_SCENES} from './kin-plan.js';
+// The plan (about 180 KB) is fetched only when a life with one of these households is on screen; a
+// mother-and-father life, the intake page and the manual never load it.
 export const HOUSE={grandmother:'GM',grandfather:'GF',mothers:'MM',fathers:'FF'};
 // Who stands in each slot, and whether that person is a woman.
 const SLOT={
@@ -30,18 +31,24 @@ export function fillKin(entry,h){
  });
 }
 // Every authored line that has a template: the exact English string is the key.
-const INDEX=new Map(),PEOPLE=[];
+const INDEX=new Map(),PEOPLE=[];let loaded=false;
 // A line that also has someone else's she or he: its translation keeps its pronouns, because only the
 // English was read word by word.
 const mixedIn=tpl=>{const rest=tpl.replace(/\{[A-Za-z']+\}/g,'');return {mother:/\b(she|her|hers|herself)\b/i.test(rest),father:/\b(he|him|his|himself)\b/i.test(rest)};};
-for(const [id,scene] of Object.entries(KIN_SCENES))for(const [src,tpl] of Object.entries(scene.strings??{})){
- const entry={src,tpl,custom:scene.custom?.[src],customLang:scene.customLang?.[src],scene:id,mixed:mixedIn(tpl)};INDEX.set(src,entry);
- // A stored outcome has its {friend} and {partner} already filled with names.
- if(/\{(friend|partner)\}/.test(src))PEOPLE.push([new RegExp('^'+src.split(/(\{(?:friend|partner)\})/).map(p=>/^\{/.test(p)?'([^.,;:!?]+?)':p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$'),entry,[...src.matchAll(/\{(friend|partner)\}/g)].map(m=>m[0])]);
+function build(KIN_SCENES){
+ for(const [id,scene] of Object.entries(KIN_SCENES))for(const [src,tpl] of Object.entries(scene.strings??{})){
+  const entry={src,tpl,custom:scene.custom?.[src],customLang:scene.customLang?.[src],scene:id,mixed:mixedIn(tpl)};INDEX.set(src,entry);
+  // A stored outcome has its {friend} and {partner} already filled with names.
+  if(/\{(friend|partner)\}/.test(src))PEOPLE.push([new RegExp('^'+src.split(/(\{(?:friend|partner)\})/).map(p=>/^\{/.test(p)?'([^.,;:!?]+?)':p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$'),entry,[...src.matchAll(/\{(friend|partner)\}/g)].map(m=>m[0])]);
+ }
+ for(const [id,scene] of Object.entries(KIN_SCENES))for(const src of Object.keys(scene.custom??{}))if(!INDEX.has(src))INDEX.set(src,{src,tpl:src,custom:scene.custom[src],customLang:scene.customLang?.[src],scene:id,mixed:{mother:true,father:true}});
+ told.clear();done.clear();loaded=true;
 }
-for(const [id,scene] of Object.entries(KIN_SCENES))for(const src of Object.keys(scene.custom??{}))if(!INDEX.has(src))INDEX.set(src,{src,tpl:src,custom:scene.custom[src],customLang:scene.customLang?.[src],scene:id,mixed:{mother:true,father:true}});
 export const kinEntry=src=>INDEX.get(src);
-export const kinGated=(sceneId,household)=>!!HOUSE[household]&&(KIN_SCENES[sceneId]?.gate??[]).includes(HOUSE[household]);
+// Scenes whose premise needs the parent a household does not have. Kept here, not in the plan, because
+// offers are decided before the plan may have arrived; a test holds it equal to the plan's 'gate' lists.
+export const KIN_GATES={th_midlife_frugality:['GF'],w1_grandma_raised:['GF'],h_samlor:['GM'],n2_trip_plan:['GM'],g_belt:['FF','GM','MM'],s_lost:['FF'],g_eldest:['GM','GF','MM','FF']};
+export const kinGated=(sceneId,household)=>!!HOUSE[household]&&(KIN_GATES[sceneId]??[]).includes(HOUSE[household]);
 // What changes for this household in this line: which slots take a new noun, and whether the
 // parent's own pronouns change sex. Used to carry the same change into a translation.
 export function kinChange(entry,h){
@@ -84,12 +91,17 @@ export function kinLang(text,lang,entry,h){
 // The page sometimes copies a line it has already shown into another element. A line already retold in
 // English is recognised by what it now says, so it can still be translated, or left alone.
 const told=new Map(),toldFor=h=>{if(!told.has(h)){const m=new Map();for(const e of INDEX.values()){const now=fillKin(e,h);if(now!==e.src)m.set(now,e);}told.set(h,m);}return told.get(h);};
-let current=null;export const setKin=household=>{current=HOUSE[household]??null;};export const kinNow=()=>current;
-const done=new Map();
+const done=new Map(),ready=[];let loading=null;
+// Run fn once the plan has arrived (i18n re-translates the page then).
+export const onKinReady=fn=>{ready.push(fn);};
+export function loadKin(){loading??=import('./kin-plan.js').then(m=>{build(m.KIN_SCENES);for(const fn of ready)fn();});return loading;}
+let current=null;export const setKin=household=>{current=HOUSE[household]??null;if(current&&typeof window!=='undefined')loadKin().catch(()=>{});};export const kinNow=()=>current;
+// Tests and the life simulator read synchronously, so Node keeps the plan resident.
+if(typeof window==='undefined')await loadKin();
 // One displayed line: the authored English and what the game was about to show for it (the same
 // line, or its translation). Returns what this household should read.
 export function kinLine(src,said,lang,translate=(x)=>x,h=current){
- if(!h||!src)return said;const key=h+'|'+lang+'|'+src+'|'+said;if(done.has(key))return done.get(key);
+ if(!h||!src||!loaded)return said;const key=h+'|'+lang+'|'+src+'|'+said;if(done.has(key))return done.get(key);
  // A line the dictionary has not translated (or not yet) is still English: retell it in English.
  {const back=toldFor(h).get(src);if(back&&!INDEX.has(src)){if(lang==='en')return src;const was=translate(back.src);return was===back.src?src:back.customLang?.[h]?.[lang]??kinLang(was,lang,back,h);}}
  if(lang!=='en'&&said===src)lang='en';

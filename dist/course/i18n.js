@@ -1,6 +1,6 @@
 import {initOfflineOption} from './offline-option.js';
 import {cacheTranslations} from './translation-cache.js';
-import {kinLine} from './kin.js';
+import {kinLine,onKinReady} from './kin.js';
 import {isSfxEnabled,setSfxEnabled,playSfx} from './sfx.js';
 export const languages={en:'English',th:'ไทย','zh-CN':'简体中文',ja:'日本語',ko:'한국어'};
 const order=['th','zh-CN','ja','ko'];
@@ -135,6 +135,8 @@ export function localise(root=document.body){
   while(node=walker.nextNode()){if(node.parentElement?.closest('script,style,[data-native]'))continue;const raw=node.nodeValue;if(!raw.trim())continue;let record=textSources.get(node);if(!record||raw!==record.last)record={source:raw,last:raw};const src=record.source.trim(),next=record.source.replace(src,t(src));if(raw!==next)node.nodeValue=next;record.last=next;textSources.set(node,record);}
   for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){let records=attributeSources.get(el)??{};for(const attr of ['aria-label','title','placeholder']){if(!el.hasAttribute(attr))continue;const raw=el.getAttribute(attr);let record=records[attr];if(!record||raw!==record.last)record={source:raw,last:raw};const next=t(record.source);if(next!==raw)el.setAttribute(attr,next);record.last=next;records[attr]=record;}attributeSources.set(el,records);}
 }
+// When a household's plan arrives, every line already on the page is retold.
+onKinReady(()=>{if(typeof document!=='undefined'&&document.body)localise();});
 export function applyPreferences(p){
  const previous=preferences.language;
  preferences={...preferences,...p};

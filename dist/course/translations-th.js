@@ -6504,7 +6504,7 @@ export default new Map([
   ["You were him on Tuesdays. She was happy on Tuesdays.", "วันอังคารคุณเป็นเขา วันอังคารยายมีความสุข"],
   ["Tell her your name", "บอกชื่อของคุณให้ยายฟัง"],
   ["She looked frightened, and then she apologised to you.", "ยายดูตกใจ แล้วก็ขอโทษคุณ"],
-  ["She went to the back of the house for a while.", "ยายเดินไปหลังบ้านอยู่พักหนึ่ง"],
+  ["She went to the back of the house for a while.", "แม่เดินไปหลังบ้านอยู่พักหนึ่ง"],
   ["The ball went through the window", "ลูกบอลทะลุหน้าต่าง"],
   ["It was the shop’s window and everyone has run away. You are the slowest.", "เป็นหน้าต่างของร้านค้า และทุกคนวิ่งหนีไปหมดแล้ว คุณช้าที่สุด"],
   ["Stay and tell him", "อยู่และบอกเขา"],
