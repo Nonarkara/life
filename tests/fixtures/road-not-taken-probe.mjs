@@ -22,7 +22,7 @@ function settleIncident(state){
  return resolveEncounter(state,option.id,rand(state.seed,state.age,'encounter-result'));
 }
 function nextChapter(state){
- const waiting=pendingPivots(state,{includeLeague:true});
+ const waiting=pendingPivots(state);
  for(const p of waiting)state=applyPivot(state,p,p.job?'stay':p.league?'stay':p.market?'out':openOptions(p,state)[0].id);
  const plan=chapterPlans(state)[0];
  return plan?live({...state,effort:plan.effort,profile:plan.profile}):state;
@@ -43,7 +43,7 @@ for(let seed=1;seed<=90&&fixtures.size<3;seed++){
   state=settleIncident(state);
   for(const kind of Object.keys(declines)){
    if(fixtures.has(kind))continue;
-   const pending=pendingPivots(state,{includeLeague:true});
+   const pending=pendingPivots(state,{includeLeague:kind==='league'});
    const p=pending[0];
    if(!p?.[kind])continue;
    const option=p.options.find(o=>o.id===declines[kind]);

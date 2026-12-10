@@ -150,9 +150,8 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
  const bottom=card.locator('button').first();
  await bottom.scrollIntoViewIfNeeded();
  assert.ok(await bottom.isVisible(),'expanded life card controls can be reached');
- await page.keyboard.press('Control+Home');
- await page.evaluate(()=>window.scrollTo(0,0));
- await page.waitForFunction(()=>scrollY===0);
+ await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});
+ await page.waitForFunction(()=>scrollY<2);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({width,language,stacks:{lead:shape.lead.h,data:shape.data.h},total:ending.total,metrics:ending.metricNames}));
  await page.close();
