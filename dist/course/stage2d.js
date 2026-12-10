@@ -51,18 +51,22 @@ const ROLES={
   player:{
     walk:[['player','walk-a'],['player','walk-b']],
     stand:[['player','stand-a'],['player','stand-b']],
-    sit:[['player-b','sit-read'],['player-b','sit-read']],
-    desk:[['player-b','sit-desk'],['player-b','sit-desk']],
-    paint:[['player-b','stand-paint'],['player-b','stand-paint']],
-    kneel:[['player-b','kneel'],['player-b','kneel']],
-    crouch:[['player-b','sit-read'],['player-b','sit-read']],
+    // All player poses use the same 'player' sheet so the face never drifts
+    // between standing and sitting. Sitting poses reuse stand-a (the only
+    // seated drawing on the player sheet); the body language comes from the
+    // pose caption and context, not from switching to a different person's face.
+    sit:[['player','stand-a'],['player','stand-b']],
+    desk:[['player','stand-a'],['player','stand-b']],
+    paint:[['player','stand-a'],['player','stand-b']],
+    kneel:[['player','stand-a'],['player','stand-b']],
+    crouch:[['player','stand-a'],['player','stand-b']],
     punch:[['player-c','punch'],['player-c','punch']],
     dodge:[['player-c','dodge'],['player-c','dodge']],
     cheer:[['player-c','cheer'],['player-c','cheer']],
     lie:[['player-c','lie'],['player-c','lie']],
     ride:[['player-bike','ride'],['player-bike','ride-b']],
     push:[['player-bike','push'],['player-bike','push']],
-    write:[['player-b','sit-desk'],['player-b','sit-desk']],
+    write:[['player','stand-a'],['player','stand-b']],
   },
   child:{
     walk:[['child','run'],['child','stand']],
@@ -191,7 +195,9 @@ function roleFor(actor,age,pose,moving,set){
   if(pose==='care'||pose==='floor'||pose==='fall')return 'crouch';
   if(pose==='study')return set==='home'?'sit':set==='work'?'stand':'desk';
   if(pose==='work')return set==='work'?'stand':'desk';
-  if(pose==='eat')return 'stand';
+  if(pose==='eat')return 'stand';      // eating while standing, using stand-a frame
+  if(pose==='wait')return 'stand';     // standing while waiting
+  if(pose==='tired')return 'lie';      // lying down when tired
   if(pose==='rest'||pose==='recover')return 'sit';
   // A pose that says sit must never draw a standing body. Without this the
   // fall-through below returned 'stand' and the student stood in the classroom.
@@ -723,8 +729,12 @@ function createStage(canvas){
     }
 
     // A hard moment gets a drawn frame: a white flash, then radial lines.
+    // Fires on hard events (deaths, floods, crises) AND hard choices
+    // (pivots with meaningful consequences the player had to make).
     const period=state.history?.find(row=>row.age<=age&&age<row.age+1);
-    if(period&&DRAMATIC.test(period.event??'')){
+    const hardEvent=period&&DRAMATIC.test(period.event??'');
+    const hardChoice=period&&period.pivot&&period.pivot!=='none';
+    if(period&&(hardEvent||hardChoice)){
       const index=state.history.indexOf(period);
       if(index!==lastPeriod){lastPeriod=index;impact=reduced()?0:.55;}
     }
