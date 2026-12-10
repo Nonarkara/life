@@ -39,7 +39,7 @@ The doctor names medicines that cannot be found in this country. Your mother is 
 Every shop you try is a shop that does not have it.|ทุกร้านที่คุณลองไป คือร้านที่ไม่มียานั้น|你试的每一家店，都没有这味药。|試したどの店にも、その薬はなかった。|당신이 가 본 모든 가게에 그 약은 없었습니다.
 Search every source|หาทุกแหล่ง|找遍所有地方|あらゆる手掛かりを探す|모든 곳을 찾다
 You go everywhere. It costs what you have and it takes a long time.|คุณไปทุกที่ มันกินเงินที่คุณมี และใช้เวลานาน|你走了所有地方。它花掉了你所有的钱，也花掉了很长的时间。|あなたはあらゆる所を回った。お金を使い、長い時間がかかった。|당신은 어디를 다 돌아다녔습니다. 가진 돈을 다 쓰고, 오랫동안 걸렸습니다.
-You searched every source. It took most of what you had, and most of a year, and the list got shorter.|คุณหาทุกแหล่ง มันกินเงินเกือบทั้งหมดที่คุณมี และเกือบทั้งปี แต่รายการยาสั้นลง|你找遍了所有地方。它花掉了你几乎所有的钱，也花掉了将近一年，但清单变短了。|あらゆる所を探した。お金も時間もほとんど一整个年使ったが、リストは短くなった。|당신은 모든 곳을 찾아다녔습니다. 가진 돈의 대부분과 거의 일 년을 썼지만, 목록은 짧아졌습니다.
+You searched every source. It took most of what you had, and most of a year, and the list got shorter.|คุณหาทุกแหล่ง มันกินเงินเกือบทั้งหมดที่คุณมี และเกือบทั้งปี แต่รายการยาสั้นลง|你找遍了所有地方。它花掉了你几乎所有的钱，也花掉了将近一年，但清单变短了。|あらゆる所を探した。手持ちのお金の大半を使い、一年近くかけたが、リストは短くなった。|당신은 모든 곳을 찾아다녔습니다. 가진 돈의 대부분과 거의 일 년을 썼지만, 목록은 짧아졌습니다.
 Accept that this is the cost|ยอมรับว่านี่คือราคา|接受这就是代价|これが代償だと受け入れる|이것이 대가임을 받아들이다
 You stop looking. You stay with her instead.|คุณเลิกหา คุณอยู่กับเธอแทน|你停止了寻找。你留下来陪她。|探すのをやめた。あなたは彼女のそばに残った。|당신은 찾기를 멈췄습니다. 대신 그녀 곁에 남았습니다.
 You accepted that this was the cost, and stopped looking, and stayed with her instead.|คุณยอมรับว่านี่คือราคา เลิกหา และอยู่กับเธอแทน|你接受这就是代价，停止了寻找，留下来陪她。|これが代償だと受け入れ、探すのをやめ、彼女のそばに残った。|이것이 대가임을 받아들이고, 찾기를 멈추고, 그녀 곁에 남았습니다.

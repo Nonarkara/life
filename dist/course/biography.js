@@ -1,6 +1,9 @@
 import {residenceAt,recordedFinance,workplaceAt} from './locations.js';
 import {monthlyFlow} from './finance.js';
 // Presentation reads elapsed records only. No new inventory or outcomes are saved.
+export function radioWasOpened(state,age){
+ return state.childhood?.choices?.some(c=>c.choice==='radio_open'&&c.age<=age)??false;
+}
 export function roomRecord(state,age=state.age){
  const home=residenceAt(state,age),seen=(state.story?.seen??[]).filter(e=>e.age<=age);
  const purchases=(state.finance?.purchases??[]).filter(p=>p.age<=age);

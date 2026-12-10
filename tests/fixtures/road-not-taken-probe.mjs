@@ -73,7 +73,9 @@ try{
    cases.push([kind,fixture,view]);
   }
  }
- await Promise.all(cases.map(async([kind,{state,p,option,result,flag},[language,width,height]])=>{
+ // Each case starts a WebGL world. Avoid driving four start-ups in this
+ // worker while the release runner is also playing a full life.
+ for(const [kind,{state,p,option,result,flag},[language,width,height]] of cases){
    const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
    try{
     const page=await context.newPage();
@@ -88,7 +90,21 @@ try{
     const snapshot=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
     const dialog=page.locator('.decision-dialog[open]');
     const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
-    await select.click();
+    try {
+     await select.click();
+    } catch(error) {
+     const evidence=await page.evaluate(()=>({
+      language:document.documentElement.lang,
+      fonts:document.fonts.status,
+      options:Array.from(document.querySelectorAll('.decision-dialog[open] .pivot-option'),button=>{
+       const rect=button.getBoundingClientRect();
+       const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+       return {label:button.textContent.trim(),disabled:button.disabled,rect:rect.toJSON(),hit:hit?.outerHTML.slice(0,180)};
+      }),
+     })).catch(()=>null);
+     throw new Error(`${kind} decision ${width}×${height} ${language}: ${JSON.stringify({evidence,errors})}
+${error.message}`,{cause:error});
+    }
     assert.equal((await snapshot()).pivotFlags[flag],state.age);
     let noDecisionImpact;
     for(let step=0;step<80;step++){
@@ -137,9 +153,10 @@ try{
     },{translated});
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('.latest-event summary').click();
+    assert.equal((await snapshot()).pivotFlags[flag],state.age,'the declined choice survives reload');
     assert.ok((await page.locator('#last-event').innerText()).includes(translated));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({kind,language,width,offer:p.id,age:result.age,line:translated,financialAdjustmentFromDecline:0,arrivalEncounter:arrived.story.seen.at(-1)?.age===arrived.age}));
    }finally{await context.close();}
- }));
+ }
 }finally{await browser.close();}

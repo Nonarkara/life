@@ -24,6 +24,7 @@ import {visitorWardrobe,applyWardrobe,setVisitorTopColour} from './cast-wardrobe
 import {youthsInOwnClothes} from './moment-plan.js';
 import {furnishHome,buildHomeShell} from './home3d.js';
 import {createPost} from './render-post.js';
+import {thaiEraForState} from './thai-history.js';
 import {buildOpenHouses,posts} from './open-houses3d.js';
 import {setHomeLift} from './district-layout.js';
 import {lotLift} from './diorama-plan.js';
@@ -179,7 +180,12 @@ function createScene(original){
  function dollhouseBits({batchOf,group}){
   const cradle=group(),infant=group(),toys=group(),dog=group(),bus=group();
   const c=batchOf(cradle),crib=furniture[1];c.box(crib.x+.1,crib.y+.1,.16,crib.w-.2,crib.d-.2,.2,'#8a7458');c.box(crib.x+.13,crib.y+.13,.36,crib.w-.26,crib.d-.26,.05,'#e4decd');for(let x=crib.x+.1;x<=crib.x+crib.w-.1;x+=.16)c.box(x,crib.y+crib.d-.1,.36,.02,.02,.22,'#8a7458');
-  const n=batchOf(infant);n.ball(5.12,.44,5.04,.19,.09,.13,'#e5d2a4',7);n.ball(5.42,.46,5.03,.1,.1,.1,'#bb936f',7);
+  // The face and wrap must read from the first phone frame, above the cot rails.
+  const n=batchOf(infant);
+  n.ball(5.14,.46,5.04,.23,.10,.15,'#cb943d',9);
+  n.ball(5.23,.49,5.04,.09,.077,.14,'#e7bd71',9);
+  n.ball(5.43,.48,5.04,.117,.109,.105,'#d6aa83',9);
+  n.ball(5.49,.514,5.04,.063,.072,.096,'#45352b',9);
   const t=batchOf(toys);t.box(4.55,6.12,.165,.07,.07,.07,'#c0563f');t.box(4.62,6.02,.165,.07,.07,.07,'#d8b25a');t.box(4.59,6.07,.235,.07,.07,.07,'#3f6f8a');
   dog.position.set(2.75,0,5.2);const d=batchOf(dog);d.box(-.14,-.06,.12,.28,.12,.13,'#a26a3c');d.ball(.18,.27,0,.075,.07,.07,'#945c30',6);d.box(.21,-.03,.28,.08,.06,.03,'#693e1e');for(const [x,z] of [[-.12,-.05],[.09,-.05],[-.12,.03],[.09,.03]])d.box(x,z,0,.04,.04,.13,'#784420');
   return {cradle,infant,toys,dog,bus,busBatch:batchOf(bus)};
@@ -243,6 +249,10 @@ function createScene(original){
  const hour={sky:new T.Color(),sun:new T.Color(),hs:new T.Color(),hg:new T.Color(),i:1,h:1,el:1,lit:0};
  const focus3=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster(),mood=new T.Color(),shadowM=new T.Matrix4(),shadowScale=new T.Vector3(),sunDir=new T.Vector3();
  let lastFrame=0,frameSum=0,frames=0,quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
+ // A failed post-processing program otherwise leaves a visible, black canvas.
+ renderer.debug.onShaderError=(gl,program)=>{
+  throw new Error(gl.getProgramInfoLog(program)||'The 3D shader could not link.');
+ };
  const post=createPost(renderer,scene,camera);
  const cam={x:5.3,z:5.3,span:8},pinAt=new T.Vector3();
  function update(state,age,time,{homeFrame=false,tour=false,pick=null,animating=true,focusSchoolOutcome=false,camera:cameraView="follow"}={}){
@@ -251,7 +261,12 @@ function createScene(original){
   if(w!==width||h!==height){width=w;height=h;const dpr=devicePixelRatio||1;renderer.setPixelRatio(Math.min(dpr,[1,1.5,2][quality],Math.sqrt(2.6e6/(w*h))));renderer.setSize(w,h,false);post.setSize(w,h,renderer.getPixelRatio());camera.aspect=w/h;lastSignature='';}
   const plan=townPlan(state,age),here=plan.regionId,born=regionIdFor(state.birth),family=familyAt(state,age);
   // A move glides across the studio floor; a new life, a reload or reduced motion cuts.
-  if(lastSeed===state.seed&&lastHere&&here!==lastHere&&!quietMotion)studio.leave(lastHere,here);else if(lastSeed!==state.seed)studio.cancel();lastHere=here;lastSeed=state.seed;
+  if(!animating||quietMotion||cameraView!=='follow'||lastSeed!==state.seed){
+   if(studio.travelling)studio.cancel();
+  }else if(lastHere&&here!==lastHere){
+   studio.leave(lastHere,here);
+  }
+  lastHere=here;lastSeed=state.seed;
   if(mirrored!==!!plan.mirror){mirrored=!!plan.mirror;board.matrix.copy(mirrored?MIRROR:new T.Matrix4());board.matrixWorldNeedsUpdate=true;renderer.shadowMap.needsUpdate=true;shadowStep=null;lastSignature='';}
   if(!world||appliedKey!==plan.key){appliedKey=plan.key;buildWorld(plan);scenery.update(plan);lastLooks='';camReady=false;shadowStep=null;}
   const looks=[appliedKey,state.seed,state.birth?.household,state.intake?.sex,Math.floor(age/5),family.partner,family.child,castReady].join('/');
@@ -334,9 +349,9 @@ function createScene(original){
   // A phone that cannot hold the frame rate gives up sharpness before it gives up motion.
   const now=performance.now();if(lastFrame){frameSum+=Math.min(120,now-lastFrame);if(++frames===60){const avg=frameSum/59;frames=0;frameSum=0;if(avg>44&&quality>0){quality--;width=0;}else if(avg<26&&quality<2&&++calm>=4){quality++;calm=0;width=0;}}}lastFrame=now;
   // Nothing moved: keep the last picture, spend nothing.
-  const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
+  const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner,world.home.radioMemoryVisible].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
-  post.setNight(hour.lit>.5);post.render();
+  post.setNight(hour.lit>.5);post.setEraWarmth(thaiEraForState(state,age)?.era.grade?.sepia);post.render();
  }
  return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
  }catch(error){disposeScene(scene,renderer,canvas);throw error;}

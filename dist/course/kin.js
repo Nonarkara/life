@@ -94,11 +94,28 @@ const told=new Map(),toldFor=h=>{if(!told.has(h)){const m=new Map();for(const e 
 // A screen may have put a line on the page already translated, before the plan arrived; the page then
 // only knows the translation. Each language's translations of the plan's lines are recognised too.
 const shown=new Map(),shownFor=(lang,translate)=>{if(!shown.has(lang)){const m=new Map();for(const e of INDEX.values()){const was=translate(e.src);if(was!==e.src&&!m.has(was))m.set(was,e);}shown.set(lang,m);}return shown.get(lang);};
-const done=new Map(),ready=[];let loading=null;
+const done=new Map(),ready=[];let loading=null,attempt=0;
 // Run fn once the plan has arrived (i18n re-translates the page then).
 export const onKinReady=fn=>{ready.push(fn);};
-// A failed download is forgotten, so the next render asks again instead of keeping the wrong parent on screen.
-export function loadKin(){loading??=import('./kin-plan.js').then(m=>{build(m.KIN_SCENES);for(const fn of ready)fn();},e=>{loading=null;throw e;});return loading;}
+// A browser remembers failed module URLs for the life of the document. Preserve the build
+// version but use a fresh URL on the next render after a failed request.
+function fetchKin(){
+ if(!attempt)return import('./kin-plan.js');
+ const url=new URL('/course/kin-plan.js',location.origin);
+ url.searchParams.set('retry',String(attempt));
+ return import(url.href);
+}
+export function loadKin(){
+ if(!loading)loading=fetchKin().then(m=>{
+  build(m.KIN_SCENES);
+  for(const fn of ready)fn();
+ },error=>{
+  attempt++;
+  loading=null;
+  throw error;
+ });
+ return loading;
+}
 let current=null;export const setKin=household=>{current=HOUSE[household]??null;if(current&&typeof window!=='undefined')loadKin().catch(()=>{});};export const kinNow=()=>current;
 // Tests and the life simulator read synchronously, so Node keeps the plan resident.
 if(typeof window==='undefined')await loadKin();

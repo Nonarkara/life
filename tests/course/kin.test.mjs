@@ -152,9 +152,10 @@ test('the mother is the one who goes to the back of the house, in every language
  assert.equal(translate(line,'th'),'แม่เดินไปหลังบ้านอยู่พักหนึ่ง');assert.equal(translate(line,'ja'),'母はしばらく家の裏へ行っていた。');assert.equal(translate(line,'ko'),'어머니는 한동안 집 뒤편으로 가 있었다.');
  assert.ok(!/[\u4e00-\u9fff]/.test(translate('What you write becomes what she knows for two weeks.','ko')),'no Chinese left in the Korean');
  assert.ok(!translate('Accept that this is the cost','ja').includes('代价'));
+ assert.match(translate('You searched every source. It took most of what you had, and most of a year, and the list got shorter.','ja'),/一年近く/);
 });
 
-test('in a browser the plan arrives once: lines stay as written until then, are retold after, and a failed download is asked for again',async()=>{
+test('the plan announces readiness once and retells using the current household',async()=>{
  globalThis.window={};
  try{
   const k=await import('../../dist/course/kin.js?browser-'+Date.now());let fired=0;k.onKinReady(()=>fired++);
@@ -166,7 +167,6 @@ test('in a browser the plan arrives once: lines stay as written until then, are 
   assert.equal(k.kinLine(src,src,'en'),'Tell your other father');
   assert.equal(k.kinLine(src,src,'en',x=>x,'GF'),'Tell your father','the answer asked for before the plan arrived was not kept');
  }finally{delete globalThis.window;}
- assert.ok(readFileSync(new URL('../../dist/course/kin.js',import.meta.url),'utf8').includes(',e=>{loading=null;throw e;});'),'a failed download clears the promise');
 });
 
 test('a line that reached the page already translated, before the plan arrived, is still retold',()=>{

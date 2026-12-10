@@ -17,9 +17,15 @@ export function createInhabitedRooms({scene,box,round}){
  }
  // One case object is reparented spatially through life, never cloned per room.
  const schoolCase=new T.Group();scene.add(schoolCase);
- box(0,0,0,.38,.19,.26,'#985c46',schoolCase);box(.015,-.012,.15,.35,.025,.02,'#d2b381',schoolCase);
- for(const x of [.06,.28])box(x,-.015,.07,.025,.025,.11,'#b7a275',schoolCase);
- box(.13,.07,.26,.12,.025,.025,'#625b49',schoolCase);
+ box(0,0,0,.38,.19,.235,'#88503c',schoolCase);
+ box(.007,.004,.227,.366,.182,.033,'#ad7455',schoolCase);
+ // Put the hardware on the room-facing side. This face stays visible from the cutaway.
+ box(0,.185,.191,.38,.005,.023,'#694635',schoolCase);
+ for(const x of [.057,.287]){
+  box(x,.184,.064,.038,.006,.13,'#c89c62',schoolCase);
+  box(x+.007,.183,.126,.024,.007,.027,'#e1bf80',schoolCase);
+ }
+ box(.135,.067,.26,.11,.032,.019,'#51453a',schoolCase);
  const books=new T.Group();scene.add(books);
  for(let i=0;i<6;i++){const g=new T.Group();books.add(g);box(i*.065,0,0,.045,.22,.26-i%2*.04,i%2?'#759085':'#ae8c60',g);}
  const comic=new T.Group();scene.add(comic);box(0,0,0,.25,.22,.035,'#b27d55',comic);box(.03,.02,.036,.17,.16,.003,'#d4c7a4',comic);

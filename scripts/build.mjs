@@ -47,11 +47,13 @@ const localizer=output+'/course/i18n.js';
 let localizerSource=readFileSync(localizer,'utf8');
 for(const [source,url] of languageURLs)localizerSource=localizerSource.replaceAll(source,url);
 writeFileSync(localizer,localizerSource);
-const languagePacks={name:'shared-language-packs',setup(builder){
+const lazyCopy={name:'shared-lazy-copy',setup(builder){
  builder.onResolve({filter:/^\.\/translations-(?:th|zh-CN|ja|ko)\.js$/},args=>
   ({path:languageURLs.get(args.path),external:true}));
+ // Keep a single versioned module URL for household copy and its browser retry.
+ builder.onResolve({filter:/^\.\/kin-plan\.js$/},()=>({path:'/course/kin-plan.js',external:true}));
 }};
-const bundle=options=>build({...options,plugins:[languagePacks]});
+const bundle=options=>build({...options,plugins:[lazyCopy]});
 // The intake entry is a module graph with per-language packs behind dynamic
 // imports. Bundled into one file those packs ship in the entry view; split, the
 // visitor downloads the entry and only the pack they actually read.

@@ -27,17 +27,29 @@ export function createStudio(scene){
  for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.4,R=70+(i%3)*28;closedSet(sets,C+Math.cos(a)*R,C+Math.sin(a)*R,i*131+7);}
  const left=new T.Group();g.add(left);
  let travel=null;
+ function clearDepartedSet(){
+  left.traverse(object=>{
+   object.geometry?.dispose();
+   object.material?.dispose();
+  });
+  left.clear();
+ }
+ function cancel(){
+  travel=null;
+  g.visible=false;
+  clearDepartedSet();
+ }
  return {
   // Starts a glide from the set the life is leaving; returns false when there is nothing to show.
   leave(from,to){if(!from||from===to)return false;const D=hop(from,to);travel={D,start:performance.now()};
-   left.clear();closedSet(left,C+DIR.x*D,C+DIR.z*D,from.length*977);
+   clearDepartedSet();closedSet(left,C+DIR.x*D,C+DIR.z*D,from.length*977);
    sea.visible=D>=hop('sukhumvit','tokyo');sea.scale.x=D*.45;sea.position.set(C+DIR.x*D/2,-1.31,C+DIR.z*D/2);
    g.visible=true;return true;},
   // Where the camera is in the glide: an offset from the new set, and how far it has risen.
   step(now=performance.now()){if(!travel)return null;const p=Math.min(1,(now-travel.start)/GLIDE_MS);
-   if(p>=1){travel=null;g.visible=false;left.clear();return null;}
+   if(p>=1){cancel();return null;}
    const e=p*p*(3-2*p),back=travel.D*(1-e);return {dx:DIR.x*back,dz:DIR.z*back,rise:travel.D*.75*Math.sin(Math.PI*p),far:travel.D*2.2};},
   get travelling(){return !!travel;},
-  cancel(){travel=null;g.visible=false;left.clear();}
+  cancel
  };
 }
