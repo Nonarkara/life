@@ -14,6 +14,7 @@ import {createDistricts,floorAt,overlappingReaderWidth} from './district3d.js';
 import {createRegionScenery} from './region3d.js';
 import {createStudio} from './studio3d.js';
 import {regionAt,region,regionIdFor,household,appearance,childhoodAway,homeRegion} from './regions.js';
+import {thaiEraForState} from './thai-history.js';
 import {dogAt} from './life-choices.js';
 import {rand} from './sim.js';
 import {currentPalette} from './palettes.js';
@@ -336,7 +337,7 @@ function createScene(original){
   // Nothing moved: keep the last picture, spend nothing.
   const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
-  post.setNight(hour.lit>.5);post.render();
+  post.setNight(hour.lit>.5);post.applyEra(thaiEraForState(state,age));post.render();
  }
  return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
  }catch(error){disposeScene(scene,renderer,canvas);throw error;}

@@ -4,6 +4,7 @@ import {lifeRandom} from './diorama-plan.js';
 import {crowdRoster} from './diorama-cast.js';
 import {LOTS,clearOfLots} from './housing-ladder.js';
 import {INTERIORS,SCHOOL_APPROACH} from './interior-layout.js';
+import {getEraPropEntries} from './era-props.js';
 // The town on the board. Institutions keep their positions in every life (school, work,
 // market, clinic), so routes and seats never move; everything else is laid out here from the
 // life's seed, its place and its year. Free-standing props are plain data so tests can prove
@@ -597,6 +598,32 @@ export function createRegionScenery({scene,registerBuilding}){
    for(let i=0;i<14;i++){const x=-5+r()*23,z=(['lanna','isan','east'].includes(layout)?-2.4:-5)+r()*22;if(clearOfRoutes(x-.3,z-.3,.6,.6)&&clearOfLots(x-.3,z-.3,.6,.6)&&!(x>12.6&&z<7.2)&&!Object.values(FOOTPRINTS).some(([a,b,c,e])=>x>a-.4&&x<a+c+.4&&z>b-.4&&z<b+e+.4))bananas(open,x,z);}
   }
   for(const p of PROPS[layout==='river'?'market':style]??PROPS.market)if(has(marks,p[5])&&(plan.abroad||clearOfLots(p[1],p[2],p[3]??0,p[4]??0))&&!(plan.pondDx&&p[1]+(p[3]??0)>13.1&&p[1]<15.9&&p[2]+(p[4]??0)>8.3&&p[2]<10.6))prop(p,open,plan,r);
+  // Era props: objects that existed in a given year (oil lamp, ox cart, radio,
+  // wall phone, VHS shelf, skytrain pillar, smartphone, etc.). Drawn after the
+  // static props so era-specific objects overlay the base town.
+  for(const entry of getEraPropEntries(year,style,marks)){
+    const [kind,x,z,w,d,gate]=entry;
+    if(gate&&!marks[gate])continue;
+    if(!(plan.abroad||clearOfLots(x,z,w??0,d??0)))continue;
+    // Render era prop directly (simple box-based objects)
+    const acc=plan.palette.accent,leaf=plan.palette.leaf;
+    if(kind==='oilLamp'){open.box(x,z,0,.04,.04,S*1.5,'#6d7566');open.box(x-.2,z-.02,S*1.5,.26,.08,.03,'#d9d4c6',1);open.box(x-.06,z+.06,.16,.08,.08,.1,'#e8c86a');}
+    else if(kind==='oxCart'){open.box(x,z,.32,w,d,.24,'#d9d2c0');open.box(x-.02,z-.02,.56,w+.04,d+.04,.03,'#8a7050');open.box(x+.02,z+d/2-.015,.1,.03,.03,.24,STEEL);open.ball(x+.14,.12,z-.015,.12,.12,.012,RUBBER,8);open.ball(x+.14,.12,z+d+.015,.12,.12,.012,RUBBER,8);open.box(x+w/2-.012,z+d/2-.012,.56,.024,.024,.75,'#6b5236');}
+    else if(kind==='radioShelf'){open.box(x,z+.2,w,d,.15,'#8a7050');open.box(x+.02,z+.35,w-.04,.02,.03,'#5a5a52');open.box(x+.04,z+.4,w-.08,.02,.08,'#d9d4c6');}
+    else if(kind==='samlorStand'){return;} // handled by static PROPS samlor entry
+    else if(kind==='canalBoat'){open.box(x,z,.28,w,d,.2,'#d9d2c0');open.box(x-.02,z-.02,.45,w+.04,d+.04,.03,'#8a7050');open.ball(x+.14,.12,z-.015,.12,.12,.012,RUBBER,8);open.ball(x+.14,.12,z+d+.015,.12,.12,.012,RUBBER,8);}
+    else if(kind==='wallPhone'){open.box(x,z+.2,.03,w,.02,'#5a5a52');open.box(x+.02,z+.22,.03,w-.04,.01,'#d9d4c6');open.box(x+w-.05,z+.22,.03,w-.09,.01,'#d9d4c6');open.box(x,z+.23,.01,w,.01,'#5a5a52');open.box(x,z+.23,.03,w,.01,'#d9d4c6');open.box(x-.01,z+.24,w+.02,.01,'#5a5a52');}
+    else if(kind==='vhsShelf'){open.box(x,z+.1,w,d,.15,'#5a5a52');open.box(x+.02,z+.25,w-.04,.02,.03,'#3a3a3a');open.box(x+.04,z+.28,w-.08,.02,.06,'#e8c86a');open.box(x+.06,z+.34,w-.12,.02,.03,'#e8c86a');}
+    else if(kind==='colourTv'){open.box(x,z+.15,w*.6,d*.4,.25,'#5a5a52');open.box(x+.02,z+.4,w*.56,d*.36,.02,'#e8e4d8');open.box(x+.04,z+.42,w*.52,d*.32,.01,'#1a1a2e');}
+    else if(kind==='modem'){open.box(x,z+.15,w*.3,d*.3,.15,'#5a5a52');open.box(x+.02,z+.3,w*.26,d*.26,.02,'#e8e4d8');open.box(x+.04,z+.32,w*.22,d*.22,.015,'#a5a5a2');}
+    else if(kind==='hondaCub'){return;} // handled by static PROPS motorbike entry
+    else if(kind==='skytrainPillar'){open.box(x,z,0,w,d,S*2.1,'#8a8880');open.box(x-.02,z-.02,S*2.1,.04,.04,.1,'#5a5a52');open.box(x+w-.02,z-.02,S*2.1,.04,.04,.1,'#5a5a52');}
+    else if(kind==='mobilePhone'){open.box(x,z+.05,w*.15,d*.15,.1,'#5a5a52');open.box(x+.02,z+.17,w*.11,d*.11,.01,'#e8e4d8');}
+    else if(kind==='internetCafe'){open.box(x,z+.2,w,d,.2,'#8a7050');open.box(x+.02,z+.4,w-.04,.02,.04,'#5a5a52');open.box(x+.04,z+.44,w-.08,.02,.08,'#d9d4c6');open.box(x+.06,z+.52,w-.12,.02,.03,'#d9d4c6');}
+    else if(kind==='smartphone'){open.box(x,z+.05,w*.12,d*.15,.08,'#5a5a52');open.box(x+.02,z+.17,w*.08,d*.11,.01,'#e8e4d8');}
+    else if(kind==='mrts'){open.box(x,z,0,w,d,S*1.8,'#8a8880');open.box(x-.02,z-.02,S*1.8,.04,.04,.1,'#5a5a52');open.box(x+w-.02,z-.02,S*1.8,.04,.04,.1,'#5a5a52');open.box(x,z+.3,w*.8,d*.4,.02,'#e8e4d8');}
+    else if(kind==='qrCode'){open.box(x,z+.05,w*.1,d*.1,.05,'#5a5a52');open.box(x+.02,z+.17,w*.06,d*.06,.01,'#ffffff');open.box(x+.03,z+.18,w*.04,d*.04,.005,'#1a1a1a');open.box(x+.05,z+.2,w*.02,d*.02,.005,'#1a1a1a');open.box(x+.07,z+.18,w*.02,d*.04,.005,'#1a1a1a');open.box(x+.09,z+.22,w*.02,d*.02,.005,'#1a1a1a');}
+  }
   // Whoever sits in this town has something to sit on.
   for(const row of crowdRoster(plan))if(row.role==='still'&&row.pose==='sit'){open.box(row.x-.13,row.z-.13,.235,.26,.26,.03,marks.stools?P.accent:'#8a7050');for(const [a,e] of [[-.11,-.11],[.08,-.11],[-.11,.08],[.08,.08]])open.box(row.x+a,row.z+e,0,.03,.03,.235,'#6b5a45');}
   // Wires between the poles once a place has mains.
