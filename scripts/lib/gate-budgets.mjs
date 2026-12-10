@@ -94,7 +94,7 @@ export const TAP = {
   floor: 24
 };
 // A control inside a row, tab strip or toolbar is dense.
-export const DENSE = '.console-nav,.tabs,.transport,.plan-steps,.plan-seg,.plan-row,.plan-card,.plan-strip,.allocation-row,.event-list,.graphs,.snapshot-stats,.money-pane';
+export const DENSE = '.console-nav,.tabs,.transport,.world-tools,.plan-steps,.plan-seg,.plan-row,.plan-card,.plan-strip,.allocation-row,.event-list,.graphs,.snapshot-stats,.money-pane';
 
 // The screen's PRIMARY ACTION is found by what the control says (THE-BOOK
 // rule 33: "verb + object"), not by how big it is — the largest control on a
