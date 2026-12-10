@@ -22,7 +22,7 @@ try{
  const rendererWarnings=[];
  await page.addInitScript(()=>window.addEventListener('life-first-frame',()=>{window.firstWorldFrame=true;},{once:true}));
  page.on('console',message=>{
-  if(/3D (?:interrupted|unavailable)/i.test(message.text()))rendererWarnings.push(message.text());
+  if(/3D (?:interrupted|unavailable)|Shader Error|Geometry.*NaN/i.test(message.text()))rendererWarnings.push(message.text());
  });
  async function expect3D(label){
   await page.waitForFunction(()=>window.firstWorldFrame);
@@ -33,6 +33,24 @@ try{
   });
   assert.deepEqual(rendererWarnings,[],label);
   assert.ok(await page.locator('canvas#world').isHidden(),label);
+  const png=await page.locator('canvas.world-renderer').screenshot();
+  const toneCount=await page.evaluate(async data=>{
+   const image=new Image();
+   image.src='data:image/png;base64,'+data;
+   await image.decode();
+   const sample=document.createElement('canvas');
+   sample.width=48;
+   sample.height=48;
+   const ctx=sample.getContext('2d');
+   ctx.drawImage(image,0,0,48,48);
+   const pixels=ctx.getImageData(0,0,48,48).data;
+   const tones=new Set();
+   for(let i=0;i<pixels.length;i+=4){
+    tones.add([pixels[i]>>4,pixels[i+1]>>4,pixels[i+2]>>4].join(','));
+   }
+   return tones.size;
+  },png.toString('base64'));
+  assert.ok(toneCount>=12,label+' rendered world tones: '+toneCount);
  }
  page.on('pageerror',error=>errors.push(error.message));
  page.setDefaultTimeout(/127\.0\.0\.1|localhost/.test(base)?20000:40000);
