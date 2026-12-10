@@ -153,3 +153,18 @@ test('the mother is the one who goes to the back of the house, in every language
  assert.ok(!/[\u4e00-\u9fff]/.test(translate('What you write becomes what she knows for two weeks.','ko')),'no Chinese left in the Korean');
  assert.ok(!translate('Accept that this is the cost','ja').includes('代价'));
 });
+
+test('in a browser the plan arrives once: lines stay as written until then, are retold after, and a failed download is asked for again',async()=>{
+ globalThis.window={};
+ try{
+  const k=await import('../../dist/course/kin.js?browser-'+Date.now());let fired=0;k.onKinReady(()=>fired++);
+  const src='Tell your mother';
+  assert.equal(k.kinLine(src,src,'en',x=>x,'GF'),src,'nothing is retold before the plan arrives, and nothing is cached');
+  k.setKin('parents');k.setKin('grandfather');k.setKin('fathers');
+  await k.loadKin();await k.loadKin();
+  assert.equal(fired,1,'built once, announced once');
+  assert.equal(k.kinLine(src,src,'en'),'Tell your other father');
+  assert.equal(k.kinLine(src,src,'en',x=>x,'GF'),'Tell your father','the answer asked for before the plan arrived was not kept');
+ }finally{delete globalThis.window;}
+ assert.ok(readFileSync(new URL('../../dist/course/kin.js',import.meta.url),'utf8').includes(',e=>{loading=null;throw e;});'),'a failed download clears the promise');
+});

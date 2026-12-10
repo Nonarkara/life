@@ -94,7 +94,8 @@ const told=new Map(),toldFor=h=>{if(!told.has(h)){const m=new Map();for(const e 
 const done=new Map(),ready=[];let loading=null;
 // Run fn once the plan has arrived (i18n re-translates the page then).
 export const onKinReady=fn=>{ready.push(fn);};
-export function loadKin(){loading??=import('./kin-plan.js').then(m=>{build(m.KIN_SCENES);for(const fn of ready)fn();});return loading;}
+// A failed download is forgotten, so the next render asks again instead of keeping the wrong parent on screen.
+export function loadKin(){loading??=import('./kin-plan.js').then(m=>{build(m.KIN_SCENES);for(const fn of ready)fn();},e=>{loading=null;throw e;});return loading;}
 let current=null;export const setKin=household=>{current=HOUSE[household]??null;if(current&&typeof window!=='undefined')loadKin().catch(()=>{});};export const kinNow=()=>current;
 // Tests and the life simulator read synchronously, so Node keeps the plan resident.
 if(typeof window==='undefined')await loadKin();
