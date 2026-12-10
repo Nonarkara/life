@@ -349,7 +349,7 @@ function createScene(original){
   // A phone that cannot hold the frame rate gives up sharpness before it gives up motion.
   const now=performance.now();if(lastFrame){frameSum+=Math.min(120,now-lastFrame);if(++frames===60){const avg=frameSum/59;frames=0;frameSum=0;if(avg>44&&quality>0){quality--;width=0;}else if(avg<26&&quality<2&&++calm>=4){quality++;calm=0;width=0;}}}lastFrame=now;
   // Nothing moved: keep the last picture, spend nothing.
-  const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
+  const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner,world.home.radioMemoryVisible].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
   post.setNight(hour.lit>.5);post.setEraWarmth(thaiEraForState(state,age)?.era.grade?.sepia);post.render();
  }

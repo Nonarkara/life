@@ -94,9 +94,17 @@ export function furnishHome({root,batchOf,group,chair,plan}){
  storeys(b,plan,wall);
  // Height marks and shelves come from inhabited3d; the kitchen stool stays out of every route.
  void KITCHEN;
- return {update(state,age,context,time,cooking=false){if(looseScrew)looseScrew.visible=radioWasOpened(state,age);const feeds=kitchenFeeds(state,age);plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;if(!cooking)return;
+ return {
+  get radioMemoryVisible(){return looseScrew?.visible??false;},
+  update(state,age,context,time,cooking=false){
+   if(looseScrew)looseScrew.visible=radioWasOpened(state,age);
+   const feeds=kitchenFeeds(state,age);
+   plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;
+   if(!cooking)return;
   // Every few seconds the wok catches: the whole ring leaps, and the pan is tossed.
-  const flare=Math.max(0,Math.sin(time*1.7))**8,toss=flare*.05;tongues.forEach((g,i)=>{g.scale.y=.7+Math.abs(Math.sin(time*(17+i*1.3)+i*2.1))*.75+flare*2.2;g.scale.x=g.scale.z=.85+Math.sin(time*23+i)*.2;});wok.position.y=fy+.13+toss;wok.rotation.z=Math.sin(time*5.5)*.05+toss;steam.position.y=(time*.35)%.14;}};
+  const flare=Math.max(0,Math.sin(time*1.7))**8,toss=flare*.05;tongues.forEach((g,i)=>{g.scale.y=.7+Math.abs(Math.sin(time*(17+i*1.3)+i*2.1))*.75+flare*2.2;g.scale.x=g.scale.z=.85+Math.sin(time*23+i)*.2;});wok.position.y=fy+.13+toss;wok.rotation.z=Math.sin(time*5.5)*.05+toss;steam.position.y=(time*.35)%.14;
+  }
+ };
 }
 furnishHome.metrics={seat:.235,tableTop:m(.73)};
 // The room is one floor of a building. Its back walls rise into the rest of it, cut open like a
