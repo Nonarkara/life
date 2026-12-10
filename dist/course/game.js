@@ -42,7 +42,7 @@ import {rememberedLeagueWinner} from './replay-echoes.js';
 import {newStory,encounterById,storyContext,storyText,resolveEncounter,setFamiliar,familiarIds} from './encounters.js';
 import {metScenes,rememberScenes} from './scene-memory.js';
 import {availablePathways,PATHWAYS} from './pathways.js';
-import {pendingPivots,pivotById,applyPivot,locksFor,openOptions,ERAS} from './pivots.js';
+import {pendingPivots as automaticPivots,pivotById,applyPivot,locksFor,openOptions,ERAS} from './pivots.js';
 import {verdictTitle} from './life-verdict.js';
 import {keepPoint,forgetAfter,metFor,pointAges,goBack,timesBack} from './checkpoints.js';
 import {inWorldOrder} from './option-order.js';
@@ -197,6 +197,9 @@ function allocations(){state={...state,effort:lockedEffort(state)};const root=$(
  if(notes.length){const note=document.createElement('p');note.textContent=notes.join(' · ');details.append(note);}proj.append(details);
  radar();}
 function field(key,label,options){const wrap=document.createElement('div');wrap.className='profile-field';const l=document.createElement('label');l.textContent=label;l.htmlFor='profile-'+key;const select=document.createElement('select');select.id='profile-'+key;select.name=key;select.setAttribute('aria-label',label);for(const[value,text]of options){const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o);}select.value=state.profile[key]??(key==='focus'?'none':'');select.onchange=()=>{state={...state,profile:sanitiseProfile({...state.profile,[key]:select.value},state.age)};render();document.querySelector(`[name="${key}"]`)?.focus({preventScroll:true});};wrap.append(l,select);$('profile-fields').append(wrap);}
+// A voluntary visit lasts for this station only.
+let leagueVisit=new URL(location.href).searchParams.get('activity')==='football'?state.age:null;
+const pendingPivots=life=>automaticPivots(life,{includeLeague:leagueVisit===life.age});
 // The two hard questions at this station. A question is answered by choosing,
 // not by adjusting, and the answer holds for the five years that follow.
 function questions(){
@@ -204,6 +207,12 @@ function questions(){
  const waiting=pendingPivots(state),answered=(state.pivots??[]).filter(r=>r.station===state.age);
  if(!waiting.length){
   const done=document.createElement('p');done.className='fine';done.textContent='The questions at this station are answered. The answers hold for these five years.';root.append(done);
+  if(automaticPivots(state,{includeLeague:true}).some(p=>p.league)){
+   const football=document.createElement('button');
+   football.type='button';football.textContent=({en:'Football seasons',th:'ฤดูกาลฟุตบอล','zh-CN':'足球赛季',ja:'サッカーのシーズン',ko:'축구 시즌'})[preferences.language]??'Football seasons';
+   football.onclick=()=>{leagueVisit=state.age;tab='questions';render();};
+   root.append(football);
+  }
   for(const record of answered){const line=document.createElement('p');line.className='pivot-answer';line.textContent=record.note;root.append(line);}return;
  }
  const pivot=waiting[0],card=document.createElement('section');card.className='pivot';

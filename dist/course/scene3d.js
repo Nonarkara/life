@@ -245,7 +245,11 @@ function createScene(original){
   roster.forEach((row,i)=>{const a=crowd[i];a.setLook(appearance(rand,seed+row.salt,'crowd'+row.salt,here,{sex:row.sex,elder:row.elder}));if(row.youth){if(youthsInOwnClothes(year))wearOwnClothes(a,seed+row.salt*37,row.age);else dressActor(a,'youth'+row.salt,row.sex,state,row.age,year,{place:plan.place});return;}dressActor(a,'crowd'+row.salt,row.sex,state,row.child?10:30,year,{elder:row.elder,place:plan.place,stoop:row.elder?.12:0,monk:row.robe,headScale:row.child?1.2:1});});
  }
  let roster=[];
- let lost=false;canvas.addEventListener('webglcontextlost',()=>{lost=true;});
+ let lost=false;canvas.addEventListener('webglcontextlost',()=>{
+  lost=true;
+  // A paused scene still needs a frame to select its retained Canvas renderer.
+  window.dispatchEvent(new Event('life-stage-art'));
+ });
  const hour={sky:new T.Color(),sun:new T.Color(),hs:new T.Color(),hg:new T.Color(),i:1,h:1,el:1,lit:0};
  const focus3=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster(),mood=new T.Color(),shadowM=new T.Matrix4(),shadowScale=new T.Vector3(),sunDir=new T.Vector3();
  let lastFrame=0,frameSum=0,frames=0,quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();

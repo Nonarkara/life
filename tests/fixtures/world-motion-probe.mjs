@@ -103,5 +103,14 @@ try{
  const before=await page.evaluate(()=>window.worldFrames);
  await page.evaluate(()=>new Promise(resolve=>{let count=0;const frame=()=>++count===15?resolve():requestAnimationFrame(frame);requestAnimationFrame(frame);}));
  assert.equal(await page.evaluate(()=>window.worldFrames),before,'pause leaves the world still');
+ const had3D=await page.locator('canvas.world-renderer:visible').count();
+ if(had3D){
+  await page.evaluate(()=>{
+   const canvas=document.querySelector('canvas.world-renderer');
+   canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
+  });
+  await page.locator('canvas#world:visible').waitFor();
+  assert.equal(await page.locator('canvas.world-renderer:visible').count(),0);
+ }
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}

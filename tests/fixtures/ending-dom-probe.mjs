@@ -141,6 +141,18 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>document.querySelector('.recap-column--lead > .ending-route'));
  }
+ const card=page.locator('.life-card-tools');
+ await card.locator('summary').click();
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.mouse.move(Math.round(page.viewportSize().width*.65),400);
+ await page.mouse.wheel(0,2400);
+ await page.waitForFunction(()=>window.scrollY>100);
+ const bottom=card.locator('button').first();
+ await bottom.scrollIntoViewIfNeeded();
+ assert.ok(await bottom.isVisible(),'expanded life card controls can be reached');
+ await page.keyboard.press('Control+Home');
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.waitForFunction(()=>scrollY===0);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({width,language,stacks:{lead:shape.lead.h,data:shape.data.h},total:ending.total,metrics:ending.metricNames}));
  await page.close();
