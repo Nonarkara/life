@@ -1,5 +1,6 @@
 // Follow the featured birth from landing through two real phone playthroughs.
 import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
 import {CHILD_CHOICES} from '../../dist/course/childhood-choices.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {pendingPivots,openOptions} from '../../dist/course/pivots.js';
@@ -18,6 +19,21 @@ const filePrefix=process.env.SCHOOL_PREVIEW_SHOTS;
 try{
  const page=await browser.newPage({viewport:{width,height},hasTouch:width<=1024,reducedMotion:'reduce',serviceWorkers:'block'});
  const errors=[];
+ const rendererWarnings=[];
+ await page.addInitScript(()=>window.addEventListener('life-first-frame',()=>{window.firstWorldFrame=true;},{once:true}));
+ page.on('console',message=>{
+  if(/3D (?:interrupted|unavailable)/i.test(message.text()))rendererWarnings.push(message.text());
+ });
+ async function expect3D(label){
+  await page.waitForFunction(()=>window.firstWorldFrame);
+  assert.deepEqual(rendererWarnings,[],label);
+  await page.locator('canvas.world-renderer:visible').waitFor().catch(error=>{
+   assert.deepEqual(rendererWarnings,[],label);
+   throw error;
+  });
+  assert.deepEqual(rendererWarnings,[],label);
+  assert.ok(await page.locator('canvas#world').isHidden(),label);
+ }
  page.on('pageerror',error=>errors.push(error.message));
  page.setDefaultTimeout(/127\.0\.0\.1|localhost/.test(base)?20000:40000);
  if(process.env.SCHOOL_PREVIEW_SIZE){
@@ -56,7 +72,9 @@ try{
   await seen.locator('#child-title').waitFor();
   await openChoices();
   const option=child.options.find(o=>o.id===id);
-  await seen.locator('.pivot-option').filter({hasText:t(option.label)}).click();
+  const choice=seen.locator('.pivot-option').filter({hasText:t(option.label)});
+  if(width<=1024)await choice.tap();
+  else await choice.click();
   await seen.locator('#child-continue').click();
  }
 
@@ -106,6 +124,20 @@ try{
  }
 
  await seen.getByRole('heading',{name:t(child.title),exact:true}).waitFor();
+ await expect3D('opening classroom');
+ if(width===390&&height===844){
+  await page.setViewportSize({width:844,height:390});
+  const landscape=await page.evaluate(()=>{
+   const world=document.querySelector('.world-renderer').getBoundingClientRect();
+   const choice=document.querySelector('.decision-dialog[open]').getBoundingClientRect();
+   return {sceneHeight:world.height,sceneRight:world.right,choiceLeft:choice.left,
+    choiceBottom:choice.bottom,viewportHeight:innerHeight};
+  });
+  assert.ok(landscape.sceneHeight>=150,JSON.stringify(landscape));
+  assert.ok(landscape.sceneRight<=landscape.choiceLeft+1,JSON.stringify(landscape));
+  assert.ok(landscape.choiceBottom<=landscape.viewportHeight+1,JSON.stringify(landscape));
+  await page.setViewportSize({width,height});
+ }
  assert.equal(await seen.locator('.child-replay-memory').count(),0);
  assert.equal(await review.count(),0,'the first childhood does not reveal the adult result');
  await openChoices();
@@ -119,6 +151,7 @@ try{
  assert.ok(!await read().then(state=>state.childhood.choices.length),'the hint is shown before committing');
  await shot('child');
  await answer('school_say');
+ await expect3D('after first childhood choice');
  const first=await reachReview();
  const firstCode=encodeBirth(first.state);
  assert.ok(validate(first.state));
@@ -135,8 +168,8 @@ try{
    return rect.left>=0&&rect.right<=innerWidth&&rect.top>=0&&rect.bottom<=innerHeight&&
     element.scrollWidth<=element.clientWidth+1&&getComputedStyle(element).backgroundColor!=='rgba(0, 0, 0, 0)';
   }),'the activity caption fits and has a readable background');
-  const world=page.locator('canvas.world-renderer:visible,canvas#world:visible').first();
-  return world.screenshot();
+  await expect3D(expected);
+  return page.locator('canvas.world-renderer').screenshot();
  }
  const workFrame=await expectScene('Learning a trade');
  await shot('first');
@@ -177,6 +210,49 @@ try{
  assert.equal((await read()).childhood.choices[0].choice,'school_ask_teacher');
  assert.equal(await review.innerText(),record);
  assert.deepEqual(errors,[]);
+ if(filePrefix){
+  await writeFile(filePrefix+'-trade.json',JSON.stringify(first.state,null,2)+'\n');
+  await writeFile(filePrefix+'-college.json',JSON.stringify(replay.state,null,2)+'\n');
+ }
+
+ // Loss of WebGL is supported through the same classroom action and save path.
+ const fallback=await browser.newPage({viewport:{width,height},hasTouch:true,
+  reducedMotion:'reduce',serviceWorkers:'block'});
+ await fallback.addInitScript(()=>{
+  window.addEventListener('life-first-frame',()=>{window.firstWorldFrame=true;},{once:true});
+  const getContext=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(type,...args){
+   return type.startsWith('webgl')?null:getContext.call(this,type,...args);
+  };
+ });
+ fallback.setDefaultTimeout(/127\.0\.0\.1|localhost/.test(base)?20000:60000);
+ fallback.setDefaultNavigationTimeout(60000);
+ const fallbackErrors=[];
+ fallback.on('pageerror',error=>fallbackErrors.push(error.message));
+ const fallbackWarnings=[];
+ fallback.on('console',message=>{
+  if(/3D unavailable/.test(message.text()))fallbackWarnings.push(message.text());
+ });
+ await fallback.goto(base+'/?featured=school&lang='+language,{waitUntil:'domcontentloaded'});
+ const fallbackPlay=fallback.locator('#overview .actions .begin[href*="featured=school"]');
+ await fallbackPlay.click();
+ await fallback.locator('#birth-card[open] #birth-begin').click();
+ await fallback.waitForFunction(()=>window.firstWorldFrame);
+ assert.equal(fallbackWarnings.length,1,'WebGL initialization selected the Canvas fallback');
+ await fallback.locator('canvas#world:visible').waitFor();
+ assert.ok(await fallback.locator('canvas.world-renderer').isHidden());
+ const dialog=fallback.locator('.decision-dialog[open]');
+ await dialog.locator('#child-title').waitFor();
+ const pager=dialog.locator('.decision-pager:visible');
+ if(await pager.count()&&(await pager.innerText()).includes('→'))await pager.click();
+ const give=child.options.find(option=>option.id==='school_say');
+ await dialog.locator('.pivot-option').filter({hasText:t(give.label)}).focus();
+ await fallback.keyboard.press('Enter');
+ await dialog.locator('#child-continue').focus();
+ await fallback.keyboard.press('Enter');
+ await fallback.waitForFunction(()=>JSON.parse(localStorage.getItem('life-course-v2'))?.childhood?.choices[0]?.choice==='school_say');
+ assert.deepEqual(fallbackErrors,[]);
+ await fallback.close();
  console.log(JSON.stringify({language,width,firstPath:first.state.history.at(-1).pathway,
   replayPath:replay.state.history.at(-1).pathway,firstLearning:first.state.history.at(-1).pathwayLearning,
   replayLearning:replay.state.history.at(-1).pathwayLearning,age:replay.state.age}));
