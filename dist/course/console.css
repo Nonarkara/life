@@ -103,6 +103,7 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
 .console-mode.recap-stage{height:auto;min-height:100dvh;overflow:visible}
 .console-mode.recap-stage main{display:block;height:auto;overflow:visible}
 .console-mode.recap-stage:not(.show-ending-world) :is(.player-console,.console-reader,.console-cards,.console-panel,.rpg-dock){overflow:visible;overscroll-behavior:auto;max-height:none}
+.console-mode.recap-stage:not(.show-ending-world) .rpg-dock{display:block}
 .console-mode.recap-stage .player-console{max-width:1200px;margin:0 auto;border-top:0;overflow:visible}
 .console-mode.recap-stage .console-reader{border-left:0;border-top:2px solid var(--ink)}
 .console-mode.recap-stage .decision{max-width:none;margin:0;padding:0}

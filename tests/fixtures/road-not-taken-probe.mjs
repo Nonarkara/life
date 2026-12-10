@@ -152,7 +152,13 @@ ${error.message}`,{cause:error});
       line.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
     },{translated});
     await page.reload({waitUntil:'domcontentloaded'});
-    await page.locator('.latest-event summary').click();
+    // Reload can reopen this station's next optional decision. Leave it
+    // unanswered so the same saved chapter record is what we read again.
+    const summary=latest.locator('summary:visible');
+    const returnToLife=dialog.locator('.decision-set-aside:visible');
+    await summary.or(returnToLife).first().waitFor();
+    if(await returnToLife.isVisible())await returnToLife.click();
+    await summary.click();
     assert.equal((await snapshot()).pivotFlags[flag],state.age,'the declined choice survives reload');
     assert.ok((await page.locator('#last-event').innerText()).includes(translated));
     assert.deepEqual(errors,[]);
