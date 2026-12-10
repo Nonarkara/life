@@ -168,3 +168,11 @@ test('in a browser the plan arrives once: lines stay as written until then, are 
  }finally{delete globalThis.window;}
  assert.ok(readFileSync(new URL('../../dist/course/kin.js',import.meta.url),'utf8').includes(',e=>{loading=null;throw e;});'),'a failed download clears the promise');
 });
+
+test('a line that reached the page already translated, before the plan arrived, is still retold',()=>{
+ const src="The driver's son is your age and quicker at sums than you are. Your mother has noticed you playing together and has said nothing yet.";
+ for(const lang of ['th','zh-CN','ja','ko']){const tr=x=>translate(x,lang),was=tr(src),want=kinLine(src,was,lang,tr,'FF');
+  assert.notEqual(want,was,lang);assert.equal(kinLine(was,was,lang,tr,'FF'),want,lang+': the translation alone is recognised');}
+ const ko=translate(src,'ko');assert.match(kinLine(ko,ko,'ko',x=>translate(x,'ko'),'FF'),/다른 아버지/);
+ assert.equal(kinLine(ko,ko,'ko',x=>translate(x,'ko'),'MM'),ko,'a household this line does not change is left alone');
+});

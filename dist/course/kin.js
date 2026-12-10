@@ -42,7 +42,7 @@ function build(KIN_SCENES){
   if(/\{(friend|partner)\}/.test(src))PEOPLE.push([new RegExp('^'+src.split(/(\{(?:friend|partner)\})/).map(p=>/^\{/.test(p)?'([^.,;:!?]+?)':p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('')+'$'),entry,[...src.matchAll(/\{(friend|partner)\}/g)].map(m=>m[0])]);
  }
  for(const [id,scene] of Object.entries(KIN_SCENES))for(const src of Object.keys(scene.custom??{}))if(!INDEX.has(src))INDEX.set(src,{src,tpl:src,custom:scene.custom[src],customLang:scene.customLang?.[src],scene:id,mixed:{mother:true,father:true}});
- told.clear();done.clear();loaded=true;
+ told.clear();shown.clear();done.clear();loaded=true;
 }
 export const kinEntry=src=>INDEX.get(src);
 // Scenes whose premise needs the parent a household does not have. Kept here, not in the plan, because
@@ -91,6 +91,9 @@ export function kinLang(text,lang,entry,h){
 // The page sometimes copies a line it has already shown into another element. A line already retold in
 // English is recognised by what it now says, so it can still be translated, or left alone.
 const told=new Map(),toldFor=h=>{if(!told.has(h)){const m=new Map();for(const e of INDEX.values()){const now=fillKin(e,h);if(now!==e.src)m.set(now,e);}told.set(h,m);}return told.get(h);};
+// A screen may have put a line on the page already translated, before the plan arrived; the page then
+// only knows the translation. Each language's translations of the plan's lines are recognised too.
+const shown=new Map(),shownFor=(lang,translate)=>{if(!shown.has(lang)){const m=new Map();for(const e of INDEX.values()){const was=translate(e.src);if(was!==e.src&&!m.has(was))m.set(was,e);}shown.set(lang,m);}return shown.get(lang);};
 const done=new Map(),ready=[];let loading=null;
 // Run fn once the plan has arrived (i18n re-translates the page then).
 export const onKinReady=fn=>{ready.push(fn);};
@@ -105,6 +108,7 @@ export function kinLine(src,said,lang,translate=(x)=>x,h=current){
  if(!h||!src||!loaded)return said;const key=h+'|'+lang+'|'+src+'|'+said;if(done.has(key))return done.get(key);
  // A line the dictionary has not translated (or not yet) is still English: retell it in English.
  {const back=toldFor(h).get(src);if(back&&!INDEX.has(src)){if(lang==='en')return src;const was=translate(back.src);return was===back.src?src:back.customLang?.[h]?.[lang]??kinLang(was,lang,back,h);}}
+ if(lang!=='en'&&!INDEX.has(src)){const back=shownFor(lang,translate).get(src);if(back){const out=back.customLang?.[h]?.[lang]??kinLang(src,lang,back,h);done.set(key,out);return out;}}
  if(lang!=='en'&&said===src)lang='en';
  let out=said;const one=(entry,shown)=>lang==='en'?fillKin(entry,h):entry.customLang?.[h]?.[lang]??kinLang(shown,lang,entry,h);
  const exact=INDEX.get(src);
