@@ -495,7 +495,10 @@ body.has-plan .plan-title{display:none}
 .world-tools{display:flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
 .world-tools #world-view{min-height:44px;max-width:100%;font-size:calc(11px * var(--reading-scale,1));padding:2px 8px;background:var(--deck,#0a0e14);color:var(--deck-text,#f3efe3);border:0}
 .world-tools #world-view:focus-visible{outline-color:var(--deck-accent,#f59e0b)}
-/* A text control belongs in the caption row beside the view selector. */
+/* Match the desktop caption row across native select implementations. */
+@media(min-width:900px) and (pointer:fine){
+ .world-tools #world-view{box-sizing:border-box;height:32px;min-height:32px}
+}
 @media(max-width:720px){
  .stage:has(#world-view:not([hidden])) .town-caption{bottom:58px;max-width:calc(100% - 16px)}
 }
