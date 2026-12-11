@@ -62,7 +62,8 @@ async function runOnce(file){
 // Playwright labels a navigation timeout with the API operation and error name.
 // A locator wait or an assertion about time can describe a product regression.
 const navigationTimedOut = ({code, signal, stderr}) => code !== 0 && !signal &&
- /^TimeoutError: (?:page|frame)\.(?:goto|reload|waitForNavigation): Timeout \d+ms exceeded\.?\r?$/m.test(stderr) &&
+ /^(?:TimeoutError: )?(?:page|frame)\.(?:goto|reload|waitForNavigation): Timeout \d+ms exceeded\.?\r?$/m.test(stderr) &&
+ (/^TimeoutError: /m.test(stderr) || /^\s+name: 'TimeoutError'[,\r]?$/m.test(stderr)) &&
  !/^AssertionError\b/m.test(stderr);
 async function runProbe(file){
  const start=Date.now();
