@@ -72,7 +72,7 @@ The MSH sweep read **en, th, zh-CN, ja, ko**.
 
 ## The deployed site
 
-The host serves build `9308d7471c27` — the same bytes that passed the gates (checked 2026-12-07T05:50:48.658Z).
+The host serves build `45e6b25237ff` — the same bytes that passed the gates (checked 2026-12-11T07:48:04.844Z).
 
 Live audit: last measured 2026-11-21T03:27:56.762Z — that capture carries no build id.
 

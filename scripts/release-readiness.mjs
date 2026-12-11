@@ -123,13 +123,23 @@ const liveNote = !live
     : `last measured ${live.summary?.when ?? 'at an unknown time'} — that capture carries no build id`;
 
 const deployState = receipt?.state ?? 'not checked';
+// A receipt describes the tree as it was when the receipt was taken. If the
+// tree has been rebuilt since, `state: current` is a statement about an older
+// build and reads exactly like a fresh one — this document said "the same
+// bytes that passed the gates" for a build nobody was serving, twice. The
+// build id in out/build.json is the only thing that can say whether the
+// receipt still speaks for this tree, and comparing the two files is local:
+// it adds no network to the release path.
+const receiptStale = !!receipt && !!build && receipt.local !== build.build;
 const deployLine = !receipt
   ? 'The deploy receipt has not been taken. Run `node scripts/deploy-receipt.mjs`.'
-  : deployState === 'current'
-    ? `The host serves build \`${receipt.remote}\` — the same bytes that passed the gates (checked ${receipt.when}).`
-    : deployState === 'behind'
-      ? `The host serves build \`${receipt.remote}\`; the tree on disk is \`${receipt.local}\`. They are not the same bytes (checked ${receipt.when}).`
-      : `The host could not be read (${receipt.reason ?? 'no reason recorded'}). Nothing is claimed about what is deployed.`;
+  : receiptStale
+    ? `The deploy receipt is **STALE**: it was taken against build \`${receipt.local}\` (${receipt.when}) and the tree on disk is now \`${build.build}\`. Nothing here says what is deployed. Run \`node scripts/deploy-receipt.mjs\`.`
+    : deployState === 'current'
+      ? `The host serves build \`${receipt.remote}\` — the same bytes that passed the gates (checked ${receipt.when}).`
+      : deployState === 'behind'
+        ? `The host serves build \`${receipt.remote}\`; the tree on disk is \`${receipt.local}\`. They are not the same bytes (checked ${receipt.when}).`
+        : `The host could not be read (${receipt.reason ?? 'no reason recorded'}). Nothing is claimed about what is deployed.`;
 
 const lines = [
   '# Release readiness',
