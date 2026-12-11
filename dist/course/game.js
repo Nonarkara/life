@@ -269,7 +269,7 @@ function questions(){
     const label=document.createElement('span');label.className='pivot-label';label.textContent=option.label;
     const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;
     button.append(number,label,cost,...popLine(pivot.id,option.id));
-    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:option.label,text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
+    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;if(pivot.league)leagueVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:option.label,text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
  const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,question,context,...(marketChart?[marketChart]:[]));
