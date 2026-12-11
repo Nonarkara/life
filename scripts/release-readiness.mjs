@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { LANGUAGES } from './lib/gate-budgets.mjs';
+import { readShippedPaths, classifyBacklog, describeBacklog } from './lib/backlog-scope.mjs';
 
 const read = (path, fallback = null) => {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
@@ -45,6 +46,14 @@ const slopCounts = slop.reduce((sum, s) => ({
   advisory: sum.advisory + (s.counts?.advisory ?? 0)
 }), { S0: 0, S1: 0, S2: 0, advisory: 0 });
 const slopMeasured = slop.every(s => s.counts);
+
+// The design law's own queue. `npm run check:slop` prints its size as one
+// number, and the law scans the whole project — so that number counts the
+// evidence this project writes about itself and the source art the build
+// turns into something else. This says where each entry actually is, by asking
+// the built tree. It is a reading, not a gate: the checker still fails on
+// anything new, anywhere.
+const backlog = classifyBacklog(read('non-slop-baseline.json', { entries: [] })?.entries, readShippedPaths('out'));
 
 const gates = manifest.instruments.filter(i => i.role === 'gate');
 const inPath = gates.filter(i => i.inVerify);
@@ -195,6 +204,21 @@ const lines = [
   '',
   ...slop.map(s => `- \`${s.route}\` — S0 ${s.counts?.S0 ?? '?'} · S1 ${s.counts?.S1 ?? '?'} · S2 ${s.counts?.S2 ?? '?'} · advisory ${s.counts?.advisory ?? '?'}`),
   '',
+  '### Where the design-law backlog lives',
+  '',
+  'The law scans the whole project, so `npm run check:slop` prints one backlog',
+  'number that counts the evidence this project writes about itself and the source',
+  'art the build turns into something else, alongside the product. This is where',
+  'each entry actually is — decided by asking the built tree, not by trusting a',
+  'directory name.',
+  '',
+  ...describeBacklog(backlog),
+  '',
+  ...(backlog.known && backlog.shipped.length
+    ? [`**${backlog.shipped.length} of them ${backlog.shipped.length === 1 ? 'is' : 'are'} on shipped bytes.** That is a defect in the product, not a queue entry:`, ...backlog.shipped.map(e => `- \`${e.file}\` — ${e.rule} (${e.severity})`), '']
+    : backlog.known
+      ? ['None of them is on a shipped byte. The queue is work on evidence and source material, not on the product — and the checker still fails on anything new, anywhere.', '']
+      : []),
   `The MSH sweep read **${mshLang}**${mshMissing.length ? ' — and it did not read ' + mshMissing.join(', ') : ''}.`,
   '',
   ...(blockers.length
