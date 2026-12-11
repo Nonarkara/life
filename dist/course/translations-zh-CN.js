@@ -2,6 +2,7 @@
 // Per-language translation pack for 简体中文 (zh-CN).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Remember the motorbike", "想起那辆摩托车"],
   ["Clinic", "诊所"],
   ["Walk to work", "步行去上班"],
   ["Download for offline play", "下载以离线游玩"],

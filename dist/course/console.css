@@ -858,3 +858,13 @@ body:has(.decision-dialog[open] #year-event.crisis-event) .top-world{display:non
 @media (max-height:500px) and (orientation:landscape) {
  .motorbike-decision .motorbike-scene { width:min(100%,160px); }
 }
+.chapter-memory-heading {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;
+ gap:4px 10px;
+}
+.chapter-memory-heading:has(.motorbike-memory[open]),
+html[data-text-size=extra] .chapter-memory-heading {
+ grid-template-columns:minmax(0,1fr);
+}

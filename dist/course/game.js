@@ -463,12 +463,13 @@ const MOTORBIKE_ENCOUNTER='r_no_buffer_2';
 const motorbikeArt=document.createElement('div');
 motorbikeArt.hidden=true;
 $('narrative').before(motorbikeArt);
-function loadMotorbikeArt(holder,options){
+function loadMotorbikeArt(holder,options,onReady){
  import('./motorbike-scene.js').then(({motorbikeScene})=>{
   if(!holder.isConnected)return;
   holder.replaceChildren(motorbikeScene({...options,
    reduced:matchMedia('(prefers-reduced-motion: reduce)').matches||!preferences.motion}));
   holder.hidden=false;
+  onReady?.();
  }).catch(()=>{holder.hidden=true;});
 }
 function encounterArt(pending){
@@ -503,7 +504,7 @@ function motorbikeMemory(life){
  const details=document.createElement('details');
  details.className='motorbike-memory';
  const summary=document.createElement('summary');
- summary.textContent=t('The motorbike or the hospital');
+ summary.textContent=t('Remember the motorbike');
  const art=document.createElement('div');
  art.hidden=true;
  const caption=document.createElement('p');
@@ -512,9 +513,12 @@ function motorbikeMemory(life){
  caption.textContent=year+' · '+t(record.outcome);
  details.append(summary,art,caption);
  details.addEventListener('toggle',()=>{
-  if(!details.open||art.firstChild)return;
+  if(!details.open)return;
+  const reveal=()=>{if(details.open)details.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});};
+  if(art.firstChild){reveal();return;}
   loadMotorbikeArt(art,{description:caption.textContent,choice:record.choice,
-   labels:{work:t('Walk to work'),bike:t('Motorbike')}});
+   labels:{work:t('Walk to work'),bike:t('Motorbike')}},reveal);
+  reveal();
  });
  details.open=!!open;
  motorbikeMemoryView=details;

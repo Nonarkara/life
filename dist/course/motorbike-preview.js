@@ -1,6 +1,6 @@
 import {balanced, begin, configureLife, live, newLife, rand, validate} from './sim.js';
 import {encounterById, resolveEncounter} from './encounters.js';
-import {choiceAvailable} from './finance.js';
+import {choiceAvailable, setBudget} from './finance.js';
 
 const encounter = encounterById('r_no_buffer_2');
 
@@ -11,14 +11,16 @@ function resolve(state, id) {
 export function chapterOpening() {
   // This cohort and seed reach No Buffer through the ordinary encounter queue.
   const intake = {class:'low_class', birthYear:1970, region:'nakhon-sawan', moves:null, attributes:balanced()};
-  let life = begin(configureLife(newLife(4), intake));
+  let life = begin(configureLife(newLife(64), intake));
   while (life.stage === 'review' && life.age <= encounter.max) {
     const pending = encounterById(life.story.pending?.id);
     if (pending === encounter && validate(life) && pending.options.every(option => choiceAvailable(life, option))) {
       return life;
     }
     const option = pending?.options.find(option => choiceAvailable(life, option));
-    const next = option ? resolve(life, option.id) : live(life);
+    // Use the fixture's earlier spending plan so the bill costs most of the cash buffer.
+    const chapterPlan = life.finance ? setBudget(life,{save:0,fun:65,learn:0}) : life;
+    const next = option ? resolve(life, option.id) : live(chapterPlan);
     if (next === life) break;
     life = next;
   }

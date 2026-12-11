@@ -29,6 +29,7 @@ try {
   assert.equal(opening.story.pending.id,'r_no_buffer_2');
   assert.equal(opening.age,25);
   assert.ok(validate(opening));
+  assert.ok(opening.finance.available+opening.finance.reserve<30000,'the clinic consumes most of the preview buffer');
   const picture=()=>painted.evaluate(canvas=>canvas.toDataURL());
   const still=await picture();
   const work=page.locator('.decision-dialog [data-street-stop=bike]');
@@ -70,7 +71,12 @@ try {
    assert.equal((await snapshot()).age,30);
    await page.reload({waitUntil:'domcontentloaded'});
    const memory=page.locator('.motorbike-memory');
-   await memory.locator('summary').click();
+   const summary=memory.locator('summary');
+   await summary.waitFor();
+   const box=await summary.boundingBox();
+   assert.ok(box.y>=0&&box.y+box.height<=height+1,'the next review shows the memory before any scrolling');
+   if(evidence)await page.screenshot({path:evidence+'/review-'+choice+'-'+width+'.png'});
+   await summary.click();
    const destination=memory.locator('[data-street-stop='+ (choice==='sell'?'work':'bike')+']');
    await destination.click();
    const memoryCanvas=memory.locator('canvas');

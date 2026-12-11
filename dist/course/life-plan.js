@@ -133,7 +133,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const previousSchoolReview=quick.querySelector('.ordinary-school-review');
   const schoolOpen=previousSchoolReview?.open;
   const schoolFocused=previousSchoolReview?.querySelector('summary')===document.activeElement;
-  quick.replaceChildren(heading,cost,choices);
+  const rememberedRide=blocked?null:motorbikeMemory?.(s);
+  if(rememberedRide&&!advanced){
+   const top=el('div','chapter-memory-heading');
+   top.append(heading,rememberedRide);
+   quick.replaceChildren(top,cost,choices);
+  }else quick.replaceChildren(heading,cost,choices);
   const crisis=quick.hidden?null:crisisRecord(s);
   if(crisis){
    const review=el('section','school-review');
@@ -272,8 +277,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   if(sideAction)commitHome.append(commit);
   foot.replaceChildren(...(sideAction?[]:[commit]),...(compactRoad?[roadToggle,compactRoad]:[]),
    watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
-  const rememberedRide=!blocked&&motorbikeMemory?.(s);
-  if(rememberedRide)foot.append(rememberedRide);
+  if(advanced&&rememberedRide)foot.append(rememberedRide);
   if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
   if(commitFocused)commit.focus({preventScroll:true});
   if(restoreSwitchFocus&&!blocked)switcher.focus({preventScroll:true});
