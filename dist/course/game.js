@@ -472,8 +472,6 @@ function loadMotorbikeArt(holder,options){
  }).catch(()=>{holder.hidden=true;});
 }
 function encounterArt(pending){
- motorbikeArt.hidden=true;
- motorbikeArt.replaceChildren();
  if(pending.id!==MOTORBIKE_ENCOUNTER)return [];
  const holder=document.createElement('div');
  holder.hidden=true;
@@ -525,6 +523,8 @@ function motorbikeMemory(life){
 const decisionStage=initDecisionStage({onDismiss:key=>{dismissedDecision=key;if(key?.startsWith('question:')&&pendingPivots(state)[0]?.league)leagueVisit=null;if(travelEvent){continueJourney();return;}if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}if(decisionOutcome)$('choice-result')?.remove();decisionOutcome=null;tab='priorities';render();queueMicrotask(()=>{const target=$('commit').hidden?document.querySelector('.console-nav button'):$('commit');target?.focus({preventScroll:true});});}});
 function syncDecisionStage(){
  childUI.hide();yearUI.hide();
+ motorbikeArt.hidden=true;
+ motorbikeArt.replaceChildren();
  if(travelEvent){decisionStage.show([yearUI.show(travelEvent,travelEvent.origin==='crisis'?localName(familyGuardians(state)[1].name):undefined)],{key:'year:'+travelEvent.age+':'+travelEvent.id,label:'year-event-title',event:travelEvent});return;}
  if(state.stage==='birth'){const q=pendingChildChoice(state,age),key='child:'+q?.age;if(childResult){decisionStage.show([childUI.show(null,childResult)],{key:'child-result:'+state.childhood.choices.length,label:'child-title',result:true});return;}if(q&&dismissedDecision!==key){const prompt=isSchoolPreviewLife(state)&&q.age===9?{...q,context:'Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.'}:q;decisionStage.show([childUI.show(prompt,null)],{key,label:'child-title'});return;}decisionStage.hide();return;}
  if(state.stage!=='review'||travel){decisionStage.hide();return;}
