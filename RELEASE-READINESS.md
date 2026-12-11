@@ -58,11 +58,24 @@ the English sweep. Nine stages at three widths, in each language:
 
 ### The design-slop checker
 
-Run over every shipped route at 390, 1024 and 1440: **S0 0 · S1 0** — nothing major. S2 0 and 18 advisories are printed, not gated: the guide calls them tells, and gating every tell is how a gate cries wolf.
+Run over every shipped route at 390, 1024 and 1440: **S0 0 · S1 0** — nothing major. S2 0 and 15 advisories are printed, not gated: the guide calls them tells, and gating every tell is how a gate cries wolf.
 
 - `start` — S0 0 · S1 0 · S2 0 · advisory 9
 - `intake` — S0 0 · S1 0 · S2 0 · advisory 6
-- `course` — S0 0 · S1 0 · S2 0 · advisory 3
+- `course` — S0 0 · S1 0 · S2 0 · advisory 0
+
+### Where the design-law backlog lives
+
+The law scans the whole project, so `npm run check:slop` prints one backlog
+number that counts the evidence this project writes about itself and the source
+art the build turns into something else, alongside the product. This is where
+each entry actually is — decided by asking the built tree, not by trusting a
+directory name.
+
+- **51** on evidence
+- **18** on source art
+
+None of them is on a shipped byte. The queue is work on evidence and source material, not on the product — and the checker still fails on anything new, anywhere.
 
 The MSH sweep read **en, th, zh-CN, ja, ko**.
 

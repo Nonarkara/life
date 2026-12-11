@@ -1,50 +1,19 @@
 {
- "target": "http://127.0.0.1:57147",
+ "target": "http://127.0.0.1:56165",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-11T07:44:57.897Z",
+ "generatedAt": "2026-12-11T08:19:55.769Z",
  "counts": {
   "S0": 0,
   "S1": 0,
   "S2": 0,
-  "advisory": 3
+  "advisory": 0
  },
  "findings": [],
- "advisory": [
-  {
-   "pattern": "SP-12",
-   "selector": "p#arrival-count",
-   "evidence": {
-    "spillBottom": 14,
-    "lines": 1,
-    "clips": false
-   },
-   "viewport": 390
-  },
-  {
-   "pattern": "SP-12",
-   "selector": "p#arrival-count",
-   "evidence": {
-    "spillBottom": 14,
-    "lines": 1,
-    "clips": false
-   },
-   "viewport": 1024
-  },
-  {
-   "pattern": "SP-12",
-   "selector": "p#arrival-count",
-   "evidence": {
-    "spillBottom": 14,
-    "lines": 1,
-    "clips": false
-   },
-   "viewport": 1440
-  }
- ],
+ "advisory": [],
  "pages": [
   {
    "viewport": 390,
