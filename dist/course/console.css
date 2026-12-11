@@ -464,6 +464,11 @@ body.has-plan .plan-title{display:none}
  body #overview{min-height:44px!important;padding:0 10px;white-space:nowrap;background:#0a0e14;color:#f3efe3}
  .town-caption{bottom:10px;min-height:32px;display:flex;align-items:center;padding:0 8px;max-width:calc(100% - 112px)}
 }
+/* Keep the metrics and card shortcut in one row at standard phone widths. */
+@media(min-width:380px) and (max-width:480px){
+ .top-who{column-gap:4px}
+ body .top-slots{gap:3px}
+}
 /* Reading tabs (You, Money, CV...) are for reading: about half a phone screen, the plan keeps its fitted panel. */
 @media(max-width:899px){body.console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open)[data-console-view]:not([data-console-view="plan"]){--rpg-height:52dvh}}
 /* Phone ending: the tabs are a switch, not a stack. Only the chosen panel is laid out, so the ending is the ending. */
