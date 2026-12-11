@@ -7,11 +7,8 @@
 //   LIFE_BASE=https://life.nonarkara.org node scripts/audit-product.mjs
 //
 // Writes review/product-audit/REPORT.md and review/product-audit/report.json.
-import { once } from 'node:events';
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { readFile, stat, realpath } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join, resolve, extname } from 'node:path';
 import { newLife, configureLife, begin, live } from '../dist/course/sim.js';
 import { resolveEncounter, encounterById } from '../dist/course/encounters.js';
@@ -95,35 +92,20 @@ while (life.age < 30 && life.stage === 'review') life = settle(live(settle(life)
 life = settle(life);
 
 class CDP {
-  constructor(url) { this.url = url; this.id = 1; this.pending = new Map(); this.logs = []; this.requests = new Map(); }
-  async connect() {
-    this.ws = new WebSocket(this.url);
-    await new Promise((ok, no) => { this.ws.onopen = ok; this.ws.onerror = no; });
-    this.ws.onmessage = e => {
-      const d = JSON.parse(e.data);
-      if (d.id && this.pending.has(d.id)) {
-        const { resolve: ok, reject: no } = this.pending.get(d.id);
-        this.pending.delete(d.id);
-        d.error ? no(new Error(d.error.message)) : ok(d.result);
-      } else if (d.method === 'Runtime.consoleAPICalled') {
-        this.logs.push({ kind: d.params.type, text: d.params.args.map(a => a.value ?? a.description ?? '').join(' ') });
-      } else if (d.method === 'Runtime.exceptionThrown') {
-        this.logs.push({ kind: 'exception', text: d.params.exceptionDetails?.exception?.description ?? d.params.exceptionDetails?.text ?? '' });
-      } else if (d.method === 'Network.responseReceived') {
-        this.requests.set(d.params.requestId, { url: d.params.response.url, type: d.params.type, status: d.params.response.status });
-      } else if (d.method === 'Network.loadingFinished') {
-        const entry = this.requests.get(d.params.requestId);
-        if (entry) entry.bytes = d.params.encodedDataLength;
-      }
-    };
+  constructor(session) {
+    this.session = session;
+    this.logs = [];
+    session.on('Runtime.consoleAPICalled', event => {
+      this.logs.push({ kind: event.type, text: event.args.map(a => a.value ?? a.description ?? '').join(' ') });
+    });
+    session.on('Runtime.exceptionThrown', event => {
+      this.logs.push({ kind: 'exception', text: event.exceptionDetails.exception?.description ?? event.exceptionDetails.text ?? '' });
+    });
   }
   send(method, params = {}) {
-    const id = this.id++;
-    this.ws.send(JSON.stringify({ id, method, params }));
-    const label = method;
-    return new Promise((ok, no) => {
-      const timer = setTimeout(() => { this.pending.delete(id); no(new Error(label + ' did not answer in 20s')); }, 20000);
-      this.pending.set(id, { resolve: v => { clearTimeout(timer); ok(v); }, reject: e => { clearTimeout(timer); no(e); } });
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(method + ' did not answer in 20s')), 20_000);
+      this.session.send(method, params).then(resolve, reject).finally(() => clearTimeout(timer));
     });
   }
   async evaluate(expression) {
@@ -138,61 +120,18 @@ class CDP {
     const s = await this.send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(join(outDir, name), Buffer.from(s.data, 'base64'));
   }
-  close() { this.ws?.close(); }
 }
 
 const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function launchAuditBrowser() {
-  let executable = process.env.LIFE_CHROME;
-  if (!executable && process.env.LIFE_BROWSER_CHANNEL !== 'chromium' && existsSync(MAC_CHROME)) {
-    executable = MAC_CHROME;
-  }
-  if (!executable) {
-    const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-    executable = chromium.executablePath();
-  }
-  if (!existsSync(executable)) throw new Error('Chrome executable unavailable: ' + executable);
-
-  const profile = mkdtempSync(join(tmpdir(), 'audit-'));
-  // Let Chrome allocate its own port so parallel audits cannot attach to another session.
-  const gl = process.platform === 'darwin'
-    ? ['--use-gl=angle', '--use-angle=metal']
-    : ['--enable-unsafe-swiftshader', '--no-sandbox', '--disable-dev-shm-usage'];
-  const browser = spawn(executable, [
-    '--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
-    '--window-size=1440,900', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check',
-    '--disable-renderer-backgrounding', '--disable-background-timer-throttling',
-    '--disable-backgrounding-occluded-windows', '--ignore-gpu-blocklist', ...gl,
-  ], { stdio: ['ignore', 'ignore', 'pipe'] });
-  let launchError, log = '';
-  browser.on('error', error => { launchError = error; });
-  browser.stderr.on('data', chunk => { log = (log + chunk).slice(-4000); });
-  const close = async () => {
-    if (browser.exitCode === null && browser.signalCode === null && browser.pid) {
-      const exited = once(browser, 'exit');
-      browser.kill();
-      await exited;
-    }
-    rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
-  };
-  try {
-    for (let attempt = 0; attempt < 80 && !launchError && browser.exitCode === null && browser.signalCode === null; attempt++) {
-      const port = await readFile(join(profile, 'DevToolsActivePort'), 'utf8')
-        .then(file => Number(file.split('\n')[0])).catch(() => 0);
-      if (port > 0) {
-        const list = await fetch('http://127.0.0.1:' + port + '/json/list', { signal: AbortSignal.timeout(1000) })
-          .then(response => response.json()).catch(() => []);
-        const target = list.find(item => item.type === 'page');
-        if (target?.webSocketDebuggerUrl) return { url: target.webSocketDebuggerUrl, close };
-      }
-      await new Promise(done => setTimeout(done, 250));
-    }
-    throw new Error('Could not start ' + executable + ': ' + (launchError?.message || log.trim() || 'DevTools did not open'));
-  } catch (error) {
-    await close();
-    throw error;
-  }
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  const installed = process.env.LIFE_BROWSER_CHANNEL !== 'chromium' && existsSync(MAC_CHROME)
+    ? MAC_CHROME : chromium.executablePath();
+  const executablePath = process.env.LIFE_CHROME || installed;
+  const graphics = process.platform === 'darwin'
+    ? ['--use-gl=angle', '--use-angle=metal'] : ['--enable-unsafe-swiftshader'];
+  return chromium.launch({ executablePath, args: graphics });
 }
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
@@ -218,8 +157,8 @@ try {
   // A gate lands only after its baseline exists, so it is read once, here.
   const baseline = readBaseline(outDir);
   browser = await launchAuditBrowser();
-  client = new CDP(browser.url);
-  await client.connect();
+  const page = await browser.newPage();
+  client = new CDP(await page.context().newCDPSession(page));
   await client.send('Page.enable'); await client.send('Runtime.enable'); await client.send('Network.enable');
   await client.send('Accessibility.enable');
 
@@ -234,7 +173,7 @@ try {
       ${preference ? `localStorage.setItem('life-preferences-v1', ${JSON.stringify(JSON.stringify(preference))});` : ''}
       return true;})()`);
     if (!written) throw new Error('the save could not be written on ' + BASE);
-    client.logs.length = 0; client.requests.clear();
+    client.logs.length = 0;
     await client.send('Page.navigate', { url: BASE + '/course/' });
     await new Promise(r => setTimeout(r, fresh ? 9000 : 7000));
   };
@@ -531,7 +470,6 @@ try {
 } catch (error) {
   record('audit', 'high', 'the audit itself failed', String(error && error.message || error));
 } finally {
-  client?.close();
   await browser?.close();
   if (server) server.close();
 }
