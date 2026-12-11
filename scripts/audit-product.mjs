@@ -7,8 +7,9 @@
 //   LIFE_BASE=https://life.nonarkara.org node scripts/audit-product.mjs
 //
 // Writes review/product-audit/REPORT.md and review/product-audit/report.json.
+import { once } from 'node:events';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { readFile, stat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, extname } from 'node:path';
@@ -140,17 +141,59 @@ class CDP {
   close() { this.ws?.close(); }
 }
 
-// LIFE_CHROME overrides the browser; Chrome for Testing paints in a headless session where the
-// installed Chrome app can sit throttled, which makes every measurement land on the loading screen.
-const CHROME = process.env.LIFE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const browser = spawn(CHROME, [
-  '--headless=new', '--remote-debugging-port=9500', '--window-size=1440,900',
-  '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'audit-')), '--no-first-run', '--no-default-browser-check',
-  // A headless window that nobody can see is throttled: no animation frames, so the world never
-  // paints and every measurement lands on the loading screen. Measure a page that is running.
-  '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
-  '--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist',
-]);
+const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+async function launchAuditBrowser() {
+  let executable = process.env.LIFE_CHROME;
+  if (!executable && process.env.LIFE_BROWSER_CHANNEL !== 'chromium' && existsSync(MAC_CHROME)) {
+    executable = MAC_CHROME;
+  }
+  if (!executable) {
+    const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+    executable = chromium.executablePath();
+  }
+  if (!existsSync(executable)) throw new Error('Chrome executable unavailable: ' + executable);
+
+  const profile = mkdtempSync(join(tmpdir(), 'audit-'));
+  // Let Chrome allocate its own port so parallel audits cannot attach to another session.
+  const gl = process.platform === 'darwin'
+    ? ['--use-gl=angle', '--use-angle=metal']
+    : ['--enable-unsafe-swiftshader', '--no-sandbox', '--disable-dev-shm-usage'];
+  const browser = spawn(executable, [
+    '--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
+    '--window-size=1440,900', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check',
+    '--disable-renderer-backgrounding', '--disable-background-timer-throttling',
+    '--disable-backgrounding-occluded-windows', '--ignore-gpu-blocklist', ...gl,
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let launchError, log = '';
+  browser.on('error', error => { launchError = error; });
+  browser.stderr.on('data', chunk => { log = (log + chunk).slice(-4000); });
+  const close = async () => {
+    if (browser.exitCode === null && browser.signalCode === null && browser.pid) {
+      const exited = once(browser, 'exit');
+      browser.kill();
+      await exited;
+    }
+    rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+  };
+  try {
+    for (let attempt = 0; attempt < 80 && !launchError && browser.exitCode === null && browser.signalCode === null; attempt++) {
+      const port = await readFile(join(profile, 'DevToolsActivePort'), 'utf8')
+        .then(file => Number(file.split('\n')[0])).catch(() => 0);
+      if (port > 0) {
+        const list = await fetch('http://127.0.0.1:' + port + '/json/list', { signal: AbortSignal.timeout(1000) })
+          .then(response => response.json()).catch(() => []);
+        const target = list.find(item => item.type === 'page');
+        if (target?.webSocketDebuggerUrl) return { url: target.webSocketDebuggerUrl, close };
+      }
+      await new Promise(done => setTimeout(done, 250));
+    }
+    throw new Error('Could not start ' + executable + ': ' + (launchError?.message || log.trim() || 'DevTools did not open'));
+  } catch (error) {
+    await close();
+    throw error;
+  }
+}
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
 // Hoisted: the report below is written even when the audit fails part way.
@@ -158,6 +201,7 @@ const perViewport = {};
 const checks = [];
 let auditedBuild = null;
 let measuredWeight = null;
+let browser, client;
 
 try {
   // A dead preview makes every finding an artefact. Say so instead.
@@ -173,12 +217,8 @@ try {
   // The recorded baseline: the numbers this product has already agreed to.
   // A gate lands only after its baseline exists, so it is read once, here.
   const baseline = readBaseline(outDir);
-  for (let i = 0; i < 80; i++) {
-    await new Promise(r => setTimeout(r, 250));
-    try { const r = await fetch('http://127.0.0.1:9500/json/version'); if (r.ok) break; } catch {}
-  }
-  const targets = await (await fetch('http://127.0.0.1:9500/json/list')).json();
-  const client = new CDP((targets.find(t => t.type === 'page') || targets[0]).webSocketDebuggerUrl);
+  browser = await launchAuditBrowser();
+  client = new CDP(browser.url);
   await client.connect();
   await client.send('Page.enable'); await client.send('Runtime.enable'); await client.send('Network.enable');
   await client.send('Accessibility.enable');
@@ -488,11 +528,11 @@ try {
   if (belowFloor.length) record('a11y', 'medium', belowFloor.length + ' controls are smaller than 24px', JSON.stringify(belowFloor.slice(0,5)));
   if (phone.overlap) record('layout', 'high', 'the phone scene and the console overlap', JSON.stringify(phone));
 
-  client.close();
 } catch (error) {
   record('audit', 'high', 'the audit itself failed', String(error && error.message || error));
 } finally {
-  browser.kill();
+  client?.close();
+  await browser?.close();
   if (server) server.close();
 }
 

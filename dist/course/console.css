@@ -100,12 +100,16 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
 .console-mode.birth-stage .console-reader,.console-mode.birth-stage .player-console{display:none}
 
 /* The ending reads as a page again: the instruments step aside for it. */
-.console-mode.recap-stage main{display:block;height:auto;overflow:auto}
+.console-mode.recap-stage{height:auto;min-height:100dvh;overflow:visible}
+.console-mode.recap-stage main{display:block;height:auto;overflow:visible}
+.console-mode.recap-stage:not(.show-ending-world) :is(.player-console,.console-reader,.console-cards,.console-panel,.rpg-dock){overflow:visible;overscroll-behavior:auto;max-height:none}
+.console-mode.recap-stage:not(.show-ending-world) .rpg-dock{display:block}
 .console-mode.recap-stage .player-console{max-width:1200px;margin:0 auto;border-top:0;overflow:visible}
 .console-mode.recap-stage .console-reader{border-left:0;border-top:2px solid var(--ink)}
 .console-mode.recap-stage .decision{max-width:none;margin:0;padding:0}
 .console-mode.recap-stage .ending-visual{gap:24px}
 .console-mode.recap-stage .resources{display:block}
+.console-mode.recap-stage.show-ending-world{height:100dvh;overflow:hidden}
 .console-mode.recap-stage.show-ending-world main{display:grid;grid-template-columns:1fr;grid-template-rows:40% minmax(0,1fr);height:calc(100dvh - var(--life-header-height,45px));overflow:hidden}
 .console-mode.recap-stage.show-ending-world .stage{display:flex;grid-column:1;grid-row:1;height:100%;flex-direction:column;overflow:hidden}
 .console-mode.recap-stage.show-ending-world .stage canvas{flex:1;min-height:0;height:0;object-fit:contain}
@@ -491,7 +495,7 @@ body.has-plan .plan-title{display:none}
 .world-tools{display:flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
 .world-tools #world-view{min-height:44px;max-width:100%;font-size:calc(11px * var(--reading-scale,1));padding:2px 8px;background:var(--deck,#0a0e14);color:var(--deck-text,#f3efe3);border:0}
 .world-tools #world-view:focus-visible{outline-color:var(--deck-accent,#f59e0b)}
-/* A text control in a two-control group: label plus padding, 32px (MSH), not a 44px slab over the town. */
+/* A text control belongs in the caption row beside the view selector. */
 @media(max-width:720px){
  .stage:has(#world-view:not([hidden])) .town-caption{bottom:58px;max-width:calc(100% - 16px)}
 }

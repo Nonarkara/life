@@ -684,7 +684,7 @@ export function applyPivot(state,pivot,optionId){
 }
 
 // The questions a station still asks, and the ones already answered.
-export function pendingPivots(state){
+export function pendingPivots(state,{includeLeague=false}={}){
   // A station asks the questions its plot points force (the flood, a parent's death) and ONE of its open questions, drawn by this life's seed, so no two lives are asked the same thing.
   const answered = new Set((state.pivots??[]).filter(record=>record.station===state.age).map(record=>record.pivot));
   const markets = MARKET_PIVOTS.filter(pivot=>pivot.station===state.age&&!answered.has(pivot.id)&&marketFits(pivot,savingsOf(state),birthYearOf(state)));
@@ -694,13 +694,13 @@ export function pendingPivots(state){
   const pick = (state.seed===1||rand(state.seed,20,'three-roads')<.55?free.find(pivot=>pivot.id==='three-roads'):null)??free.map(pivot=>[rand(state.seed,state.age,'pivot:'+pivot.id),pivot]).sort((a,b)=>a[0]-b[0])[0]?.[1];
   // One English-league bet at most per station, and not every station: drawn by this life's seed from the seasons in its next five years.
   const bets = [...answered].some(id=>id.startsWith('lg-'))?[]:LEAGUE_PIVOTS.filter(pivot=>pivot.station===state.age&&leagueFits(pivot,savingsOf(state),birthYearOf(state)));
-  const bet = bets.length&&rand(state.seed,state.age,'league-offer')<.5?[bets[Math.floor(rand(state.seed,state.age,'league-year')*bets.length)]]:[];
+  const bet = includeLeague&&bets.length?[bets[Math.floor(rand(state.seed,state.age,'league-year')*bets.length)]]:[];
   // One real job offer at most per station, same drawing.
   const jobs = JOB_PIVOTS.filter(pivot=>pivot.station===state.age&&!answered.has(pivot.id)&&jobFits(pivot,birthYearOf(state)));
   const job = jobs.length&&rand(state.seed,state.age,'job-offer')<.5?[jobs[Math.floor(rand(state.seed,state.age,'job-year')*jobs.length)]]:[];
   const crisis=crisisQuestions(state,answered,jobs);
   if(state.episode===JULY_EPISODE)return crisis??[];
-  return [...(crisis??[]),...open.filter(pivot=>(WHEN[pivot.id]||pivot===pick)&&!answered.has(pivot.id)),...markets,...bet,...(crisis===null?job:[])];
+  return [...bet,...(crisis??[]),...open.filter(pivot=>(WHEN[pivot.id]||pivot===pick)&&!answered.has(pivot.id)),...markets,...(crisis===null?job:[])];
 }
 
 // The commitment a question made: an axis cannot go below this for five years.

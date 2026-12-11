@@ -59,38 +59,39 @@ async function runOnce(file){
   });
  });
 }
-// A probe that ran out of time has not found anything. Four Chromes run at
-// once here, each loading a 4.3 MB three.js route, and Playwright's default
-// 30 s navigation budget is the first thing to go on a busy machine: this
-// suite failed two probes on 11 Dec against a build that passes all nineteen
-// when the machine is quiet. A gate that fails when nothing is wrong trains
-// people to re-run until it passes.
-//
-// So: retry ONCE, and only for a timeout. A probe that failed an assertion
-// failed, and a retry must never turn that into a pass — the same rule the
-// MSH audit follows.
-const timedOut=r=>r.code!==0&&/timeout/i.test(r.stderr||'');
+// Playwright labels a navigation timeout with the API operation and error name.
+// A locator wait or an assertion about time can describe a product regression.
+const navigationTimedOut = ({code, signal, stderr}) => code !== 0 && !signal &&
+ /^TimeoutError: (?:page|frame)\.(?:goto|reload|waitForNavigation): Timeout \d+ms exceeded\.?\r?$/m.test(stderr) &&
+ !/^AssertionError\b/m.test(stderr);
 async function runProbe(file){
  const start=Date.now();
- let result=await runOnce(file),retries=0;
- if(timedOut(result)){retries=1;retried++;result=await runOnce(file);}
+ const first=await runOnce(file);
+ const retry=navigationTimedOut(first);
+ if(retry){
+  retried++;
+  console.error(file+' first attempt: '+first.stderr.trim());
+ }
+ const result=retry?await runOnce(file):first;
  if(result.code){
   failed++;
   const details=result.stderr||'Probe closed with '+(result.signal??'exit code '+result.code);
   console.error(details.split('\n').filter(line=>!/ExperimentalWarning|trace-warnings/.test(line)).slice(0,12).join('\n'));
-  if(failureDir){
-   await mkdir(failureDir,{recursive:true});
-   await writeFile(join(failureDir,file+'.log'),[
-    'Build '+JSON.parse(stamp).build,
-    'Exit '+result.code+(result.signal?' ('+result.signal+')':''),
-    'Attempts '+(retries+1),
-    result.stdout,result.stderr
-   ].join('\n'));
-  }
+ }
+ if(failureDir&&(retry||result.code)){
+  await mkdir(failureDir,{recursive:true});
+  const attempts=retry?[first,result]:[first];
+  await writeFile(join(failureDir,file+'.log'),[
+   'Build '+JSON.parse(stamp).build,
+   ...attempts.map(({code,signal,stdout,stderr},index)=>[
+    'Attempt '+(index+1)+' exit '+code+(signal?' ('+signal+')':''),
+    stdout,stderr
+   ].join('\n'))
+  ].join('\n'));
  }
  if(await readFile(join(OUT,'build.json'),'utf8')!==stamp)throw new Error('Build changed during browser probes');
  if(hosted)await verifyStamp();
- console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)${retries?' · retried once after a timeout':''}`);
+ console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)${retry?' · retried once after a navigation timeout':''}`);
 }
 await Promise.all(Array.from({length:Math.min(concurrency,probes.length)},async()=>{
  while(cursor<probes.length)await runProbe(probes[cursor++]);
