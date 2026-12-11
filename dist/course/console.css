@@ -501,8 +501,11 @@ body.has-plan .plan-title{display:none}
 .world-tools #world-view{min-height:44px;max-width:100%;font-size:calc(11px * var(--reading-scale,1));padding:2px 8px;background:var(--deck,#0a0e14);color:var(--deck-text,#f3efe3);border:0}
 .world-tools #world-view:focus-visible{outline-color:var(--deck-accent,#f59e0b)}
 /* Match the desktop caption row across native select implementations. */
-@media(min-width:900px) and (pointer:fine){
+@media(min-width:900px){
  .world-tools #world-view{box-sizing:border-box;height:32px;min-height:32px}
+}
+@media(min-width:900px) and (pointer:coarse){
+ .world-tools #world-view{height:auto;min-height:44px}
 }
 @media(max-width:720px){
  .stage:has(#world-view:not([hidden])) .town-caption{bottom:58px;max-width:calc(100% - 16px)}
