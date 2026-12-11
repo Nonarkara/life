@@ -2,6 +2,8 @@
 // Per-language translation pack for 日本語 (ja).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Clinic", "診療所"],
+  ["Walk to work", "歩いて仕事へ行く"],
   ["Download for offline play", "オフラインで遊ぶためにダウンロード"],
   ["Downloading the offline copy…", "オフライン用データをダウンロード中…"],
   ["Ready for offline play on this device.", "この端末でオフラインで遊べます。"],

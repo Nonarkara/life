@@ -802,3 +802,59 @@ body:has(.decision-dialog[open] #year-event.crisis-event) .top-world{display:non
  .console-mode:not(.birth-stage):not(.recap-stage) .world-bottom #world-headline{flex:1 1 0;min-width:0}
  .console-mode:not(.birth-stage):not(.recap-stage) .world-bottom .world-tools{flex:none}
 }
+
+/* The clinic decision keeps the original choices next to the street. */
+.motorbike-scene {
+ width:min(100%, 240px);
+ margin-block:0 8px;
+}
+.motorbike-scene canvas {
+ display:block;
+ width:100%;
+ height:auto;
+ image-rendering:pixelated;
+}
+.motorbike-controls {
+ display:flex;
+ flex-wrap:wrap;
+ gap:0 10px;
+}
+.motorbike-controls button,
+.motorbike-memory summary {
+ min-height:44px;
+ width:fit-content;
+ padding:4px 0;
+}
+.motorbike-controls button {
+ border:0;
+ text-decoration:underline;
+ text-underline-offset:3px;
+}
+.motorbike-status:not(:empty) {
+ display:block;
+ font-size:calc(12px * var(--reading-scale));
+}
+.motorbike-decision .encounter-choice[data-inspected] {
+ box-shadow:inset 3px 0 var(--accent-ink);
+ padding-inline-start:8px;
+}
+.motorbike-memory {
+ flex-basis:100%;
+}
+.motorbike-memory summary {
+ cursor:pointer;
+}
+.motorbike-memory p {
+ margin-block:2px 6px;
+}
+@media (min-width:1280px) {
+ .decision-dialog.motorbike-decision { width:min(650px, calc(100vw - 32px)); }
+ .motorbike-decision .decision-content.has-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+ }
+}
+@media (max-height:500px) and (orientation:landscape) {
+ .motorbike-decision .motorbike-scene { width:min(100%,160px); }
+}
