@@ -1,6 +1,6 @@
 {
- "build": "9308d7471c27",
- "when": "2026-12-07T05:46:47.065Z",
+ "build": "45e6b25237ff",
+ "when": "2026-12-11T07:42:55.566Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -588,7 +588,7 @@
      "t": "Life2.0 チェアセッション・サービス · スクリー",
      "w": 343,
      "h": 24,
-     "area": 8231,
+     "area": 8232,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
