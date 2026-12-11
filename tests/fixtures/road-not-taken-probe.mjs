@@ -73,7 +73,12 @@ try{
    cases.push([kind,fixture,view]);
   }
  }
- await Promise.all(cases.map(async([kind,{state,p,option,result,flag},[language,width,height]])=>{
+ // One page at a time. Playwright will not click until an animation frame
+ // reports the button still. Four WebGL worlds in this one browser, while the
+ // release runner is also playing a life, never deliver that frame inside the
+ // click timeout (the button is in the DOM, and the click waits out). The
+ // checks themselves are unchanged.
+ for(const [kind,{state,p,option,result,flag},[language,width,height]] of cases){
    const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
    try{
     const page=await context.newPage();
@@ -141,5 +146,5 @@ try{
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({kind,language,width,offer:p.id,age:result.age,line:translated,financialAdjustmentFromDecline:0,arrivalEncounter:arrived.story.seen.at(-1)?.age===arrived.age}));
    }finally{await context.close();}
- }));
+ }
 }finally{await browser.close();}
