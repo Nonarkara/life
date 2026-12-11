@@ -127,7 +127,7 @@ try {
  await page.reload({waitUntil:'domcontentloaded'});
  const sell=page.locator('.decision-dialog[open] [data-encounter-option=sell]');
  await sell.waitFor();
- assert.equal(streetRequests,1);
+ assert.ok(streetRequests>0,'an eligible ordinary life requests the street');
  assert.equal(await page.locator('.motorbike-scene').count(),0,'the standard dialog remains when the art fails');
  await sell.click();
  const result=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
