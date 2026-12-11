@@ -33,7 +33,16 @@ export function createDistricts({scene,box,round,chair,table,tree,registerBuildi
  for(const [group,start,end]of [[west,-13,-6],[east,18.6,35]])for(let x=start;x<end;x+=1.6)box(x,7.93,-.006,.7,.035,.005,'#e7e0cf',group);
  const plant=(x,z,group)=>{box(x-.11,z-.11,.16,.22,.22,.2,'#a2765c',group);round(x,z,.5,.17,leaf,1,1.25,1,group);};
  const streetlamp=(x,z,group)=>{box(x,z,0,.04,.04,S*1.4,'#6d7566',group);box(x-.12,z-.04,S*1.4,.26,.1,.03,'#dacaa7',group);};
- for(const [group,xs]of [[west,[-11,-7]],[east,[20,23,30,34]]])for(const x of xs){tree(x,6.7,group);streetlamp(x+.45,8.95,group);}
+ // The rental's foreground tree uses the same sightline test as the cutaway walls.
+ const rentalTree=new T.Group();
+ west.add(rentalTree);
+ registerBuilding(rentalTree);
+ for(const [group,xs]of [[west,[-11,-7]],[east,[20,23,30,34]]]){
+  for(const x of xs){
+   tree(x,6.7,group===west&&x===-7?rentalTree:group);
+   streetlamp(x+.45,8.95,group);
+  }
+ }
  const top=furnishHome.metrics.tableTop;
  for(const room of Object.values(RESIDENCES).filter(r=>r.id!=='family')){
   const group=new T.Group();scene.add(group);rooms.set(room.id,group);const [x,z]=room.base,WALL=m(2.75);

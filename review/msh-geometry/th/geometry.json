@@ -1,6 +1,6 @@
 {
- "build": "9308d7471c27",
- "when": "2026-12-07T05:42:27.234Z",
+ "build": "45e6b25237ff",
+ "when": "2026-12-11T08:13:52.646Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -10650,9 +10650,9 @@
     },
     {
      "t": "ย้อนกลับไปวัยเด็ก →",
-     "w": 140,
+     "w": 145,
      "h": 44,
-     "area": 6149,
+     "area": 6368,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -10695,9 +10695,9 @@
     },
     {
      "t": "การ์ดชีวิต",
-     "w": 80,
+     "w": 83,
      "h": 33,
-     "area": 2656,
+     "area": 2762,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,

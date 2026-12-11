@@ -485,13 +485,6 @@
       "file": "review/shipping-oct27/geometry-prior-failure.html",
       "severity": "P2",
       "scope": "file"
-    },
-    {
-      "key": "viewport@scripts/scale-lab.html",
-      "rule": "viewport",
-      "file": "scripts/scale-lab.html",
-      "severity": "P1",
-      "scope": "file"
     }
   ]
 }
