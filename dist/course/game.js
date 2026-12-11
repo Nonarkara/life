@@ -467,7 +467,7 @@ function loadMotorbikeArt(holder,options,onReady){
  import('./motorbike-scene.js').then(({motorbikeScene})=>{
   if(!holder.isConnected)return;
   holder.replaceChildren(motorbikeScene({...options,
-   reduced:matchMedia('(prefers-reduced-motion: reduce)').matches||!preferences.motion}));
+   reduced:matchMedia('(prefers-reduced-motion: reduce)').matches||preferences.motion}));
   holder.hidden=false;
   onReady?.();
  }).catch(()=>{holder.hidden=true;});

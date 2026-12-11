@@ -13,7 +13,7 @@ const evidence=process.env.LIFE_MOTORBIKE_EVIDENCE;
 if(evidence)await mkdir(evidence,{recursive:true});
 try {
  for(const [width,height,initial] of [[390,844,'sell'],[1440,900,'wait']]){
-  const context=await browser.newContext({viewport:{width,height},hasTouch:width===390,serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -101,6 +101,27 @@ try {
   console.log(width+'px: walked, saw both outcomes, reloaded and rewound the real encounter');
   await context.close();
  }
+
+ // Exercise animation separately from advancing and replaying four lives.
+ const motionPage=await browser.newPage({reducedMotion:'no-preference',serviceWorkers:'block'});
+ await motionPage.goto(route,{waitUntil:'domcontentloaded'});
+ const street=motionPage.locator('.decision-dialog[open] .motorbike-scene');
+ await street.waitFor();
+ const sample=()=>street.evaluate(scene=>{
+  const canvas=scene.querySelector('canvas');
+  const before=canvas.toDataURL();
+  scene.querySelector('[data-street-stop=bike]').click();
+  return {immediate:canvas.toDataURL()!==before,before};
+ });
+ const animated=await sample();
+ assert.equal(animated.immediate,false,'normal motion starts on the next frame');
+ await motionPage.waitForFunction(before=>document.querySelector('.motorbike-status')?.textContent&&
+  document.querySelector('.motorbike-scene canvas').toDataURL()!==before,animated.before);
+ await motionPage.evaluate(()=>localStorage.setItem('life-preferences-v1',JSON.stringify({language:'en',motion:true})));
+ await motionPage.reload({waitUntil:'domcontentloaded'});
+ await street.waitFor();
+ assert.equal((await sample()).immediate,true,'in-game Reduce motion moves without animation');
+ await motionPage.close();
 
  const courseFiles=await readdir('out/course');
  let sceneFile;
