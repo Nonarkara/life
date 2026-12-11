@@ -70,8 +70,9 @@ import {worldLine as worldLineParts} from './world-line.js';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let state,age=0,speed=2,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,mode='world',tab='priorities',travel=null,elapsed=0,lastTime=0,lastPaint=0,dirty=true,lastCheckpoint=0,arrival=0,childView=null,lastReadoutAge=-1;
 // Device scene memory is set before the first scene is offered on load (journey restore included).
 const requested=new URL(location.href),july=isJulyDemo(requested.searchParams);
-setFamiliar(july?[]:metScenes());
-let store=null;try{store=localStorage;}catch{}
+const motorbikePreview=!july&&requested.searchParams.get('chapter')==='motorbike';
+setFamiliar(july||motorbikePreview?[]:metScenes());
+let store=null;try{store=motorbikePreview?sessionStorage:localStorage;}catch{}
 if(july){
  store=julyDemoStorage(store);
  document.body.classList.add('july-demo');
@@ -79,14 +80,15 @@ if(july){
 }
 const writer=saveSession(store,validate),saved=writer.initial;
 let saveIssue='';
-const turningId=july?null:requested.searchParams.get('turning');
+const turningId=july||motorbikePreview?null:requested.searchParams.get('turning');
 let restored=turningId?loadTurningPoint(store,turningId,validate):null;
 if(restored){
  const result=writer.write(restored.state,life=>keepDisplacedLife(store,life,familiarIds()));
  if(result!=='saved'){restored=null;saveIssue=result;}
 }
 if(turningId){requested.searchParams.delete('turning');history.replaceState(null,'',requested);}
-state=restored?.state??saved.life??(july?julyDemoStart():drawBirth({},{varied:true}));
+const previewStart=motorbikePreview&&!saved.life?(await import('./motorbike-preview.js')).chapterOpening():null;
+state=restored?.state??saved.life??previewStart??(july?julyDemoStart():drawBirth({},{varied:true}));
 // The featured comparison assembles multiple translated phrases before display.
 if(july||isSchoolPreviewLife(state))await selectedLanguageReady().catch(()=>{});
 if(july){
@@ -152,7 +154,7 @@ const money=v=>'฿'+v.toLocaleString('en');function svgEl(tag,attrs={},text){co
 function save(){
  const result=writer.write({...state,journey:journeySnapshot(state,travel,age),
   progressAge:state.stage==='birth'?age:state.age});
- if(result==='saved'&&!july)rememberScenes(state);
+ if(result==='saved'&&!july&&!motorbikePreview)rememberScenes(state);
  const issue=result==='saved'?saveIssue:result, status=$('save-status');
  status.hidden=!issue;
  if(!issue)return;
@@ -457,9 +459,76 @@ const continueJourney=()=>{acknowledgeTravel();if(watchingJourney){paused=false;
 const yearUI=initLifeEventView({onContinue:continueJourney});
 const childUI=initChildhoodView({onChoose:(q,o)=>{const before=state,next=chooseChild(state,q.age,o.id);if(next===before)return;playSfx('choose');state=next;childResult={label:o.label,note:o.note,effects:{health:state.health-before.health,wellbeing:state.wellbeing-before.wellbeing,cash:state.cash-before.cash,skills:Object.fromEntries(Object.keys(o.effects.skills??{}).map(k=>[k,state.skills[k]-before.skills[k]]))}};render();},onContinue:()=>{state=acknowledgeChild(state);childResult=null;dismissedDecision=null;paused=false;age=nextChildAge(state);render();},getState:()=>state});
 const tempo=()=>decisionTempo({stage:state.stage,moving:!!travel,incident:!!state.story?.pending,questions:pendingPivots(state).length>0,outcome:!!decisionOutcome,activity:!!travelEvent,childhood:state.stage==='birth'&&!!(pendingChildChoice(state,age)||childResult),speed,remaining:travel?travel.to.age-age:Infinity});
+const MOTORBIKE_ENCOUNTER='r_no_buffer_2';
+const motorbikeArt=document.createElement('div');
+motorbikeArt.hidden=true;
+$('narrative').before(motorbikeArt);
+function loadMotorbikeArt(holder,options,onReady){
+ import('./motorbike-scene.js').then(({motorbikeScene})=>{
+  if(!holder.isConnected)return;
+  holder.replaceChildren(motorbikeScene({...options,
+   reduced:matchMedia('(prefers-reduced-motion: reduce)').matches||preferences.motion}));
+  holder.hidden=false;
+  onReady?.();
+ }).catch(()=>{holder.hidden=true;});
+}
+function encounterArt(pending){
+ if(pending.id!==MOTORBIKE_ENCOUNTER)return [];
+ const holder=document.createElement('div');
+ holder.hidden=true;
+ motorbikeArt.append(holder);
+ motorbikeArt.hidden=false;
+ loadMotorbikeArt(holder,{
+  description:t('The motorbike or the hospital'),
+  labels:{bike:t('Motorbike'),clinic:t('Clinic')},
+  inspect(id){
+   const target=$('encounter').querySelector('[data-encounter-option="'+(id==='bike'?'wait':'sell')+'"]');
+   if(!target)return '';
+   $('encounter').querySelector('[data-inspected]')?.removeAttribute('data-inspected');
+   target.dataset.inspected='';
+   return [...target.querySelectorAll(':scope > span, :scope > small:not(.pop-line)')].map(node=>node.textContent).join(' · ');
+  }
+ });
+ return [motorbikeArt];
+}
+let motorbikeMemoryRecord,motorbikeMemoryLanguage,motorbikeMemoryView;
+function motorbikeMemory(life){
+ if(life.age!==30)return null;
+ const record=life.story?.seen?.find(entry=>entry.id===MOTORBIKE_ENCOUNTER&&entry.age===25);
+ if(!record)return null;
+ const language=renderedLanguage();
+ if(record===motorbikeMemoryRecord&&language===motorbikeMemoryLanguage)return motorbikeMemoryView;
+ const open=motorbikeMemoryView?.open&&record===motorbikeMemoryRecord;
+ motorbikeMemoryRecord=record;
+ motorbikeMemoryLanguage=language;
+ const details=document.createElement('details');
+ details.className='motorbike-memory';
+ const summary=document.createElement('summary');
+ summary.textContent=t('Remember the motorbike');
+ const art=document.createElement('div');
+ art.hidden=true;
+ const caption=document.createElement('p');
+ const sold=record.choice==='sell';
+ const year=t('Age {n}').replace('{n}',String(sold?26:27));
+ caption.textContent=year+' · '+t(record.outcome);
+ details.append(summary,art,caption);
+ details.addEventListener('toggle',()=>{
+  if(!details.open)return;
+  const reveal=()=>{if(details.open)details.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});};
+  if(art.firstChild){reveal();return;}
+  loadMotorbikeArt(art,{description:caption.textContent,choice:record.choice,
+   labels:{work:t('Walk to work'),bike:t('Motorbike')}},reveal);
+  reveal();
+ });
+ details.open=!!open;
+ motorbikeMemoryView=details;
+ return details;
+}
 const decisionStage=initDecisionStage({onDismiss:key=>{dismissedDecision=key;if(key?.startsWith('question:')&&pendingPivots(state)[0]?.league)leagueVisit=null;if(travelEvent){continueJourney();return;}if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}if(decisionOutcome)$('choice-result')?.remove();decisionOutcome=null;tab='priorities';render();queueMicrotask(()=>{const target=$('commit').hidden?document.querySelector('.console-nav button'):$('commit');target?.focus({preventScroll:true});});}});
 function syncDecisionStage(){
  childUI.hide();yearUI.hide();
+ motorbikeArt.hidden=true;
+ motorbikeArt.replaceChildren();
  if(travelEvent){decisionStage.show([yearUI.show(travelEvent,travelEvent.origin==='crisis'?localName(familyGuardians(state)[1].name):undefined)],{key:'year:'+travelEvent.age+':'+travelEvent.id,label:'year-event-title',event:travelEvent});return;}
  if(state.stage==='birth'){const q=pendingChildChoice(state,age),key='child:'+q?.age;if(childResult){decisionStage.show([childUI.show(null,childResult)],{key:'child-result:'+state.childhood.choices.length,label:'child-title',result:true});return;}if(q&&dismissedDecision!==key){const prompt=isSchoolPreviewLife(state)&&q.age===9?{...q,context:'Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.'}:q;decisionStage.show([childUI.show(prompt,null)],{key,label:'child-title'});return;}decisionStage.hide();return;}
  if(state.stage!=='review'||travel){decisionStage.hide();return;}
@@ -468,7 +537,7 @@ function syncDecisionStage(){
  // A pivot bookmarked after dismissing an incident restores that visible choice.
  // The unresolved incident remains recorded and returns after the replayed choice.
  const restoredPivot=tab==='questions'&&pendingPivots(state)[0]?.id===turningPointScene(restored);
- if(pending&&!restoredPivot){const key='incident:'+state.age+':'+pending.id;if(dismissedDecision!==key){decisionStage.show([$('title'),$('narrative'),$('encounter')],{key,label:'title',scenario:encounterById(pending.id)});return;}}
+ if(pending&&!restoredPivot){const key='incident:'+state.age+':'+pending.id;if(dismissedDecision!==key){decisionStage.show([...encounterArt(pending),$('title'),$('narrative'),$('encounter')],{key,label:'title',scenario:encounterById(pending.id)});return;}}
  if(tab==='questions'&&pendingPivots(state).length){decisionStage.show([$('questions')],{key:'question:'+state.age+':'+pendingPivots(state)[0].id,label:'pivot-title',scenario:pendingPivots(state)[0]});return;}
  decisionStage.hide();
 }
@@ -484,7 +553,7 @@ function renderEncounter(){
  const sceneMemory=state.previous?.story?.seen;
  const prior=Array.isArray(sceneMemory)?sceneMemory.find(e=>e.id===scene.id&&e.age===state.age):null;
  const priorOption=scene.options.find(o=>o.id===prior?.choice);
- renderEncounterChoices(root,state,scene,{formatMoney:money,extra:choice=>popLine(scene.id,choice.id),onChoose:choice=>{const before=state;state=resolveEncounter(state,choice.id,rand(state.seed,state.age,'encounter-result'));if(state!==before){playSfx('choose');showResult(before,state,{label:storyText(choice.label,before.story)});}render();}});
+ renderEncounterChoices(root,state,scene,{formatMoney:money,extra:choice=>popLine(scene.id,choice.id),onChoose:choice=>{if(state.story?.pending?.id!==scene.id||state.story.pending.age!==state.age)return;const before=state;state=resolveEncounter(state,choice.id,rand(state.seed,state.age,'encounter-result'));if(state!==before){playSfx('choose');showResult(before,state,{label:storyText(choice.label,before.story)});}render();}});
  if(priorOption){
   const memory=document.createElement('details');
   memory.className='encounter-replay-memory';
@@ -740,7 +809,7 @@ function tick(now){
  if((state.stage==='birth'||travel)&&now-lastCheckpoint>2000){lastCheckpoint=now;save();}requestAnimationFrame(tick);
 }
 window.addEventListener('life-language-ready',()=>render());
-window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,footballLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&pendingPivots(state).length)tab='questions';render();requestAnimationFrame(tick);
+window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,footballLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&pendingPivots(state).length)tab='questions';if(previewStart)keepPoint(store,state,true,[]);render();requestAnimationFrame(tick);
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}
@@ -751,4 +820,4 @@ let lifePlan,topConsole;
 function thaiEraYear(){const shown=travel?.to??state,by=birthYearOf(shown);return by===null?null:by+Math.floor(childView??age);}
 function syncPlan(){if(!lifePlan)return;if(state.stage==='review'&&!travel)lifePlan.draw();else lifePlan.hide();nextMoment.hidden=!travel||!!travelEvent;
  if(topConsole){topConsole.update(thaiEraYear(),(childView??age)>=15);topConsole.persona(state);}}
-queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});
+queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,motorbikeMemory,guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});

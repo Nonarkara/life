@@ -27,6 +27,7 @@ export function initDecisionStage({onDismiss}){
   for(const [name,value]of Object.entries(presentation.tokens))dialog.style.setProperty(name,value);
   const focused=dialog.contains(document.activeElement)?document.activeElement:null;
   measure.disconnect();restore();
+  dialog.classList.toggle('motorbike-decision',context.scenario?.id==='r_no_buffer_2'&&!context.result);
   const action=nodes.find(n=>n.id==='encounter'||n.id==='choice-result');
   content.classList.toggle('has-actions',!!action);content.replaceChildren(...(action?[reading,actions]:[]));
   for(const node of nodes){if(!homes.has(node)){const anchor=document.createComment('decision home');node.before(anchor);homes.set(node,anchor);}(action?(node===action?actions:reading):content).append(node);}shown=[...nodes];
