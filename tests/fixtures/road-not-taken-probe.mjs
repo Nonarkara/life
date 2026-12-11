@@ -42,8 +42,8 @@ for(let seed=1;seed<=90&&fixtures.size<3;seed++){
  for(let turn=0;turn<14&&state.stage==='review';turn++){
   state=settleIncident(state);
   for(const kind of Object.keys(declines)){
-   if(fixtures.has(kind))continue;
-   const pending=pendingPivots(state);
+   if(fixtures.has(kind)||kind==='league'&&pendingPivots(state).length)continue;
+   const pending=pendingPivots(state,{includeLeague:kind==='league'});
    const p=pending[0];
    if(!p?.[kind])continue;
    const option=p.options.find(o=>o.id===declines[kind]);
@@ -73,7 +73,9 @@ try{
    cases.push([kind,fixture,view]);
   }
  }
- await Promise.all(cases.map(async([kind,{state,p,option,result,flag},[language,width,height]])=>{
+ // Each case starts a WebGL world. Avoid driving four start-ups in this
+ // worker while the release runner is also playing a full life.
+ for(const [kind,{state,p,option,result,flag},[language,width,height]] of cases){
    const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
    try{
     const page=await context.newPage();
@@ -87,8 +89,35 @@ try{
     await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
     const snapshot=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
     const dialog=page.locator('.decision-dialog[open]');
+    if(kind==='league'){
+     assert.equal(await dialog.count(),0,'arriving at a station does not open football');
+     const open=async()=>{
+      await page.locator('[aria-controls=console-money]').click();
+      await page.locator('#football-seasons').click();
+     };
+     await open();
+     await dialog.locator('.decision-set-aside').click();
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator('.chapter-choice').first().waitFor();
+     assert.equal(await dialog.count(),0,'an unanswered voluntary visit stays closed on reload');
+     await open();
+    }
     const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
-    await select.click();
+    try {
+     await select.click();
+    } catch(error) {
+     const evidence=await page.evaluate(()=>({
+      language:document.documentElement.lang,
+      fonts:document.fonts.status,
+      options:Array.from(document.querySelectorAll('.decision-dialog[open] .pivot-option'),button=>{
+       const rect=button.getBoundingClientRect();
+       const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+       return {label:button.textContent.trim(),disabled:button.disabled,rect:rect.toJSON(),hit:hit?.outerHTML.slice(0,180)};
+      }),
+     })).catch(()=>null);
+     throw new Error(`${kind} decision ${width}×${height} ${language}: ${JSON.stringify({evidence,errors})}
+${error.message}`,{cause:error});
+    }
     assert.equal((await snapshot()).pivotFlags[flag],state.age);
     let noDecisionImpact;
     for(let step=0;step<80;step++){
@@ -136,10 +165,17 @@ try{
       line.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
     },{translated});
     await page.reload({waitUntil:'domcontentloaded'});
-    await page.locator('.latest-event summary').click();
+    // Reload can reopen this station's next optional decision. Leave it
+    // unanswered so the same saved chapter record is what we read again.
+    const summary=latest.locator('summary:visible');
+    const returnToLife=dialog.locator('.decision-set-aside:visible');
+    await summary.or(returnToLife).first().waitFor();
+    if(await returnToLife.isVisible())await returnToLife.click();
+    await summary.click();
+    assert.equal((await snapshot()).pivotFlags[flag],state.age,'the declined choice survives reload');
     assert.ok((await page.locator('#last-event').innerText()).includes(translated));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({kind,language,width,offer:p.id,age:result.age,line:translated,financialAdjustmentFromDecline:0,arrivalEncounter:arrived.story.seen.at(-1)?.age===arrived.age}));
    }finally{await context.close();}
- }));
+ }
 }finally{await browser.close();}

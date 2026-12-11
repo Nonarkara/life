@@ -17,7 +17,7 @@ import {alternativeDeltas} from './alternatives.js';
 import {pivotById} from './pivots.js';
 const money=n=>'฿'+Math.round(n).toLocaleString('en');
 const ORDER=[['plan','Plan'],['you','You'],['bucket','Bucket list'],['money','Money'],['cv','CV'],['world','World'],['research','Research'],['history','History']];
-export function initConsole({july=false,getState,change,isMoving=()=>false,getAge=()=>getState().age}){
+export function initConsole({july=false,getState,change,footballLink,isMoving=()=>false,getAge=()=>getState().age}){
  let research=null;const openResearch=pane=>{research??=renderResearch(pane,()=>{const s=getState(),by=birthYearOf(s);return by===null?null:by+Math.floor(getAge());});research.show();};
  const bucketUI=initBucketView({getState,getAge,change});
  const main=document.querySelector('main'),stage=main.querySelector('.stage'),decision=main.querySelector('.decision'),resources=main.querySelector('.resources'),method=main.querySelector('.method');
@@ -115,6 +115,10 @@ export function initConsole({july=false,getState,change,isMoving=()=>false,getAg
   for(const[key,label]of [['budget','Budget'],['invest','Invest']]){const b=element('button',label);b.type='button';b.dataset.moneyView=key;b.setAttribute('aria-pressed',String(moneyView===key));b.onclick=()=>{moneyView=key;select('money');document.querySelector('[data-money-view='+key+']')?.focus({preventScroll:true});};views.append(b);}p.append(views);
   if(isMoving())p.append(element('p','Money controls reopen at your next review.','console-note'));
   if(moneyView==='invest'){renderInvestments(p,s,{getState,change,draft:investmentDraft,locked});return;}
+  if(!locked){
+   const visit=footballLink?.(s);
+   if(visit)p.append(visit);
+  }
   const routes=availablePathways(s.age,s),route=routes.some(([key])=>key===s.pathway)?s.pathway:routes[0]?.[0]??'work',flow=monthlyFlow(s,{pathway:route});
   p.append(element('p',flow.source+' · '+money(flow.income)+' / month','console-note'));
   const tip=element('details',undefined,'money-tip');tip.open=s.age===15;tip.append(element('summary','A small money lesson'),element('p','Saving keeps options open. Enjoyment, books and classes also use money and time. There is no perfect allocation.'));p.append(tip);

@@ -28,7 +28,7 @@ for(const [width,enlarged] of [[390,false],[1024,false],[1440,false],[390,true]]
  const summary=page.getByText(language==='th'?'สิ่งที่เก็บไว้จากชีวิตนี้':'What you kept from this life',{exact:true});await summary.waitFor({state:'visible'});await summary.scrollIntoViewIfNeeded();await summary.click();
  await page.screenshot({path:`/tmp/journey-review-${width}${enlarged?'-enlarged':''}.png`});
  const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,album:document.querySelector('.ending-score details').innerText,breakdown:document.querySelector('.score-breakdown').innerText,total:Number(document.querySelector('.score-total').innerText)}));
- assert.equal(metrics.overflow,false);assert.ok(metrics.album.includes(language==='th'?'ห้องสมุด':'Spend a day at the library'));assert.equal([...metrics.breakdown.matchAll(/\+(\d+)/g)].reduce((n,m)=>n+Number(m[1]),0),metrics.total);assert.deepEqual(errors,[]);
+ assert.equal(metrics.overflow,false,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).map(e=>[e.tagName,e.className,e.getBoundingClientRect().toJSON(),getComputedStyle(e).position,getComputedStyle(e).width,getComputedStyle(e).minWidth]).slice(0,12))));assert.ok(metrics.album.includes(language==='th'?'ห้องสมุด':'Spend a day at the library'));assert.equal([...metrics.breakdown.matchAll(/\+(\d+)/g)].reduce((n,m)=>n+Number(m[1]),0),metrics.total);assert.deepEqual(errors,[]);
  console.log(JSON.stringify({width,enlarged,language,errors,overflow:metrics.overflow,total:metrics.total,breakdown:metrics.breakdown}));await page.close();
 }
 await browser.close();

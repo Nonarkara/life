@@ -7,10 +7,8 @@
 //   LIFE_BASE=https://life.nonarkara.org node scripts/audit-product.mjs
 //
 // Writes review/product-audit/REPORT.md and review/product-audit/report.json.
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { readFile, stat, realpath } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join, resolve, extname } from 'node:path';
 import { newLife, configureLife, begin, live } from '../dist/course/sim.js';
 import { resolveEncounter, encounterById } from '../dist/course/encounters.js';
@@ -94,35 +92,20 @@ while (life.age < 30 && life.stage === 'review') life = settle(live(settle(life)
 life = settle(life);
 
 class CDP {
-  constructor(url) { this.url = url; this.id = 1; this.pending = new Map(); this.logs = []; this.requests = new Map(); }
-  async connect() {
-    this.ws = new WebSocket(this.url);
-    await new Promise((ok, no) => { this.ws.onopen = ok; this.ws.onerror = no; });
-    this.ws.onmessage = e => {
-      const d = JSON.parse(e.data);
-      if (d.id && this.pending.has(d.id)) {
-        const { resolve: ok, reject: no } = this.pending.get(d.id);
-        this.pending.delete(d.id);
-        d.error ? no(new Error(d.error.message)) : ok(d.result);
-      } else if (d.method === 'Runtime.consoleAPICalled') {
-        this.logs.push({ kind: d.params.type, text: d.params.args.map(a => a.value ?? a.description ?? '').join(' ') });
-      } else if (d.method === 'Runtime.exceptionThrown') {
-        this.logs.push({ kind: 'exception', text: d.params.exceptionDetails?.exception?.description ?? d.params.exceptionDetails?.text ?? '' });
-      } else if (d.method === 'Network.responseReceived') {
-        this.requests.set(d.params.requestId, { url: d.params.response.url, type: d.params.type, status: d.params.response.status });
-      } else if (d.method === 'Network.loadingFinished') {
-        const entry = this.requests.get(d.params.requestId);
-        if (entry) entry.bytes = d.params.encodedDataLength;
-      }
-    };
+  constructor(session) {
+    this.session = session;
+    this.logs = [];
+    session.on('Runtime.consoleAPICalled', event => {
+      this.logs.push({ kind: event.type, text: event.args.map(a => a.value ?? a.description ?? '').join(' ') });
+    });
+    session.on('Runtime.exceptionThrown', event => {
+      this.logs.push({ kind: 'exception', text: event.exceptionDetails.exception?.description ?? event.exceptionDetails.text ?? '' });
+    });
   }
   send(method, params = {}) {
-    const id = this.id++;
-    this.ws.send(JSON.stringify({ id, method, params }));
-    const label = method;
-    return new Promise((ok, no) => {
-      const timer = setTimeout(() => { this.pending.delete(id); no(new Error(label + ' did not answer in 20s')); }, 20000);
-      this.pending.set(id, { resolve: v => { clearTimeout(timer); ok(v); }, reject: e => { clearTimeout(timer); no(e); } });
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(method + ' did not answer in 20s')), 20_000);
+      this.session.send(method, params).then(resolve, reject).finally(() => clearTimeout(timer));
     });
   }
   async evaluate(expression) {
@@ -137,20 +120,19 @@ class CDP {
     const s = await this.send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(join(outDir, name), Buffer.from(s.data, 'base64'));
   }
-  close() { this.ws?.close(); }
 }
 
-// LIFE_CHROME overrides the browser; Chrome for Testing paints in a headless session where the
-// installed Chrome app can sit throttled, which makes every measurement land on the loading screen.
-const CHROME = process.env.LIFE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const browser = spawn(CHROME, [
-  '--headless=new', '--remote-debugging-port=9500', '--window-size=1440,900',
-  '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'audit-')), '--no-first-run', '--no-default-browser-check',
-  // A headless window that nobody can see is throttled: no animation frames, so the world never
-  // paints and every measurement lands on the loading screen. Measure a page that is running.
-  '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
-  '--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist',
-]);
+const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+async function launchAuditBrowser() {
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  const installed = process.env.LIFE_BROWSER_CHANNEL !== 'chromium' && existsSync(MAC_CHROME)
+    ? MAC_CHROME : chromium.executablePath();
+  const executablePath = process.env.LIFE_CHROME || installed;
+  const graphics = process.platform === 'darwin'
+    ? ['--use-gl=angle', '--use-angle=metal'] : ['--enable-unsafe-swiftshader'];
+  return chromium.launch({ executablePath, args: graphics });
+}
 const findings = [];
 const record = (area, severity, what, evidence = '') => findings.push({ area, severity, what, evidence });
 // Hoisted: the report below is written even when the audit fails part way.
@@ -158,6 +140,7 @@ const perViewport = {};
 const checks = [];
 let auditedBuild = null;
 let measuredWeight = null;
+let browser, client;
 
 try {
   // A dead preview makes every finding an artefact. Say so instead.
@@ -173,13 +156,9 @@ try {
   // The recorded baseline: the numbers this product has already agreed to.
   // A gate lands only after its baseline exists, so it is read once, here.
   const baseline = readBaseline(outDir);
-  for (let i = 0; i < 80; i++) {
-    await new Promise(r => setTimeout(r, 250));
-    try { const r = await fetch('http://127.0.0.1:9500/json/version'); if (r.ok) break; } catch {}
-  }
-  const targets = await (await fetch('http://127.0.0.1:9500/json/list')).json();
-  const client = new CDP((targets.find(t => t.type === 'page') || targets[0]).webSocketDebuggerUrl);
-  await client.connect();
+  browser = await launchAuditBrowser();
+  const page = await browser.newPage();
+  client = new CDP(await page.context().newCDPSession(page));
   await client.send('Page.enable'); await client.send('Runtime.enable'); await client.send('Network.enable');
   await client.send('Accessibility.enable');
 
@@ -194,7 +173,7 @@ try {
       ${preference ? `localStorage.setItem('life-preferences-v1', ${JSON.stringify(JSON.stringify(preference))});` : ''}
       return true;})()`);
     if (!written) throw new Error('the save could not be written on ' + BASE);
-    client.logs.length = 0; client.requests.clear();
+    client.logs.length = 0;
     await client.send('Page.navigate', { url: BASE + '/course/' });
     await new Promise(r => setTimeout(r, fresh ? 9000 : 7000));
   };
@@ -488,11 +467,10 @@ try {
   if (belowFloor.length) record('a11y', 'medium', belowFloor.length + ' controls are smaller than 24px', JSON.stringify(belowFloor.slice(0,5)));
   if (phone.overlap) record('layout', 'high', 'the phone scene and the console overlap', JSON.stringify(phone));
 
-  client.close();
 } catch (error) {
   record('audit', 'high', 'the audit itself failed', String(error && error.message || error));
 } finally {
-  browser.kill();
+  await browser?.close();
   if (server) server.close();
 }
 

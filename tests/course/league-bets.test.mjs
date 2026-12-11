@@ -30,11 +30,12 @@ test('a scene only fits a season inside the next five years of a person alive fo
  const p=LEAGUE_PIVOTS.find(x=>x.id==='lg-1995-40');
  assert.ok(leagueFits(p,50000,1955));assert.ok(!leagueFits(p,50000,1950));assert.ok(!leagueFits(p,50000,1960));assert.ok(!leagueFits(p,100,1955));assert.ok(!leagueFits(p,50000,null));
 });
-test('lives meet it, answering stakes a tenth, and every text is translated',()=>{
+test('only a voluntary visit offers football, and past bets still settle',()=>{
  let met=0;
  for(let seed=1;seed<=80;seed++){let s=begin(configureLife(newLife(seed*7919),{birthYear:1955}));
   while(s.stage==='review'&&s.age<70){s=live(s);if(s.stage!=='review')break;
-   for(const p of pendingPivots(s)){const os=openOptions(p,s);if(p.league){met++;assert.ok(pivotById(p.id));
+   assert.ok(!pendingPivots(s).some(p=>p.league));
+   for(const p of pendingPivots(s,{includeLeague:true})){const os=openOptions(p,s);if(p.league){met++;assert.ok(pivotById(p.id));
    const noBet=applyPivot(s,p,'stay');
    assert.ok(!pendingPivots(noBet).some(p=>p.league),'passing must close the league question for this station');
    s=applyPivot(s,p,'c2');
