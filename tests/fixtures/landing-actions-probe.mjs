@@ -22,6 +22,8 @@ try {
     const action=el.getBoundingClientRect(), group=el.parentElement.getBoundingClientRect();
     return {
      text:el.textContent.trim(),
+     minimum:innerWidth<=720&&el.classList.contains('begin')?44:32,
+     height:action.height,
      lines:new Set(parts.map(rect=>Math.round(rect.y))).size,
      fits:action.left>=group.left-1&&action.right<=group.right+1,
      visible:action.top>=0&&action.bottom<=innerHeight+1,
@@ -31,6 +33,7 @@ try {
    assert.equal(placement.lines,1,label+' keeps its label and arrow together');
    assert.ok(placement.fits,label+' stays in the action group');
    assert.ok(placement.visible,label+' stays above the fold');
+   assert.ok(placement.height>=placement.minimum,label+' meets its target height');
   }
   await page.close();
  }

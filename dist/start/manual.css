@@ -245,7 +245,7 @@ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .beg
 .pamphlet .cover .reel{border-left:0}
 .pamphlet .cover .say{justify-content:center;overflow:auto;padding:clamp(16px,3vw,40px)}
 .pamphlet .cover .say .actions{flex-wrap:wrap;gap:6px 14px}
-.pamphlet .cover .say .actions>a{flex:none;white-space:nowrap}
+.pamphlet .cover .say .actions>a{display:inline-flex;align-items:center;flex:none;min-height:32px;white-space:nowrap}
 .pamphlet .cover .say .actions>.quiet{flex:0 0 auto;max-width:100%;text-align:start}
 .pamphlet .cover .reel figcaption{gap:12px;padding:6px 12px}
 .pamphlet .cover .reel .age{font-size:clamp(22px,3vw,36px)}
@@ -258,6 +258,7 @@ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .beg
     it now fills to the text, and the text sits at the foot of the screen. */
  .pamphlet .cover .reel{flex:1 1 30dvh;min-height:clamp(190px,46dvh,390px);height:auto}
  .pamphlet .cover .say{justify-content:flex-start;overflow:visible;padding:14px 16px}
+ .pamphlet .cover .say .actions>.begin{min-height:44px}
  /* The language buttons are hidden on a phone because the Settings dialog holds
     the language selector (5562a32). That rule was written for the whole block,
     but a later rule set .langs to display:flex at every width, so the eyebrow
