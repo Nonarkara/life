@@ -8104,7 +8104,7 @@ export default new Map([
   ["Every shop you try is a shop that does not have it.", "試したどの店にも、その薬はなかった。"],
   ["Search every source", "あらゆる手掛かりを探す"],
   ["You go everywhere. It costs what you have and it takes a long time.", "あなたはあらゆる所を回った。お金を使い、長い時間がかかった。"],
-  ["You searched every source. It took most of what you had, and most of a year, and the list got shorter.", "あらゆる所を探した。お金も時間もほとんど一整个年使ったが、リストは短くなった。"],
+  ["You searched every source. It took most of what you had, and most of a year, and the list got shorter.", "あらゆる所を探した。手持ちのお金の大半を使い、一年近くかけたが、リストは短くなった。"],
   ["Accept that this is the cost", "これが代償だと受け入れる"],
   ["You stop looking. You stay with her instead.", "探すのをやめた。あなたは彼女のそばに残った。"],
   ["You accepted that this was the cost, and stopped looking, and stayed with her instead.", "これが代償だと受け入れ、探すのをやめ、彼女のそばに残った。"],

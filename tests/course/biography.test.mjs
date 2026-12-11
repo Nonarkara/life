@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {roomRecord,recordedCommute,commuteSchedule} from '../../dist/course/biography.js';
+import {roomRecord,radioWasOpened,recordedCommute,commuteSchedule} from '../../dist/course/biography.js';
 import {routine,routineContext} from '../../dist/course/routines.js';
 const state={age:35,pathway:'work',finance:{housing:'far',workplace:'city',locationSince:30,purchases:[{age:25,key:'book'},{age:35,key:'comics'}]},history:[{age:25,from:20,pathway:'work',finance:{housing:'family',workplace:'local',locationSince:20}},{age:35,from:30,pathway:'work'}],story:{seen:[{id:'remember',age:55}]}};
 test('one recognizable case follows the recorded move, without future possessions or remembrance',()=>{
@@ -25,4 +25,13 @@ test('the carried case occupies no existing routine, and appears only after scho
   const p=routine('player',35,time,'balance',c),[x,z]=home.base;
   assert.ok(!(p.x+.08>x+3.12&&p.x-.08<x+3.5&&p.y+.08>z+2.2&&p.y-.08<z+2.39),home.id+'/'+pathway+'/'+time);
  }
+});
+
+
+test('the loose radio screw appears only after that choice in this life',()=>{
+ const opened={childhood:{choices:[{age:9,choice:'radio_open'}]}};
+ assert.equal(radioWasOpened(opened,8.9),false);
+ assert.equal(radioWasOpened(JSON.parse(JSON.stringify(opened)),9),true);
+ assert.equal(radioWasOpened({childhood:{choices:[{age:9,choice:'radio_listen'}]}},10),false);
+ assert.equal(radioWasOpened({},10),false);
 });

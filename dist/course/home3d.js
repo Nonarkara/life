@@ -5,6 +5,7 @@ import {furniture} from './layout.js';
 import {HOME,HOME_FACING,KITCHEN,RUG} from './routines.js';
 import {m} from './diorama-kit.js';
 import {kitchenFeeds} from './diorama-plan.js';
+import {radioWasOpened} from './biography.js';
 const FLOOR=.16,WALL=m(2.75);
 const KINDS={
  stilt:{floor:'#8a6a48',lines:'#6d5236',wall:'#8f6f4c',wallLines:'#6f5438',roof:'#8b7c68',shape:'gable'},
@@ -60,8 +61,24 @@ export function furnishHome({root,batchOf,group,chair,plan}){
  const steam=group(),puffs=batchOf(steam);for(let i=0;i<3;i++)puffs.ball(fx+i*.03,fy+.34+i*.14,fz+(i%2)*.03,.05+i*.015,.05,.05,i?'#e6e3da':'#d9856a',6);
  // What the decade and the income have put in the room.
  const backShelf=FLOOR+m(.9);
+ let looseScrew;
  if(!bare)b.box(5.3,3.1,FLOOR,.62,.22,m(.7),'#8c795e');
- if(R.flatTv)b.box(5.32,3.14,backShelf-.02,.58,.02,.34,'#2c3436');else if(R.tv){b.box(5.42,3.12,backShelf-.04,.38,.28,.3,'#5f4a38');b.box(5.46,3.4,backShelf,.3,.008,.22,'#46555a');}else if(R.radio)b.box(5.46,3.14,backShelf-.04,.3,.14,.17,'#7a5a42');
+ if(R.flatTv)b.box(5.32,3.14,backShelf-.02,.58,.02,.34,'#2c3436');else if(R.tv){b.box(5.42,3.12,backShelf-.04,.38,.28,.3,'#5f4a38');b.box(5.46,3.4,backShelf,.3,.008,.22,'#46555a');}else if(R.radio){
+  // The domestic AM set belongs to the existing year and household adoption rules.
+  const y=backShelf-.04;
+  b.box(5.35,3.08,y-.032,.47,.29,.032,'#8c795e');
+  b.box(5.46,3.14,y,.3,.14,.17,'#7a5a42');
+  b.box(5.475,3.28,y+.025,.15,.009,.117,'#bdb18d');
+  for(let slot=0;slot<3;slot++)b.box(5.488,3.289,y+.049+slot*.027,.12,.004,.007,'#67574a');
+  b.box(5.64,3.28,y+.1,.101,.009,.032,'#dfc68e');
+  b.box(5.69,3.29,y+.101,.009,.004,.03,'#9c513d');
+  b.box(5.667,3.281,y+.038,.048,.014,.04,'#51483e');
+  // The choice about opening the radio leaves the loose screw in the room.
+  looseScrew=group();
+  const screw=batchOf(looseScrew);
+  screw.box(5.39,3.295,y,.048,.012,.012,'#7e8580');
+  screw.box(5.385,3.289,y,.014,.024,.024,'#afada0');
+ }
  if(R.phone&&!R.flatTv)b.box(5.82,3.16,backShelf-.04,.13,.12,.06,'#d8d2c2');
  if(R.fridge)b.box(5,3.52,FLOOR,.4,.42,m(1.55),'#ded9cc');
  if(R.fan){b.box(6.67,4.95,FLOOR,.03,.03,m(1.15),'#71766f');b.ball(6.68,FLOOR+m(1.15),4.97,.11,.11,.02,'#9aa8a2',8);}
@@ -77,9 +94,17 @@ export function furnishHome({root,batchOf,group,chair,plan}){
  storeys(b,plan,wall);
  // Height marks and shelves come from inhabited3d; the kitchen stool stays out of every route.
  void KITCHEN;
- return {update(state,age,context,time,cooking=false){const feeds=kitchenFeeds(state,age);plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;if(!cooking)return;
+ return {
+  get radioMemoryVisible(){return looseScrew?.visible??false;},
+  update(state,age,context,time,cooking=false){
+   if(looseScrew)looseScrew.visible=radioWasOpened(state,age);
+   const feeds=kitchenFeeds(state,age);
+   plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;
+   if(!cooking)return;
   // Every few seconds the wok catches: the whole ring leaps, and the pan is tossed.
-  const flare=Math.max(0,Math.sin(time*1.7))**8,toss=flare*.05;tongues.forEach((g,i)=>{g.scale.y=.7+Math.abs(Math.sin(time*(17+i*1.3)+i*2.1))*.75+flare*2.2;g.scale.x=g.scale.z=.85+Math.sin(time*23+i)*.2;});wok.position.y=fy+.13+toss;wok.rotation.z=Math.sin(time*5.5)*.05+toss;steam.position.y=(time*.35)%.14;}};
+  const flare=Math.max(0,Math.sin(time*1.7))**8,toss=flare*.05;tongues.forEach((g,i)=>{g.scale.y=.7+Math.abs(Math.sin(time*(17+i*1.3)+i*2.1))*.75+flare*2.2;g.scale.x=g.scale.z=.85+Math.sin(time*23+i)*.2;});wok.position.y=fy+.13+toss;wok.rotation.z=Math.sin(time*5.5)*.05+toss;steam.position.y=(time*.35)%.14;
+  }
+ };
 }
 furnishHome.metrics={seat:.235,tableTop:m(.73)};
 // The room is one floor of a building. Its back walls rise into the rest of it, cut open like a

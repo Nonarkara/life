@@ -14,9 +14,9 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 // ponytail: palette is per-channel levels, not a fixed 16-colour table; swap for a LUT if exact palettes matter.
 const Retro={
- uniforms:{tDiffuse:{value:null},resolution:{value:new T.Vector2(1,1)},cell:{value:2},time:{value:0},outline:{value:1},levels:{value:16}},
+ uniforms:{tDiffuse:{value:null},resolution:{value:new T.Vector2(1,1)},cell:{value:2},time:{value:0},outline:{value:1},levels:{value:16},eraWarmth:{value:0}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 resolution;uniform float cell,time,outline,levels;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 resolution;uniform float cell,time,outline,levels,eraWarmth;varying vec2 vUv;
  float b2(vec2 a){return fract(a.x*.5+a.y*a.y*.75);}
  float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
  float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
@@ -29,6 +29,8 @@ const Retro={
   // Minimalist architectural print grade: luminous warm paper highlights, cool ink shadows, crisp subtle lines.
   c=pow(c,vec3(.92));c=mix(vec3(luma(c)),c,1.16);c=mix(c,c*vec3(1.04,1.01,.95),.45);
   c=mix(c+(vec3(.14,.23,.27)-c)*.14,c,smoothstep(.08,.55,l));
+  // Warm the middle values of historical scenes. Keep silhouettes and highlights intact.
+  c+=vec3(.21,.04,-.17)*eraWarmth*smoothstep(.12,.45,l)*(1.-smoothstep(.60,.95,l));
   float d=b4(g)-.5;c=floor(c*(levels-1.)+.5+d*.14)/(levels-1.);
   float edge=step(.26,e)*(1.-step(.78,l));
   c=mix(c,vec3(.1,.16,.15),edge*.52);
@@ -51,6 +53,7 @@ export function createPost(renderer,scene,camera){
   setSize(w,h,ratio){composer.setPixelRatio(ratio);composer.setSize(w,h);retro.uniforms.resolution.value.set(w*ratio,h*ratio);retro.uniforms.cell.value=Math.max(1.5,Math.round((w<560?1.25:1.5)*ratio));},
   // The eye-level moments build a new scene each time and share this same finish.
   use(nextScene,nextCamera){renderPass.scene=nextScene;renderPass.camera=nextCamera;},
+  setEraWarmth(sepia){retro.uniforms.eraWarmth.value=sepia??0;},
   setNight(night){bloom.strength=night?.35:0;bloom.threshold=night?.76:.99;},
   // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. The first
   // window (shader compiles) is ignored; a struggling device steps down, a recovered one steps back up.

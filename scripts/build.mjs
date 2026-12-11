@@ -47,11 +47,13 @@ const localizer=output+'/course/i18n.js';
 let localizerSource=readFileSync(localizer,'utf8');
 for(const [source,url] of languageURLs)localizerSource=localizerSource.replaceAll(source,url);
 writeFileSync(localizer,localizerSource);
-const languagePacks={name:'shared-language-packs',setup(builder){
+const lazyCopy={name:'shared-lazy-copy',setup(builder){
  builder.onResolve({filter:/^\.\/translations-(?:th|zh-CN|ja|ko)\.js$/},args=>
   ({path:languageURLs.get(args.path),external:true}));
+ // Keep a single versioned module URL for household copy and its browser retry.
+ builder.onResolve({filter:/^\.\/kin-plan\.js$/},()=>({path:'/course/kin-plan.js',external:true}));
 }};
-const bundle=options=>build({...options,plugins:[languagePacks]});
+const bundle=options=>build({...options,plugins:[lazyCopy]});
 // The intake entry is a module graph with per-language packs behind dynamic
 // imports. Bundled into one file those packs ship in the entry view; split, the
 // visitor downloads the entry and only the pack they actually read.
@@ -60,10 +62,9 @@ await bundle({entryPoints:['dist/intake/intake.js'],bundle:true,minify:true,form
 // Bundled flat it carried all four packs (6.7 MB) into a file the visitor only
 // opens on request; split, it carries the world and fetches a pack if needed.
 await bundle({entryPoints:['dist/intake/town-pick.js'],bundle:true,minify:true,format:'esm',splitting:true,outdir:output+'/intake',entryNames:'town-pick',chunkNames:'chunk-[hash]'});
-// The four study benches share one world, one renderer and one set of language
-// packs. Built flat, each carried its own copy: 35 MB of published files for
-// four pages. Built together and split, the shared parts are fetched once.
-await bundle({entryPoints:['dist/study/deck-edge.js','dist/course/scene-study.js','dist/study/control-bench.js','dist/study/thai-life.js'],bundle:true,minify:true,format:'esm',splitting:true,outdir:output+'/study',entryNames:'[name].bundle',chunkNames:'chunk-[hash]'});
+// The study benches reuse simulation, render and language modules. Building
+// them together keeps shared code in one set of chunks.
+await bundle({entryPoints:['dist/study/deck-edge.js','dist/course/scene-study.js','dist/study/control-bench.js','dist/study/thai-life.js','dist/study/pixel-chapter.js'],bundle:true,minify:true,format:'esm',splitting:true,outdir:output+'/study',entryNames:'[name].bundle',chunkNames:'chunk-[hash]'});
 await bundle({entryPoints:['dist/course/game.js'],bundle:true,minify:true,format:'esm',splitting:true,entryNames:'game.bundle',chunkNames:'chunk-[hash]',outdir:output+'/course'});
 writeBenchFixture();
 function writeBenchFixture(){

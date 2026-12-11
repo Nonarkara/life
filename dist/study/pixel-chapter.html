@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Life2.0 · The motorbike or the hospital</title>
+  <link rel="stylesheet" href="./pixel-chapter.css">
+  <script async src="../course/fonts.js"></script>
+</head>
+<body>
+  <main class="chapter">
+    <section class="scene" aria-label="Street scene">
+      <canvas id="street" width="240" height="144" role="img" aria-label="A house and its motorbike on the left, a private clinic on the right. A lane connects them."></canvas>
+      <div class="scene-tools">
+        <div class="directions" role="group" aria-label="Walk">
+          <button type="button" data-direction="west" aria-label="Walk left">←</button>
+          <button type="button" data-direction="north" aria-label="Walk up">↑</button>
+          <button type="button" data-direction="south" aria-label="Walk down">↓</button>
+          <button type="button" data-direction="east" aria-label="Walk right">→</button>
+        </div>
+        <button id="inspect" type="button">Look closer</button>
+      </div>
+    </section>
+    <section class="decision" aria-labelledby="chapter-title">
+      <p class="date" id="date">1995</p>
+      <h1 id="chapter-title">The motorbike or the hospital</h1>
+      <div id="chapter-copy"><p>Opening the chapter…</p></div>
+      <div id="chapter-actions"></div>
+      <p id="status" role="status"></p>
+      <a class="return" href="../course/">Play Life2.0</a>
+    </section>
+  </main>
+  <script type="module" src="./pixel-chapter.bundle.js"></script>
+</body>
+</html>
