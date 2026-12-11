@@ -41,10 +41,9 @@ const failureDir=process.env.LIFE_PROBE_FAILURE_DIR;
 const requestedJobs=Number(process.env.LIFE_PROBE_JOBS);
 const concurrency=Number.isSafeInteger(requestedJobs)&&requestedJobs>0?requestedJobs:process.env.CI?2:hosted?3:4;
 const suiteStart=Date.now();
-let failed=0,cursor=0;
-async function runProbe(file){
- const start=Date.now();
- const result=await new Promise(resolve=>{
+let failed=0,retried=0,cursor=0;
+async function runOnce(file){
+ return await new Promise(resolve=>{
   const child=spawn(process.execPath,['tests/fixtures/'+file],{
    env:{...process.env,BASE},
    stdio:['ignore',process.env.VERBOSE?'inherit':'pipe','pipe']
@@ -59,6 +58,22 @@ async function runProbe(file){
    resolve({code:code??1,signal,stdout,stderr});
   });
  });
+}
+// A probe that ran out of time has not found anything. Four Chromes run at
+// once here, each loading a 4.3 MB three.js route, and Playwright's default
+// 30 s navigation budget is the first thing to go on a busy machine: this
+// suite failed two probes on 11 Dec against a build that passes all nineteen
+// when the machine is quiet. A gate that fails when nothing is wrong trains
+// people to re-run until it passes.
+//
+// So: retry ONCE, and only for a timeout. A probe that failed an assertion
+// failed, and a retry must never turn that into a pass — the same rule the
+// MSH audit follows.
+const timedOut=r=>r.code!==0&&/timeout/i.test(r.stderr||'');
+async function runProbe(file){
+ const start=Date.now();
+ let result=await runOnce(file),retries=0;
+ if(timedOut(result)){retries=1;retried++;result=await runOnce(file);}
  if(result.code){
   failed++;
   const details=result.stderr||'Probe closed with '+(result.signal??'exit code '+result.code);
@@ -68,16 +83,17 @@ async function runProbe(file){
    await writeFile(join(failureDir,file+'.log'),[
     'Build '+JSON.parse(stamp).build,
     'Exit '+result.code+(result.signal?' ('+result.signal+')':''),
+    'Attempts '+(retries+1),
     result.stdout,result.stderr
    ].join('\n'));
   }
  }
  if(await readFile(join(OUT,'build.json'),'utf8')!==stamp)throw new Error('Build changed during browser probes');
  if(hosted)await verifyStamp();
- console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)`);
+ console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)${retries?' · retried once after a timeout':''}`);
 }
 await Promise.all(Array.from({length:Math.min(concurrency,probes.length)},async()=>{
  while(cursor<probes.length)await runProbe(probes[cursor++]);
 }));
 if(!hosted)server.close();
-console.log(`${probes.length-failed} of ${probes.length} probes pass (${((Date.now()-suiteStart)/1000).toFixed(1)}s)`);process.exit(failed?1:0);
+console.log(`${probes.length-failed} of ${probes.length} probes pass (${((Date.now()-suiteStart)/1000).toFixed(1)}s)${retried?' · '+retried+' retried once after a timeout':''}`);process.exit(failed?1:0);
