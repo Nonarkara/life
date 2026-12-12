@@ -21,7 +21,13 @@ export function motorbikeScene({description, labels, choice, reduced, inspect}) 
   status.className = 'motorbike-status';
   status.setAttribute('role','status');
   scene.append(status);
-  let actor = {...start}, active, frame;
+  const destinations = {bike:{x:choice==='wait'?133:stops.bike.x,y:96},
+    clinic:{x:stops.clinic.x,y:96},work:{x:146,y:96}};
+  const memoryStop=choice==='sell'?'work':choice==='wait'?'bike':null;
+  let actor = memoryStop
+    ? {...destinations[memoryStop],direction:'east',stride:0,braced:choice==='wait'}
+    : {...start};
+  let active=memoryStop,frame;
   const draw = () => paint(actor,active,choice,!!choice);
   const cancel = () => {
     cancelAnimationFrame(frame);
@@ -36,7 +42,8 @@ export function motorbikeScene({description, labels, choice, reduced, inspect}) 
   };
   function walkTo(id) {
     cancel();
-    const target = id==='work' ? {x:146,y:96} : {...stops[id],y:96};
+    const target = destinations[id];
+    if(memoryStop===id&&!reduced&&actor.x===target.x&&actor.y===target.y)actor={...start};
     const direction = target.x>=actor.x ? 'east' : 'west';
     if (reduced || document.hidden) {
       actor = {...target,direction,stride:0};
@@ -62,7 +69,7 @@ export function motorbikeScene({description, labels, choice, reduced, inspect}) 
     };
     frame = requestAnimationFrame(step);
   }
-  const targets = choice ? [choice==='sell'?'work':'bike'] : ['bike','clinic'];
+  const targets = memoryStop ? [memoryStop] : ['bike','clinic'];
   for (const id of targets) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -80,7 +87,7 @@ export function motorbikeScene({description, labels, choice, reduced, inspect}) 
     const x = actor.x + dx*4, y = actor.y + dy*4;
     if (!walkable(x,y)) return;
     actor = {x,y,direction,stride:reduced?0:actor.stride===1?2:1};
-    const nearby = targets.find(id => stops[id] && Math.hypot(x-stops[id].x,y-stops[id].y)<11);
+    const nearby = targets.find(id => Math.hypot(x-destinations[id].x,y-destinations[id].y)<11);
     if (nearby && nearby!==active) finish(nearby);
     else { active = nearby; draw(); }
   });

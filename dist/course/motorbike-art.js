@@ -40,6 +40,14 @@ const side = [
   '...IIHHHHS..', '....SHSS....', '...ILLII....', '...ILLAI....', '..IILLLLI...',
   '..IALHLLI...', '...ISHLDI...', '....IDDI....', '....IDI.....', '....I.I.....'
 ];
+// The rider puts one hand over their side and lowers their head. Keep the
+// silhouette separate from the parked bike so it cannot read as mounting.
+const bracedPose = [
+  '............', '............', '.....IIII...', '....IIIIII..',
+  '....IHHHHI..', '....IIHSHH..', '...IISSHS...', '..IILSSII...',
+  '..ILLLLII...', '..ILLHLSI...', '..ILHHSII...', '...IIDDI....',
+  '...IDDDI....', '...IIDI.....', '..II..II....'
+];
 const heroColors = {I:'ink',H:'lightSkin',S:'skin',L:'teal',A:'cream',D:'blue'};
 
 export function streetArtist(canvas) {
@@ -166,19 +174,15 @@ export function streetArtist(canvas) {
   }
   function person(actor) {
     const {x,y,direction,stride,braced} = actor;
-    const frames = direction==='north' ? back : ['east','west'].includes(direction) ? side : front;
+    const frames = braced ? bracedPose : direction==='north' ? back : ['east','west'].includes(direction) ? side : front;
     box(x-5,y-1,10,2,'shade');
     frames.forEach((row,dy)=>[...row].forEach((cell,dx)=>{
       const color=heroColors[cell];
       if(!color) return;
-      const px = direction==='west' ? 11-dx : dx;
+      const px = !braced&&direction==='west' ? 11-dx : dx;
       const lift = dy===14 && stride!==0 && (dx<5)===(stride===1) ? 1 : 0;
       box(x-6+px,y-15+dy-lift,1,1,color);
     }));
-    if(braced){
-      box(x-3,y-7,4,2,'shade');
-      box(x-2,y-7,2,1,'lightSkin');
-    }
   }
   return (actor, active, choice, advanced) => {
     background(choice,advanced);
