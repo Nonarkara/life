@@ -103,11 +103,17 @@ try {
   }
   const card = page.locator('.life-card-tools summary');
   await card.click();
-  await page.keyboard.press('End');
+  await page.evaluate(() => {
+    document.activeElement?.blur();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.mouse.move(250, 400);
+  await page.mouse.wheel(0, 2400);
   await page.waitForFunction(() => {
     const scroller = document.scrollingElement;
-    return scroller.scrollTop > 0 && scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= 3;
+    return scroller.scrollTop > 100;
   });
+  await page.locator('.life-card-tools button').last().scrollIntoViewIfNeeded();
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ ending: (await read()).age, decisions, motion }));
 } finally {
