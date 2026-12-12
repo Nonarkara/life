@@ -35,7 +35,7 @@ async function play(birth,watch,toEnd=false){
   const {build}=await stamp.json();
   assert.ok(build);
   if(process.env.ORDINARY_EXPECT_BUILD)assert.equal(build,process.env.ORDINARY_EXPECT_BUILD);
-  const act=locator=>width<1024?locator.tap():locator.press('Enter');
+  const act=(locator,options)=>width<1024?locator.tap(options):locator.press('Enter',options);
   if(process.env.ORDINARY_REPLAY_SIZE)await page.addInitScript(size=>{
    const pref=JSON.parse(localStorage.getItem('life-preferences-v1')||'{}');
    localStorage.setItem('life-preferences-v1',JSON.stringify({...pref,size}));
@@ -66,7 +66,18 @@ async function play(birth,watch,toEnd=false){
    await page.waitForURL('**/intake/**');
   }else await page.goto(base+'/intake/?birth='+code+'&lang='+language,{waitUntil:'domcontentloaded'});
   await act(page.locator('#birth-card[open] #birth-begin'));
-  await act(page.locator('#arrival-choice:visible'));
+  await page.waitForURL('**/course/**');
+  const skip=page.locator('#arrival-choice:visible,#skip-child-tutorial:visible').first();
+  const firstChoice=page.locator('.decision-dialog[open],.chapter-choice:visible,#childhood-decide:visible').first();
+  await skip.or(firstChoice).first().waitFor();
+  if(await skip.isVisible()){
+   try{await act(skip,{timeout:2500});}
+   catch(error){
+    // The timed opening may finish during a touch action on a slower load.
+    if(error.name!=='TimeoutError')throw error;
+    await firstChoice.waitFor();
+   }
+  }
   if(discovery){
    code=encodeBirth(await read());
    assert.ok(code,'the fresh session drew a valid birth');
