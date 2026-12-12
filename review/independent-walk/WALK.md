@@ -10,7 +10,10 @@ fills the block at the bottom.
 
 ## What to look at
 
-Live: <https://life.nonarkara.org> · build `45e6b25237ff`.
+Live: <https://life.nonarkara.org> · build `f9ea2cc8019f`.
+
+The captures below were taken against that build and carry its id, so a sheet
+that no longer matches the live build id is a stale sheet.
 
 The captures are the ones the geometry sweep took of that build, at the three
 widths the Book asks for. They are in `review/msh-geometry/en/`, named
@@ -86,6 +89,10 @@ already recorded; the other three are yours.
 
 Fill this in and commit it. Copy the block from THE-BOOK §5.7 — it is the
 canon, and this file does not restate its fields, so the two cannot drift.
+
+You do not have to edit the file yourself. Reply with your eighteen marks and
+the rest of the block, and the builder will write it here with your name on the
+`Auditor` line. The auditor is whoever walked it, not whoever typed it.
 
 ```text
 Verdict: PASS / REVISE / BLOCK
