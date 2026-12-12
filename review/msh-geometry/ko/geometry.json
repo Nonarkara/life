@@ -1,6 +1,6 @@
 {
- "build": "45e6b25237ff",
- "when": "2026-12-11T08:19:14.795Z",
+ "build": "f9ea2cc8019f",
+ "when": "2026-12-12T17:27:40.002Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ko",
@@ -177,12 +177,12 @@
     },
     {
      "t": "세션 시작 →",
-     "w": 98,
-     "h": 56,
-     "area": 5505,
+     "w": 107,
+     "h": 44,
+     "area": 4729,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -192,12 +192,12 @@
     },
     {
      "t": "1997년 7월 플레이 →",
-     "w": 121,
-     "h": 48,
-     "area": 5784,
+     "w": 138,
+     "h": 32,
+     "area": 4424,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -224,11 +224,11 @@
    "scrollers": [],
    "pageScroller": null,
    "voidBand": {
-    "from": 816,
+    "from": 828,
     "to": 840
    },
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.643,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -404,9 +404,9 @@
     },
     {
      "t": "세션 시작 →",
-     "w": 83,
-     "h": 56,
-     "area": 4650,
+     "w": 107,
+     "h": 38,
+     "area": 4084,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -419,9 +419,9 @@
     },
     {
      "t": "1997년 7월 플레이 →",
-     "w": 91,
-     "h": 48,
-     "area": 4366,
+     "w": 138,
+     "h": 32,
+     "area": 4424,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -709,9 +709,9 @@
      "w": 107,
      "h": 38,
      "area": 4084,
-     "dense": false,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -722,11 +722,11 @@
     {
      "t": "1997년 7월 플레이 →",
      "w": 138,
-     "h": 24,
-     "area": 3318,
-     "dense": false,
+     "h": 32,
+     "area": 4424,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -739,9 +739,9 @@
      "w": 91,
      "h": 37,
      "area": 3375,
-     "dense": false,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -2730,9 +2730,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3421,9 +3421,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3586,8 +3586,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 87,
-    "share": 0.113,
+    "px": 75,
+    "share": 0.098,
     "bands": [
      {
       "sel": "header",
@@ -3595,7 +3595,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3607,9 +3607,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -3764,8 +3764,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3841,7 +3841,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.642,
+   "hero": 0.658,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3850,8 +3850,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 87,
-    "share": 0.097,
+    "px": 75,
+    "share": 0.083,
     "bands": [
      {
       "sel": "header",
@@ -3859,7 +3859,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3871,9 +3871,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -4028,8 +4028,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4105,7 +4105,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.903,
+   "hero": 0.917,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4213,9 +4213,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4750,8 +4750,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -4759,7 +4759,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -4775,9 +4775,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -4970,8 +4970,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5438,8 +5438,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.124,
     "bands": [
      {
       "sel": "header",
@@ -5447,7 +5447,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -5463,9 +5463,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -5625,8 +5625,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5918,9 +5918,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6098,8 +6098,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6107,7 +6107,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6119,9 +6119,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -6276,8 +6276,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6377,8 +6377,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -6386,7 +6386,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -6398,9 +6398,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -6555,8 +6555,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6713,9 +6713,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6893,8 +6893,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6902,7 +6902,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6914,9 +6914,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -7071,8 +7071,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7172,8 +7172,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -7181,7 +7181,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -7193,9 +7193,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -7350,8 +7350,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7554,9 +7554,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8248,8 +8248,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -8257,7 +8257,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -8273,9 +8273,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -8472,8 +8472,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9090,8 +9090,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.124,
     "bands": [
      {
       "sel": "header",
@@ -9099,7 +9099,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -9115,9 +9115,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -9277,8 +9277,8 @@
     {
      "t": "인물 따라가기 집 보기 지구 보기 동네 둘러보기",
      "w": 96,
-     "h": 44,
-     "area": 4224,
+     "h": 32,
+     "area": 3072,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9558,12 +9558,12 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 121,
-    "share": 0.143,
+    "px": 102,
+    "share": 0.121,
     "bands": [
      {
       "sel": "header",
-      "h": 88
+      "h": 69
      },
      {
       "sel": ".console-nav",
@@ -9573,9 +9573,9 @@
     "bandFit": [
      {
       "sel": "header",
-      "height": 87.984375,
-      "contentHeight": 82,
-      "ratio": 1.07
+      "height": 69.390625,
+      "contentHeight": 63,
+      "ratio": 1.1
      },
      {
       "sel": ".console-nav",
@@ -9623,9 +9623,9 @@
    "taps": [
     {
      "t": "당신의 카드",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9637,58 +9637,13 @@
      "primary": false
     },
     {
-     "t": "재생",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "일시 정지",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "빨리 감기 · 2배속",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
-     "primary": false
-    },
-    {
      "t": "⋯",
      "w": 44,
      "h": 44,
      "area": 1936,
-     "dense": true,
-     "siblings": 5,
-     "onOneLine": 4,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10313,7 +10268,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.155,
@@ -10325,8 +10280,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 67,
-    "share": 0.087,
+    "px": 66,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -10402,8 +10357,8 @@
      "h": 26,
      "area": 1258,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10424,51 +10379,6 @@
      "inline": false,
      "tag": "button",
      "sel": "top-slots",
-     "primary": false
-    },
-    {
-     "t": "재생",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "일시 정지",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "빨리 감기 · 2배속",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
      "primary": false
     },
     {
@@ -11673,7 +11583,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.189,
@@ -11758,8 +11668,8 @@
      "h": 26,
      "area": 1258,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -11783,51 +11693,6 @@
      "primary": false
     },
     {
-     "t": "재생",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "일시 정지",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "빨리 감기 · 2배속",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
-     "primary": false
-    },
-    {
      "t": "설정",
      "w": 30,
      "h": 28,
@@ -11844,9 +11709,9 @@
     },
     {
      "t": "새로운 삶",
-     "w": 56,
+     "w": 55,
      "h": 28,
-     "area": 1555,
+     "area": 1537,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -11889,9 +11754,9 @@
     },
     {
      "t": "인생 버킷 리스트",
-     "w": 96,
+     "w": 95,
      "h": 30,
-     "area": 2880,
+     "area": 2860,
      "dense": true,
      "siblings": 7,
      "onOneLine": 7,
@@ -12011,7 +11876,7 @@
      "t": "또 다른 삶을 살아보기 →",
      "w": 166,
      "h": 32,
-     "area": 5325,
+     "area": 5297,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -12129,9 +11994,9 @@
     },
     {
      "t": "이 삶이 말해 준 것",
-     "w": 121,
+     "w": 120,
      "h": 34,
-     "area": 4150,
+     "area": 4124,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12144,9 +12009,9 @@
     },
     {
      "t": "숫자",
-     "w": 41,
+     "w": 40,
      "h": 34,
-     "area": 1396,
+     "area": 1370,
      "dense": false,
      "siblings": 47,
      "onOneLine": 1,
@@ -12204,9 +12069,9 @@
     },
     {
      "t": "",
-     "w": 156,
+     "w": 155,
      "h": 17,
-     "area": 2650,
+     "area": 2639,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12249,9 +12114,9 @@
     },
     {
      "t": "",
-     "w": 167,
+     "w": 166,
      "h": 17,
-     "area": 2838,
+     "area": 2826,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12264,9 +12129,9 @@
     },
     {
      "t": "",
-     "w": 170,
+     "w": 169,
      "h": 17,
-     "area": 2895,
+     "area": 2872,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12324,9 +12189,9 @@
     },
     {
      "t": "",
-     "w": 174,
+     "w": 173,
      "h": 17,
-     "area": 2952,
+     "area": 2940,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12341,7 +12206,7 @@
      "t": "",
      "w": 166,
      "h": 17,
-     "area": 2826,
+     "area": 2815,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12399,9 +12264,9 @@
     },
     {
      "t": "",
-     "w": 163,
+     "w": 162,
      "h": 17,
-     "area": 2764,
+     "area": 2753,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -12489,7 +12354,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.133,

@@ -1,6 +1,6 @@
 # MSH audit — ko
 
-Build 45e6b25237ff · 2026-12-11T08:19:14.796Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+Build f9ea2cc8019f · 2026-12-12T17:27:40.036Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
 
 The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).
 
@@ -17,23 +17,23 @@ birth-390 · chrome 93px (11%, content-site ref 18%) · boxes 2 · fonts 4 · sc
 birth-1024 · chrome 61px (8%, content-site ref 12%) · boxes 2 · fonts 4 · scroller childhood-memory
 birth-1440 · chrome 61px (7%, content-site ref 12%) · boxes 2 · fonts 4 · scroller document
 childhood-390 · chrome 119px (14%, content-site ref 18%) · boxes 3 · fonts 5 · scroller document
-childhood-1024 · chrome 87px (11%, content-site ref 12%) · boxes 3 · fonts 5 · scroller document
-childhood-1440 · chrome 87px (10%, content-site ref 12%) · boxes 2 · fonts 5 · scroller document
+childhood-1024 · chrome 75px (10%, content-site ref 12%) · boxes 3 · fonts 5 · scroller document
+childhood-1440 · chrome 75px (8%, content-site ref 12%) · boxes 2 · fonts 5 · scroller document
 review15-390 · chrome 146px (17%, content-site ref 18%) · boxes 37 · fonts 7 · scroller console-plan
-review15-1024 · chrome 114px (15%, content-site ref 12%) · boxes 41 · fonts 7 · scroller console-plan
-review15-1440 · chrome 124px (14%, content-site ref 12%) · boxes 6 · fonts 4 · scroller document
+review15-1024 · chrome 102px (13%, content-site ref 12%) · boxes 41 · fonts 7 · scroller console-plan
+review15-1440 · chrome 112px (12%, content-site ref 12%) · boxes 6 · fonts 4 · scroller document
 question-390 · chrome 113px (13%, content-site ref 18%) · boxes 5 · fonts 5 · scroller document
-question-1024 · chrome 85px (11%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
-question-1440 · chrome 89px (10%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
+question-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
+question-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
 encounter-390 · chrome 113px (13%, content-site ref 18%) · boxes 5 · fonts 5 · scroller document
-encounter-1024 · chrome 85px (11%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
-encounter-1440 · chrome 89px (10%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
+encounter-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
+encounter-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
 review40-390 · chrome 146px (17%, content-site ref 18%) · boxes 38 · fonts 6 · scroller console-plan
-review40-1024 · chrome 114px (15%, content-site ref 12%) · boxes 39 · fonts 6 · scroller console-plan
-review40-1440 · chrome 124px (14%, content-site ref 12%) · boxes 8 · fonts 4 · scroller document
-recap-390 · chrome 121px (14%, content-site ref 18%) · boxes 0 · fonts 8 · scroller MAIN
-recap-1024 · chrome 67px (9%, content-site ref 12%) · boxes 0 · fonts 7 · scroller MAIN
-recap-1440 · chrome 72px (8%, content-site ref 12%) · boxes 1 · fonts 7 · scroller MAIN
+review40-1024 · chrome 102px (13%, content-site ref 12%) · boxes 39 · fonts 6 · scroller console-plan
+review40-1440 · chrome 112px (12%, content-site ref 12%) · boxes 8 · fonts 4 · scroller document
+recap-390 · chrome 102px (12%, content-site ref 18%) · boxes 0 · fonts 8 · scroller HTML
+recap-1024 · chrome 66px (9%, content-site ref 12%) · boxes 0 · fonts 7 · scroller HTML
+recap-1440 · chrome 72px (8%, content-site ref 12%) · boxes 1 · fonts 7 · scroller HTML
 
 
 ## Findings

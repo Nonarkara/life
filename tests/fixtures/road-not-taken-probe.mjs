@@ -127,9 +127,8 @@ try{
      await open();
     }
     if(kind==='job')await page.locator('#career-offer').click();
-    if(await dialog.getAttribute('data-reading-stage')==='context'){
-     await dialog.locator('.decision-pager:visible').click();
-    }
+    const pager=dialog.locator('.decision-pager:visible');
+    if(await pager.isVisible()&&await dialog.getAttribute('data-reading-stage')==='context')await pager.click();
     const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
     try {
      await select.click();

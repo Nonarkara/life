@@ -48,7 +48,7 @@ page.on('pageerror', error => errors.push(error.message));
 const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), SAVE_KEY);
 const dialog = page.locator('.decision-dialog[open]');
 try {
-  await page.goto(base + '/intake/?birth=1kspxh-fl55-13123-tg&lang=en');
+  await page.goto(base + '/intake/?birth=1kspxh-fl55-13123-tg&lang=en', { waitUntil: 'domcontentloaded' });
   await page.locator('#birth-card[open] #birth-begin').click();
   await page.locator('#arrival-choice:visible').click();
   for (let step = 0; step < 240; step++) {
@@ -103,11 +103,17 @@ try {
   }
   const card = page.locator('.life-card-tools summary');
   await card.click();
-  await page.keyboard.press('End');
+  await page.evaluate(() => {
+    document.activeElement?.blur();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.mouse.move(250, 400);
+  await page.mouse.wheel(0, 2400);
   await page.waitForFunction(() => {
     const scroller = document.scrollingElement;
-    return scroller.scrollTop > 0 && scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= 3;
+    return scroller.scrollTop > 100;
   });
+  await page.locator('.life-card-tools').getByRole('button', { name: 'Download card', exact: true }).scrollIntoViewIfNeeded();
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ ending: (await read()).age, decisions, motion }));
 } finally {

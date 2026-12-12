@@ -229,8 +229,9 @@ const lines = [
   deployLine,
   '',
   liveNote === 'not measured — the live audit has not been run' ? '' : `Live audit: ${liveNote}.`,
-  deployState === 'current' ? '' : 'The gates above measure the tree on disk. Until the deploy runs, the product',
-  deployState === 'current' ? 'The gates above and the host agree.' : 'on the host is an older product than the one that passed them.',
+  receiptStale || !receipt || deployState==='unknown' ? 'The gates above measure the tree on disk. Compare it to a current deploy receipt before promoting.'
+    : deployState==='current' ? 'The gates above and the host agree.'
+      : 'The gates above and the latest host receipt describe different builds.',
   '',
   '## Release records',
   '',
