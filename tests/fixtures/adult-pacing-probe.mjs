@@ -113,7 +113,7 @@ try {
     const scroller = document.scrollingElement;
     return scroller.scrollTop > 100;
   });
-  await page.locator('.life-card-tools button').last().scrollIntoViewIfNeeded();
+  await page.locator('.life-card-tools').getByRole('button', { name: 'Download card', exact: true }).scrollIntoViewIfNeeded();
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ ending: (await read()).age, decisions, motion }));
 } finally {
