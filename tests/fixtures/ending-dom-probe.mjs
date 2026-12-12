@@ -59,8 +59,12 @@ async function checkEndingWorld(page,width,language){
  const before=await saved();
  await page.emulateMedia({reducedMotion:'no-preference'});
  await open.scrollIntoViewIfNeeded();
- const scroll=await page.evaluate(()=>window.scrollY);
+ await open.evaluate(button=>button.addEventListener('click',()=>{
+  window.endingScrollBefore=window.scrollY;
+ },{capture:true,once:true}));
  await (width===390?open.tap():open.press('Enter'));
+ const scroll=await page.evaluate(()=>window.endingScrollBefore);
+ assert.ok(Number.isFinite(scroll),'capture the position at activation after browser focus and scrolling');
  await close.waitFor({timeout:6000});
  const placement=await close.evaluate(button=>{
   const rect=button.getBoundingClientRect();
