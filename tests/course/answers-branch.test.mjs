@@ -68,6 +68,6 @@ test('one childhood answer changes the education and cost of a replayed ordinary
  assert.equal(first.history.at(-1).pathway,'vocational');
  assert.equal(changed.history.at(-1).pathway,'college');
  assert.ok(changed.history.at(-1).pivots.some(record=>record.pivot==='college-cost'&&record.choice==='merit'));
- assert.ok(!first.history.at(-1).pivots.some(record=>record.pivot==='college-cost'));
+ assert.ok(!(first.history.at(-1).pivots??[]).some(record=>record.pivot==='college-cost'));
  assert.ok(changed.cash<first.cash);
 });
