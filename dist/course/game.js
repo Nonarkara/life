@@ -564,7 +564,7 @@ function syncDecisionStage(){
  // The unresolved incident remains recorded and returns after the replayed choice.
  const pivot=tab==='questions'?shownPivots(state)[0]:null;
  const restoredPivot=pivot?.id===turningPointScene(restored);
- if(pending&&!restoredPivot){const key='incident:'+state.age+':'+pending.id;if(dismissedDecision!==key){decisionStage.show([$('title'),$('narrative'),$('encounter')],{key,label:'title',scenario:encounterById(pending.id)});return;}}
+ if(pending&&!restoredPivot){const key='incident:'+state.age+':'+pending.id;if(dismissedDecision!==key){decisionStage.show([...encounterArt(pending),$('title'),$('narrative'),$('encounter')],{key,label:'title',scenario:encounterById(pending.id)});return;}}
  if(pivot){decisionStage.show([$('questions')],{key:'question:'+state.age+':'+pivot.id,label:'pivot-title',scenario:pivot});return;}
  decisionStage.hide();
 }
