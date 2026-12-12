@@ -466,7 +466,24 @@ const continueJourney=()=>{acknowledgeTravel();if(watchingJourney){paused=false;
 const yearUI=initLifeEventView({onContinue:continueJourney});
 const childUI=initChildhoodView({onChoose:(q,o)=>{const before=state,next=chooseChild(state,q.age,o.id);if(next===before)return;playSfx('choose');state=next;childResult={label:o.label,note:o.note,effects:{health:state.health-before.health,wellbeing:state.wellbeing-before.wellbeing,cash:state.cash-before.cash,skills:Object.fromEntries(Object.keys(o.effects.skills??{}).map(k=>[k,state.skills[k]-before.skills[k]]))}};render();},onContinue:()=>{state=acknowledgeChild(state);childResult=null;dismissedDecision=null;paused=false;age=nextChildAge(state);render();},getState:()=>state});
 const tempo=()=>decisionTempo({stage:state.stage,moving:!!travel,incident:!!state.story?.pending,questions:!!offerVisit||pendingPivots(state).length>0,outcome:!!decisionOutcome,activity:!!travelEvent,childhood:state.stage==='birth'&&!!(pendingChildChoice(state,age)||childResult),speed,remaining:travel?travel.to.age-age:Infinity});
-const decisionStage=initDecisionStage({onDismiss:key=>{dismissedDecision=key;const origin=offerVisit?.job?'career-offer':offerVisit?.market?'market-offer':offerVisit?.league?'football-seasons':null;offerVisit=null;if(travelEvent){continueJourney();return;}if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}if(decisionOutcome)$('choice-result')?.remove();decisionOutcome=null;tab='priorities';if(origin&&origin!=='career-offer')consoleUI.select('money');render();queueMicrotask(()=>{const target=(origin&&$(origin))??($('commit').hidden?document.querySelector('.console-nav button'):$('commit'));target?.focus({preventScroll:true});});}});
+const decisionStage=initDecisionStage({onDismiss:key=>{
+ dismissedDecision=key;
+ const origin=offerVisit?.job?'career-offer':offerVisit?.market?'market-offer':offerVisit?.league?'football-seasons':null;
+ offerVisit=null;
+ if(travelEvent){continueJourney();return;}
+ if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}
+ if(decisionOutcome)$('choice-result')?.remove();
+ decisionOutcome=null;
+ tab='priorities';
+ if(origin&&origin!=='career-offer')consoleUI.select('money');
+ render();
+ queueMicrotask(()=>{
+  const opener=origin&&$(origin);
+  const target=opener||($('commit').hidden?document.querySelector('.console-nav button'):$('commit'));
+  target?.focus({preventScroll:true});
+  opener?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+ });
+}});
 function syncDecisionStage(){
  childUI.hide();yearUI.hide();
  if(travelEvent){decisionStage.show([yearUI.show(travelEvent,travelEvent.origin==='crisis'?localName(familyGuardians(state)[1].name):undefined)],{key:'year:'+travelEvent.age+':'+travelEvent.id,label:'year-event-title',event:travelEvent});return;}

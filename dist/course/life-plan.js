@@ -270,10 +270,9 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const goalLine=!advanced&&!blocked&&s.age>=20&&currentGoals.length?el('p','chapter-receipt chapter-goals',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))):null;
   const restoreSwitchFocus=document.activeElement===switcher;
   if(sideAction)commitHome.append(commit);
-  foot.replaceChildren(...(sideAction?[]:[commit]),...(compactRoad?[roadToggle,compactRoad]:[]),
-   watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
   const offer = !blocked && careerOffer?.(s);
-  if (offer) foot.append(offer);
+  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer?[offer]:[]),...(compactRoad?[roadToggle,compactRoad]:[]),
+   watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
   if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
   if(commitFocused)commit.focus({preventScroll:true});
   if(restoreSwitchFocus&&!blocked)switcher.focus({preventScroll:true});

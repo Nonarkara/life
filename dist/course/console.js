@@ -112,11 +112,16 @@ export function initConsole({july=false,getState,change,offerLink,isMoving=()=>f
   if(f.reserve>0&&s.stage==='review'){const transfer=element('details',undefined,'reserve-transfer'),summary=element('summary','Move cash from reserve'),controls=element('div'),label=element('label','Amount · ฿'),amount=element('input');amount.id='reserve-amount';label.htmlFor=amount.id;amount.type='number';amount.min='1';amount.max=f.reserve;amount.value=Math.min(100,f.reserve);amount.setAttribute('aria-label','Amount from reserve');const move=element('button','Move to spendable');move.type='button';move.onclick=()=>change(moveReserve(getState(),Number(amount.value)));controls.append(label,amount,move);transfer.append(summary,controls);(extraAccounts??p).append(transfer);}
   const locked=isMoving()||s.stage!=='review'||!!s.story?.pending;
   const views=element('nav',undefined,'money-views');views.setAttribute('aria-label','Money sections');
-  for(const[key,label]of [['budget','Budget'],['invest','Invest']]){const b=element('button',label);b.type='button';b.dataset.moneyView=key;b.setAttribute('aria-pressed',String(moneyView===key));b.onclick=()=>{moneyView=key;select('money');document.querySelector('[data-money-view='+key+']')?.focus({preventScroll:true});};views.append(b);}p.append(views);
+  for(const[key,label]of [['budget','Budget'],['invest','Invest']]){const b=element('button',label);b.type='button';b.dataset.moneyView=key;b.setAttribute('aria-pressed',String(moneyView===key));b.onclick=()=>{
+    moneyView=key;
+    select('money');
+    p.querySelector('#market-offer')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    p.querySelector('[data-money-view='+key+']')?.focus({preventScroll:true});
+   };views.append(b);}p.append(views);
   if(isMoving())p.append(element('p','Money controls reopen at your next review.','console-note'));
   if(moneyView==='invest'){
    const offer=!locked&&offerLink?.(s,'market');
-   if(offer)p.append(offer);
+   if(offer)views.append(offer);
    renderInvestments(p,s,{getState,change,draft:investmentDraft,locked});
    return;
   }
