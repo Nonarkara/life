@@ -31,12 +31,18 @@ if (checkMotion) {
   });
 }
 async function sampleWorld(age) {
-  const start = await page.evaluate(() => window.worldPaints);
-  await page.locator('.transport-play:enabled').click();
-  await page.waitForFunction(start => window.worldPaints >= start + 12, start);
-  const renderer = await page.locator('canvas.world-renderer:visible').count() ? 'WebGL' : 'Canvas';
-  motion.push({ age, renderer, paints: await page.evaluate(start => window.worldPaints - start, start) });
-  await page.locator('.transport-pause:enabled').click();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const camera of ['follow', 'district']) {
+    await page.locator('#world-view').selectOption(camera);
+    const start = await page.evaluate(() => window.worldPaints);
+    await page.locator('.transport-play:enabled').click();
+    await page.waitForFunction(start => window.worldPaints >= start + 12, start);
+    const renderer = await page.locator('canvas.world-renderer:visible').count() ? 'WebGL' : 'Canvas';
+    motion.push({ age, camera, renderer, paints: await page.evaluate(start => window.worldPaints - start, start) });
+    await page.locator('.transport-pause:enabled').click();
+  }
+  await page.locator('#world-view').selectOption('follow');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 }
 page.on('pageerror', error => errors.push(error.message));
 const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), SAVE_KEY);
@@ -89,7 +95,12 @@ try {
     await page.locator('.decision-dialog[open],.chapter-choice:visible,#next-moment:visible,.ending-verdict:visible').first().waitFor();
   }
   assert.ok(decisions.some(item => item.age === 40));
-  assert.equal((await read()).stage, 'recap');
+  const ending = await read();
+  assert.equal(ending.stage, 'recap');
+  if (!process.env.PACING_OBSERVE_BASELINE) {
+    const pivots = ending.history.flatMap(review => review.pivots ?? []);
+    assert.ok(!pivots.some(record => /^(mkt|lg)-/.test(record.pivot)), 'ordinary play opens neither stock offers nor football');
+  }
   const card = page.locator('.life-card-tools summary');
   await card.click();
   await page.keyboard.press('End');
