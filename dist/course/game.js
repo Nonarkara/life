@@ -425,7 +425,7 @@ endingWorldClose.textContent='Hide growing world';
 endingWorldClose.hidden=true;
 endingWorldClose.setAttribute('aria-controls',endingStage.id);
 const reducedWorldMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let recapScroll=0;
+let recapAnchor=0;
 
 function endingWorldOpen(){
  return state.stage==='recap'&&document.body.classList.contains('show-ending-world');
@@ -440,7 +440,7 @@ function syncEndingWorldControls(){
 
 function showEndingWorld(open){
  if(state.stage!=='recap'||open===endingWorldOpen())return;
- if(open)recapScroll=window.scrollY;
+ if(open)recapAnchor=$('ending-world-open').getBoundingClientRect().top;
  document.body.classList.toggle('show-ending-world',open);
  paused=true;
  if(open){
@@ -453,14 +453,23 @@ function showEndingWorld(open){
   window.scrollTo({top:0,behavior:'instant'});
   endingWorldClose.focus({preventScroll:true});
  }else{
-  window.scrollTo({top:recapScroll,behavior:'instant'});
-  $('ending-world-open')?.focus({preventScroll:true});
+  const opener=$('ending-world-open');
+  if(!opener)return;
+  opener.focus({preventScroll:true});
+  // The header and localized recap can reflow when the world closes.
+  // Restore the disclosure's place in the viewport.
+  const restore=()=>window.scrollBy({top:opener.getBoundingClientRect().top-recapAnchor,behavior:'instant'});
+  restore();
+  requestAnimationFrame(()=>{
+   if(!endingWorldOpen()&&document.activeElement===opener)restore();
+  });
  }
 }
 endingWorldClose.onclick=()=>showEndingWorld(false);
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&endingWorldOpen()&&!document.querySelector('dialog[open]')){
   event.preventDefault();
+  event.stopImmediatePropagation();
   showEndingWorld(false);
  }
 });

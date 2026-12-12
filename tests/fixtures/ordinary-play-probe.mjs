@@ -145,7 +145,7 @@ async function play(birth,watch,toEnd=false){
    const childTitle=dialog.locator('#child-title');
    const isSchool=await childTitle.count()&&await childTitle.textContent()===t(school.title);
    const memory=dialog.locator('.child-replay-memory:visible');
-   if(replayed&&isSchool&&await memory.count()&&await memory.getAttribute('open')===null){
+   if(!discovery&&replayed&&isSchool&&await memory.count()&&await memory.getAttribute('open')===null){
     await dialog.locator('.decision-rehearse').filter({hasText:t(school.options[0].label)}).waitFor();
     await memory.locator('summary').click();
     const remembered=memory.locator('p');
