@@ -2,6 +2,9 @@
 // Per-language translation pack for ไทย (th).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Stock market", "ตลาดหุ้น"],
+  ["Job offer", "ข้อเสนองาน"],
+  ["Football seasons", "ฤดูกาลฟุตบอล"],
   ["Download for offline play", "ดาวน์โหลดไว้เล่นออฟไลน์"],
   ["Downloading the offline copy…", "กำลังดาวน์โหลดเกม…"],
   ["Ready for offline play on this device.", "เล่นออฟไลน์บนอุปกรณ์นี้ได้แล้ว"],

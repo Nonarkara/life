@@ -2,6 +2,9 @@
 // Per-language translation pack for 한국어 (ko).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Stock market", "주식시장"],
+  ["Job offer", "일자리 제안"],
+  ["Football seasons", "축구 시즌"],
   ["Download for offline play", "오프라인 플레이용 다운로드"],
   ["Downloading the offline copy…", "오프라인용 게임을 다운로드하는 중…"],
   ["Ready for offline play on this device.", "이 기기에서 오프라인으로 플레이할 수 있습니다."],

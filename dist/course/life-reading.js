@@ -69,7 +69,10 @@ export function relive(state,pivotId,optionId,stop=false){
  let s=begin({...replay(state),attributes:state.attributes,previous:null,childhood:state.childhood});
  const byFrom=new Map(state.history.map(r=>[r.from??r.age,r])),seen=new Map((state.story?.seen??[]).map(e=>[e.id,e.choice])),said=new Map(state.history.flatMap(r=>r.pivots??[]).map(p=>[p.pivot,p.choice]));
  for(let guard=0;s.stage==='review'&&guard<20;guard++){
-  for(const p of pendingPivots(s)){const open=openOptions(p,s),want=p.id===pivotId?optionId:said.get(p.id);const o=open.find(x=>x.id===want)??open[0];if(o)s=applyPivot(s,p,o.id);if(stop&&p.id===pivotId)return s;}
+  const required=new Set(pendingPivots(s).map(p=>p.id));
+  const recorded=pendingPivots(s,{includeOffers:true,includeLeague:true})
+   .filter(p=>required.has(p.id)||said.has(p.id)||p.id===pivotId);
+  for(const p of recorded){const open=openOptions(p,s),want=p.id===pivotId?optionId:said.get(p.id);const o=open.find(x=>x.id===want)??open[0];if(o)s=applyPivot(s,p,o.id);if(stop&&p.id===pivotId)return s;}
   if(s.story?.pending){const scene=encounterById(s.story.pending.id),open=scene.options.filter(o=>choiceAvailable(s,o)),o=open.find(x=>x.id===seen.get(scene.id))??open[0];s=resolveEncounter(s,o.id,rand(s.seed,s.age,'encounter-result'));if(s.stage!=='review')break;}
   const row=byFrom.get(s.age),n=live({...s,effort:row?.effort??s.effort,profile:row?.profile??s.profile});if(n===s)break;s=n;
  }

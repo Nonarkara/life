@@ -684,10 +684,10 @@ export function applyPivot(state,pivot,optionId){
 }
 
 // The questions a station still asks, and the ones already answered.
-export function pendingPivots(state,{includeLeague=false}={}){
+export function pendingPivots(state,{includeLeague=false,includeOffers=false}={}){
   // A station asks the questions its plot points force (the flood, a parent's death) and ONE of its open questions, drawn by this life's seed, so no two lives are asked the same thing.
   const answered = new Set((state.pivots??[]).filter(record=>record.station===state.age).map(record=>record.pivot));
-  const markets = MARKET_PIVOTS.filter(pivot=>pivot.station===state.age&&!answered.has(pivot.id)&&marketFits(pivot,savingsOf(state),birthYearOf(state)));
+  const markets = includeOffers ? MARKET_PIVOTS.filter(pivot=>pivot.station===state.age&&!answered.has(pivot.id)&&marketFits(pivot,savingsOf(state),birthYearOf(state))) : [];
   // The old spine appeared in most lives. Each big question now reaches only some of them, fixed per life.
   const open = pivotsForStation(state.age).filter(pivot=>(SPINE[pivot.id]===undefined||(!state.intake?.class&&pivot.id!=='leave')||rand(state.seed,0,'spine:'+pivot.id)<SPINE[pivot.id])&&occurred(pivot,state)&&fits(pivot,state)&&sceneFits(pivot.id,state));
   const free = [...answered].some(id=>!WHEN[id]&&!id.startsWith('mkt-')&&!id.startsWith('lg-')&&!id.startsWith('job-'))?[]:open.filter(pivot=>!WHEN[pivot.id]);
@@ -700,7 +700,7 @@ export function pendingPivots(state,{includeLeague=false}={}){
   const job = jobs.length&&rand(state.seed,state.age,'job-offer')<.5?[jobs[Math.floor(rand(state.seed,state.age,'job-year')*jobs.length)]]:[];
   const crisis=crisisQuestions(state,answered,jobs);
   if(state.episode===JULY_EPISODE)return crisis??[];
-  return [...bet,...(crisis??[]),...open.filter(pivot=>(WHEN[pivot.id]||pivot===pick)&&!answered.has(pivot.id)),...markets,...(crisis===null?job:[])];
+  return [...bet,...(crisis??[]),...open.filter(pivot=>(WHEN[pivot.id]||pivot===pick)&&!answered.has(pivot.id)),...markets,...(includeOffers&&crisis===null?job:[])];
 }
 
 // The commitment a question made: an axis cannot go below this for five years.

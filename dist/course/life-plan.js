@@ -25,7 +25,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const BUDGETS=[['thrift','Save hard',{save:35,fun:5,learn:5}],['even','Keep it even',{save:20,fun:10,learn:10}],['enjoy','Enjoy it',{save:10,fun:25,learn:5}],['grow','Spend on learning',{save:15,fun:5,learn:25}]];
 const signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'±0';
 const axisName=a=>a.key==='iq'?'IQ':a.key==='eq'?'EQ':a.label;
-export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,rewind,onChosen=()=>{},canWatch,watch,july,guardian,replaySchoolReview,otherSchoolReview}){
+export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,rewind,onChosen=()=>{},canWatch,watch,july,guardian,replaySchoolReview,otherSchoolReview,careerOffer}){
  const compact=matchMedia('(max-width:540px)');
  const shortLandscape=matchMedia('(max-width:899px) and (orientation:landscape) and (max-height:500px)');
  const root=el('section','life-plan');root.id='life-plan';root.setAttribute('aria-label','The next five years');root.hidden=true;mount.prepend(root);
@@ -270,7 +270,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const goalLine=!advanced&&!blocked&&s.age>=20&&currentGoals.length?el('p','chapter-receipt chapter-goals',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))):null;
   const restoreSwitchFocus=document.activeElement===switcher;
   if(sideAction)commitHome.append(commit);
-  foot.replaceChildren(...(sideAction?[]:[commit]),...(compactRoad?[roadToggle,compactRoad]:[]),
+  const offer = !blocked && careerOffer?.(s);
+  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer?[offer]:[]),...(compactRoad?[roadToggle,compactRoad]:[]),
    watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
   if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
   if(commitFocused)commit.focus({preventScroll:true});

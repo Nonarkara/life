@@ -2,6 +2,9 @@
 // Per-language translation pack for 简体中文 (zh-CN).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Stock market", "股市"],
+  ["Job offer", "工作邀约"],
+  ["Football seasons", "足球赛季"],
   ["Download for offline play", "下载以离线游玩"],
   ["Downloading the offline copy…", "正在下载离线游戏…"],
   ["Ready for offline play on this device.", "此设备已可离线游玩。"],
