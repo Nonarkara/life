@@ -111,15 +111,15 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
 .console-mode.recap-stage .ending-visual{gap:24px}
 .console-mode.recap-stage .resources{display:block}
 .console-mode.recap-stage.show-ending-world{height:100dvh;overflow:hidden}
-.console-mode.recap-stage.show-ending-world main{display:grid;grid-template-columns:1fr;grid-template-rows:40% minmax(0,1fr);height:calc(100dvh - var(--life-header-height,45px));overflow:hidden}
-.console-mode.recap-stage.show-ending-world .stage{display:flex;grid-column:1;grid-row:1;height:100%;flex-direction:column;overflow:hidden}
-.console-mode.recap-stage.show-ending-world .stage canvas{flex:1;min-height:0;height:0;object-fit:contain}
-.console-mode.recap-stage.show-ending-world .player-console{grid-column:1;grid-row:2;max-width:none;overflow:auto}
-.console-mode.recap-stage.show-ending-world .console-reader{display:none}
+.console-mode.recap-stage.show-ending-world main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:calc(100dvh - var(--life-header-height,45px));overflow:hidden}
+.console-mode.recap-stage.show-ending-world .stage{display:flex;grid-column:1;grid-row:1;min-height:0;width:100%;height:100%;flex-direction:column;overflow:hidden}
+.console-mode.recap-stage.show-ending-world .stage canvas{flex:1;min-height:0;height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
+.console-mode.recap-stage.show-ending-world :is(.rpg-dock,.top-world,.top-slots){display:none}
 
 #ending-world-open{min-height:44px}
 body.recap-stage.show-ending-world #transport{flex:0 1 auto;min-width:0;flex-wrap:wrap;justify-content:end}
-body.recap-stage.show-ending-world #ending-world-close{width:auto;min-height:44px;padding-inline:6px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+body.recap-stage.show-ending-world #transport :is(.transport-play,.transport-pause){min-width:44px!important;min-height:44px!important}
+body.recap-stage.show-ending-world #ending-world-close{width:auto;min-height:44px!important;padding-inline:6px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
  .recap-stage.show-ending-world #transport :is(.transport-play,.transport-pause){display:none}
 }
