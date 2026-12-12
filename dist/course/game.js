@@ -42,7 +42,7 @@ import {rememberedLeagueWinner} from './replay-echoes.js';
 import {newStory,encounterById,storyContext,storyText,resolveEncounter,setFamiliar,familiarIds} from './encounters.js';
 import {metScenes,rememberScenes} from './scene-memory.js';
 import {availablePathways,PATHWAYS} from './pathways.js';
-import {pendingPivots as automaticPivots,pivotById,applyPivot,locksFor,openOptions,ERAS} from './pivots.js';
+import {pendingPivots,pivotById,applyPivot,locksFor,openOptions,ERAS} from './pivots.js';
 import {verdictTitle} from './life-verdict.js';
 import {keepPoint,forgetAfter,metFor,pointAges,goBack,timesBack} from './checkpoints.js';
 import {inWorldOrder} from './option-order.js';
@@ -197,31 +197,40 @@ function allocations(){state={...state,effort:lockedEffort(state)};const root=$(
  if(notes.length){const note=document.createElement('p');note.textContent=notes.join(' · ');details.append(note);}proj.append(details);
  radar();}
 function field(key,label,options){const wrap=document.createElement('div');wrap.className='profile-field';const l=document.createElement('label');l.textContent=label;l.htmlFor='profile-'+key;const select=document.createElement('select');select.id='profile-'+key;select.name=key;select.setAttribute('aria-label',label);for(const[value,text]of options){const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o);}select.value=state.profile[key]??(key==='focus'?'none':'');select.onchange=()=>{state={...state,profile:sanitiseProfile({...state.profile,[key]:select.value},state.age)};render();document.querySelector(`[name="${key}"]`)?.focus({preventScroll:true});};wrap.append(l,select);$('profile-fields').append(wrap);}
-// A voluntary visit lasts for this station only.
-let leagueVisit=null;
-const canVisitFootball=life=>!life.story?.pending&&!automaticPivots(life).length&&
- automaticPivots(life,{includeLeague:true}).some(p=>p.league);
-function footballLink(life){
- if(!canVisitFootball(life))return null;
- const button=document.createElement('button');
- button.type='button';
- button.id='football-seasons';
- button.textContent=({en:'Football seasons',th:'ฤดูกาลฟุตบอล','zh-CN':'足球赛季',ja:'サッカーのシーズン',ko:'축구 시즌'})[preferences.language]??'Football seasons';
- button.onclick=()=>{
-  if(travel||state.stage!=='review'||!canVisitFootball(state))return;
-  leagueVisit=state.age;
-  tab='questions';
+// Offers are available at the current review. Opening one is a UI action.
+function availableOffer(life, kind) {
+ if (life.stage !== 'review' || travel || july || life.story?.pending || pendingPivots(life).length) return;
+ return pendingPivots(life, {includeOffers: true, includeLeague: kind === 'league'}).find(pivot => pivot[kind]);
+}
+
+let offerVisit = restored && pendingPivots(state, {includeOffers: true, includeLeague: true})
+ .find(pivot => pivot.id === turningPointScene(restored) && !pendingPivots(state).some(required => required.id === pivot.id));
+const shownPivots = life => offerVisit ? [offerVisit] : pendingPivots(life);
+
+function offerLink(life, kind) {
+ const offer = availableOffer(life, kind);
+ if (!offer) return null;
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.id = {league: 'football-seasons', market: 'market-offer', job: 'career-offer'}[kind];
+ const label = t({league: 'Football seasons', market: 'Stock market', job: 'Job offer'}[kind]);
+ button.textContent = kind === 'league' ? label : label + ' · ' + offer[kind];
+ if (kind === 'job') button.className = 'chapter-watch';
+ button.onclick = () => {
+  const current = availableOffer(state, kind);
+  if (current?.id !== offer.id) return;
+  offerVisit = current;
+  tab = 'questions';
   consoleUI.select('plan');
   render();
  };
  return button;
 }
-const pendingPivots=life=>automaticPivots(life,{includeLeague:leagueVisit===life.age});
 // The two hard questions at this station. A question is answered by choosing,
 // not by adjusting, and the answer holds for the five years that follow.
 function questions(){
  const root=$('questions');root.replaceChildren();
- const waiting=pendingPivots(state),answered=(state.pivots??[]).filter(r=>r.station===state.age);
+ const waiting=shownPivots(state),answered=offerVisit?[]:(state.pivots??[]).filter(r=>r.station===state.age);
  if(!waiting.length){
   const done=document.createElement('p');done.className='fine';done.textContent='The questions at this station are answered. The answers hold for these five years.';root.append(done);
   for(const record of answered){const line=document.createElement('p');line.className='pivot-answer';line.textContent=record.note;root.append(line);}return;
@@ -269,7 +278,7 @@ function questions(){
     const label=document.createElement('span');label.className='pivot-label';label.textContent=option.label;
     const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;
     button.append(number,label,cost,...popLine(pivot.id,option.id));
-    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;if(pivot.league)leagueVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:option.label,text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
+    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:option.label,text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
  const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,question,context,...(marketChart?[marketChart]:[]));
@@ -456,8 +465,8 @@ const acknowledgeTravel=()=>{if(travel&&travelEvent)travel.handled=[...(travel.h
 const continueJourney=()=>{acknowledgeTravel();if(watchingJourney){paused=false;render();}else stepJourney();};
 const yearUI=initLifeEventView({onContinue:continueJourney});
 const childUI=initChildhoodView({onChoose:(q,o)=>{const before=state,next=chooseChild(state,q.age,o.id);if(next===before)return;playSfx('choose');state=next;childResult={label:o.label,note:o.note,effects:{health:state.health-before.health,wellbeing:state.wellbeing-before.wellbeing,cash:state.cash-before.cash,skills:Object.fromEntries(Object.keys(o.effects.skills??{}).map(k=>[k,state.skills[k]-before.skills[k]]))}};render();},onContinue:()=>{state=acknowledgeChild(state);childResult=null;dismissedDecision=null;paused=false;age=nextChildAge(state);render();},getState:()=>state});
-const tempo=()=>decisionTempo({stage:state.stage,moving:!!travel,incident:!!state.story?.pending,questions:pendingPivots(state).length>0,outcome:!!decisionOutcome,activity:!!travelEvent,childhood:state.stage==='birth'&&!!(pendingChildChoice(state,age)||childResult),speed,remaining:travel?travel.to.age-age:Infinity});
-const decisionStage=initDecisionStage({onDismiss:key=>{dismissedDecision=key;if(key?.startsWith('question:')&&pendingPivots(state)[0]?.league)leagueVisit=null;if(travelEvent){continueJourney();return;}if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}if(decisionOutcome)$('choice-result')?.remove();decisionOutcome=null;tab='priorities';render();queueMicrotask(()=>{const target=$('commit').hidden?document.querySelector('.console-nav button'):$('commit');target?.focus({preventScroll:true});});}});
+const tempo=()=>decisionTempo({stage:state.stage,moving:!!travel,incident:!!state.story?.pending,questions:!!offerVisit||pendingPivots(state).length>0,outcome:!!decisionOutcome,activity:!!travelEvent,childhood:state.stage==='birth'&&!!(pendingChildChoice(state,age)||childResult),speed,remaining:travel?travel.to.age-age:Infinity});
+const decisionStage=initDecisionStage({onDismiss:key=>{dismissedDecision=key;const origin=offerVisit?.job?'career-offer':offerVisit?.market?'market-offer':offerVisit?.league?'football-seasons':null;offerVisit=null;if(travelEvent){continueJourney();return;}if(state.stage==='birth'){state=acknowledgeChild(state);childResult=null;paused=false;}if(decisionOutcome)$('choice-result')?.remove();decisionOutcome=null;tab='priorities';if(origin&&origin!=='career-offer')consoleUI.select('money');render();queueMicrotask(()=>{const target=(origin&&$(origin))??($('commit').hidden?document.querySelector('.console-nav button'):$('commit'));target?.focus({preventScroll:true});});}});
 function syncDecisionStage(){
  childUI.hide();yearUI.hide();
  if(travelEvent){decisionStage.show([yearUI.show(travelEvent,travelEvent.origin==='crisis'?localName(familyGuardians(state)[1].name):undefined)],{key:'year:'+travelEvent.age+':'+travelEvent.id,label:'year-event-title',event:travelEvent});return;}
@@ -467,9 +476,10 @@ function syncDecisionStage(){
  if(decisionOutcome){$('title').textContent=decisionOutcome.label;decisionStage.show([$ ('title'),$('choice-result')],{key:decisionOutcome.key,label:'title',scenario:encounterById(decisionOutcome.scenario)??{id:decisionOutcome.scenario},result:true});return;}
  // A pivot bookmarked after dismissing an incident restores that visible choice.
  // The unresolved incident remains recorded and returns after the replayed choice.
- const restoredPivot=tab==='questions'&&pendingPivots(state)[0]?.id===turningPointScene(restored);
+ const pivot=tab==='questions'?shownPivots(state)[0]:null;
+ const restoredPivot=pivot?.id===turningPointScene(restored);
  if(pending&&!restoredPivot){const key='incident:'+state.age+':'+pending.id;if(dismissedDecision!==key){decisionStage.show([$('title'),$('narrative'),$('encounter')],{key,label:'title',scenario:encounterById(pending.id)});return;}}
- if(tab==='questions'&&pendingPivots(state).length){decisionStage.show([$('questions')],{key:'question:'+state.age+':'+pendingPivots(state)[0].id,label:'pivot-title',scenario:pendingPivots(state)[0]});return;}
+ if(pivot){decisionStage.show([$('questions')],{key:'question:'+state.age+':'+pivot.id,label:'pivot-title',scenario:pivot});return;}
  decisionStage.hide();
 }
 function renderEncounter(){
@@ -544,7 +554,7 @@ function showResult(before,after,details={}){
  decisionOutcome={label:details.label??'Your choice, recorded',scenario:record?.pivot??seen?.id,key:'outcome:'+after.age+':'+(record?.pivot??seen?.id)};
  box.hidden=false;localise(box);
 }
-function render(){setKin(state.birth?.household);queueMicrotask(syncPlan);setPalette(paletteFor(state,state.age,lifeMoodAt(state,state.age),{scenario:tab==='questions'?pendingPivots(state)[0]?.id:undefined}));const birth=state.stage==='birth';document.body.classList.toggle('birth-stage',birth);const end=state.stage==='recap',moving=!!travel,review=state.stage==='review'&&!moving;document.body.classList.toggle('recap-stage',end);document.body.classList.toggle('between-stations',moving);if(!end)document.body.classList.remove('show-ending-world','show-ending-details');const first=state.profiles.length===0&&!state.intake;$('editor').hidden=!review;$('recap').hidden=!end;$('birth-info').hidden=!birth;$('commit').hidden=birth||moving||end;$('overview').hidden=birth;$('overview').textContent=mode==='world'?'Life course':'Growing world';$('childhood-memory').hidden=!(birth);const dock=document.querySelector('.rpg-dock');const main=document.querySelector('main');if(dock){dock.classList.toggle('shown',birth);main.style.gridTemplateRows=(birth)?'minmax(0,1fr) var(--rpg-height)':'1fr';}$('title').textContent=birth?'Before you choose.':moving?'Life keeps moving.':end?verdictTitle(state,t):first?'Your starting attributes':'Your next five years';$('chapter').textContent=birth?'THE BEGINNING':end?'YOUR LIFE, REPLAYED':moving?'BETWEEN THE STATIONS':'FIVE-YEAR REVIEW';$('stage-count').textContent=birth?'0 → 10':end?'0 → '+state.age:state.age+' → '+Math.min(80,state.age+5);$('narrative').hidden=review||end;$('narrative').textContent=birth?`Born into ${state.birth.home} in ${state.birth.place}. Raised by ${household(state.birth).text}. Live one life: from ten, spend ten points every five years and face its decisions; at the end, see where you went, what it cost and what it taught, then live again in the same world.`:moving?'Your plan is set. See what these years bring.':end?(state.death?.cause??'Your choices made a shape. Some plans held; others changed. Follow the amber course to see where you went.'):first?'Ten points. Choose a starting shape; revise your priorities every five years.':`Set your effort for ages ${state.age}–${Math.min(80,state.age+5)}.`;
+function render(){setKin(state.birth?.household);queueMicrotask(syncPlan);setPalette(paletteFor(state,state.age,lifeMoodAt(state,state.age),{scenario:tab==='questions'?shownPivots(state)[0]?.id:undefined}));const birth=state.stage==='birth';document.body.classList.toggle('birth-stage',birth);const end=state.stage==='recap',moving=!!travel,review=state.stage==='review'&&!moving;document.body.classList.toggle('recap-stage',end);document.body.classList.toggle('between-stations',moving);if(!end)document.body.classList.remove('show-ending-world','show-ending-details');const first=state.profiles.length===0&&!state.intake;$('editor').hidden=!review;$('recap').hidden=!end;$('birth-info').hidden=!birth;$('commit').hidden=birth||moving||end;$('overview').hidden=birth;$('overview').textContent=mode==='world'?'Life course':'Growing world';$('childhood-memory').hidden=!(birth);const dock=document.querySelector('.rpg-dock');const main=document.querySelector('main');if(dock){dock.classList.toggle('shown',birth);main.style.gridTemplateRows=(birth)?'minmax(0,1fr) var(--rpg-height)':'1fr';}$('title').textContent=birth?'Before you choose.':moving?'Life keeps moving.':end?verdictTitle(state,t):first?'Your starting attributes':'Your next five years';$('chapter').textContent=birth?'THE BEGINNING':end?'YOUR LIFE, REPLAYED':moving?'BETWEEN THE STATIONS':'FIVE-YEAR REVIEW';$('stage-count').textContent=birth?'0 → 10':end?'0 → '+state.age:state.age+' → '+Math.min(80,state.age+5);$('narrative').hidden=review||end;$('narrative').textContent=birth?`Born into ${state.birth.home} in ${state.birth.place}. Raised by ${household(state.birth).text}. Live one life: from ten, spend ten points every five years and face its decisions; at the end, see where you went, what it cost and what it taught, then live again in the same world.`:moving?'Your plan is set. See what these years bring.':end?(state.death?.cause??'Your choices made a shape. Some plans held; others changed. Follow the amber course to see where you went.'):first?'Ten points. Choose a starting shape; revise your priorities every five years.':`Set your effort for ages ${state.age}–${Math.min(80,state.age+5)}.`;
 if(birth){$('birth-info').replaceChildren();const dl=document.createElement('dl');const cohort=HISTORICAL_COHORTS[state.intake?.birthYear??state.birth?.birthYear];const fam=familyRecord(state);for(const[label,value]of [['Your household',state.birth.home],...(fam?[['Family',fam.guardians],['Siblings in childhood',fam.siblingsText]]:[]),['Starting condition',state.birth.body],['Temperament',state.birth.sensitivity],...(cohort?[['Historical era',cohort.label]]:[]),...(state.intake?[['Sex-related body profile',{female:'Female',male:'Male',intersex:'Intersex variation'}[state.intake.sex]],...(state.intake.upbringing?[['Upbringing range',{constrained:'Limited household resources',middle:'Middle household resources',comfortable:'Comfortable household resources'}[state.intake.upbringing]]]:[])]:[])]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}$('birth-info').append(dl);}if(review){allocations();profiles();questions();const waiting=pendingPivots(state).length;$('priorities').hidden=tab!=='priorities';$('questions').hidden=tab!=='questions';$('profile').hidden=tab!=='profile';$('tab-priorities').setAttribute('aria-pressed',String(tab==='priorities'));$('tab-questions').setAttribute('aria-pressed',String(tab==='questions'));$('tab-profile').setAttribute('aria-pressed',String(tab==='profile'));$('tab-questions').textContent=waiting?`Questions · ${waiting}`:'Questions';$('effect-preview').hidden=tab==='priorities';$('points-note').textContent='10 / 10 points';{let g=$('gain-note');if(!g){g=document.createElement('span');g.id='gain-note';$('points-note').after(g);}g.hidden=first||$('life-deck')?.hidden===false;g.textContent='gain by age '+(state.age+5);}document.querySelector('.allocation-heading strong').textContent=first?'Your starting attributes':'Effort';$('shape-comparison').querySelector('summary').textContent=first?'View your starting shape':'Compare with your starting shape';document.querySelector('.starting-key').hidden=first;$('effect-preview').textContent=tab==='profile'?'Your direction affects wellbeing in this model. A chapter priority records what you value.':(state.age>=20&&state.profile.smoke==='yes'?'Smoking costs money and physical health in this model.':'Priorities change your skills, resources and wellbeing.');}if(end)recap();const waitingQuestions=review?pendingPivots(state).length:0;$('commit').textContent=end?'Start a different life →':waitingQuestions?`Answer ${waitingQuestions} question${waitingQuestions>1?'s':''} →`:first?'Begin your path →':'Live 5 years →';$('commit').disabled=false;const last=state.history.at(-1);$('last-event').hidden=end;$('last-event').textContent=last&&state.age>10&&!moving?last.event:'';$('age-track').replaceChildren();for(let i=0;i<80;i++){const el=document.createElement('span');el.className=i+1<=age?'past':i===Math.floor(age)?'current':'';$('age-track').append(el);}renderEncounter();let feedback=$('focus-feedback');if(!feedback){feedback=document.createElement('section');feedback.id='focus-feedback';feedback.className='focus-feedback';$('editor').before(feedback);}feedback.replaceChildren();const evidence=focusEvidence(state);feedback.hidden=!evidence||birth||end||moving||!!state.story?.pending;if(!feedback.hidden){const label=document.createElement('h2');label.textContent='Last chapter'+' · '+evidence.from+'–'+evidence.to;const focus=document.createElement('p');focus.textContent='Chapter focus'+': '+FOCUSES[evidence.focus];const result=document.createElement('p');result.textContent=evidence.text;feedback.append(label,focus,result);}charts();consoleUI?.render();personalUI?.render();music?.updateMood();save();placeDeckAction();syncDecisionStage();transport?.render();dirty=true;}
 function renderChildGuide(n){let bar=$('childhood-guide-controls');if(!bar){bar=document.createElement('div');bar.id='childhood-guide-controls';bar.className='childhood-guide-controls';for(const[label,key]of [['You','you'],['World','world']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{paused=true;consoleUI?.select(key);dirty=true;};bar.append(b);}const skip=document.createElement('button');skip.type='button';skip.id='skip-child-tutorial';skip.textContent='Skip tutorial';skip.onclick=skipTutorial;bar.append(skip);const decide=document.createElement('button');decide.type='button';decide.id='childhood-decide';decide.textContent='Make your choice';decide.onclick=()=>{dismissedDecision=null;render();};bar.append(decide);$('childhood-memory').prepend(bar);}$('skip-child-tutorial').hidden=n>=6;$('childhood-decide').hidden=!pendingChildChoice(state,age);}
 // The world must say where you are, what year it is, and what the papers said.
@@ -640,7 +650,7 @@ function stepJourney(){
 }
 nextMoment.onclick=stepJourney;
 function startChapter(watch=false){
- if(decisionOutcome)return;
+ if(decisionOutcome||offerVisit)return;
  closeDepartureReplay();
  $('choice-result')?.remove();dismissedDecision=null;
  if(state.stage==='recap'){location.href='../intake/?next=1';return;}
@@ -709,7 +719,7 @@ function tick(now){
  if(readoutChanged){
   lastReadoutAge=year;
   updateYearReadout(shownAge);
-  setPalette(paletteFor(travel?.to??state,shownAge,undefined,{scenario:!travel&&tab==='questions'?pendingPivots(state)[0]?.id:undefined}));
+  setPalette(paletteFor(travel?.to??state,shownAge,undefined,{scenario:!travel&&tab==='questions'?shownPivots(state)[0]?.id:undefined}));
   const replayable=!travel&&state.stage==='review'&&!rhythm.held&&bangkokDeparture(state,state.age-.01,state.age);
   replayDeparture.hidden=!replayable;
   const label=t(departureReplay?'Close departure':'Replay departure');
@@ -740,15 +750,15 @@ function tick(now){
  if((state.stage==='birth'||travel)&&now-lastCheckpoint>2000){lastCheckpoint=now;save();}requestAnimationFrame(tick);
 }
 window.addEventListener('life-language-ready',()=>render());
-window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,footballLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&pendingPivots(state).length)tab='questions';render();requestAnimationFrame(tick);
+window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,offerLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&shownPivots(state).length)tab='questions';render();requestAnimationFrame(tick);
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}
-document.addEventListener('life-branch',e=>{if(!e.detail||e.detail.stage!=='review'||!validate(e.detail))return;state=enableLifeEvents(e.detail);forgetAfter(store,state);travel=null;decisionOutcome=null;dismissedDecision=null;age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;childView=null;mode='world';paused=true;tab='questions';render();focusChapter();window.scrollTo(0,0);});
+document.addEventListener('life-branch',e=>{if(!e.detail||e.detail.stage!=='review'||!validate(e.detail))return;offerVisit=null;state=enableLifeEvents(e.detail);forgetAfter(store,state);travel=null;decisionOutcome=null;dismissedDecision=null;age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;childView=null;mode='world';paused=true;tab='questions';render();focusChapter();window.scrollTo(0,0);});
 
 // The planner and the top console.
 let lifePlan,topConsole;
 function thaiEraYear(){const shown=travel?.to??state,by=birthYearOf(shown);return by===null?null:by+Math.floor(childView??age);}
 function syncPlan(){if(!lifePlan)return;if(state.stage==='review'&&!travel)lifePlan.draw();else lifePlan.hide();nextMoment.hidden=!travel||!!travelEvent;
  if(topConsole){topConsole.update(thaiEraYear(),(childView??age)>=15);topConsole.persona(state);}}
-queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});
+queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,careerOffer:s=>offerLink(s,'job'),guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});
