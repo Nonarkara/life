@@ -11,12 +11,12 @@ export function readSave(storage,validate){
  let raw;
  try{raw=storage.getItem(SAVE_KEY);}catch{return {life:null,storage:false,unreadable:false,raw:null};}
  if(raw===null)return {life:null,storage:true,unreadable:false,raw};
- try{const life=retireClass(JSON.parse(raw));if(validate(life))return {life,storage:true,unreadable:false,raw};}catch{}
+ try{const life=retireClass(JSON.parse(raw));if(validate(life))return {life,storage:true,unreadable:false,raw};}catch{/* saved data may be corrupt; treat as unreadable */}
  let backedUp=false;
  try{
   if(storage.getItem(BACKUP_KEY)===null)storage.setItem(BACKUP_KEY,raw);
   backedUp=storage.getItem(BACKUP_KEY)===raw;
- }catch{}
+ }catch{/* backup check may fail; continue without backup */}
  return {life:null,storage:true,unreadable:true,raw,backedUp};
 }
 

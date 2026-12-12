@@ -93,6 +93,6 @@ function back(state){
 
 // -> [front, back] as PNG blobs.
 export async function lifeCards(state,words=''){
- try{await Promise.all(['600 40px Jost','30px Jost','20px "JetBrains Mono"'].map(f=>document.fonts?.load(f)));}catch{}
+ try{await Promise.all(['600 40px Jost','30px Jost','20px "JetBrains Mono"'].map(f=>document.fonts?.load(f)));}catch{/* font loading may fail; cards still render without custom fonts */}
  return Promise.all([blob(front(state,words)),blob(back(state))]);
 }

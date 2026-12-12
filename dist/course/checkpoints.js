@@ -36,7 +36,7 @@ export function keepPoint(storage,state,fresh=false,met=null){
 // forgets what came after.
 export function forgetAfter(storage,state){
  if(!storage||!state)return false;const p=pointsFor(storage,state),ages=Object.keys(p.points).map(Number);
- if(!ages.some(a=>a>state.age))return true;if(!ages.some(a=>a<=state.age)){try{storage.removeItem?.(KEY);}catch{}return true;}
+ if(!ages.some(a=>a>state.age))return true;if(!ages.some(a=>a<=state.age)){try{storage.removeItem?.(KEY);}catch{/* storage may be unavailable; degrade gracefully */}return true;}
  return write(storage,{...p,points:Object.fromEntries(Object.entries(p.points).filter(([a])=>Number(a)<=state.age))});
 }
 // The scenes this device had met when this life began, or null if that was not recorded.

@@ -24,7 +24,7 @@ export function readAlmanac(storage){
    }else if(routes.length>0){
     lives=Math.min(lives,Math.max(1,routes.length));
    }
-   try{storage?.setItem(ALMANAC_KEY,JSON.stringify({routes,stops,notes,endings,bestScore,lives}));}catch{}
+   try{storage?.setItem(ALMANAC_KEY,JSON.stringify({routes,stops,notes,endings,bestScore,lives}));}catch{/* storage may be unavailable; degrade gracefully */}
   }
   return {routes,stops,notes,endings,bestScore,lives};
  }catch{return {routes:[],stops:[],notes:[],endings:[],bestScore:0,lives:0};}
@@ -55,7 +55,7 @@ export function recordAlmanac(storage,state,{routeId=null,score=0,noteIds=[]}={}
   endings:counted?[...cur.endings,id].slice(-1000):cur.endings,
   lives:cur.lives+(counted?1:0)
  };
- try{storage?.setItem(ALMANAC_KEY,JSON.stringify(next));}catch{}
+ try{storage?.setItem(ALMANAC_KEY,JSON.stringify(next));}catch{/* storage may be unavailable; degrade gracefully */}
  return {...next,totalRoutes:ROUTE_DATA.length,totalStops:TOTAL_STOPS};
 }
 

@@ -71,7 +71,7 @@ const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let stat
 // Device scene memory is set before the first scene is offered on load (journey restore included).
 const requested=new URL(location.href),july=isJulyDemo(requested.searchParams);
 setFamiliar(july?[]:metScenes());
-let store=null;try{store=localStorage;}catch{}
+let store=null;try{store=localStorage;}catch{/* localStorage may be unavailable; store stays null */}
 if(july){
  store=julyDemoStorage(store);
  document.body.classList.add('july-demo');
@@ -117,7 +117,7 @@ const recordedDay=dailyDateFor(state);if(recordedDay&&state.dailyDay===undefined
 const TUTORIAL_KEY='life-tutorial-v1';
 const OPENING_SECONDS=5;
 const hasTutorial=()=>{try{return store?.getItem(TUTORIAL_KEY)==='seen';}catch{return false;}};
-const rememberTutorial=()=>{try{store?.setItem(TUTORIAL_KEY,'seen');}catch{}};
+const rememberTutorial=()=>{try{store?.setItem(TUTORIAL_KEY,'seen');}catch{/* storage may be unavailable; degrade gracefully */}};
 const mapHolder=$('birth-map');
 let drawBirthMap;
 const startOpening=()=>{
@@ -531,7 +531,7 @@ function renderEncounter(){
 }
 // After every choice: one sentence of what happened, then which numbers moved and by how much.
 // What the pretend lives chose, on the button itself: you decide with the data in front of you.
-let population=null;import('./population.js').then(m=>{population=m.POPULATION;dirty=true;try{render();}catch{}}).catch(()=>{});
+let population=null;import('./population.js').then(m=>{population=m.POPULATION;dirty=true;try{render();}catch{/* render after population import may fail; degrade gracefully */}}).catch(()=>{});
 function popLine(scene,option){const row=population?.scenes[scene]?.[option];if(!row)return [];const n=document.createElement('small');n.className='pop-line';n.textContent=t('{p}% chose this in the simulation').replace('{p}',row[0]);return [n];}
 function showResult(before,after,details={}){
  const answer=details.record??after.story.seen.at(-1);

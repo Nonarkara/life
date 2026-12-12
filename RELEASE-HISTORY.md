@@ -19,6 +19,26 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
+# Current state — 13 December 2026 · Verification and hygiene
+
+Build `b7f5e29b6fd1` (local, not yet deployed — Cloudflare API token needed for `wrangler pages deploy`).
+Live serves build `6fa4c288c84b` (commit `ef0de7ba15b6`), which is behind HEAD `c05b599`.
+
+Gates on the local build:
+- 733 tests pass, 0 fail
+- 7/7 class geometry gates PASS (390, 1024, 1280, 1440, phone-thai-extra, landscape-844, adult-1440)
+- Slop gate: S0 0 · S1 0 · S2 0 across all routes (start, intake, course)
+- Product audit: PASS, 0 high, 0 medium
+- MSH audit (5 languages): PASS, 0 high, 0 medium
+
+Phase 4 complete: all 77 Thai provinces present in `dist/course/regions.js` with region flags, sourced households, and look data. No duplicates, no syntax errors.
+
+Phase 6 complete: 23 empty `catch{}` blocks across 12 files now carry comments explaining why silent degradation is safe (storage unavailable in private mode/quota, font loading may fail, face mesh may be missing, corrupt save data, etc.). No behaviour changed.
+
+Phase 8 in progress: this section. Remaining phases: Phase 3 (ANIME-2.0 missing animations), Phase 5 (deep-time pack spike + cameo data format), Phase 7 (test coverage gaps for untested source files).
+
+---
+
 # Current release — 29 November 2026 · Offline play
 
 Build `7ede9041d37a` adds an optional offline download in Settings for ordinary

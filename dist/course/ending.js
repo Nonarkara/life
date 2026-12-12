@@ -131,7 +131,7 @@ export function renderEnding(root,state,{storage}={}){
   }
   const note=document.createElement('p');note.className='fine';note.textContent=t('Two lives are two stories, not an experiment. The gap is not proof that one choice caused it.');box.append(note);lead.append(box);}}
  // A card to keep or send: where you went, what you were, one line in your own words.
- let savedLives=[];try{savedLives=recordLife(storage,state,{ikigai:reading?.score,notes:lifeNotes(state)});}catch{}
+ let savedLives=[];try{savedLives=recordLife(storage,state,{ikigai:reading?.score,notes:lifeNotes(state)});}catch{/* life recording may fail; echoes and score still work without it */}
  {const echoes=sameBirthEchoes(savedLives,state);
   if(echoes.length>=2){
    const box=document.createElement('section');box.className='ending-echoes';box.setAttribute('aria-label',t('Echoes of this birth'));
@@ -216,7 +216,7 @@ export function renderEnding(root,state,{storage}={}){
  }
  root.append(numbers);
  // The collection, re-read. What you were after, what you passed over, and the number to beat.
- {const r=scoreLife(state),box=document.createElement('section');box.className='ending-score';const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;box.append(n);return n;};let best=0;try{best=Number(storage?.getItem('life-best-score'))||0;if(r.total>best)storage?.setItem('life-best-score',String(r.total));}catch{}
+ {const r=scoreLife(state),box=document.createElement('section');box.className='ending-score';const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;box.append(n);return n;};let best=0;try{best=Number(storage?.getItem('life-best-score'))||0;if(r.total>best)storage?.setItem('life-best-score',String(r.total));}catch{/* best-score storage may be unavailable; degrade gracefully */}
   add('p','score-total',String(r.total));add('p','score-of',best&&r.total<=best?t('Your best is {n}. You could do this differently.').replace('{n}',best):t('Your best life so far.'));
   const goalPts=r.goals.reduce((n,g)=>n+(g.met?g.pts:0),0),titlePts=r.titles.length*3;
   const breakdown=withoutZeroClauses(t('Experiences +{cards} · Road stops +{road} · Goals +{goals} · Titles +{titles} · Balance +{balance}'),[['cards',r.cards],['road',r.road],['goals',goalPts],['titles',titlePts],['balance',r.balance.bonus]]);

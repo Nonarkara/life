@@ -47,7 +47,7 @@ export function readTaste(storage){
     weights=Object.fromEntries(Object.entries(weights).map(([k,v])=>[k,Math.round(v*scale)]));
     lives=cap;
    }
-   try{storage?.setItem(TASTE_KEY,JSON.stringify({weights,seeds,routes,eras,regions,endings,lives}));}catch{}
+   try{storage?.setItem(TASTE_KEY,JSON.stringify({weights,seeds,routes,eras,regions,endings,lives}));}catch{/* storage may be unavailable; degrade gracefully */}
   }
   return {weights,seeds,routes,eras,regions,endings,lives};
  }catch{return empty();}
@@ -57,7 +57,7 @@ export function recordTaste(storage,state){
  const cur=readTaste(storage);
  if(state?.stage!=='recap')return cur;
  const endings=reconcileEndingIds(cur.endings,state);
- if(endings!==cur.endings){cur.endings=endings;try{storage?.setItem(TASTE_KEY,JSON.stringify(cur));}catch{}}
+ if(endings!==cur.endings){cur.endings=endings;try{storage?.setItem(TASTE_KEY,JSON.stringify(cur));}catch{/* storage may be unavailable; degrade gracefully */}}
  const id=lifeId(state);
  if(cur.endings.includes(id))return cur;
  const w={...cur.weights};
@@ -81,7 +81,7 @@ export function recordTaste(storage,state){
  const eras=Number.isInteger(by)?[...new Set([...cur.eras,by])]:cur.eras;
  const regions=[...new Set([...cur.regions,state.birth?.region].filter(Boolean))];
  const next={weights:w,seeds,routes,eras,regions,endings:[...cur.endings,id].slice(-1000),lives:cur.lives+1};
- try{storage?.setItem(TASTE_KEY,JSON.stringify(next));}catch{}
+ try{storage?.setItem(TASTE_KEY,JSON.stringify(next));}catch{/* storage may be unavailable; degrade gracefully */}
  return next;
 }
 
@@ -148,6 +148,6 @@ export function drawAdaptiveBirth(storage,fallbackDraw){
  if(!best)best=fallbackDraw();
  // Reserve the draw independently of the finished-life count. A reroll or a
  // reload before the next ending must not deal the same recorded seed again.
- try{storage?.setItem(TASTE_KEY,JSON.stringify({...taste,seeds:[...new Set([...taste.seeds,best.seed])].slice(-200)}));}catch{}
+ try{storage?.setItem(TASTE_KEY,JSON.stringify({...taste,seeds:[...new Set([...taste.seeds,best.seed])].slice(-200)}));}catch{/* storage may be unavailable; degrade gracefully */}
  return {...best,novelty:true};
 }

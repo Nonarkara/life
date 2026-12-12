@@ -8,12 +8,12 @@ export function isSfxEnabled(storage=globalThis.localStorage){
   const saved=storage?.getItem(SFX_KEY);
   if(saved==='off')return false;
   if(saved==='on')return true;
- }catch{}
+ }catch{/* storage may be unavailable; SFX defaults on */}
  return true;
 }
 
 export function setSfxEnabled(on,storage=globalThis.localStorage){
- try{storage?.setItem(SFX_KEY,on?'on':'off');}catch{}
+ try{storage?.setItem(SFX_KEY,on?'on':'off');}catch{/* storage may be unavailable; degrade gracefully */}
 }
 
 function getContext(win=globalThis.window){

@@ -1,19 +1,30 @@
 {
- "target": "http://127.0.0.1:59128",
+ "target": "http://127.0.0.1:51912",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-12T19:38:28.643Z",
+ "generatedAt": "2026-12-12T19:46:24.849Z",
  "counts": {
   "S0": 0,
   "S1": 0,
   "S2": 0,
-  "advisory": 0
+  "advisory": 1
  },
  "findings": [],
- "advisory": [],
+ "advisory": [
+  {
+   "pattern": "SP-12",
+   "selector": "p#arrival-count",
+   "evidence": {
+    "spillBottom": 14,
+    "lines": 1,
+    "clips": false
+   },
+   "viewport": 390
+  }
+ ],
  "pages": [
   {
    "viewport": 390,

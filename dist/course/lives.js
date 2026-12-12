@@ -54,6 +54,6 @@ export function rememberWords(storage,state,words){
  const id=lifeId(state),lives=readLives(storage),entry=lives.find(e=>e.id===id);
  if(!entry||typeof words!=='string')return lives;
  entry.words=words.slice(0,90);
- try{storage.setItem(LIVES_KEY,JSON.stringify(lives));}catch{}
+ try{storage.setItem(LIVES_KEY,JSON.stringify(lives));}catch{/* storage may be unavailable (private mode, quota); degrade gracefully */}
  return lives;
 }
