@@ -59,8 +59,12 @@ async function checkEndingWorld(page,width,language){
  const before=await saved();
  await page.emulateMedia({reducedMotion:'no-preference'});
  await open.scrollIntoViewIfNeeded();
- const scroll=await page.evaluate(()=>window.scrollY);
+ await open.evaluate(button=>button.addEventListener('click',()=>{
+  window.endingAnchorBefore=button.getBoundingClientRect().top;
+ },{capture:true,once:true}));
  await (width===390?open.tap():open.press('Enter'));
+ const anchor=await page.evaluate(()=>window.endingAnchorBefore);
+ assert.ok(Number.isFinite(anchor),'capture the position at activation after browser focus and scrolling');
  await close.waitFor({timeout:6000});
  const placement=await close.evaluate(button=>{
   const rect=button.getBoundingClientRect();
@@ -97,7 +101,10 @@ async function checkEndingWorld(page,width,language){
  await play.waitFor({state:'hidden'});
  assert.equal(await close.isVisible(),true,'reduced motion leaves the exit visible');
  await (width===390?close.tap():close.press('Enter'));
- await page.waitForFunction(expected=>Math.abs(window.scrollY-expected)<3,scroll);
+ await page.waitForFunction(expected=>{
+  const button=document.getElementById('ending-world-open');
+  return button&&Math.abs(button.getBoundingClientRect().top-expected)<3;
+ },anchor);
  assert.equal(await open.evaluate(button=>button===document.activeElement),true,'return restores focus to the recap disclosure');
  assert.equal(await page.locator('.stage').isVisible(),false);
  assert.equal(await saved(),before,'animation and navigation keep the saved life intact');
