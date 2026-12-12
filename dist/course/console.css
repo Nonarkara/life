@@ -32,6 +32,12 @@ body.console-mode{height:100dvh;overflow:hidden}
 body.has-top-console>header:has(>#save-status:not([hidden])){display:grid;gap:4px}
 body.has-top-console>header>#save-status{margin:0;font-size:calc(12px * var(--reading-scale));border-inline-start:2px solid var(--amber);padding-inline-start:6px}
 body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6)}
+/* Once a life has ended the world is not drawn — .stage is display:none — but
+   the transport keys had been moved into the top console and stayed there,
+   132x44 and live-looking, with Play still reading as pressed. Pressing them
+   changed nothing: two captures 2.5s apart were byte-identical. A control
+   that answers nothing is worse than no control, so the ending has no deck. */
+body.recap-stage #transport{display:none}
 .console-actions #commit{margin:0;max-width:24ch}
 .console-actions[hidden],.console-actions:has(button[hidden]){display:none}
 .console-panel{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--muted) var(--paper)}
