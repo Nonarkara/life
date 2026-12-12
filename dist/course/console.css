@@ -32,12 +32,7 @@ body.console-mode{height:100dvh;overflow:hidden}
 body.has-top-console>header:has(>#save-status:not([hidden])){display:grid;gap:4px}
 body.has-top-console>header>#save-status{margin:0;font-size:calc(12px * var(--reading-scale));border-inline-start:2px solid var(--amber);padding-inline-start:6px}
 body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6)}
-/* Once a life has ended the world is not drawn — .stage is display:none — but
-   the transport keys had been moved into the top console and stayed there,
-   132x44 and live-looking, with Play still reading as pressed. Pressing them
-   changed nothing: two captures 2.5s apart were byte-identical. A control
-   that answers nothing is worse than no control, so the ending has no deck. */
-body.recap-stage #transport{display:none}
+#transport[hidden], #transport .transport-key[hidden], #ending-world-close[hidden]{display:none}
 .console-actions #commit{margin:0;max-width:24ch}
 .console-actions[hidden],.console-actions:has(button[hidden]){display:none}
 .console-panel{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--muted) var(--paper)}
@@ -121,6 +116,13 @@ body.recap-stage #transport{display:none}
 .console-mode.recap-stage.show-ending-world .stage canvas{flex:1;min-height:0;height:0;object-fit:contain}
 .console-mode.recap-stage.show-ending-world .player-console{grid-column:1;grid-row:2;max-width:none;overflow:auto}
 .console-mode.recap-stage.show-ending-world .console-reader{display:none}
+
+#ending-world-open{min-height:44px}
+body.recap-stage.show-ending-world #transport{flex:0 1 auto;min-width:0;flex-wrap:wrap;justify-content:end}
+body.recap-stage.show-ending-world #ending-world-close{width:auto;min-height:44px;padding-inline:6px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ .recap-stage.show-ending-world #transport :is(.transport-play,.transport-pause){display:none}
+}
 
 .stage canvas[hidden]{display:none!important}.stage .world-renderer{image-rendering:auto}
 .ending-route{margin:0 0 20px;padding:0}.ending-route canvas{display:block;width:100%}
