@@ -48,7 +48,7 @@ page.on('pageerror', error => errors.push(error.message));
 const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), SAVE_KEY);
 const dialog = page.locator('.decision-dialog[open]');
 try {
-  await page.goto(base + '/intake/?birth=1kspxh-fl55-13123-tg&lang=en');
+  await page.goto(base + '/intake/?birth=1kspxh-fl55-13123-tg&lang=en', { waitUntil: 'domcontentloaded' });
   await page.locator('#birth-card[open] #birth-begin').click();
   await page.locator('#arrival-choice:visible').click();
   for (let step = 0; step < 240; step++) {
