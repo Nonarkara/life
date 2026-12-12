@@ -42,9 +42,8 @@ for(let seed=1;seed<=90&&fixtures.size<3;seed++){
  for(let turn=0;turn<14&&state.stage==='review';turn++){
   state=settleIncident(state);
   for(const kind of Object.keys(declines)){
-   if(fixtures.has(kind)||kind==='league'&&pendingPivots(state).length)continue;
-   const pending=pendingPivots(state,{includeLeague:kind==='league'});
-   const p=pending[0];
+   if(fixtures.has(kind)||pendingPivots(state).length)continue;
+   const p=pendingPivots(state,{includeLeague:kind==='league',includeOffers:true}).find(pivot=>pivot[kind]);
    if(!p?.[kind])continue;
    const option=p.options.find(o=>o.id===declines[kind]);
    const refused=applyPivot(state,p,option.id),result=outcome(refused,kind,p[kind]);
@@ -68,8 +67,11 @@ const browser=await chromium.launch({headless:true,channel:process.env.LIFE_BROW
 const base=process.env.BASE||'http://127.0.0.1:4219';
 try{
  const cases=[];
+ const pickedLanguage=process.env.OFFER_LANGUAGE;
  for(const [kind,fixture] of fixtures){
-  for(const view of kind==='job'?[['en',390,844],['th',1440,900]]:[['en',390,844]]){
+  if(pickedLanguage&&kind!=='market')continue;
+  const views=pickedLanguage?[[pickedLanguage,390,844]]:kind==='job'?[['en',390,844],['th',1440,900]]:[['en',390,844]];
+  for(const view of views){
    cases.push([kind,fixture,view]);
   }
  }
@@ -82,10 +84,10 @@ try{
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.setDefaultTimeout(15000);
-    await page.addInitScript(({state,language,KEY})=>{
+    await page.addInitScript(({state,language,KEY,size})=>{
      if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(state));
-     localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:false,stage:'hybrid',palette:'auto',v:3}));
-    },{state,language,KEY});
+     localStorage.setItem('life-preferences-v1',JSON.stringify({language,size,motion:false,stage:'hybrid',palette:'auto',v:3}));
+    },{state,language,KEY,size:pickedLanguage?'extra':'standard'});
     await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
     const snapshot=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
     const dialog=page.locator('.decision-dialog[open]');
@@ -101,6 +103,32 @@ try{
      await page.locator('.chapter-choice').first().waitFor();
      assert.equal(await dialog.count(),0,'an unanswered voluntary visit stays closed on reload');
      await open();
+    }
+    if(kind==='market'){
+     assert.equal(await dialog.count(),0,'a dated offer does not open on arrival');
+     const open=async()=>{
+      await page.locator('[aria-controls=console-money]').click();
+      await page.locator('[data-money-view=invest]').click();
+      const offer=page.locator('#market-offer');
+      await offer.waitFor();
+      await page.waitForFunction(label=>document.querySelector('#market-offer')?.textContent===label,
+       translate('Stock market',language)+' · '+p.market);
+      await offer.click();
+     };
+     await open();
+     await dialog.locator('.decision-set-aside').click();
+     assert.equal(await dialog.count(),0);
+     const untouched=await snapshot();
+     assert.deepEqual(untouched.pivotFlags,state.pivotFlags,'closing an offer never records a refusal');
+     assert.equal(untouched.cash,state.cash);
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator('.chapter-choice:visible').first().waitFor();
+     assert.equal(await dialog.count(),0,'a dismissed offer stays closed after reload');
+     await open();
+    }
+    if(kind==='job')await page.locator('#career-offer').click();
+    if(await dialog.getAttribute('data-reading-stage')==='context'){
+     await dialog.locator('.decision-pager:visible').click();
     }
     const select=dialog.locator('.pivot-option',{hasText:translate(option.label,language)});
     try {
@@ -119,6 +147,12 @@ try{
 ${error.message}`,{cause:error});
     }
     assert.equal((await snapshot()).pivotFlags[flag],state.age);
+    if(pickedLanguage){
+     await dialog.locator('#decision-continue').click();
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator('.chapter-choice:visible').first().waitFor();
+     assert.equal((await snapshot()).pivots.filter(record=>record.pivot===p.id).length,1);
+    }
     let noDecisionImpact;
     for(let step=0;step<80;step++){
      const life=await snapshot();

@@ -22,6 +22,9 @@ import {BANK_PHRASES} from './bank-copy.js';
 import {ERA_SCENARIO_PHRASES} from './era-scenario-copy.js';
 // English source phrases; columns: Thai, Simplified Chinese, Japanese, Korean.
 export const phrases=`
+Stock market|ตลาดหุ้น|股市|株式市場|주식시장
+Job offer|ข้อเสนองาน|工作邀约|仕事のオファー|일자리 제안
+Football seasons|ฤดูกาลฟุตบอล|足球赛季|サッカーのシーズン|축구 시즌
 Download for offline play|ดาวน์โหลดไว้เล่นออฟไลน์|下载以离线游玩|オフラインで遊ぶためにダウンロード|오프라인 플레이용 다운로드
 Downloading the offline copy…|กำลังดาวน์โหลดเกม…|正在下载离线游戏…|オフライン用データをダウンロード中…|오프라인용 게임을 다운로드하는 중…
 Ready for offline play on this device.|เล่นออฟไลน์บนอุปกรณ์นี้ได้แล้ว|此设备已可离线游玩。|この端末でオフラインで遊べます。|이 기기에서 오프라인으로 플레이할 수 있습니다.

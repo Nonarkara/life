@@ -30,7 +30,7 @@ test('lives meet job offers, one per station, and every text is translated',()=>
  let met=0;
  for(let seed=1;seed<=80;seed++){let s=begin(configureLife(newLife(seed*7919),{birthYear:1955}));
   while(s.stage==='review'&&s.age<60){s=live(s);if(s.stage!=='review')break;
-   for(const p of pendingPivots(s)){const os=openOptions(p,s);if(p.job){met++;assert.ok(pivotById(p.id));s=applyPivot(s,p,'move');assert.ok(!pendingPivots(s).some(q=>q.job),'answering closes the job question');}
+   for(const p of pendingPivots(s,{includeOffers:true})){const os=openOptions(p,s);if(p.job){met++;assert.ok(pivotById(p.id));s=applyPivot(s,p,'move');assert.ok(!pendingPivots(s,{includeOffers:true}).some(q=>q.job),'answering closes the job question');}
    else if(os.length)s=applyPivot(s,p,os[(seed+s.age)%os.length].id);}
    const ps=s.story?.pending;if(ps){const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[seed%os.length].id,.05);}
   }}
