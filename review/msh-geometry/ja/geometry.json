@@ -1,6 +1,6 @@
 {
- "build": "45e6b25237ff",
- "when": "2026-12-11T08:17:28.110Z",
+ "build": "f9ea2cc8019f",
+ "when": "2026-12-12T17:24:58.791Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -177,12 +177,12 @@
     },
     {
      "t": "セッションを始める →",
-     "w": 107,
-     "h": 74,
-     "area": 7883,
+     "w": 191,
+     "h": 44,
+     "area": 8382,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -192,12 +192,12 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 68,
-     "h": 72,
-     "area": 4930,
+     "w": 150,
+     "h": 32,
+     "area": 4801,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -224,11 +224,11 @@
    "scrollers": [],
    "pageScroller": null,
    "voidBand": {
-    "from": 804,
+    "from": 828,
     "to": 840
    },
    "overlap": [],
-   "hero": 0.62,
+   "hero": 0.605,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -316,7 +316,7 @@
      "t": "4つのステップ",
      "w": 98,
      "h": 38,
-     "area": 3737,
+     "area": 3736,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -346,7 +346,7 @@
      "t": "Conditions & care",
      "w": 123,
      "h": 38,
-     "area": 4673,
+     "area": 4674,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -361,7 +361,7 @@
      "t": "Record & research",
      "w": 126,
      "h": 38,
-     "area": 4770,
+     "area": 4772,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -404,12 +404,12 @@
     },
     {
      "t": "セッションを始める →",
-     "w": 84,
-     "h": 92,
-     "area": 7708,
+     "w": 191,
+     "h": 38,
+     "area": 7239,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -419,9 +419,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 46,
-     "h": 96,
-     "area": 4455,
+     "w": 150,
+     "h": 32,
+     "area": 4800,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -439,7 +439,7 @@
      "area": 4995,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -451,7 +451,7 @@
      "t": "English",
      "w": 51,
      "h": 38,
-     "area": 1936,
+     "area": 1937,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -706,9 +706,9 @@
     },
     {
      "t": "セッションを始める →",
-     "w": 149,
-     "h": 56,
-     "area": 8361,
+     "w": 191,
+     "h": 38,
+     "area": 7239,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -721,9 +721,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 110,
-     "h": 48,
-     "area": 5281,
+     "w": 150,
+     "h": 32,
+     "area": 4801,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -2250,7 +2250,7 @@
      "t": "1997年7月をプレイ →",
      "w": 150,
      "h": 44,
-     "area": 6601,
+     "area": 6600,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -2280,7 +2280,7 @@
      "t": "",
      "w": 153,
      "h": 44,
-     "area": 6748,
+     "area": 6749,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -2733,9 +2733,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3430,9 +3430,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3595,8 +3595,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 87,
-    "share": 0.113,
+    "px": 75,
+    "share": 0.098,
     "bands": [
      {
       "sel": "header",
@@ -3604,7 +3604,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3616,9 +3616,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -3773,8 +3773,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3850,7 +3850,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.642,
+   "hero": 0.658,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3859,8 +3859,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 87,
-    "share": 0.097,
+    "px": 75,
+    "share": 0.083,
     "bands": [
      {
       "sel": "header",
@@ -3868,7 +3868,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3880,9 +3880,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -4037,8 +4037,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4114,7 +4114,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.903,
+   "hero": 0.917,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4222,9 +4222,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4766,8 +4766,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -4775,7 +4775,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -4791,9 +4791,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -4986,8 +4986,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5122,7 +5122,7 @@
      "t": "試験 IQ 5 · 意欲 3",
      "w": 79,
      "h": 51,
-     "area": 4007,
+     "area": 4008,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5137,7 +5137,7 @@
      "t": "スポーツ 身体能力 5 · 意欲 3",
      "w": 115,
      "h": 51,
-     "area": 5806,
+     "area": 5807,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5152,7 +5152,7 @@
      "t": "バンド活動 創造力 5 · EQ 3",
      "w": 95,
      "h": 51,
-     "area": 4793,
+     "area": 4794,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5167,7 +5167,7 @@
      "t": "20歳まで進む →",
      "w": 135,
      "h": 44,
-     "area": 5958,
+     "area": 5959,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5407,7 +5407,7 @@
      "t": "",
      "w": 107,
      "h": 17,
-     "area": 1819,
+     "area": 1818,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5454,8 +5454,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.124,
     "bands": [
      {
       "sel": "header",
@@ -5463,7 +5463,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -5479,9 +5479,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -5641,8 +5641,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5934,9 +5934,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6114,8 +6114,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6123,7 +6123,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6135,9 +6135,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -6292,8 +6292,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6393,8 +6393,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -6402,7 +6402,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -6414,9 +6414,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -6571,8 +6571,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6729,9 +6729,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6909,8 +6909,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6918,7 +6918,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6930,9 +6930,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -7087,8 +7087,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7188,8 +7188,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -7197,7 +7197,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -7209,9 +7209,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -7366,8 +7366,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7570,9 +7570,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8264,8 +8264,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -8273,7 +8273,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -8289,9 +8289,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -8488,8 +8488,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9106,8 +9106,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.124,
     "bands": [
      {
       "sel": "header",
@@ -9115,7 +9115,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -9131,9 +9131,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -9293,8 +9293,8 @@
     {
      "t": "人物を追う 住まいを見る 地区を見る 近所を巡る",
      "w": 98,
-     "h": 44,
-     "area": 4312,
+     "h": 32,
+     "area": 3136,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9574,12 +9574,12 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 121,
-    "share": 0.143,
+    "px": 102,
+    "share": 0.121,
     "bands": [
      {
       "sel": "header",
-      "h": 88
+      "h": 69
      },
      {
       "sel": ".console-nav",
@@ -9589,9 +9589,9 @@
     "bandFit": [
      {
       "sel": "header",
-      "height": 87.984375,
-      "contentHeight": 82,
-      "ratio": 1.07
+      "height": 69.390625,
+      "contentHeight": 63,
+      "ratio": 1.1
      },
      {
       "sel": ".console-nav",
@@ -9639,9 +9639,9 @@
    "taps": [
     {
      "t": "あなたのカード",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9653,58 +9653,13 @@
      "primary": false
     },
     {
-     "t": "再生",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "一時停止",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "早送り · 2倍速",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
-     "primary": false
-    },
-    {
      "t": "⋯",
      "w": 44,
      "h": 44,
      "area": 1936,
-     "dense": true,
-     "siblings": 5,
-     "onOneLine": 4,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10329,7 +10284,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.155,
@@ -10341,8 +10296,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 67,
-    "share": 0.087,
+    "px": 66,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -10418,8 +10373,8 @@
      "h": 26,
      "area": 1258,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10440,51 +10395,6 @@
      "inline": false,
      "tag": "button",
      "sel": "top-slots",
-     "primary": false
-    },
-    {
-     "t": "再生",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "一時停止",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "早送り · 2倍速",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
      "primary": false
     },
     {
@@ -11689,7 +11599,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.189,
@@ -11774,8 +11684,8 @@
      "h": 26,
      "area": 1258,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -11796,51 +11706,6 @@
      "inline": false,
      "tag": "button",
      "sel": "top-slots",
-     "primary": false
-    },
-    {
-     "t": "再生",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "一時停止",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "早送り · 2倍速",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
      "primary": false
     },
     {
@@ -12505,7 +12370,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.133,

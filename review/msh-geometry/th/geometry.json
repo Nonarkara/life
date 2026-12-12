@@ -1,6 +1,6 @@
 {
- "build": "45e6b25237ff",
- "when": "2026-12-11T08:13:52.646Z",
+ "build": "f9ea2cc8019f",
+ "when": "2026-12-12T17:19:45.123Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -177,12 +177,12 @@
     },
     {
      "t": "เริ่มชีวิตใหม่ →",
-     "w": 116,
-     "h": 56,
-     "area": 6500,
+     "w": 130,
+     "h": 44,
+     "area": 5719,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -192,12 +192,12 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 154,
-     "h": 51,
-     "area": 7850,
+     "w": 181,
+     "h": 32,
+     "area": 5781,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -224,11 +224,11 @@
    "scrollers": [],
    "pageScroller": null,
    "voidBand": {
-    "from": 756,
+    "from": 720,
     "to": 840
    },
    "overlap": [],
-   "hero": 0.678,
+   "hero": 0.639,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -405,12 +405,12 @@
     },
     {
      "t": "เริ่มชีวิตใหม่ →",
-     "w": 101,
-     "h": 56,
-     "area": 5641,
+     "w": 130,
+     "h": 38,
+     "area": 4939,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -420,9 +420,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 124,
-     "h": 51,
-     "area": 6347,
+     "w": 181,
+     "h": 32,
+     "area": 5781,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -440,7 +440,7 @@
      "area": 1540,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -711,9 +711,9 @@
      "w": 130,
      "h": 38,
      "area": 4939,
-     "dense": false,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -724,11 +724,11 @@
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
      "w": 181,
-     "h": 26,
-     "area": 4606,
-     "dense": false,
+     "h": 32,
+     "area": 5781,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -741,9 +741,9 @@
      "w": 40,
      "h": 39,
      "area": 1540,
-     "dense": false,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -2732,9 +2732,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3426,9 +3426,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3591,8 +3591,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 87,
-    "share": 0.113,
+    "px": 75,
+    "share": 0.098,
     "bands": [
      {
       "sel": "header",
@@ -3600,7 +3600,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3612,9 +3612,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -3769,8 +3769,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -3846,7 +3846,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.642,
+   "hero": 0.658,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -3855,8 +3855,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 87,
-    "share": 0.097,
+    "px": 75,
+    "share": 0.083,
     "bands": [
      {
       "sel": "header",
@@ -3864,7 +3864,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 50
+      "h": 38
      }
     ],
     "bandFit": [
@@ -3876,9 +3876,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 50,
-      "contentHeight": 44,
-      "ratio": 1.14
+      "height": 38,
+      "contentHeight": 32,
+      "ratio": 1.19
      }
     ]
    },
@@ -4033,8 +4033,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4110,7 +4110,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.903,
+   "hero": 0.917,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4218,9 +4218,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4762,8 +4762,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -4771,7 +4771,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -4787,9 +4787,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -4982,8 +4982,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5450,8 +5450,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.125,
     "bands": [
      {
       "sel": "header",
@@ -5459,7 +5459,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -5475,9 +5475,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -5637,8 +5637,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5930,9 +5930,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6110,8 +6110,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6119,7 +6119,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6131,9 +6131,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -6288,8 +6288,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6389,8 +6389,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -6398,7 +6398,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -6410,9 +6410,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -6567,8 +6567,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -6725,9 +6725,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -6905,8 +6905,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 85,
-    "share": 0.111,
+    "px": 73,
+    "share": 0.095,
     "bands": [
      {
       "sel": "header",
@@ -6914,7 +6914,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      }
     ],
     "bandFit": [
@@ -6926,9 +6926,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      }
     ]
    },
@@ -7083,8 +7083,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7184,8 +7184,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 89,
-    "share": 0.099,
+    "px": 77,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -7193,7 +7193,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      }
     ],
     "bandFit": [
@@ -7205,9 +7205,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      }
     ]
    },
@@ -7362,8 +7362,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -7566,9 +7566,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8260,8 +8260,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 114,
-    "share": 0.148,
+    "px": 102,
+    "share": 0.133,
     "bands": [
      {
       "sel": "header",
@@ -8269,7 +8269,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 48
+      "h": 36
      },
      {
       "sel": ".console-nav",
@@ -8285,9 +8285,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 48,
-      "contentHeight": 44,
-      "ratio": 1.09
+      "height": 36,
+      "contentHeight": 32,
+      "ratio": 1.13
      },
      {
       "sel": ".console-nav",
@@ -8484,8 +8484,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9102,8 +9102,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 124,
-    "share": 0.138,
+    "px": 112,
+    "share": 0.125,
     "bands": [
      {
       "sel": "header",
@@ -9111,7 +9111,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 52
+      "h": 40
      },
      {
       "sel": ".console-nav",
@@ -9127,9 +9127,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 52,
-      "contentHeight": 44,
-      "ratio": 1.18
+      "height": 40,
+      "contentHeight": 32,
+      "ratio": 1.25
      },
      {
       "sel": ".console-nav",
@@ -9289,8 +9289,8 @@
     {
      "t": "ตามตัวละคร ดูบ้าน ดูย่าน ชมล",
      "w": 94,
-     "h": 44,
-     "area": 4136,
+     "h": 32,
+     "area": 3008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -9570,12 +9570,12 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 122,
-    "share": 0.145,
+    "px": 102,
+    "share": 0.121,
     "bands": [
      {
       "sel": "header",
-      "h": 89
+      "h": 69
      },
      {
       "sel": ".console-nav",
@@ -9585,9 +9585,9 @@
     "bandFit": [
      {
       "sel": "header",
-      "height": 89.078125,
-      "contentHeight": 83,
-      "ratio": 1.07
+      "height": 69.390625,
+      "contentHeight": 63,
+      "ratio": 1.1
      },
      {
       "sel": ".console-nav",
@@ -9635,9 +9635,9 @@
    "taps": [
     {
      "t": "การ์ดของคุณ",
-     "w": 68,
+     "w": 62,
      "h": 44,
-     "area": 2992,
+     "area": 2728,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9649,58 +9649,13 @@
      "primary": false
     },
     {
-     "t": "เล่นต่อ",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "หยุดชั่วคราว",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "เร่งเวลา · เร็วขึ้น 2 เท่า",
-     "w": 44,
-     "h": 44,
-     "area": 1936,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
-     "primary": false
-    },
-    {
      "t": "⋯",
      "w": 44,
      "h": 44,
      "area": 1936,
-     "dense": true,
-     "siblings": 5,
-     "onOneLine": 4,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10340,7 +10295,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.155,
@@ -10352,8 +10307,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 67,
-    "share": 0.087,
+    "px": 66,
+    "share": 0.086,
     "bands": [
      {
       "sel": "header",
@@ -10429,8 +10384,8 @@
      "h": 27,
      "area": 1390,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -10451,51 +10406,6 @@
      "inline": false,
      "tag": "button",
      "sel": "top-slots",
-     "primary": false
-    },
-    {
-     "t": "เล่นต่อ",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "หยุดชั่วคราว",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "เร่งเวลา · เร็วขึ้น 2 เท่า",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
      "primary": false
     },
     {
@@ -11700,7 +11610,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.189,
@@ -11785,8 +11695,8 @@
      "h": 27,
      "area": 1390,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 5,
+     "onOneLine": 5,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -11807,51 +11717,6 @@
      "inline": false,
      "tag": "button",
      "sel": "top-slots",
-     "primary": false
-    },
-    {
-     "t": "เล่นต่อ",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-play",
-     "primary": false
-    },
-    {
-     "t": "หยุดชั่วคราว",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-pause",
-     "primary": false
-    },
-    {
-     "t": "เร่งเวลา · เร็วขึ้น 2 เท่า",
-     "w": 28,
-     "h": 28,
-     "area": 784,
-     "dense": true,
-     "siblings": 3,
-     "onOneLine": 3,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "transport-key transport-fast",
      "primary": false
     },
     {
@@ -12516,7 +12381,7 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "MAIN",
+   "pageScroller": "HTML",
    "voidBand": null,
    "overlap": [],
    "hero": 0.133,
