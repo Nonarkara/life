@@ -16,7 +16,7 @@ const svg = (tag, attrs) => {
 
 function icon(viewBox) { const s = svg('svg', { viewBox, 'aria-hidden': 'true', focusable: 'false' }); return s; }
 
-export function initTransport({ getPaused, setPaused, getSpeed, setSpeed, getTempo=()=>({held:false,review:false}) }) {
+export function initTransport({ getPaused, setPaused, getSpeed, setSpeed, getTempo=()=>({held:false,review:false}), getView=()=> 'life', canAnimate=()=>true }) {
   const root = document.getElementById('transport');
   if (!root) return { render() {} };
 
@@ -51,6 +51,11 @@ export function initTransport({ getPaused, setPaused, getSpeed, setSpeed, getTem
   root.append(play, pause, fast);
 
   function render() {
+    const view=getView();
+    const ended=view!=='life';
+    root.hidden=view==='ending';
+    play.hidden=pause.hidden=ended&&!canAnimate();
+    fast.hidden=ended;
     const paused = getPaused(), speed = getSpeed(), tempo=getTempo();
     play.disabled=tempo.held;pause.disabled=tempo.held;fast.disabled=tempo.held||tempo.review;
     root.dataset.mode=tempo.held?'decision':tempo.review?'review':'travel';

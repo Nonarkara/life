@@ -16,6 +16,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const root = new URL('../../', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('scripts/instruments.json', root), 'utf8'));
@@ -109,5 +113,27 @@ test('the hand-kept release history is not written by any script', () => {
     // The only mention allowed is a guard that refuses to write it.
     const writes = [...src.matchAll(/writeFileSync\([^)]*RELEASE-HISTORY[^)]*\)/g)];
     assert.equal(writes.length, 0, file + ' writes the hand-kept release history');
+  }
+});
+
+
+test('a stale deploy receipt cannot close the report as current', () => {
+  const cwd=fs.mkdtempSync(join(tmpdir(),'life-readiness-'));
+  try {
+    fs.mkdirSync(join(cwd,'out'));
+    fs.mkdirSync(join(cwd,'review'));
+    fs.writeFileSync(join(cwd,'out','build.json'),JSON.stringify({build:'new'}));
+    const report=local=>{
+      fs.writeFileSync(join(cwd,'review','deploy-receipt.json'),
+        JSON.stringify({state:'current',local,remote:local,when:'2026-12-13T00:00:00Z'}));
+      execFileSync(process.execPath,[fileURLToPath(new URL('scripts/release-readiness.mjs',root))],{cwd});
+      return fs.readFileSync(join(cwd,'RELEASE-READINESS.md'),'utf8');
+    };
+    const stale=report('old');
+    assert.match(stale,/deploy receipt is \*\*STALE\*\*/);
+    assert.doesNotMatch(stale,/The gates above and the host agree/);
+    assert.match(report('new'),/The gates above and the host agree/);
+  }finally{
+    fs.rmSync(cwd,{recursive:true,force:true});
   }
 });

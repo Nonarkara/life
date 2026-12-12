@@ -17,6 +17,7 @@ import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js'
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
 import {choiceAvailable} from '../../dist/course/finance.js';
 import {planBucket} from '../../dist/course/bucket-list.js';
+import {translate} from '../../dist/course/i18n.js';
 import {dealtStops,setStop} from '../../dist/course/life-collection.js';
 
 let s=begin(configureLife(newLife(5426),{class:'middle_class',sex:'female',birthYear:1960}));
@@ -35,15 +36,105 @@ const METRICS=['Physical health','Wellbeing'];
 const MONEY=['Household buffer','Personal net worth'];
 const THAI_METRICS=['สุขภาพร่างกาย','ความเป็นอยู่ที่ดี'];
 const THAI_MONEY=['เงินสำรองครอบครัว','ทรัพย์สินสุทธิส่วนตัว'];
-for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
- const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'reduce'});
+const worldOnly=process.env.ENDING_WORLD_ONLY==='1';
+const widths=worldOnly?['en','th','zh-CN','ja','ko'].map(language=>[390,language]):
+ [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']];
+async function checkEndingWorld(page,width,language){
+ const play=page.locator('#transport .transport-play');
+ const pause=page.locator('#transport .transport-pause');
+ const fast=page.locator('#transport .transport-fast');
+ const open=page.getByRole('button',{name:translate('Growing world',language),exact:true});
+ const close=page.getByRole('button',{name:translate('Hide growing world',language),exact:true});
+ const saved=()=>page.evaluate(()=>localStorage.getItem('life-course-v2'));
+ const paints=()=>page.evaluate(()=>window.endingPaints);
+ const countFrames=()=>page.evaluate(()=>new Promise(resolve=>{
+  let frames=0;
+  function tick(){if(++frames===8)resolve(window.endingPaints);else requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+ }));
+
+ await open.waitFor();
+ assert.equal(await play.isVisible(),false,'closed recap has no Play control');
+ assert.equal(await page.locator('.stage').isVisible(),false);
+ const before=await saved();
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await open.scrollIntoViewIfNeeded();
+ await open.evaluate(button=>button.addEventListener('click',()=>{
+  window.endingAnchorBefore=button.getBoundingClientRect().top;
+ },{capture:true,once:true}));
+ await (width===390?open.tap():open.press('Enter'));
+ const anchor=await page.evaluate(()=>window.endingAnchorBefore);
+ assert.ok(Number.isFinite(anchor),'capture the position at activation after browser focus and scrolling');
+ await close.waitFor({timeout:6000});
+ const placement=await close.evaluate(button=>{
+  const rect=button.getBoundingClientRect();
+  const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+  return {rect:rect.toJSON(),width:innerWidth,height:innerHeight,hit:button.contains(hit),element:hit?.id};
+ });
+ const {rect}=placement;
+ assert.ok(rect.height>=44&&rect.top>=0&&rect.bottom<=placement.height&&rect.left>=0&&
+  rect.right<=placement.width&&placement.hit,'the close action is visible and hit-testable: '+JSON.stringify(placement));
+ await page.locator('.stage canvas:visible').first().waitFor();
+ assert.equal(await close.evaluate(button=>button===document.activeElement),true);
+ assert.equal(await fast.isVisible(),false,'a finished life cannot fast-forward');
+ assert.equal(await pause.getAttribute('aria-pressed'),'true','opening leaves a readable still');
+ const initial=await paints();
+ await play.click();
+ await page.waitForFunction(start=>window.endingPaints>=start+3,initial);
+ await pause.click();
+ await countFrames();
+ const still=await paints();
+ assert.equal(await countFrames(),still,'pausing stops world paints');
+ await play.click();
+ const beforeHiding=await paints();
+ await page.waitForFunction(start=>window.endingPaints>=start+2,beforeHiding);
+ await page.evaluate(()=>{
+  Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
+  document.dispatchEvent(new Event('visibilitychange'));
+ });
+ await page.waitForFunction(()=>document.querySelector('.transport-pause')?.getAttribute('aria-pressed')==='true');
+ await page.evaluate(()=>{
+  delete document.hidden;
+  document.dispatchEvent(new Event('visibilitychange'));
+ });
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await play.waitFor({state:'hidden'});
+ assert.equal(await close.isVisible(),true,'reduced motion leaves the exit visible');
+ await (width===390?close.tap():close.press('Enter'));
+ await page.waitForFunction(expected=>{
+  const button=document.getElementById('ending-world-open');
+  return button&&Math.abs(button.getBoundingClientRect().top-expected)<3;
+ },anchor);
+ assert.equal(await open.evaluate(button=>button===document.activeElement),true,'return restores focus to the recap disclosure');
+ assert.equal(await page.locator('.stage').isVisible(),false);
+ assert.equal(await saved(),before,'animation and navigation keep the saved life intact');
+ await open.press('Enter');
+ await close.waitFor();
+ assert.equal(await play.isVisible(),false);
+ await page.keyboard.press('Escape');
+ await close.waitFor({state:'hidden'});
+ assert.equal(await open.evaluate(button=>button===document.activeElement),true);
+}
+for(const [width,language] of widths){
+ const page=await browser.newPage({viewport:{width,height:width===390?844:900},hasTouch:width===390,reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.addInitScript(({s,language})=>{
+ await page.addInitScript(({s,language,worldOnly})=>{
   localStorage.setItem('life-course-v2',JSON.stringify(s));
-  localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:false}));
- },{s,language});
+  localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:worldOnly?'extra':'standard',motion:false}));
+  window.endingPaints=0;
+  const clear=WebGL2RenderingContext.prototype.clear;
+  WebGL2RenderingContext.prototype.clear=function(...args){
+   if(this.canvas.classList.contains('world-renderer'))window.endingPaints++;
+   return clear.apply(this,args);
+  };
+  const draw=CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage=function(...args){
+   if(this.canvas.id==='world')window.endingPaints++;
+   return draw.apply(this,args);
+  };
+ },{s,language,worldOnly});
  let releasePack;
- if(language==='th'){
+ if(language==='th'&&!worldOnly){
   const held=new Promise(resolve=>{releasePack=resolve;});
   await page.route(/\/language\/th-[a-f0-9]+\.js$/,async route=>{await held;await route.continue();});
  }
@@ -62,6 +153,15 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
  }
  await page.waitForFunction(lang=>document.querySelector('#recap')?.dataset.language===lang,language);
  await page.evaluate(()=>document.fonts.ready);
+ // The existing layout checks run on an untouched recap. Exercise its world
+ // after those measurements so a user-driven focus move cannot skew them.
+ if(worldOnly){
+  await checkEndingWorld(page,width,language);
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({width,language,endingWorld:'passed at Extra text'}));
+  await page.close();
+  continue;
+ }
 
  const shape=await page.evaluate(()=>{
   const recap=document.getElementById('recap');
@@ -137,6 +237,7 @@ for(const [width,language] of [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']]){
  assert.ok(ending.ticks.includes(language==='th'?'อายุ':'Age'),`${width}: the chart has no age axis`);
  assert.ok(/^\d+$/.test(ending.total),`${width}: the score total is not a number — ${ending.total}`);
  for(const goal of ending.goals)assert.match(goal,/^[✓✗] /,`${width}: a goal is not marked — ${goal}`);
+ await checkEndingWorld(page,width,language);
  if(width===1024){
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>document.querySelector('.recap-column--lead > .ending-route'));

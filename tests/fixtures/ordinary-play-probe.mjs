@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import {configureLife,newLife,validate} from '../../dist/course/sim.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {SAVE_KEY} from '../../dist/course/save.js';
+import {LIVES_KEY,lifeId} from '../../dist/course/lives.js';
 import {pendingPivots,openOptions} from '../../dist/course/pivots.js';
 import {CHILD_CHOICES} from '../../dist/course/childhood-choices.js';
 import {translate} from '../../dist/course/i18n.js';
-const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4543';
-const browser=await chromium.launch({headless:true,channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'});
+const engine=process.env.ORDINARY_REPLAY_ENGINE==='webkit'?webkit:chromium;
+const browser=await engine.launch(engine===chromium?{headless:true,channel:process.env.LIFE_BROWSER_CHANNEL||'chrome'}:{});
+const requestedJourney=process.env.ORDINARY_JOURNEY;
 const school=CHILD_CHOICES.find(q=>q.options.some(o=>o.id==='school_say'));
 const language=process.env.ORDINARY_REPLAY_LANGUAGE||'en';
 const width=Number(process.env.ORDINARY_REPLAY_WIDTH||390);
@@ -20,11 +23,19 @@ const births=[
  [31,1997,'working_class','male']
 ];
 
-async function play([seed,birthYear,cls,sex],watch,toEnd=false){
- const code=encodeBirth(configureLife(newLife(seed),{birthYear,class:cls,sex}));
+async function play(birth,watch,toEnd=false){
+ const [seed,birthYear,cls,sex]=birth??[];
+ const discovery=!birth;
+ let code=birth?encodeBirth(configureLife(newLife(seed),{birthYear,class:cls,sex})):null;
  const context=await browser.newContext({viewport:{width,height},hasTouch:width<1024,reducedMotion:'reduce',serviceWorkers:'block'});
  try{
   const page=await context.newPage();
+  const stamp=await context.request.get(base+'/build.json');
+  assert.ok(stamp.ok(),'the journey target supplies its build id');
+  const {build}=await stamp.json();
+  assert.ok(build);
+  if(process.env.ORDINARY_EXPECT_BUILD)assert.equal(build,process.env.ORDINARY_EXPECT_BUILD);
+  const act=locator=>width<1024?locator.tap():locator.press('Enter');
   if(process.env.ORDINARY_REPLAY_SIZE)await page.addInitScript(size=>{
    const pref=JSON.parse(localStorage.getItem('life-preferences-v1')||'{}');
    localStorage.setItem('life-preferences-v1',JSON.stringify({...pref,size}));
@@ -32,18 +43,36 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
   if(process.env.ORDINARY_REPLAY_FALLBACK)await page.route(/fonts\.(googleapis|gstatic)\.com/,route=>route.abort());
   const shot=name=>toEnd&&process.env.ORDINARY_REPLAY_SHOTS
    ?page.screenshot({path:process.env.ORDINARY_REPLAY_SHOTS+'-'+name+'.png'}):null;
-  const errors=[];
+  const errors=[],httpFailures=[],requestFailures=[];
   page.on('pageerror',error=>errors.push(error.message));
+  const firstParty=url=>new URL(url).origin===new URL(base).origin;
+  page.on('response',response=>{
+   if(response.status()>=400&&firstParty(response.url()))httpFailures.push([response.status(),response.url()]);
+  });
+  page.on('requestfailed',request=>{
+   const reason=request.failure()?.errorText??'unknown';
+   // Ordinary navigation cancels retired documents and their deferred requests.
+   if(firstParty(request.url())&&!/ERR_ABORTED|cancelled|canceled/i.test(reason))requestFailures.push([reason,request.url()]);
+  });
   const read=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);
   const dialog=page.locator('.decision-dialog[open]');
   const plan=page.locator('.chapter-choice:visible');
   const button=page.locator('#commit:visible:enabled');
   const next=page.locator('#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
   const options=dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled');
-  await page.goto(base+'/intake/?birth='+code+'&lang='+language,{waitUntil:'domcontentloaded'});
-  await page.locator('#birth-card[open] #birth-begin').click();
-  await page.locator('#arrival-choice:visible').click();
+  if(discovery){
+   await page.goto(base+'/?lang='+language,{waitUntil:'domcontentloaded'});
+   await act(page.locator('a.begin:visible').first());
+   await page.waitForURL('**/intake/**');
+  }else await page.goto(base+'/intake/?birth='+code+'&lang='+language,{waitUntil:'domcontentloaded'});
+  await act(page.locator('#birth-card[open] #birth-begin'));
+  await act(page.locator('#arrival-choice:visible'));
+  if(discovery){
+   code=encodeBirth(await read());
+   assert.ok(code,'the fresh session drew a valid birth');
+  }
   let review,replayed=false,replayReview,ending,watched=false,lastAge,target;
+  let finalLife, diverged=false;
   const receipt=page.locator('.ordinary-school-review');
   async function reviewReady(shotName){
    const disclosure=receipt.locator('summary').filter({hasText:t('What changed by twenty-five?')});
@@ -55,17 +84,19 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
   for(let step=0;step<240;step++){
    const life=await read();
    if(life.stage==='recap'){
-    assert.ok(toEnd&&review&&!replayed);
     await page.locator('.ending-verdict').waitFor();
+    if(discovery&&replayed){finalLife=life;break;}
+    assert.ok(toEnd&&(review||discovery)&&!replayed);
     ending=life;
-    await page.locator('.replay-childhood').click();
+    await act(page.locator('.replay-childhood'));
     await dialog.locator('.decision-rehearse').waitFor();
     assert.equal(encodeBirth(await read()),code);
+    if(discovery)assert.equal((await read()).progressAge,6,'ordinary replay starts at age six');
     replayed=true;
     continue;
    }
    // Compare the review after its arrival incident and mandatory questions are resolved.
-   if(life.age===25&&(!review||replayed)&&life.stage==='review'&&!life.story?.pending&&!pendingPivots(life).length&&!await dialog.count()){
+   if(!discovery&&life.age===25&&(!review||replayed)&&life.stage==='review'&&!life.story?.pending&&!pendingPivots(life).length&&!await dialog.count()){
     const row=life.history.find(row=>row.age===25);
     assert.ok(row&&validate(life));
     if(replayed){
@@ -114,7 +145,7 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
    const childTitle=dialog.locator('#child-title');
    const isSchool=await childTitle.count()&&await childTitle.textContent()===t(school.title);
    const memory=dialog.locator('.child-replay-memory:visible');
-   if(replayed&&isSchool&&await memory.count()&&await memory.getAttribute('open')===null){
+   if(!discovery&&replayed&&isSchool&&await memory.count()&&await memory.getAttribute('open')===null){
     await dialog.locator('.decision-rehearse').filter({hasText:t(school.options[0].label)}).waitFor();
     await memory.locator('summary').click();
     const remembered=memory.locator('p');
@@ -148,7 +179,12 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
      const answer=allowed.find(o=>['merit','apprentice','out','stay'].includes(o.id))??allowed[0];
      await options.filter({hasText:t(answer.label)}).first().click();continue;
     }
-    await options.first().click();continue;
+    if(discovery){
+     const alternate=replayed&&!diverged&&await childTitle.count()&&await options.count()>1;
+     await act(alternate?options.nth(1):options.first());
+     if(alternate)diverged=true;
+    }else await options.first().click();
+    continue;
    }
    if(await plan.count()){
     target=life.age+5;
@@ -175,17 +211,29 @@ async function play([seed,birthYear,cls,sex],watch,toEnd=false){
    await page.locator('.decision-dialog[open],.chapter-choice:visible,#next-moment:visible,#commit:visible:enabled,.ending-verdict:visible').first().waitFor();
    lastAge=life.age;
   }
-  assert.ok(review,'the ordinary life reached its age-25 record (last wait: '+lastAge+')');
-  if(watch)assert.ok(watched);
-  if(toEnd)assert.ok(replayed&&replayReview,'ordinary life reached its ending and replay consequence');
+  if(discovery){
+   assert.ok(ending&&finalLife&&diverged,'both fresh and replayed lives reached the ending (last wait: '+lastAge+')');
+   const summaries=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),LIVES_KEY);
+   assert.equal(encodeBirth(finalLife),code);
+   assert.notEqual(lifeId(ending),lifeId(finalLife));
+   assert.ok([ending,finalLife].every(life=>summaries.some(entry=>entry.id===lifeId(life))));
+   console.log(JSON.stringify({build,language,birth:code,ending:ending.age,replayEnding:finalLife.age,httpErrors:httpFailures.length,failedRequests:requestFailures.length}));
+  }else{
+   assert.ok(review,'the ordinary life reached its age-25 record (last wait: '+lastAge+')');
+   if(watch)assert.ok(watched);
+   if(toEnd)assert.ok(replayed&&replayReview,'ordinary life reached its ending and replay consequence');
+  }
   assert.deepEqual(errors,[]);
+  assert.deepEqual(httpFailures,[]);
+  assert.deepEqual(requestFailures,[]);
   return review;
  }finally{await context.close();}
 }
 
 try{
  const [first,...others]=births;
- if(process.env.ORDINARY_REPLAY_SHOTS){await play(first,false,true);}
+ if(requestedJourney==='discovery')await play(null,false,true);
+ else if(requestedJourney==='controlled'||process.env.ORDINARY_REPLAY_SHOTS)await play(first,false,true);
  else{
   const [quick,watched]=await Promise.all([
    play(first,false,true),
