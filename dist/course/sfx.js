@@ -3,17 +3,17 @@
 const SFX_KEY='life-sfx-v1';
 let ctx=null;
 
-export function isSfxEnabled(storage=globalThis.localStorage){
+export function isSfxEnabled(storage){
  try{
-  const saved=storage?.getItem(SFX_KEY);
+  const saved=(storage===undefined?globalThis.localStorage:storage)?.getItem(SFX_KEY);
   if(saved==='off')return false;
   if(saved==='on')return true;
  }catch{}
  return true;
 }
 
-export function setSfxEnabled(on,storage=globalThis.localStorage){
- try{storage?.setItem(SFX_KEY,on?'on':'off');}catch{}
+export function setSfxEnabled(on,storage){
+ try{(storage===undefined?globalThis.localStorage:storage)?.setItem(SFX_KEY,on?'on':'off');}catch{}
 }
 
 function getContext(win=globalThis.window){
@@ -54,7 +54,7 @@ function paperBrush(c,start,dur=0.055,peak=0.035){
  src.start(start);
 }
 
-export function playSfx(kind,{window:win=globalThis.window,document:doc=globalThis.document,storage=globalThis.localStorage}={}){
+export function playSfx(kind,{window:win=globalThis.window,document:doc=globalThis.document,storage}={}){
  if(!isSfxEnabled(storage)||doc?.hidden)return false;
  const c=getContext(win);
  if(!c)return false;

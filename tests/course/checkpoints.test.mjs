@@ -68,6 +68,31 @@ test('a what-if that resumes at an answered review keeps that review as it arriv
  assert.equal(goBack(st,end,branch.age,()=>false),null,'a state the game refuses is not played');assert.equal(timesBack(st,end),0,'and is not counted');
 });
 
+test('branching refuses a denied checkpoint deletion and can retry without losing the later review',()=>{
+ const start=born(),st=box(),later=play(box(),start,first,20).arrivals.at(-1);
+ keepPoint(st,later,true);
+ const remove=st.removeItem;
+ st.removeItem=()=>{throw new Error('denied');};
+ let attempted=false;
+ const commit=()=>{attempted=true;return true;};
+ assert.equal(forgetAfter(st,start,commit),false);
+ assert.equal(attempted,false);
+ assert.deepEqual(Object.keys(readPoints(st,start.seed).points),['20']);
+ st.removeItem=remove;
+ assert.equal(forgetAfter(st,start,commit),true);
+ assert.equal(attempted,true);
+ assert.deepEqual(readPoints(st,start.seed).points,{});
+});
+
+test('a failed active save restores the earlier checkpoint record for both branch controls',()=>{
+ const start=born(),st=box(),{s:end}=play(st,start,first,20);
+ const before=readPoints(st,start.seed);
+ assert.equal(forgetAfter(st,start,()=>false),false);
+ assert.deepEqual(readPoints(st,start.seed),before);
+ assert.equal(goBack(st,end,15,validate,()=>false),null);
+ assert.deepEqual(readPoints(st,start.seed),before);
+});
+
 test('the scene memory a life began with is kept, so going back after a reload meets the same scenes',()=>{
  const pass=(met,start,storage)=>{setFamiliar(met);return play(storage,start,first);};
  const start={...born(31*7919+1981),novelty:true},st=box();setFamiliar(['flood_help','bully']);keepPoint(st,start,true,familiarIds());
@@ -83,6 +108,6 @@ test('the scene memory a life began with is kept, so going back after a reload m
 
 test('the ending offers the way back, in every language',()=>{
  const game=readFileSync(new URL('../../dist/course/game.js',import.meta.url),'utf8');
- for(const part of ["render();keepPoint(store,state,true,familiarIds());","render();keepPoint(store,state);focusChapter();","forgetAfter(store,state);","goBack(store,state,age,validate)","new CustomEvent('life-branch',{detail:{...point,previous}})","const met=metFor(store,state.seed,state);if(met)setFamiliar(met);"])assert.ok(game.includes(part),part);
+ for(const part of ["render();keepPoint(store,state,true,familiarIds());","render();keepPoint(store,state);focusChapter();","forgetAfter(store,detail,()=>commit(detail))","goBack(store,state,age,validate,point=>","const met=metFor(store,state.seed,state);if(met)setFamiliar(met);"])assert.ok(game.includes(part),part);
  for(const lang of ['th','zh-CN','ja','ko'])for(const key of ['Go back to age {n} and choose again →','Go back to another age','That review is no longer kept on this device.','You went back once in this life.','You went back {n} times in this life.']){const said=translate(key,lang);assert.notEqual(said,key);if(key.includes('{n}'))assert.ok(said.includes('{n}'));}
 });

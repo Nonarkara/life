@@ -155,7 +155,10 @@ function save(){
  const result=writer.write({...state,journey:journeySnapshot(state,travel,age),
   progressAge:state.stage==='birth'?age:state.age});
  if(result==='saved'&&!july&&!motorbikePreview)rememberScenes(state);
- const issue=result==='saved'?saveIssue:result, status=$('save-status');
+ showSaveStatus(result==='saved'?saveIssue:result);
+}
+function showSaveStatus(issue){
+ const status=$('save-status');
  status.hidden=!issue;
  if(!issue)return;
  const message=t(issue==='changed'?'This life changed in another tab. Reload to continue from the saved version.':
@@ -352,12 +355,29 @@ function otherSchoolReview(open=false){
  }
  return true;
 }
+// Persist a branch before changing the screen, so reload and the visible life agree.
+function takeBranch(update){
+ let issue=writer.status(),next;
+ if(!issue){
+  const committed=update(point=>{
+   next=enableLifeEvents(point);
+   issue=writer.write({...next,journey:journeySnapshot(next,null,next.age),progressAge:next.age});
+   return issue==='saved';
+  });
+  if(committed){
+   saveIssue='';offerVisit=null;state=next;travel=null;decisionOutcome=null;dismissedDecision=null;
+   age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;
+   childView=null;mode='world';paused=true;tab='questions';
+   render();focusChapter();window.scrollTo(0,0);
+   return true;
+  }
+ }
+ showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
+ return false;
+}
 function rewindTo(age){
- const point=goBack(store,state,age,validate);
- if(!point)return false;
  const previous=previousLife(state,{restartedAt:age});
- document.dispatchEvent(new CustomEvent('life-branch',{detail:{...point,previous}}));
- return true;
+ return takeBranch(commit=>goBack(store,state,age,validate,point=>commit({...point,previous})));
 }
 // Rewind controls sit at the exit from the route map.
 function renderRewind(root){
@@ -401,12 +421,7 @@ function renderRewind(root){
  };
  label();
  pick.onchange=label;
- back.onclick=()=>{
-  if(!rewindTo(Number(pick.value))){
-   back.disabled=true;
-   back.textContent=t('That review is no longer kept on this device.');
-  }
- };
+ back.onclick=()=>rewindTo(Number(pick.value));
  rewind.append(pick,back);
  const route=root.querySelector('.ending-route');
  (route??root.lastElementChild).after(rewind);
@@ -922,7 +937,10 @@ window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.a
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}
-document.addEventListener('life-branch',e=>{if(!e.detail||e.detail.stage!=='review'||!validate(e.detail))return;offerVisit=null;state=enableLifeEvents(e.detail);forgetAfter(store,state);travel=null;decisionOutcome=null;dismissedDecision=null;age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;childView=null;mode='world';paused=true;tab='questions';render();focusChapter();window.scrollTo(0,0);});
+document.addEventListener('life-branch',({detail})=>{
+ if(detail?.stage!=='review'||!validate(detail))return;
+ takeBranch(commit=>forgetAfter(store,detail,()=>commit(detail)));
+});
 
 // The planner and the top console.
 let lifePlan,topConsole;
