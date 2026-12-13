@@ -113,9 +113,9 @@ function person(x,y,shirt,floor=.2,size=1,activity=null){
  else{limb([[-2,hip],[-2-wave*.45,-4],[-2+wave,0]],C.ink,2);limb([[2,hip],[2+wave*.45,-4],[2-wave,0]],C.ink,2);}
  c.fillStyle=shirt;c.beginPath();c.moveTo(-3.4,shoulder);c.lineTo(3.4,shoulder);c.lineTo(3,hip);c.lineTo(-3,hip);c.closePath();c.fill();
  const busy=['care','work','draw','study','garden','eat'].includes(pose),reach=busy?2+Math.sin(time*3)*1.3:wave;
- limb([[-3,shoulder+1],[-4,shoulder+5],[recovering?1:-3+reach,shoulder+7]],'#c5a075',1.5);
+ limb([[-3,shoulder+1],[-4,shoulder+6],[recovering?-1:-3+reach,recovering?head+4:shoulder+7]],'#c5a075',1.5);
  limb([[3,shoulder+1],[4,shoulder+5],[3-reach,shoulder+7]],'#c5a075',1.5);
- c.fillStyle='#c5a075';c.beginPath();c.ellipse(0,head+2,3,3.6,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#c5a075';c.beginPath();c.ellipse(recovering?-2:0,head+2,3,3.6,recovering?-.4:0,0,Math.PI*2);c.fill();
  c.fillStyle=age>60&&shirt===C.amber?'#a2aaa0':'#304034';c.fillRect(-3,head-2,6,2.5);c.fillRect(-3.5,head,1.5,3);
  c.fillStyle=C.ink;if(pose==='rest'||time%4<.12)c.fillRect(.4,head+2,1.4,.4);else c.fillRect(.8,head+1.5,.7,.8);
  if(pose==='eat'){c.fillStyle=C.paper;c.fillRect(0,shoulder+6,3,1.5);}if(pose==='draw'){limb([[2,shoulder+5],[5,shoulder+3]],C.wood,.5);}if(pose==='study'){c.fillStyle=C.paper;c.fillRect(-3,shoulder+6,6,2);}
