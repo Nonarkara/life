@@ -2,6 +2,9 @@
 // Per-language translation pack for 日本語 (ja).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Remember the motorbike", "バイクを思い出す"],
+  ["Clinic", "診療所"],
+  ["Walk to work", "歩いて仕事へ行く"],
   ["Stock market", "株式市場"],
   ["Job offer", "仕事のオファー"],
   ["Football seasons", "サッカーのシーズン"],

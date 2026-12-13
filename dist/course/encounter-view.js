@@ -22,7 +22,7 @@ export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],f
  const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(encounterCategory(scene)));if(state.finance&&scene.options.some(o=>(o.cash??0)<0)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
  root.append(badge);
  for(const choice of inWorldOrder(scene.options,state.seed,scene.id+state.age)){
-  const button=document.createElement('button');button.type='button';button.className='encounter-choice';button.disabled=!choiceAvailable(state,choice);if(button.disabled)button.title=t('Not enough cash and reserve for this choice.');
+  const button=document.createElement('button');button.type='button';button.className='encounter-choice';button.dataset.encounterOption=choice.id;button.disabled=!choiceAvailable(state,choice);if(button.disabled)button.title=t('Not enough cash and reserve for this choice.');
   const label=document.createElement('span');label.textContent=fillPeople(choice.label,state);button.append(choiceSymbol(button.disabled?'unavailable':choiceSymbolKey(choice)),label);
   const terms=encounterTerms(choice,formatMoney);
   if(choice.moveTo)terms.unshift(t(region(choice.moveTo==='home'?homeRegion(state.birth,state.age):choice.moveTo).place));

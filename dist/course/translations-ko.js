@@ -2,6 +2,9 @@
 // Per-language translation pack for 한국어 (ko).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Remember the motorbike", "오토바이를 떠올리기"],
+  ["Clinic", "의원"],
+  ["Walk to work", "걸어서 일하러 가기"],
   ["Stock market", "주식시장"],
   ["Job offer", "일자리 제안"],
   ["Football seasons", "축구 시즌"],

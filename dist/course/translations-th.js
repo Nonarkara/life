@@ -2,6 +2,9 @@
 // Per-language translation pack for ไทย (th).
 // English source phrase -> translated phrase.
 export default new Map([
+  ["Remember the motorbike", "นึกถึงมอเตอร์ไซค์"],
+  ["Clinic", "คลินิก"],
+  ["Walk to work", "เดินไปทำงาน"],
   ["Stock market", "ตลาดหุ้น"],
   ["Job offer", "ข้อเสนองาน"],
   ["Football seasons", "ฤดูกาลฟุตบอล"],
