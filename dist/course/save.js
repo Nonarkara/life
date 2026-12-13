@@ -25,6 +25,13 @@ export function readSave(storage,validate){
 export function saveSession(storage,validate){
  const initial=readSave(storage,validate);
  let expected=initial.raw,unreadable=initial.unreadable;
+ const status=()=>{
+  if(!initial.storage)return 'unavailable';
+  try{
+   if(storage.getItem(SAVE_KEY)!==expected)return 'changed';
+   return unreadable?'unreadable':'';
+  }catch{return 'unavailable';}
+ };
  const write=(life,archive)=>{
   if(!initial.storage)return 'unavailable';
   try{
@@ -41,5 +48,5 @@ export function saveSession(storage,validate){
    return 'saved';
   }catch{return 'unavailable';}
  };
- return {initial,write};
+ return {initial,status,write};
 }

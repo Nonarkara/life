@@ -155,7 +155,10 @@ function save(){
  const result=writer.write({...state,journey:journeySnapshot(state,travel,age),
   progressAge:state.stage==='birth'?age:state.age});
  if(result==='saved'&&!july&&!motorbikePreview)rememberScenes(state);
- const issue=result==='saved'?saveIssue:result, status=$('save-status');
+ showSaveStatus(result==='saved'?saveIssue:result);
+}
+function showSaveStatus(issue){
+ const status=$('save-status');
  status.hidden=!issue;
  if(!issue)return;
  const message=t(issue==='changed'?'This life changed in another tab. Reload to continue from the saved version.':
@@ -163,6 +166,7 @@ function save(){
   issue==='archive'?'The earlier life could not be archived. It is still the active save.':
   'This browser could not save the session. Allow local storage, then try again.');
  if(status.textContent!==message)status.textContent=message;
+ return message;
 }
 function radar(){const el=$('radar');el.replaceChildren();const point=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[150+Math.cos(a)*75*v/10,112+Math.sin(a)*75*v/10]};const poly=v=>AXES.map((a,i)=>point(i,typeof v==='number'?v:v[a.key]).join(',')).join(' ');for(const ring of [2,5,10])el.append(svgEl('polygon',{points:poly(ring),fill:'none',stroke:'var(--line)','stroke-width':.7}));AXES.forEach((a,i)=>{const q=point(i,10);el.append(svgEl('line',{x1:150,y1:112,x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':.7}));const t=point(i,13);el.append(svgEl('text',{x:t[0],y:t[1]+4,'text-anchor':'middle'},a.key==='iq'?'IQ':a.key==='eq'?'EQ':a.label));});if(state.original)el.append(svgEl('polygon',{points:poly(state.original),fill:'none',stroke:'#52635b','stroke-width':1,'stroke-dasharray':'3 3'}));el.append(svgEl('polygon',{points:poly(state.effort),fill:'var(--amber)','fill-opacity':.25,stroke:'var(--accent-ink)','stroke-width':2}));el.setAttribute('aria-label','Ten-point allocation: '+AXES.map(a=>a.label+' '+state.effort[a.key]).join(', '));}
 function allocations(){state={...state,effort:lockedEffort(state)};const root=$('allocation');root.replaceChildren();const locks=locksFor(state),first=state.profiles.length===0&&!state.intake;const routes=availablePathways(state.age,state),route=routes.some(([k])=>k===state.pathway)?state.pathway:(state.age<20?'school':'work'),source={...state,pathway:route},projInfo=projectedSkillGains(source);for(const a of AXES){const row=document.createElement('div');row.className='allocation-row';const label=document.createElement('span'),short=a.key==='iq'?'IQ':a.key==='eq'?'EQ':a.label;label.textContent=short;let meta=null;if(!first){meta=document.createElement('small');meta.className='axis-rate';const gain=projInfo.gains[a.key];meta.textContent=(gain>=0?'+':'')+gain;meta.title=t('Predicted five-year skill gain');meta.setAttribute('aria-label',t('Predicted five-year skill gain')+': '+meta.textContent);}const output=document.createElement('output');output.setAttribute('aria-live','polite');output.textContent=state.effort[a.key];const minus=document.createElement('button'),plus=document.createElement('button');for(const[b,d,t]of [[minus,-1,'−'],[plus,1,'+']]){b.type='button';b.dataset.point=a.key+':'+d;b.textContent=t;b.setAttribute('aria-label',(d>0?'Add one point to ':'Remove one point from ')+a.label);b.disabled=transfer(state.effort,a.key,d,locks)===state.effort;b.onclick=()=>{const point=b.dataset.point;state={...state,effort:transfer(state.effort,a.key,d,locks)};render();const same=document.querySelector(`[data-point="${point}"]`);(same&&!same.disabled?same:document.querySelector(`[data-point="${a.key}:${-d}"]`))?.focus({preventScroll:true});};}// One fact per column: the points you give, then what they become in five years.
@@ -352,12 +356,39 @@ function otherSchoolReview(open=false){
  }
  return true;
 }
-function rewindTo(age){
- const point=goBack(store,state,age,validate);
- if(!point)return false;
+// Persist a branch before changing the screen, so reload and the visible life agree.
+function takeBranch(update,trigger){
+ let issue=writer.status(),next;
+ if(!issue){
+  const committed=update(point=>{
+   next=enableLifeEvents(point);
+   issue=writer.write({...next,journey:journeySnapshot(next,null,next.age),progressAge:next.age});
+   return issue==='saved';
+  });
+  if(committed){
+   saveIssue='';offerVisit=null;state=next;travel=null;decisionOutcome=null;dismissedDecision=null;
+   age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;
+   childView=null;mode='world';paused=true;tab='questions';
+   render();focusChapter();window.scrollTo(0,0);
+   return true;
+  }
+ }
+ const message=showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
+ if(trigger instanceof HTMLElement){
+  let notice=trigger.nextElementSibling;
+  if(!notice?.classList.contains('rewind-status')){
+   notice=document.createElement('p');
+   notice.className='rewind-status';
+   notice.setAttribute('role','status');
+   trigger.after(notice);
+  }
+  notice.textContent=message;
+ }
+ return false;
+}
+function rewindTo(age,trigger){
  const previous=previousLife(state,{restartedAt:age});
- document.dispatchEvent(new CustomEvent('life-branch',{detail:{...point,previous}}));
- return true;
+ return takeBranch(commit=>goBack(store,state,age,validate,point=>commit({...point,previous})),trigger);
 }
 // Rewind controls sit at the exit from the route map.
 function renderRewind(root){
@@ -400,13 +431,8 @@ function renderRewind(root){
   back.textContent=t('Go back to age {n} and choose again →').replace('{n}',pick.value);
  };
  label();
- pick.onchange=label;
- back.onclick=()=>{
-  if(!rewindTo(Number(pick.value))){
-   back.disabled=true;
-   back.textContent=t('That review is no longer kept on this device.');
-  }
- };
+ pick.onchange=()=>{label();back.nextElementSibling?.classList.contains('rewind-status')&&back.nextElementSibling.remove();};
+ back.onclick=()=>rewindTo(Number(pick.value),back);
  rewind.append(pick,back);
  const route=root.querySelector('.ending-route');
  (route??root.lastElementChild).after(rewind);
@@ -922,7 +948,10 @@ window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.a
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}
-document.addEventListener('life-branch',e=>{if(!e.detail||e.detail.stage!=='review'||!validate(e.detail))return;offerVisit=null;state=enableLifeEvents(e.detail);forgetAfter(store,state);travel=null;decisionOutcome=null;dismissedDecision=null;age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;childView=null;mode='world';paused=true;tab='questions';render();focusChapter();window.scrollTo(0,0);});
+document.addEventListener('life-branch',({detail,target})=>{
+ if(detail?.stage!=='review'||!validate(detail))return;
+ takeBranch(commit=>forgetAfter(store,detail,()=>commit(detail)),target);
+});
 
 // The planner and the top console.
 let lifePlan,topConsole;
