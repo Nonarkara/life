@@ -27,7 +27,7 @@ function pointsFor(storage,state,raw){
 // even alone, nothing is written and the record stays as it was.
 const write=(storage,p)=>{
  const latest=Math.max(...Object.keys(p.points).map(Number));
- for(let tries=0;tries<20;tries++){try{const raw=JSON.stringify(p);storage.setItem(KEY,raw);return storage.getItem(KEY)===raw;}catch{const first=Object.keys(p.points).map(Number).filter(a=>a!==latest).sort((a,b)=>a-b)[0];if(first===undefined)return false;delete p.points[first];}}
+ for(let tries=0;tries<20;tries++){try{const raw=JSON.stringify(p);storage.setItem(KEY,raw);return storage.getItem(KEY)===raw?raw:false;}catch{const first=Object.keys(p.points).map(Number).filter(a=>a!==latest).sort((a,b)=>a-b)[0];if(first===undefined)return false;delete p.points[first];}}
  return false;
 };
 // A new life (`fresh`, the first review at ten) starts a new record and notes which scenes this device
@@ -37,15 +37,15 @@ export function keepPoint(storage,state,fresh=false,met=null){
  if(!storage||state?.stage!=='review'||!Number.isInteger(state.age))return false;
  const was=fresh?empty(state.seed,met?[...met]:null):pointsFor(storage,state);
  const points=Object.fromEntries(Object.entries(was.points).filter(([age])=>Number(age)<state.age));points[state.age]=state;
- return write(storage,{seed:state.seed,backs:was.backs,met:was.met,points});
+ return !!write(storage,{seed:state.seed,backs:was.backs,met:was.met,points});
 }
 // Couple checkpoint changes to the save. Restore the old record if the active save
 // refuses the branch, provided this tab still owns the new checkpoint value.
 function updateBranch(storage,update,commit){
  try{
   const before=storage.getItem(KEY);
-  if(!update(before))return false;
-  const after=storage.getItem(KEY);
+  const after=update(before);
+  if(after===false)return false;
   if(commit())return true;
   if(before!==after&&storage.getItem(KEY)===after){
    if(before===null)storage.removeItem(KEY);
@@ -60,11 +60,11 @@ export function forgetAfter(storage,state,commit=()=>true){
  if(!storage||!state)return false;
  return updateBranch(storage,raw=>{
   const p=pointsFor(storage,state,raw),ages=Object.keys(p.points).map(Number);
-  if(!ages.some(a=>a>state.age))return true;
+  if(!ages.some(a=>a>state.age))return raw;
   const points=Object.fromEntries(Object.entries(p.points).filter(([age])=>Number(age)<=state.age));
   if(Object.keys(points).length)return write(storage,{...p,points});
   storage.removeItem(KEY);
-  return storage.getItem(KEY)===null;
+  return storage.getItem(KEY)===null?null:false;
  },commit);
 }
 // The scenes this device had met when this life began, or null if that was not recorded.

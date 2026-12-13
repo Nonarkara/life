@@ -93,6 +93,19 @@ test('a failed active save restores the earlier checkpoint record for both branc
  assert.deepEqual(readPoints(st,start.seed),before);
 });
 
+test('failed branch rollback preserves a checkpoint from another tab',()=>{
+ const start=born(),storage=box(),{s:end}=play(storage,start,first,20);
+ const get=storage.getItem;
+ const newer=JSON.stringify({seed:999,backs:0,met:null,points:{}});
+ let reads=0;
+ storage.getItem=key=>{
+  if(++reads===3)storage.setItem(key,newer);
+  return get(key);
+ };
+ assert.equal(goBack(storage,end,15,validate,()=>false),null);
+ assert.equal(get('life-checkpoints-v1'),newer);
+});
+
 test('the scene memory a life began with is kept, so going back after a reload meets the same scenes',()=>{
  const pass=(met,start,storage)=>{setFamiliar(met);return play(storage,start,first);};
  const start={...born(31*7919+1981),novelty:true},st=box();setFamiliar(['flood_help','bully']);keepPoint(st,start,true,familiarIds());
