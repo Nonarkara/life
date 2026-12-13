@@ -3,7 +3,7 @@ import {familyGuardians} from './family-record.js';
 import {rand} from './rand.js';
 import {kinGated} from './kin.js';
 import {regionIdFor,homeRegion} from './regions.js';
-import {THAI_ENCOUNTERS} from './thai-encounters.js';
+import {THAI_ENCOUNTERS,mitrPosterFits} from './thai-encounters.js';
 import {CLASS_ENCOUNTERS} from './class-encounters.js';
 import {recordedFundLoss,legacyMarketPrompt} from './market-evidence.js';
 import {sellAll} from './investments.js';
@@ -157,7 +157,7 @@ const BANK_SHARE=Object.freeze({history:.18,quiet:.72,macro:.5});
 export function eligibleEncounters(state){
  if(state.stage!=='review'||state.age<10||!state.story||state.story.pending||state.story.seen.some(e=>e.age===state.age))return [];
  const seen=new Set(state.story.seen.map(e=>e.id));
- return ENCOUNTERS.filter(e=>(state.age>=15||e.child)&&state.age>=e.min&&state.age<=e.max&&!seen.has(e.id)&&sceneFits(e.id,state)&&(!e.eligible||e.eligible(state)));
+ return ENCOUNTERS.filter(e=>(state.age>=15||e.child)&&state.age>=e.min&&state.age<=e.max&&!seen.has(e.id)&&sceneFits(e.id,state)&&(e.id!=='th_mitr_cameo'||mitrPosterFits(state,(birthYearOf(state)??NaN)+state.age))&&(!e.eligible||e.eligible(state)));
 }
 export function offerEncounter(state,roll,keep=()=>true){
  // Offer-time gates. They are not eligibility rules, so a save that already met the scene stays valid.
@@ -193,7 +193,11 @@ export function offerEncounter(state,roll,keep=()=>true){
  }
  if(state.age===25&&pool.some(e=>e.id==='r_scholarship_kid_2'))pool=pool.filter(e=>e.id==='r_scholarship_kid_2');
  const last=state.story.seen.at(-1),fresh=pool.filter(e=>e.category!==byId.get(last?.id)?.category);if(fresh.length)pool=fresh;
- const selected=pool[Math.min(pool.length-1,Math.floor(roll*pool.length))];
+ const drawn=pool[Math.min(pool.length-1,Math.floor(roll*pool.length))];
+ // A dated street scene can take an ordinary slot. Story anchors and sourced history keep their turn.
+ const poster=eligible.find(e=>e.id==='th_mitr_cameo');
+ const selected=poster&&!drawn.arcBeat&&!drawn.urgent&&!drawn.year&&(drawn.priority??2)===2&&
+  rand(state.seed,state.age,'mitr-poster')<.12?poster:drawn;
  return {...state,story:{...state.story,pending:{id:selected.id,age:state.age,candidates:eligible.map(e=>e.id)}}};
 }
 export function storyContext(state,id){
@@ -249,5 +253,5 @@ export function validStory(story,age,state){
  if(Object.keys(expectedFlags).length!==Object.keys(story.flags).length||Object.entries(expectedFlags).some(([key,value])=>story.flags[key]!==value))return false;
  if(story.pending===null)return true;
  const pending=story.pending;
- return !!pending&&byId.has(pending.id)&&pending.age===age&&!story.seen.some(e=>e.age===age||e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||(eligibleEncounters({...state,...(beforeStation(state,age)??{}),story:{...story,pending:null}}).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)));
+ return !!pending&&byId.has(pending.id)&&pending.age===age&&!story.seen.some(e=>e.age===age||e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||(eligibleEncounters({...state,...(beforeStation(state,age)??{}),story:{...story,pending:null}}).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)||pending.id==='th_mitr_cameo'&&age>=35&&birthYearOf(state)===null&&byId.get(pending.id).eligible(state)));
 }

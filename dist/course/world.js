@@ -105,15 +105,15 @@ for(const[from,x,y,w,d,h]of townGrowth)if(age>=from)add(x+y+w+d,()=>building(x,y
 add(13,()=>{box(6.4,8.5,0,1.6,.8,.7,C.wood);box(6.25,8.35,1.65,1.9,1.1,.12,C.roofLight,C.roof,C.roof);for(const x of [6.4,7.9])box(x,8.5,.7,.05,.05,.95,C.wood);box(6.7,8.7,.7,.4,.35,.12,'#81765c');});
 function person(x,y,shirt,floor=.2,size=1,activity=null){
  const q=p(x,y,floor),moving=activity?.moving,pose=activity?.pose??'stand';
- const seated=['rest','eat','study'].includes(pose),wave=moving?Math.sin(time*7)*2.3:Math.sin(time*2)*.3;
+ const recovering=pose==='recover',seated=['rest','eat','study','recover'].includes(pose),wave=moving?Math.sin(time*7)*2.3:Math.sin(time*2)*.3;
  c.save();c.translate(...q);c.scale(size,size);
  function limb(points,color,width){c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke();}
- const hip=seated?-4:-8,shoulder=seated?-11:-16,head=seated?-17:-22;
+ const hip=seated?-4:-8,shoulder=recovering?-9:seated?-11:-16,head=recovering?-13:seated?-17:-22;
  if(seated){limb([[-2,hip],[-5,-1],[2,-1]],C.ink,2.1);limb([[2,hip],[5,-1],[-2,0]],C.ink,2.1);}
  else{limb([[-2,hip],[-2-wave*.45,-4],[-2+wave,0]],C.ink,2);limb([[2,hip],[2+wave*.45,-4],[2-wave,0]],C.ink,2);}
  c.fillStyle=shirt;c.beginPath();c.moveTo(-3.4,shoulder);c.lineTo(3.4,shoulder);c.lineTo(3,hip);c.lineTo(-3,hip);c.closePath();c.fill();
  const busy=['care','work','draw','study','garden','eat'].includes(pose),reach=busy?2+Math.sin(time*3)*1.3:wave;
- limb([[-3,shoulder+1],[-4,shoulder+5],[-3+reach,shoulder+7]],'#c5a075',1.5);
+ limb([[-3,shoulder+1],[-4,shoulder+5],[recovering?1:-3+reach,shoulder+7]],'#c5a075',1.5);
  limb([[3,shoulder+1],[4,shoulder+5],[3-reach,shoulder+7]],'#c5a075',1.5);
  c.fillStyle='#c5a075';c.beginPath();c.ellipse(0,head+2,3,3.6,0,0,Math.PI*2);c.fill();
  c.fillStyle=age>60&&shirt===C.amber?'#a2aaa0':'#304034';c.fillRect(-3,head-2,6,2.5);c.fillRect(-3.5,head,1.5,3);

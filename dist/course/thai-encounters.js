@@ -10,6 +10,11 @@ const easter=(s,id)=>thai(s)&&!!(s.intake?.class??s.birth?.class)&&(s.age<35||ea
 const option=(id,label,symbol,effects,outcome,later=[])=>({id,label,symbol,...effects,outcome,later});
 const base={min:20,max:55,priority:2};
 const ruralSource='https://www.worldbank.org/en/country/thailand/publication/thailand-rural-income-diagnostic-challenges-and-opportunities-for-rural-farmers';
+export const MITR_POSTER=Object.freeze({
+ person:'Mitr Chaibancha', year:1968, until:1975, regions:Object.freeze(['khlong-toei','bang-na','pathum-wan','sukhumvit']), film:'Eee Tan',
+ source:'https://artsandculture.google.com/story/mitr-mythology-thai-film-archive/gQVhBxrO_ETCag?hl=en'
+});
+export const mitrPosterFits=(state,calendarYear)=>calendarYear>=MITR_POSTER.year&&calendarYear<=MITR_POSTER.until&&MITR_POSTER.regions.includes(regionAt(state));
 export const THAI_ENCOUNTERS=[
  {...base,id:'th_curfew',category:'work',tone:'urgent',eligible:s=>thai(s)&&['work','vocational','independent'].includes(s.pathway),
   title:'A curfew changes tonight',
@@ -87,14 +92,14 @@ export const THAI_ENCOUNTERS=[
    title:'The noodle cart after midnight',prompt:'The cart is still open when everything else has closed. The cook asks why you are still awake.',lesson:'Late hours reveal thoughts the day keeps quiet.',source:'https://nonharvard.wordpress.com/2018/10/06/day-98-what-i-know-for-sure/',sourceTitle:'Non Harvard · Day 98: What I Know for Sure',options:[
    option('sit','Sit and eat with the cook','people',{wellbeing:2,skills:{eq:1}},'You sat with the cook. Stories passed between bowls of noodles, and the night felt smaller.'),
    option('go','Buy a bowl and go home','clock',{wellbeing:1},'You took your food and left. The cook nodded, as if they expected nothing else.')]},
-  {...base,id:'th_mitr_cameo',category:'connection',tone:'reflective',min:35,max:65,priority:2,urgent:false,
+  {...base,id:'th_mitr_cameo',category:'connection',tone:'reflective',min:15,max:65,priority:2,urgent:false,
    eligible:s=>easter(s,'th_mitr_cameo'),
-   title:'A film crew by the cinema marquee',
-   prompt:'A crowd gathers outside a Bangkok theatre where a crew is filming. Leading man Mitr Chaibancha steps into the afternoon light and nods toward the street before the cameras roll.',
-   lesson:'A fleeting glimpse of a shared cultural icon anchors the memory of an entire decade.',
-   source:'https://nonharvard.wordpress.com/2015/10/29/day-32-what-makes-life-worth-living/',sourceTitle:'Non Harvard · Day 32: What Makes Life Worth Living',options:[
-   option('watch','Stay at the edge of the crowd and watch the take','art',{wellbeing:2,skills:{craft:1}},'You stood with the crowd and watched the scene unfold. Decades later, old film posters still bring back that afternoon.'),
-   option('walk','Smile at the marquee and keep walking to your appointment','clock',{wellbeing:1,skills:{drive:1}},'You caught the moment in passing and kept your appointment on time.')]},
+   title:'A hand-painted cinema poster',
+   prompt:'On a Bangkok street, you spot Mitr Chaibancha on a hand-painted poster for Eee Tan.',
+   lesson:'The Thai Film Archive holds the 1968 poster. Your stop on the street is fictional.',
+   source:MITR_POSTER.source,sourceTitle:'Thai Film Archive · Mitr-Mythology',options:[
+   option('watch','Stop to look at the painted faces','art',{wellbeing:2,skills:{craft:1}},'Years later, you can still picture the painted faces.'),
+   option('walk','Keep walking to your appointment','clock',{wellbeing:1,skills:{drive:1}},'You remember the poster in passing. You made it on time.')]},
   {...base,id:'th_first_love_regret',category:'connection',tone:'reflective',min:35,max:65,priority:2,urgent:false,
    eligible:s=>easter(s,'th_first_love_regret'),
    title:'News of someone from your hometown',

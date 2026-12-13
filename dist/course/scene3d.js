@@ -323,6 +323,7 @@ function createScene(original){
     :(tour||cameraView==='tour')&&age>=5&&!P.abroad?tourStop(P.rung,time):null;if(stop){const line=stop.kind==='town'?tr('Everyone lives in the same town'):stop.kind==='home'?tr(RUNGS[stop.rung].label)+' · '+tr('You live here'):(c=>tr(c.doing)+' · '+tr(c.home))(lotCaption(stop.rung,age,P.year,time));if(tourLine.textContent!==line)tourLine.textContent=line;}if(!stop&&P.abroad){const line=tr(P.place.place);if(tourLine.textContent!==line)tourLine.textContent=line;}const hideTour=(!stop&&!P.abroad)||!!pick||cameraView==='home'||cameraView==='district';if(tourLine.hidden!==hideTour)tourLine.hidden=hideTour;
   let span=stop?(stop.kind==='town'?(pick?(w/h>=1.2?20:29/Math.min(1,w/h)):phone?26:17):(phone?6.6:7.6)):age<1?(phone?4.6:5.6):age<5?(phone?5.4+age*.55:6.6+age*.65):still?(phone?5.6:7.4):(phone?7.8:10.5);
   if(!stop&&cameraView==='follow'&&activity.pose==='study'&&inInterior(INTERIORS.school.bounds,focus.x,focus.y))span*=.86;
+  if(!stop&&cameraView==='follow'&&context.recoveryChoice)span*=.72;
   if(!stop&&focusSchoolOutcome&&['study','craft'].includes(activity.pose))span*=.8;
   if(!phone&&w/h>1.6&&age>=5)span*=1.08;
   const changedView=cam.view!==cameraView;cam.view=cameraView;
