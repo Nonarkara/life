@@ -165,12 +165,23 @@ test('a corrupt kept point is dropped, not interrogated: every read tolerates it
 test('a legacy checkpoint record honors a cutoff across reload and safely opens new reviews',()=>{
  const start=born(),storage=box(),{s:end}=play(storage,start,first,20);
  const key='life-checkpoints-v1',legacy=readPoints(storage,start.seed);
- delete legacy.revision;
+ delete legacy.branchId;
  storage.setItem(key,JSON.stringify(legacy));
  const branch=goBack(storage,end,15,validate);
- assert.equal(branch.checkpointBranch.revision,null);
+ assert.equal(typeof branch.checkpointBranch.id,'string');
  const reloaded=JSON.parse(JSON.stringify(branch));
  assert.equal(goBack(storage,reloaded,20),null);
  assert.equal(timesBack(storage,reloaded),1);
  assert.deepEqual(readPoints(storage,start.seed),{...legacy});
+});
+
+test('a late checkpoint from the same birth cannot reopen the abandoned future',()=>{
+ const start=born(),storage=box(),{s:end,arrivals}=play(storage,start,first,25);
+ const branch=goBack(storage,end,15,validate);
+ assert.equal(goBack(storage,branch,20),null);
+ keepPoint(storage,arrivals.at(-1));
+ assert.equal(goBack(storage,branch,20),null);
+ const advanced=play(storage,branch,first,20).s;
+ assert.equal(goBack(storage,advanced,20).age,20);
+ assert.equal(timesBack(storage,advanced),1);
 });

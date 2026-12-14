@@ -28,16 +28,15 @@ function pointsFor(storage,state,raw){
  // the record is treated as empty rather than throwing into startup (metFor
  // runs unguarded at load), so a corrupt record loses the way back, not the life.
  try{if(first&&encodeBirth(first)!==encodeBirth(state))return empty(state.seed);}catch{return empty(state.seed);}
+ // Only checkpoints kept while playing this branch can lift its cutoff.
+ // A late write for the same birth from an older tab remains subject to the cutoff.
  const branch=state.checkpointBranch;
- if(branch&&branch.revision===(record.revision??null)&&Number.isInteger(branch.age)&&Number.isInteger(branch.backs)){
+ if(branch&&typeof branch.id==='string'&&branch.id!==record.branchId&&Number.isInteger(branch.age)&&Number.isInteger(branch.backs)){
   return {...record,backs:branch.backs,points:through(record.points,branch.age)};
  }
  return record;
 }
 const through=(points,age)=>Object.fromEntries(Object.entries(points).filter(([a])=>Number(a)<=age));
-// Each kept record gets a new identity, so a cutoff for an earlier record cannot
-// hide later reviews as the player lives the new years.
-const revision=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-');
 // Out of room: the earliest reviews go first. The latest is never given up: if it cannot be written
 // even alone, nothing is written and the record stays as it was.
 const write=(storage,p)=>{
@@ -52,19 +51,20 @@ export function keepPoint(storage,state,fresh=false,met=null){
  if(!storage||state?.stage!=='review'||!Number.isInteger(state.age))return false;
  const was=fresh?empty(state.seed,met?[...met]:null):pointsFor(storage,state);
  const points=Object.fromEntries(Object.entries(was.points).filter(([age])=>Number(age)<state.age));points[state.age]=state;
- return !!write(storage,{seed:state.seed,backs:was.backs,met:was.met,revision:revision(),points});
+ return !!write(storage,{seed:state.seed,backs:was.backs,met:was.met,branchId:state.checkpointBranch?.id,points});
 }
 // Put the cutoff in the active save, alongside the new timeline. Preparing a
 // branch never overwrites the checkpoint key. A refused save therefore has
 // nothing to restore, even if the browser refuses every subsequent write.
-function branchFrom(point,record,backs){
- return {...point,checkpointBranch:{revision:record.revision??null,age:point.age,backs}};
+function branchFrom(point,backs){
+  const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-');
+ return {...point,checkpointBranch:{id,age:point.age,backs}};
 }
 export function forgetAfter(storage,state,current=state){
  if(!storage||!state)return null;
  const raw=storage.getItem(KEY);
  const record=pointsFor(storage,current,raw);
- return branchFrom(state,record,record.backs);
+ return branchFrom(state,record.backs);
 }
 // The scenes this device had met when this life began, or null if that was not recorded.
 export const metFor=(storage,seed,state)=>storage?(state?pointsFor(storage,state):readPoints(storage,seed)).met:null;
@@ -80,6 +80,6 @@ export function goBack(storage,state,age,valid=()=>true){
  const raw=storage.getItem(KEY);
  const record=pointsFor(storage,state,raw),point=record.points[age];
  if(!point||point.seed!==state.seed||point.age!==age||point.stage!=='review'||!valid(point))return null;
- return branchFrom(point,record,record.backs+1);
+ return branchFrom(point,record.backs+1);
 }
 export const timesBack=(storage,state)=>storage&&state?pointsFor(storage,state).backs:0;
