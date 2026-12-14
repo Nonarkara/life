@@ -48,7 +48,7 @@ async function checkIntake(page,lang){
   await care.waitFor();
   if(new URL(page.url()).searchParams.get('lang')===lang){
    await care.click();
-   await page.waitForURL(url=>url.searchParams.get('lang')===lang&&url.hash==='#care');
+   await page.waitForURL(url=>url.searchParams.get('lang')===lang&&url.hash==='#care',{waitUntil:'domcontentloaded'});
    await waitForLanguage(page,lang);
    await page.getByRole('region',{name:translate('Conditions & care',lang),exact:true}).waitFor();
   }
@@ -91,6 +91,19 @@ try{
    else await checkIntake(page,'th');
   }finally{resume();await page.close();}
  }
+ // Delay the intake module itself. The native link still respects an explicit
+ // English override when the saved preference is for a different language.
+ const early=await browser.newPage({viewport:{width:1440,height:900}});
+ await early.addInitScript(key=>localStorage.setItem(key,JSON.stringify({language:'th'})),prefs);
+ let finishIntake;
+ const pendingIntake=new Promise(resolve=>{finishIntake=resolve;});
+ await early.route(/\/intake\/intake\.js(?:\?|$)/,async route=>{await pendingIntake;await route.continue().catch(()=>{});});
+ try{
+  await early.goto(base+'/intake/?lang=en',{waitUntil:'commit'});
+  await early.getByRole('link',{name:'Care & consent',exact:true}).click();
+  await early.waitForURL(url=>url.searchParams.get('lang')==='en'&&url.hash==='#care',{waitUntil:'domcontentloaded'});
+  await waitForLanguage(early,'en');
+ }finally{finishIntake();await early.close();}
  const fallback=await browser.newPage();
  await fallback.route(/\/language\/ja-[a-f0-9]+\.js/,route=>route.abort());
  await fallback.goto(base+'/intake/?lang=ja',{waitUntil:'domcontentloaded'});
