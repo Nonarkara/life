@@ -103,13 +103,13 @@ if(!state.journey)elapsed=reviewSceneTime(state)??elapsed;
 if(july){
  paused=true;elapsed=0;
  if(!saved.life&&(saved.unreadable?writer.write(state,()=>true):writer.write(state))==='saved'){
-  keepPoint(store,state,true,[]);
+  keepCurrentPoint(true,[]);
  }
 }
 if(schoolOutcomeRow(state))paused=true;
 if(restored){
  setFamiliar(restored.met);
- keepPoint(store,state,true,restored.met);
+ keepCurrentPoint(true,restored.met);
  paused=true;tab='questions';
 }
 // A life that keeps its reviews also keeps the scene memory it began with, so going back after a reload meets the same scenes.
@@ -156,6 +156,9 @@ function save(){
   progressAge:state.stage==='birth'?age:state.age});
  if(result==='saved'&&!july&&!motorbikePreview)rememberScenes(state);
  showSaveStatus(result==='saved'?saveIssue:result);
+}
+function keepCurrentPoint(fresh=false,met=null){
+ if(!writer.status())keepPoint(store,state,fresh,met);
 }
 function showSaveStatus(issue){
  const status=$('save-status');
@@ -357,27 +360,23 @@ function otherSchoolReview(open=false){
  return true;
 }
 // Persist a branch before changing the screen, so reload and the visible life agree.
-function takeBranch(update,trigger,isStale=()=>false){
- let issue=writer.status(),next,attempted=false;
+function takeBranch(prepare,trigger,missingReview=false){
+ let issue=writer.status(),point;
  if(!issue){
-  const committed=update(point=>{
-   attempted=true;
-   next=enableLifeEvents(point);
+  try{point=prepare();}catch{issue='unavailable';}
+  if(point){
+   const next=enableLifeEvents(point);
    issue=writer.write({...next,journey:journeySnapshot(next,null,next.age),progressAge:next.age});
-   return issue==='saved';
-  });
-  if(committed){
-   saveIssue='';offerVisit=null;state=next;travel=null;decisionOutcome=null;dismissedDecision=null;
-   age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;
-   childView=null;mode='world';paused=true;tab='questions';
-   render();focusChapter();window.scrollTo(0,0);
-   return true;
+   if(issue==='saved'){
+    saveIssue='';offerVisit=null;state=next;travel=null;decisionOutcome=null;dismissedDecision=null;
+    age=state.age;if(july)elapsed=0;speed=1;childResult=null;travelEvent=null;arrival=0;
+    childView=null;mode='world';paused=true;tab='questions';
+    render();focusChapter();window.scrollTo(0,0);
+    return true;
+   }
   }
  }
- // Never attempted because the kept review is gone is not a storage failure
- // and must not borrow its message; never attempted because storage refused
- // the branch (the probe's removeItem/quota faults) is exactly that failure.
- const message=!attempted&&!issue&&isStale()?t('That review is no longer kept on this device.'):showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
+ const message=!issue&&missingReview?t('That review is no longer kept on this device.'):showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
  if(trigger instanceof HTMLElement){
   let notice=trigger.nextElementSibling;
   if(!notice?.classList.contains('rewind-status')){
@@ -392,7 +391,7 @@ function takeBranch(update,trigger,isStale=()=>false){
 }
 function rewindTo(age,trigger){
  const previous=previousLife(state,{restartedAt:age});
- return takeBranch(commit=>goBack(store,state,age,validate,point=>commit({...point,previous})),trigger,()=>!pointAges(store,state).includes(age));
+ return takeBranch(()=>{const point=goBack(store,state,age,validate);return point&&{...point,previous};},trigger,true);
 }
 // Rewind controls sit at the exit from the route map.
 function renderRewind(root){
@@ -837,7 +836,7 @@ function advanceJourney(){
  travel=null;age=state.age;
  tab=pendingPivots(state).length?'questions':state.age===15||state.age===20?'profile':'priorities';
  if(state.stage==='recap')mode='course';
- render();keepPoint(store,state);focusChapter();
+ render();keepCurrentPoint();focusChapter();
 }
 function stepJourney(){
  if(!travel||travelEvent)return;
@@ -903,7 +902,7 @@ function tick(now){
   if(age>=stop&&stop<10){age=stop;render();return;}
   if(age>=10){
    state=begin(state);age=10;speed=Math.max(2,speed);tab='questions';
-   render();keepPoint(store,state,true,familiarIds());focusChapter();
+   render();keepCurrentPoint(true,familiarIds());focusChapter();
   }
  };
  if(animating){elapsed+=dt*rhythm.sceneSpeed;if(automatic&&childView===null){const rate=move&&age>=start?Math.min(rhythm.yearSpeed,.8):rhythm.yearSpeed;age+=dt*rate/(state.stage==='birth'?childYearSeconds(age):4);arrive();}}
@@ -948,13 +947,13 @@ function tick(now){
  if((state.stage==='birth'||travel)&&now-lastCheckpoint>2000){lastCheckpoint=now;save();}requestAnimationFrame(tick);
 }
 window.addEventListener('life-language-ready',()=>render());
-window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{if(endingWorldOpen()&&preferences.motion)paused=true;dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,offerLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&shownPivots(state).length)tab='questions';if(previewStart)keepPoint(store,state,true,[]);render();requestAnimationFrame(tick);
+window.addEventListener('life-open-you',()=>consoleUI?.select?.('you'));window.addEventListener('life-preferences',()=>{if(endingWorldOpen()&&preferences.motion)paused=true;dirty=true;render();});window.addEventListener('life-fonts-loaded',()=>{dirty=true;});window.addEventListener('life-stage-art',()=>{dirty=true;});window.addEventListener('life-settings-open',()=>{paused=true;dirty=true;});window.addEventListener('life-bucket-open',()=>{paused=true;dirty=true;});initSettings();window.addEventListener('resize',()=>{dirty=true;if(state.stage==='recap')balanceRecap($('recap'));arrangeDeck($('life-deck'));placeDeckAction();});document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){paused=true;dirty=true;}});consoleUI=initConsole({july,offerLink,getState:()=>state,getAge:()=>age,isMoving:()=>!!travel,change:next=>{if(july)return;state=next;if(travel){state={...state,pendingAlternatives:stationAlternatives(state)};travel={...travel,to:live(state)};}render();}});if(!july)personalUI=initPersonalConsole({getState:()=>state,isMoving:()=>!!travel});if(state.stage==='review'&&shownPivots(state).length)tab='questions';if(previewStart)keepCurrentPoint(true,[]);render();requestAnimationFrame(tick);
 
 // The record up to the year being lived, and not one year further.
 function setChart(year){const ys=Object.keys(SET_CLOSE).map(Number).filter(y=>y<=year),max=Math.max(...ys.map(y=>SET_CLOSE[y])),pts=ys.map((y,i)=>`${(i/(ys.length-1)*296+2).toFixed(1)},${(66-SET_CLOSE[y]/max*62).toFixed(1)}`).join(' '),fig=document.createElement('figure');fig.className='market-chart';const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg'),line=document.createElementNS(svgNS,'polyline');svg.setAttribute('viewBox','0 0 300 68');svg.setAttribute('role','img');svg.setAttribute('aria-label',t('SET {a}–{b}').replace('{a}',String(ys[0])).replace('{b}',String(year)));line.setAttribute('points',pts);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);const cap=document.createElement('figcaption'),n=y=>Math.round(SET_CLOSE[y]).toLocaleString('en');cap.textContent=`${ys[0]}: ${n(ys[0])} · ${year}: ${n(year)}. `+t('SET Index, December close (Wikipedia table).');fig.append(svg,cap);return fig;}
 document.addEventListener('life-branch',({detail,target})=>{
  if(detail?.stage!=='review'||!validate(detail))return;
- takeBranch(commit=>forgetAfter(store,detail,()=>commit(detail)),target);
+ takeBranch(()=>forgetAfter(store,detail,state),target);
 });
 
 // The planner and the top console.

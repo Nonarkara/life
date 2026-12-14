@@ -85,15 +85,18 @@ try{
    localStorage.setItem(key,JSON.stringify(original));
    localStorage.setItem(points,JSON.stringify({seed:original.seed,backs:0,points:{20:{...original,age:20}}}));
   }
-  const remove=Storage.prototype.removeItem,set=Storage.prototype.setItem;
-  window.saveFault='remove';
-  Storage.prototype.removeItem=function(k){
-   if(k===points&&window.saveFault==='remove')throw new DOMException('test denied','SecurityError');
-   return remove.call(this,k);
-  };
+  const set=Storage.prototype.setItem;
+  window.saveFault='quota';
+  window.checkpointWrites=0;
   Storage.prototype.setItem=function(k,v){
-   if(k===key&&window.saveFault==='quota')throw new DOMException('test quota','QuotaExceededError');
+   if(k===points)window.checkpointWrites++;
+   if(k===key&&window.saveFault)throw new DOMException('test quota','QuotaExceededError');
    return set.call(this,k,v);
+  };
+  const remove=Storage.prototype.removeItem;
+  Storage.prototype.removeItem=function(k){
+   if(k===points)window.checkpointWrites++;
+   return remove.call(this,k);
   };
  },{key:SAVE_KEY,original,points});
  await branch.goto(base+'/course/?lang=en',{waitUntil:'domcontentloaded'});
@@ -107,13 +110,18 @@ try{
  assert.equal(await read(branch),prior);
  assert.equal(await checkpoints(),before);
  assert.match(await branch.locator('#save-status').textContent(),/could not save/);
- await branch.evaluate(()=>{window.saveFault='quota';});
+ assert.equal(await branch.evaluate(()=>window.checkpointWrites),0);
  await chooseFork();
  assert.equal(await read(branch),prior);
  assert.equal(await checkpoints(),before);
  await branch.evaluate(()=>{window.saveFault=null;});
  await chooseFork();
- assert.equal(await checkpoints(),null);
+ // The earlier record stays intact. The active save owns the timeline boundary.
+ assert.equal(await checkpoints(),before);
+ const branched=JSON.parse(await read(branch));
+ assert.equal(branched.checkpointBranch.age,fork.age);
+ assert.equal(branched.checkpointBranch.backs,0);
+ assert.equal(await branch.evaluate(()=>window.checkpointWrites),0);
  assert.equal(JSON.parse(await read(branch)).cash,fork.cash);
  await branch.reload({waitUntil:'domcontentloaded'});
  await branch.locator('#load-state').waitFor({state:'detached'});

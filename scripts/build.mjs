@@ -29,6 +29,18 @@ for(const entry of readdirSync('dist',{withFileTypes:true}))if(entry.isFile())cp
 
 mkdirSync(output+'/intake',{recursive:true});cpSync('dist/intake',output+'/intake',{recursive:true});
 
+// The entry routes share the same cold-start language behavior. Keep the
+// bootstrap inline so it can mark the document before the first paint.
+const entryLanguage=readFileSync('scripts/entry-language.js','utf8');
+for(const path of ['index.html','start/index.html','intake/index.html']){
+ const file=output+'/'+path,html=readFileSync(file,'utf8');
+ writeFileSync(file,html.replace('</head>',`<style>
+#entry-opening{display:none}
+html[data-entry-language-pending] body>:not(#entry-opening){visibility:hidden}
+html[data-entry-language-pending] #entry-opening{display:block;position:absolute;inset-block-start:12px;inset-inline-start:16px;margin:0}
+</style><script>${entryLanguage}</script></head>`).replace(/<body[^>]*>/,body=>body+'<p id="entry-opening" role="status">Life2.0</p>'));
+}
+
 mkdirSync(output+'/study',{recursive:true});cpSync('dist/study',output+'/study',{recursive:true});
 const {build}=await import('esbuild');
 // Intake, course, and the study pages reuse the same immutable selected pack.
