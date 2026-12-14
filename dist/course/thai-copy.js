@@ -1,5 +1,13 @@
 // English | Thai | Simplified Chinese | Japanese | Korean.
 export const THAI_PHRASES=`
+A hand-painted cinema poster|โปสเตอร์หนังวาดมือ|一张手绘电影海报|手描きの映画ポスター|손으로 그린 영화 포스터
+On a Bangkok street, you spot Mitr Chaibancha on a hand-painted poster for Eee Tan.|บนถนนในกรุงเทพฯ คุณเห็นมิตร ชัยบัญชาอยู่บนโปสเตอร์วาดมือเรื่องอีแตน|走在曼谷街头，你在《Eee Tan》的手绘海报上认出了米特尔·柴班查。|バンコクの通りで、『Eee Tan』の手描きポスターにミット・チャイバンチャーの姿を見つけます。|방콕 거리에서 영화 《Eee Tan》의 손 그림 포스터 속 미트 차이반차를 알아봅니다.
+The Thai Film Archive holds the 1968 poster. Your stop on the street is fictional.|หอภาพยนตร์เก็บโปสเตอร์ฉบับปี 2511 ไว้ ฉากที่คุณหยุดดูเป็นเรื่องสมมติ|这张1968年的海报由泰国电影资料馆收藏。你驻足观看的情节是虚构的。|1968年のポスターはタイ映画アーカイブ所蔵です。通りで足を止める場面は創作です。|1968년 포스터는 태국 영화 아카이브에 소장되어 있습니다. 거리에서 멈춰 보는 장면은 허구입니다.
+Thai Film Archive · Mitr-Mythology|หอภาพยนตร์ · มิตร มายา|泰国电影资料馆 · Mitr-Mythology|タイ映画アーカイブ・Mitr-Mythology|태국 영화 아카이브 · Mitr-Mythology
+Stop to look at the painted faces|หยุดดูใบหน้าที่วาดไว้|停下来看画中的面孔|足を止めて描かれた顔を見る|멈춰서 그림 속 얼굴 보기
+Years later, you can still picture the painted faces.|หลายปีผ่านไป คุณยังนึกภาพใบหน้าเหล่านั้นได้|多年以后，你仍能想起那些画中的面孔。|何年たっても、描かれた顔が目に浮かびます。|몇 해가 지나도 그림 속 얼굴들이 눈에 선합니다.
+Keep walking to your appointment|เดินต่อไปตามนัด|继续走去赴约|足を止めず約束の場所へ向かう|약속 장소로 계속 걸어가기
+You remember the poster in passing. You made it on time.|คุณจำโปสเตอร์ที่เดินผ่านได้ และไปถึงตามนัด|你记得路过时看到的海报，也准时赴了约。|通りすがりに見たポスターが記憶に残ります。約束にも間に合いました。|지나가며 본 포스터가 기억에 남습니다. 약속에도 늦지 않았습니다.
 A curfew changes tonight|เคอร์ฟิวเปลี่ยนแผนคืนนี้|宵禁改变了今晚的安排|外出禁止で今夜の予定が変わる|통행금지로 달라진 오늘 밤
 Fictional chapter, informed by 2014: a coup has been announced and a curfew begins tonight. Your evening plans must change. How will you get home?|ตอนสมมติที่อิงเหตุการณ์ปี 2557: มีประกาศรัฐประหารและเริ่มเคอร์ฟิวคืนนี้ คุณต้องเปลี่ยนแผนช่วงค่ำ จะกลับบ้านอย่างไร?|参考2014年历史的虚构章节：政变已经宣布，今晚开始宵禁。晚间计划必须改变。你怎样回家？|2014年を参考にした架空の章です。クーデターが発表され、今夜から外出禁止になります。夜の予定を変えなければなりません。どう帰宅しますか。|2014년을 참고한 가상 이야기입니다. 쿠데타가 발표되고 오늘 밤부터 통행금지가 시작됩니다. 저녁 계획을 바꿔야 합니다. 어떻게 귀가할까요?
 Political disruption reaches ordinary journeys, work and family plans. This chapter is not a forecast.|ความเปลี่ยนแปลงทางการเมืองกระทบการเดินทาง งาน และแผนครอบครัว ตอนนี้ไม่ใช่การพยากรณ์อนาคต|政治动荡会影响日常出行、工作和家庭安排。本章节并非预测。|政治の混乱は日々の移動や仕事、家族の予定にも及びます。この章は予測ではありません。|정치적 혼란은 일상적인 이동과 일, 가족 계획에도 영향을 줍니다. 이 이야기는 예측이 아닙니다.

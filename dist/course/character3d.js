@@ -136,6 +136,19 @@ export function createCharacter({shirt='#bd914d',skin='#b88b69',hair='#323b34',h
    head.rotation.x=pose==='rest'?.16:.22;
   }
   if(pose==='eat'){cup.position.y=1.18;for(const arm of arms){arm.pivot.rotation.x=-.9;arm.bend.rotation.x=-.8;}}
+  if(pose==='recover'){
+   // The hand comes to rest as the head dips. Both silhouettes also read at a held frame.
+   const settle=1-Math.exp(-Math.max(0,time%60)*2);
+   body.rotation.x=.29+settle*.07;
+   body.rotation.z=-.14;
+   head.rotation.x=.42;
+   head.rotation.z=.34;
+   arms[0].pivot.rotation.x=-.68;
+   arms[0].pivot.rotation.z=-.33;
+   arms[0].bend.rotation.x=-2.06;
+   arms[1].pivot.rotation.x=-1.2;
+   arms[1].bend.rotation.x=-.25;
+  }
   if(pose==='work'){arms[0].bend.rotation.x=-.7+Math.sin(time*7)*.12;arms[1].bend.rotation.x=-.7+Math.cos(time*6)*.12;}
   if(pose==='study'){head.rotation.x=.28;arms[1].bend.rotation.x=-.8+Math.sin(time*2)*.1;}
   if(pose==='draw'){arms[1].pivot.rotation.x=-.8+Math.sin(time*3)*.1;}
