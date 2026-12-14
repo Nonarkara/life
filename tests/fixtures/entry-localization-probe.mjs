@@ -29,6 +29,8 @@ async function checkManual(page,lang,width){
  const explicit=new URL(page.url()).searchParams.has('lang');
  await how.click();
  await page.getByText(translate('A life, stage by stage',lang),{exact:true}).waitFor();
+ await page.locator('.menu [data-sheet="record"]').click();
+ await page.getByRole('region',{name:translate('Record & research',lang),exact:true}).waitFor();
  const query=new URL(page.url()).searchParams;
  if(explicit)assert.equal(query.get('lang'),lang);
 
@@ -41,8 +43,15 @@ async function checkIntake(page,lang){
  const alternate=page.getByRole('navigation',{name:translate('Other lives',lang),exact:true});
  await alternate.getByRole('link',{name:translate('Play July 1997 →',lang),exact:true}).waitFor();
  if(page.viewportSize().width===1440){
-  const nav=page.getByRole('navigation',{name:translate('Pamphlet',lang),exact:true});
-  await nav.getByRole('link',{name:translate('Care & consent',lang),exact:true}).waitFor();
+  const nav=page.getByRole('navigation',{name:translate('Pamphlet sections',lang),exact:true});
+  const care=nav.getByRole('link',{name:translate('Care & consent',lang),exact:true});
+  await care.waitFor();
+  if(new URL(page.url()).searchParams.get('lang')===lang){
+   await care.click();
+   await page.waitForURL(url=>url.searchParams.get('lang')===lang&&url.hash==='#care');
+   await waitForLanguage(page,lang);
+   await page.getByRole('region',{name:translate('Conditions & care',lang),exact:true}).waitFor();
+  }
  }
 }
 try{
