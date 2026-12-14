@@ -55,7 +55,7 @@ function translateUncached(input,language='en'){
   let result=source,carried=[];
   // Named story sentences also occur inside longer life-record paragraphs.
   for(const[key,value]of map){if(!/\{(?:friend|partner)\}/.test(key))continue;const names=[];const pattern=key.split(/(\{(?:friend|partner)\})/).map(part=>/^\{/.test(part)?(names.push(part.slice(1,-1)),'([A-Za-z]+)'):part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');result=result.replace(new RegExp(pattern,'g'),(...match)=>{let out=value;names.forEach((name,i)=>{out=out.replaceAll('{'+name+'}',translate(match[i+1],language));});carried.push(out);return out;});}
-  for(const[key,value]of [...map].filter(([key])=>!key.includes('{')&&key.length>2).sort((a,b)=>b[0].length-a[0].length)){if(result.includes(key)){result=result.replaceAll(key,value);carried.push(value);}}
+  for(const[key,value]of [...map].filter(([key])=>!key.includes('{')&&key.length>2).sort((a,b)=>b[0].length-a[0].length)){if(!result.includes(key))continue;const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const rx=new RegExp((/^[A-Za-z]/.test(key)?'(?<![A-Za-z])':'')+escaped+(/[A-Za-z]$/.test(key)?'(?![A-Za-z])':''),'g');const next=result.replace(rx,value);if(next!==result){result=next;carried.push(value);}}
   const clean=!englishLeft(result,source,carried);
   return {text:clean?result:source,clean};
 }
