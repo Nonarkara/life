@@ -10,7 +10,7 @@ fills the block at the bottom.
 
 ## What to look at
 
-Live: <https://life.nonarkara.org> · build `45e6b25237ff`.
+Live: <https://life.nonarkara.org> · build `c40f6831627a`.
 
 The captures are the ones the geometry sweep took of that build, at the three
 widths the Book asks for. They are in `review/msh-geometry/en/`, named

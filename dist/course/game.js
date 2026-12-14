@@ -357,10 +357,11 @@ function otherSchoolReview(open=false){
  return true;
 }
 // Persist a branch before changing the screen, so reload and the visible life agree.
-function takeBranch(update,trigger){
- let issue=writer.status(),next;
+function takeBranch(update,trigger,isStale=()=>false){
+ let issue=writer.status(),next,attempted=false;
  if(!issue){
   const committed=update(point=>{
+   attempted=true;
    next=enableLifeEvents(point);
    issue=writer.write({...next,journey:journeySnapshot(next,null,next.age),progressAge:next.age});
    return issue==='saved';
@@ -373,7 +374,10 @@ function takeBranch(update,trigger){
    return true;
   }
  }
- const message=showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
+ // Never attempted because the kept review is gone is not a storage failure
+ // and must not borrow its message; never attempted because storage refused
+ // the branch (the probe's removeItem/quota faults) is exactly that failure.
+ const message=!attempted&&!issue&&isStale()?t('That review is no longer kept on this device.'):showSaveStatus(issue&&issue!=='saved'?issue:'unavailable');
  if(trigger instanceof HTMLElement){
   let notice=trigger.nextElementSibling;
   if(!notice?.classList.contains('rewind-status')){
@@ -388,7 +392,7 @@ function takeBranch(update,trigger){
 }
 function rewindTo(age,trigger){
  const previous=previousLife(state,{restartedAt:age});
- return takeBranch(commit=>goBack(store,state,age,validate,point=>commit({...point,previous})),trigger);
+ return takeBranch(commit=>goBack(store,state,age,validate,point=>commit({...point,previous})),trigger,()=>!pointAges(store,state).includes(age));
 }
 // Rewind controls sit at the exit from the route map.
 function renderRewind(root){

@@ -12,7 +12,7 @@ const invert=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[v,k]));
 const PLACE_BY=invert(PLACE),SEX_BY=invert(SEX),CLASS_BY=invert(CLASS),COHORT_BY=Object.fromEntries(Object.entries(COHORT).map(([k,v])=>[v,Number(k)])),DIGITS='0123456789a';
 export function encodeBirth(life){
  const i=life?.intake;
- if(i?.class===undefined&&BAND[i?.upbringing]&&COUNTRY[i?.country]&&SEX[i?.sex])return life.seed.toString(36)+'-'+SEX[i.sex]+BAND[i.upbringing]+COUNTRY[i.country]+'-'+AXES.map(a=>DIGITS[i.attributes?.[a.key]]).join('');
+ if(i?.class===undefined&&BAND[i?.upbringing]&&COUNTRY[i?.country]&&SEX[i?.sex])return Number.isInteger(life.seed)?life.seed.toString(36)+'-'+SEX[i.sex]+BAND[i.upbringing]+COUNTRY[i.country]+'-'+AXES.map(a=>DIGITS[i.attributes?.[a.key]]).join(''):null;
  if(!i||!Number.isInteger(life.seed)||!SEX[i.sex]||!CLASS[i.class])return null;
  const points=AXES.map(a=>DIGITS[i.attributes?.[a.key]]).join('');
  const cohort=i.birthYear!==undefined?COHORT[i.birthYear]:'';

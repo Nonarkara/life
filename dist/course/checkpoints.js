@@ -10,8 +10,12 @@ const empty=(seed,met=null)=>({seed,backs:0,met,points:{}});
 function decodePoints(raw,seed){
  try{
   const record=JSON.parse(raw);
-  return record&&record.seed===seed&&record.points&&typeof record.points==='object'&&Number.isInteger(record.backs)
-   ?{...record,met:Array.isArray(record.met)?record.met:null}:empty(seed);
+  // A point that is not a kept life (hand-edited, half-written, from a
+  // different schema) is dropped, never interrogated: one corrupt point must
+  // not brick every read of an otherwise valid record.
+  const points=record?.points&&typeof record.points==='object'?Object.fromEntries(Object.entries(record.points).filter(([,p])=>p&&typeof p==='object'&&Number.isInteger(p.seed))):null;
+  return record&&record.seed===seed&&points&&Number.isInteger(record.backs)
+   ?{...record,points,met:Array.isArray(record.met)?record.met:null}:empty(seed);
  }catch{return empty(seed);}
 }
 export function readPoints(storage,seed){
@@ -20,7 +24,10 @@ export function readPoints(storage,seed){
 function pointsFor(storage,state,raw){
  const record=raw===undefined?readPoints(storage,state.seed):decodePoints(raw,state.seed);
  const first=Object.values(record.points)[0];
- if(first&&encodeBirth(first)!==encodeBirth(state))return empty(state.seed);
+ // Checkpoints advise; the save decides. If the kept birth cannot be read,
+ // the record is treated as empty rather than throwing into startup (metFor
+ // runs unguarded at load), so a corrupt record loses the way back, not the life.
+ try{if(first&&encodeBirth(first)!==encodeBirth(state))return empty(state.seed);}catch{return empty(state.seed);}
  return record;
 }
 // Out of room: the earliest reviews go first. The latest is never given up: if it cannot be written
@@ -41,16 +48,36 @@ export function keepPoint(storage,state,fresh=false,met=null){
 }
 // Couple checkpoint changes to the save. Restore the old record if the active save
 // refuses the branch, provided this tab still owns the new checkpoint value.
+// Put the pre-branch record back after a refused commit. The plain restore
+// can itself be refused (quota frees only by shrinking, and the old record is
+// the larger one); then put back as much of it as fits, earliest reviews
+// dropped first — write()'s policy — rather than leaving the truncated
+// branch, back-count already spent, silently in place. A newer record written
+// by another tab meanwhile is left alone.
+function restoreBranch(storage,before,after){
+ try{
+  if(storage.getItem(KEY)!==after)return true;
+  if(before===null){storage.removeItem(KEY);return storage.getItem(KEY)===null;}
+  storage.setItem(KEY,before);
+  if(storage.getItem(KEY)===before)return true;
+ }catch{}
+ if(before===null){try{storage.removeItem(KEY);return storage.getItem(KEY)===null;}catch{return false;}}
+ try{
+  const record=JSON.parse(before),held=record?.points&&typeof record.points==='object'?record.points:{},ages=Object.keys(held).map(Number).sort((a,b)=>a-b);
+  for(let drop=0;drop<ages.length;drop++){
+   const points=Object.fromEntries(Object.entries(held).filter(([age])=>!ages.slice(0,drop).includes(Number(age))));
+   try{const raw=JSON.stringify({...record,points});storage.setItem(KEY,raw);if(storage.getItem(KEY)===raw)return true;}catch{}
+  }
+ }catch{}
+ return false;
+}
 function updateBranch(storage,update,commit){
  try{
   const before=storage.getItem(KEY);
   const after=update(before);
   if(after===false)return false;
   if(commit())return true;
-  if(before!==after&&storage.getItem(KEY)===after){
-   if(before===null)storage.removeItem(KEY);
-   else storage.setItem(KEY,before);
-  }
+  if(before!==after)restoreBranch(storage,before,after);
  }catch{/* Storage can be denied during a branch. The caller keeps playing the active life. */}
  return false;
 }

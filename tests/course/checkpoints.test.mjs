@@ -124,3 +124,42 @@ test('the ending offers the way back, in every language',()=>{
  for(const part of ["render();keepPoint(store,state,true,familiarIds());","render();keepPoint(store,state);focusChapter();","forgetAfter(store,detail,()=>commit(detail))","goBack(store,state,age,validate,point=>","const met=metFor(store,state.seed,state);if(met)setFamiliar(met);"])assert.ok(game.includes(part),part);
  for(const lang of ['th','zh-CN','ja','ko'])for(const key of ['Go back to age {n} and choose again →','Go back to another age','That review is no longer kept on this device.','You went back once in this life.','You went back {n} times in this life.']){const said=translate(key,lang);assert.notEqual(said,key);if(key.includes('{n}'))assert.ok(said.includes('{n}'));}
 });
+
+test('a corrupt kept point is dropped, not interrogated: every read tolerates it',()=>{
+ // A legacy-shaped point with no seed used to throw inside encodeBirth, and
+ // metFor runs unguarded at startup: one bad point bricked a valid save.
+ const start=born(),st=box();keepPoint(st,start,true);
+ const record=JSON.parse(st.getItem('life-checkpoints-v1'));
+ record.points['99']={age:99,stage:'review',intake:{upbringing:'constrained',country:'th',sex:'female',attributes:{iq:0,craft:0,eq:0,physique:0,drive:0}}};
+ st.setItem('life-checkpoints-v1',JSON.stringify(record));
+ assert.deepEqual(pointAges(st,{...start,age:99}),[10],'the valid point survives its corrupt neighbour');
+ assert.equal(timesBack(st,start),record.backs);
+ assert.equal(metFor(st,start.seed,start),record.met);
+ const onlyCorrupt=box();onlyCorrupt.setItem('life-checkpoints-v1',JSON.stringify({seed:start.seed,backs:2,met:null,points:{'10':record.points['99']}}));
+ assert.deepEqual(pointAges(onlyCorrupt,{...start,age:99}),[]);
+ assert.equal(timesBack(onlyCorrupt,start),2,'the count is kept even when no point is');
+});
+
+test('a refused branch whose restore is refused by quota does not lose the kept reviews',()=>{
+ // The truncated write succeeds, the commit is refused, and putting the old
+ // record back is refused once too. The branch must degrade (earliest reviews
+ // dropped first), not leave the truncated record with a spent back-count.
+ const flaky=()=>{let calls=0;const st={data:{},armed:false,
+  getItem(k){return this.data[k]??null;},
+  setItem(k,v){calls++;if(this.armed&&calls===2)throw new Error('quota');this.data[k]=String(v);},
+  removeItem(k){delete this.data[k];},arm(){calls=0;this.armed=true;}};return st;};
+ const at=age=>({seed:7,age,stage:'review',health:80,wellbeing:70,cash:0});
+ const st=flaky();keepPoint(st,at(15));keepPoint(st,at(20));st.arm();
+ assert.equal(goBack(st,{seed:7,age:25,stage:'review'},15,()=>true,()=>false),null);
+ st.armed=false;
+ let record=JSON.parse(st.data['life-checkpoints-v1']);
+ assert.deepEqual(Object.keys(record.points).map(Number).sort((a,b)=>a-b),[15,20],'both kept reviews survive');
+ assert.equal(record.backs,0,'a refused branch spends no way back');
+ // The same shape when the only kept review sits after the new branch point:
+ // forgetAfter removes the record, the restore is refused once, then fits.
+ const solo=flaky();keepPoint(solo,at(10));solo.arm();
+ assert.equal(forgetAfter(solo,{seed:7,age:5,stage:'review'},()=>false),false);
+ solo.armed=false;
+ record=JSON.parse(solo.data['life-checkpoints-v1']);
+ assert.deepEqual(Object.keys(record.points).map(Number),[10],'the sole kept review is restored');
+});

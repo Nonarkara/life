@@ -196,7 +196,7 @@ export function offerEncounter(state,roll,keep=()=>true){
  const drawn=pool[Math.min(pool.length-1,Math.floor(roll*pool.length))];
  // A dated street scene can take an ordinary slot. Story anchors and sourced history keep their turn.
  const poster=eligible.find(e=>e.id==='th_mitr_cameo');
- const selected=poster&&!drawn.arcBeat&&!drawn.urgent&&!drawn.year&&(drawn.priority??2)===2&&
+ const selected=poster&&!drawn.arcBeat&&!drawn.urgent&&!drawn.year&&!drawn.bank&&!drawn.director&&(drawn.priority??2)===2&&
   rand(state.seed,state.age,'mitr-poster')<.12?poster:drawn;
  return {...state,story:{...state.story,pending:{id:selected.id,age:state.age,candidates:eligible.map(e=>e.id)}}};
 }

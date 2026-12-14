@@ -19,6 +19,55 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
+# Current state — 14 December 2026 · Independent audit of the Gemini overnight ship
+
+Build `c40f6831627a` (commit on `main` after `15871e6`). Gemini's ship
+(`15871e6`, build `3f58cc92f0b8`) was verified independently: served bytes
+byte-identical to the local build, all suites green. A blind adversarial
+audit of the merge (`6b117c9`), the storage-recovery PR (#12) and the i18n
+fix found seven defects, fixed here:
+
+- Desktop landing tabs: the long labels shown at ≥391px ("Conditions & care",
+  "Record & research") and the heading "A life, stage by stage" were English
+  in all four languages; the new test covered only the phone short labels and
+  `i18n-guard` never scanned `dist/start`. Entries added in all packs, the
+  guard now scans `dist/start` (603 calls), and the boundary test pins both
+  label sets. zh short "Care" was 说明 ("explanation"); now 关怀.
+- Boundary guard residuals: hyphen/apostrophe/digit/underscore neighbours and
+  punctuation-led keys still rewrote inside longer tokens
+  ("Car-like" → "รถยนต์-like", "210 / 10 points" relabelled). The guard now
+  covers every non-whitespace key edge with the word class `words()` defines,
+  and uses a capture group instead of a lookbehind (Safari <16.4 throws when
+  constructing one; `translate()` has no catch).
+- A corrupt checkpoint point (legacy shape, no seed) threw inside
+  `encodeBirth` at startup (`metFor` unguarded in `game.js`), bricking a
+  valid save. Malformed points are now dropped at decode, `encodeBirth`
+  refuses a non-integer seed in both branches, and `pointsFor` treats an
+  unreadable kept birth as an empty record.
+- A refused rewind whose restore write was itself refused (quota) silently
+  lost the later kept review and spent the back-count. Restore now verifies
+  and degrades by pruning earliest reviews first.
+- A stale rewind pick showed the storage-failure message; it now says the
+  review is no longer kept, distinguished by point existence at the call site.
+- The Mitr poster override could displace bank/director (sourced-history)
+  scenes; it now yields to them like the other protected kinds.
+- Probe harness: default concurrency 4→2 (the 180s kills Gemini hit by hand),
+  and a suite-timeout kill now retries once like a navigation timeout.
+
+Verified on `c40f6831627a`: 755/755 tests, i18n-guard 603/0, name-guard
+243/0, probes 22/22 at default concurrency, product audit PASS (0 high,
+0 medium), MSH audit PASS in all five languages (0 blocking), class geometry
+7/7, slop gate S0/S1/S2 = 0, readiness PASS. Every new test was seen red on
+the code it replaces.
+
+Still open, unchanged: the `validStory` Mitr exception intentionally admits
+legacy pendings from unknown-year saves (restricting it would orphan them);
+HTML text in `dist/start`/`dist/intake` is pinned by tests for the nav and
+heading, not by the guard's `.js` scan; lookbehind literals remain in
+`kin.js` and friends (pre-existing, no stated browser floor).
+
+---
+
 # Current release — 29 November 2026 · Offline play
 
 Build `7ede9041d37a` adds an optional offline download in Settings for ordinary
