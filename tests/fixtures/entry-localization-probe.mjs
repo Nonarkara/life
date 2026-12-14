@@ -22,24 +22,32 @@ async function checkManual(page,lang,width){
   await button.waitFor();
   assert.equal(await button.getAttribute('data-sheet'),sheet);
  }
- const how=page.locator('.menu [data-sheet="how"]');
- await how.click();
- const heading=page.getByText(translate('A life, stage by stage',lang),{exact:true});
- await heading.waitFor();
- const firstAction=page.locator('.bar-actions').getByRole('link').first();
+ const firstAction=page.locator('#overview .actions a.begin').first();
  await firstAction.waitFor();
  assert.ok(await firstAction.getAttribute('href'),'primary action has a destination');
+ const how=page.locator('.menu [data-sheet="how"]');
+ const explicit=new URL(page.url()).searchParams.has('lang');
+ await how.click();
+ await page.getByText(translate('A life, stage by stage',lang),{exact:true}).waitFor();
+ const query=new URL(page.url()).searchParams;
+ if(explicit)assert.equal(query.get('lang'),lang);
+
 }
 async function checkIntake(page,lang){
  const heading=page.getByRole('heading',{name:translate('Who will you become?',lang),exact:true});
  const draw=page.getByRole('button',{name:translate('Draw a life →',lang),exact:true});
  await heading.waitFor();
  await draw.waitFor();
- const nav=page.getByRole('navigation',{name:translate('Pamphlet',lang),exact:true});
- await nav.getByRole('link',{name:translate('Care & consent',lang),exact:true}).waitFor();
+ const alternate=page.getByRole('navigation',{name:translate('Other lives',lang),exact:true});
+ await alternate.getByRole('link',{name:translate('Play July 1997 →',lang),exact:true}).waitFor();
+ if(page.viewportSize().width===1440){
+  const nav=page.getByRole('navigation',{name:translate('Pamphlet',lang),exact:true});
+  await nav.getByRole('link',{name:translate('Care & consent',lang),exact:true}).waitFor();
+ }
 }
 try{
  for(const lang of languages){
+  console.log('Checking entry locale '+lang);
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));

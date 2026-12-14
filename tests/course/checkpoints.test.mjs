@@ -115,6 +115,19 @@ test('a newer tab keeps its save and checkpoint when the original tab attempts a
  assert.equal(storage.getItem(SAVE_KEY),active);
 });
 
+test('a checkpoint written by another tab during a quota failure is never restored over',()=>{
+ const storage=box(),start=born(),{s:end}=play(storage,start,first,20);
+ const key='life-checkpoints-v1',newer=JSON.stringify({seed:999,backs:0,points:{}});
+ storage.setItem(SAVE_KEY,JSON.stringify(end));
+ const writer=saveSession(storage,validate),set=storage.setItem.bind(storage);
+ storage.setItem=(name,value)=>{
+  if(name===SAVE_KEY){set(key,newer);throw new Error('quota');}
+  set(name,value);
+ };
+ assert.equal(writer.write(goBack(storage,end,15,validate)),'unavailable');
+ assert.equal(storage.getItem(key),newer);
+});
+
 test('the scene memory a life began with is kept, so going back after a reload meets the same scenes',()=>{
  const pass=(met,start,storage)=>{setFamiliar(met);return play(storage,start,first);};
  const start={...born(31*7919+1981),novelty:true},st=box();setFamiliar(['flood_help','bully']);keepPoint(st,start,true,familiarIds());
