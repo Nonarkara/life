@@ -6,6 +6,7 @@ import {encounterById,resolveEncounter,setFamiliar,familiarIds} from '../../dist
 import {relive} from '../../dist/course/life-reading.js';
 import {choiceAvailable} from '../../dist/course/finance.js';
 import {keepPoint,forgetAfter,metFor,pointAges,goBack,timesBack,readPoints} from '../../dist/course/checkpoints.js';
+import {SAVE_KEY,saveSession} from '../../dist/course/save.js';
 import {translate} from '../../dist/course/i18n.js';
 
 const box=(limit=Infinity)=>{const m=new Map();return {limit,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){if(v.length>this.limit)throw new Error('quota');m.set(k,v);},removeItem:k=>m.delete(k)};};
@@ -27,8 +28,10 @@ test('every review is kept as it stood on arrival, and the kept life is a valid 
 
 test('going back returns that exact moment: the same answers replay the same life, a different answer a different one',()=>{
  const st=box(),start=born();keepPoint(st,start,true);const {s:end,arrivals}=play(st,start,first),age=arrivals[2].age;
- const point=goBack(st,end,age);assert.deepEqual(point,JSON.parse(JSON.stringify(arrivals[2])));
- assert.equal(timesBack(st,end),1);assert.deepEqual(pointAges(st,{...end,age:99}),arrivals.filter(a=>a.age<=age).map(a=>a.age).reverse().concat(10),'the years after it have not happened yet');
+ const point=goBack(st,end,age),{checkpointBranch,...arrival}=point;
+ assert.deepEqual(arrival,JSON.parse(JSON.stringify(arrivals[2])));
+ assert.equal(checkpointBranch.backs,1);
+ assert.equal(timesBack(st,point),1);assert.deepEqual(pointAges(st,{...point,age:99}),arrivals.filter(a=>a.age<=age).map(a=>a.age).reverse().concat(10),'the years after it have not happened yet');
  const same=play(box(),point,first).s;assert.deepEqual(same.history.map(r=>[r.age,r.wellbeing,r.health]),end.history.map(r=>[r.age,r.wellbeing,r.health]),'same luck, same answers, same life');
  assert.equal(same.death?.age,end.death?.age);
  const other=play(box(),point,last).s;assert.notDeepEqual(other.history.map(r=>[r.age,r.wellbeing,r.health]),end.history.map(r=>[r.age,r.wellbeing,r.health]),'other answers, another life');
@@ -40,8 +43,8 @@ test('going back returns that exact moment: the same answers replay the same lif
 test('going back is counted, refuses what it does not hold, and a new life starts a new record',()=>{
  const st=box(),start=born();keepPoint(st,start,true);const {s:end,arrivals}=play(st,start,first);
  assert.equal(goBack(st,end,12),null);assert.equal(goBack(st,{...end,seed:end.seed+1},arrivals[0].age),null);assert.equal(timesBack(st,end),0);
- goBack(st,end,arrivals[3].age);goBack(st,end,arrivals[1].age);assert.equal(timesBack(st,end),2);
- assert.equal(goBack(st,end,arrivals[3].age),null,'a later review was dropped by going further back');
+ const earlier=goBack(st,end,arrivals[3].age),second=goBack(st,earlier,arrivals[1].age);assert.equal(timesBack(st,second),2);
+ assert.equal(goBack(st,second,arrivals[3].age),null,'a later review was dropped by going further back');
  keepPoint(st,start,true);assert.equal(timesBack(st,start),0);assert.deepEqual(pointAges(st,{...start,age:99}),[10]);
  assert.equal(keepPoint(st,{...start,stage:'recap'}),false);assert.equal(keepPoint(null,start),false);assert.deepEqual(pointAges(null,start),[]);assert.equal(goBack(null,start,10),null);
  const broken={getItem:()=>'{not json',setItem(){}};assert.deepEqual(pointAges(broken,start),[]);
@@ -55,55 +58,61 @@ test('when the device runs out of room the earliest reviews go first, and the la
  const tight=box();keepPoint(tight,start,true);keepPoint(tight,dry[0]);tight.limit=300;
  assert.equal(keepPoint(tight,dry[1]),false);assert.deepEqual(pointAges(tight,{...s,age:99}),[dry[0].age,10]);
  // A device that refuses every write: going back is refused, not half done, and the abandoned years are not offered as if kept.
- assert.equal(goBack(tight,s,10),null);assert.equal(timesBack(tight,s),0);assert.deepEqual(pointAges(tight,{...s,age:99}),[dry[0].age,10]);
+ const proposed=goBack(tight,s,10);assert.equal(saveSession(tight,validate).write(proposed),'unavailable');assert.equal(timesBack(tight,s),0);assert.deepEqual(pointAges(tight,{...s,age:99}),[dry[0].age,10]);
 });
 
 test('a what-if that resumes at an answered review keeps that review as it arrived, and forgets what came after',()=>{
  const st=box(),start=born();keepPoint(st,start,true);const {s:end,arrivals}=play(st,start,first);
  const fork=end.history.flatMap(r=>(r.pivots??[]).map(p=>({...p,age:r.from}))).find(p=>p.age>=15&&arrivals.some(a=>a.age===p.age));assert.ok(fork,'this life answered a question at a review');
  const branch=relive(end,fork.pivot,fork.choice,true),arrival=JSON.parse(JSON.stringify(arrivals.find(a=>a.age===branch.age)));
- assert.equal(forgetAfter(st,branch),true);
+ const chosen=forgetAfter(st,branch,end);assert.ok(chosen);
  assert.deepEqual(readPoints(st,end.seed).points[branch.age],arrival,'the arrival at '+branch.age+' is still unanswered');
- assert.deepEqual(pointAges(st,{...end,age:99}),arrivals.filter(a=>a.age<=branch.age).map(a=>a.age).reverse().concat(10));
+ assert.deepEqual(pointAges(st,{...chosen,age:99}),arrivals.filter(a=>a.age<=branch.age).map(a=>a.age).reverse().concat(10));
  assert.equal(goBack(st,end,branch.age,()=>false),null,'a state the game refuses is not played');assert.equal(timesBack(st,end),0,'and is not counted');
 });
 
-test('branching refuses a denied checkpoint deletion and can retry without losing the later review',()=>{
- const start=born(),st=box(),later=play(box(),start,first,20).arrivals.at(-1);
- keepPoint(st,later,true);
- const remove=st.removeItem;
- st.removeItem=()=>{throw new Error('denied');};
- let attempted=false;
- const commit=()=>{attempted=true;return true;};
- assert.equal(forgetAfter(st,start,commit),false);
- assert.equal(attempted,false);
- assert.deepEqual(Object.keys(readPoints(st,start.seed).points),['20']);
- st.removeItem=remove;
- assert.equal(forgetAfter(st,start,commit),true);
- assert.equal(attempted,true);
- assert.deepEqual(readPoints(st,start.seed).points,{});
-});
-
-test('a failed active save restores the earlier checkpoint record for both branch controls',()=>{
- const start=born(),st=box(),{s:end}=play(st,start,first,20);
- const before=readPoints(st,start.seed);
- assert.equal(forgetAfter(st,start,()=>false),false);
- assert.deepEqual(readPoints(st,start.seed),before);
- assert.equal(goBack(st,end,15,validate,()=>false),null);
- assert.deepEqual(readPoints(st,start.seed),before);
-});
-
-test('failed branch rollback preserves a checkpoint from another tab',()=>{
+test('persistent quota refusal preserves both stored values and does not spend a rewind',()=>{
  const start=born(),storage=box(),{s:end}=play(storage,start,first,20);
- const get=storage.getItem;
- const newer=JSON.stringify({seed:999,backs:0,met:null,points:{}});
- let reads=0;
- storage.getItem=key=>{
-  if(++reads===3)storage.setItem(key,newer);
-  return get(key);
- };
- assert.equal(goBack(storage,end,15,validate,()=>false),null);
- assert.equal(get('life-checkpoints-v1'),newer);
+ const key='life-checkpoints-v1';
+ storage.setItem(SAVE_KEY,JSON.stringify(end));
+ const writer=saveSession(storage,validate),before=storage.getItem(key),oldSave=storage.getItem(SAVE_KEY);
+ const prior=pointAges(storage,end);
+ const set=storage.setItem;
+ let writes=0;
+ storage.setItem=()=>{writes++;throw new Error('quota');};
+ storage.removeItem=()=>{writes++;throw new Error('quota');};
+ for(const next of [goBack(storage,end,15,validate),forgetAfter(storage,start,end)]){
+  assert.ok(next);
+  assert.equal(writer.write(next),'unavailable');
+  assert.equal(storage.getItem(key),before);
+  assert.equal(storage.getItem(SAVE_KEY),oldSave);
+  assert.deepEqual(pointAges(storage,writer.initial.life),prior);
+  assert.equal(timesBack(storage,writer.initial.life),0);
+ }
+ assert.equal(writes,2,'only the active save is attempted');
+ storage.setItem=set;
+ assert.equal(writer.write(goBack(storage,end,15,validate)),'saved');
+ const reloaded=saveSession(storage,validate).initial.life;
+ assert.equal(reloaded.age,15);
+ assert.equal(timesBack(storage,reloaded),1);
+ assert.equal(goBack(storage,reloaded,20),null);
+ const advanced=play(storage,reloaded,first,20).s;
+ assert.equal(goBack(storage,{...advanced,stage:'recap'},20).age,20);
+ assert.equal(timesBack(storage,advanced),1);
+});
+
+test('a newer tab keeps its save and checkpoint when the original tab attempts a rewind',()=>{
+ const start=born(),storage=box(),{s:end}=play(storage,start,first,20);
+ storage.setItem(SAVE_KEY,JSON.stringify(end));
+ const stale=saveSession(storage,validate),other=saveSession(storage,validate);
+ const branch=goBack(storage,end,15,validate);
+ const newer={...end,progressAge:end.age};
+ assert.equal(other.write(newer),'saved');
+ assert.ok(keepPoint(storage,newer,true));
+ const before=storage.getItem('life-checkpoints-v1'),active=storage.getItem(SAVE_KEY);
+ assert.equal(stale.write(branch),'changed');
+ assert.equal(storage.getItem('life-checkpoints-v1'),before);
+ assert.equal(storage.getItem(SAVE_KEY),active);
 });
 
 test('the scene memory a life began with is kept, so going back after a reload meets the same scenes',()=>{
@@ -121,7 +130,7 @@ test('the scene memory a life began with is kept, so going back after a reload m
 
 test('the ending offers the way back, in every language',()=>{
  const game=readFileSync(new URL('../../dist/course/game.js',import.meta.url),'utf8');
- for(const part of ["render();keepPoint(store,state,true,familiarIds());","render();keepPoint(store,state);focusChapter();","forgetAfter(store,detail,()=>commit(detail))","goBack(store,state,age,validate,point=>","const met=metFor(store,state.seed,state);if(met)setFamiliar(met);"])assert.ok(game.includes(part),part);
+ for(const part of ["render();keepCurrentPoint(true,familiarIds());","render();keepCurrentPoint();focusChapter();","forgetAfter(store,detail,state)","goBack(store,state,age,validate)","const met=metFor(store,state.seed,state);if(met)setFamiliar(met);"])assert.ok(game.includes(part),part);
  for(const lang of ['th','zh-CN','ja','ko'])for(const key of ['Go back to age {n} and choose again →','Go back to another age','That review is no longer kept on this device.','You went back once in this life.','You went back {n} times in this life.']){const said=translate(key,lang);assert.notEqual(said,key);if(key.includes('{n}'))assert.ok(said.includes('{n}'));}
 });
 
@@ -140,26 +149,15 @@ test('a corrupt kept point is dropped, not interrogated: every read tolerates it
  assert.equal(timesBack(onlyCorrupt,start),2,'the count is kept even when no point is');
 });
 
-test('a refused branch whose restore is refused by quota does not lose the kept reviews',()=>{
- // The truncated write succeeds, the commit is refused, and putting the old
- // record back is refused once too. The branch must degrade (earliest reviews
- // dropped first), not leave the truncated record with a spent back-count.
- const flaky=()=>{let calls=0;const st={data:{},armed:false,
-  getItem(k){return this.data[k]??null;},
-  setItem(k,v){calls++;if(this.armed&&calls===2)throw new Error('quota');this.data[k]=String(v);},
-  removeItem(k){delete this.data[k];},arm(){calls=0;this.armed=true;}};return st;};
- const at=age=>({seed:7,age,stage:'review',health:80,wellbeing:70,cash:0});
- const st=flaky();keepPoint(st,at(15));keepPoint(st,at(20));st.arm();
- assert.equal(goBack(st,{seed:7,age:25,stage:'review'},15,()=>true,()=>false),null);
- st.armed=false;
- let record=JSON.parse(st.data['life-checkpoints-v1']);
- assert.deepEqual(Object.keys(record.points).map(Number).sort((a,b)=>a-b),[15,20],'both kept reviews survive');
- assert.equal(record.backs,0,'a refused branch spends no way back');
- // The same shape when the only kept review sits after the new branch point:
- // forgetAfter removes the record, the restore is refused once, then fits.
- const solo=flaky();keepPoint(solo,at(10));solo.arm();
- assert.equal(forgetAfter(solo,{seed:7,age:5,stage:'review'},()=>false),false);
- solo.armed=false;
- record=JSON.parse(solo.data['life-checkpoints-v1']);
- assert.deepEqual(Object.keys(record.points).map(Number),[10],'the sole kept review is restored');
+test('a legacy checkpoint record honors a cutoff across reload and safely opens new reviews',()=>{
+ const start=born(),storage=box(),{s:end}=play(storage,start,first,20);
+ const key='life-checkpoints-v1',legacy=readPoints(storage,start.seed);
+ delete legacy.revision;
+ storage.setItem(key,JSON.stringify(legacy));
+ const branch=goBack(storage,end,15,validate);
+ assert.equal(branch.checkpointBranch.revision,null);
+ const reloaded=JSON.parse(JSON.stringify(branch));
+ assert.equal(goBack(storage,reloaded,20),null);
+ assert.equal(timesBack(storage,reloaded),1);
+ assert.deepEqual(readPoints(storage,start.seed),{...legacy});
 });

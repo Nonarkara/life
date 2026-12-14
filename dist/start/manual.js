@@ -11,7 +11,7 @@ function show(id,push=true){
  if(!sheets.some(s=>s.id===id))id='overview';
  for(const s of sheets)s.hidden=s.id!==id;
  for(const b of menu)b.setAttribute('aria-pressed',String(b.dataset.sheet===id));
- if(push)history.replaceState(null,'',id==='overview'?location.pathname:'#'+id);
+ if(push)history.replaceState(null,'',location.pathname+location.search+(id==='overview'?'':'#'+id));
  menu.find(b=>b.dataset.sheet===id)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 for(const b of document.querySelectorAll('[data-sheet]'))b.addEventListener('click',()=>show(b.dataset.sheet));
