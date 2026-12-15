@@ -143,14 +143,17 @@ export function localise(root=document.body){
 // When a household's plan arrives, every line already on the page is retold.
 onKinReady(()=>{if(typeof document!=='undefined'&&document.body)localise();});
 export function applyPreferences(p){
- const previous=preferences.language;
  preferences={...preferences,...p};
  if(!Object.hasOwn(languages,preferences.language))preferences.language='en';
  if(!['hybrid','isometric'].includes(preferences.stage))preferences.stage='hybrid';
  preferences.palette='auto';
  try{localStorage.setItem('life-preferences-v1',JSON.stringify({...preferences,v:3}));}catch{}
  const {language}=preferences;
- if(language!==previous&&language!=='en'&&!packs.has(language))announcePack(language);
+ // Announce whenever the chosen pack is missing, not only when the choice
+ // changed: a pack that failed to load at startup (the 4s entry fallback
+ // opened the page in English) must be retriable by choosing the language
+ // again, and loadPack already dedupes the in-flight request.
+ if(language!=='en'&&!packs.has(language))announcePack(language);
  localise();
  window.dispatchEvent(new CustomEvent('life-preferences'));
 }
@@ -158,7 +161,7 @@ export function initSettings(){
   const dialog=document.createElement('dialog');dialog.id='settings-dialog';dialog.setAttribute('aria-label','Settings');dialog.innerHTML=`<form method="dialog"><div class="settings-head"><h2>Settings</h2><button type="submit">Close</button></div><label for="setting-language">Language</label><select id="setting-language" data-native>${Object.entries(languages).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select><label for="setting-size">Text size</label><select id="setting-size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select><label for="setting-stage">World</label><select id="setting-stage"><option value="hybrid">Diorama with line-drawn moments</option><option value="isometric">Isometric diorama</option></select><label class="motion-setting"><input type="checkbox" id="setting-sfx"> <span>Sound effects</span></label><label class="motion-setting"><input type="checkbox" id="setting-motion"> <span>Reduce motion</span></label><p class="fine">Saved on this device.</p></form>`;document.body.append(dialog);
   const lang=dialog.querySelector('#setting-language'),size=dialog.querySelector('#setting-size'),sfx=dialog.querySelector('#setting-sfx'),motion=dialog.querySelector('#setting-motion'),stage=dialog.querySelector('#setting-stage');lang.value=preferences.language;size.value=preferences.size;sfx.checked=isSfxEnabled();motion.checked=preferences.motion;stage.value=preferences.stage;
   lang.onchange=()=>applyPreferences({language:lang.value});size.onchange=()=>applyPreferences({size:size.value});sfx.onchange=()=>{setSfxEnabled(sfx.checked);if(sfx.checked)playSfx('choose');};motion.onchange=()=>applyPreferences({motion:motion.checked});stage.onchange=()=>applyPreferences({stage:stage.value});
-  document.querySelectorAll('[data-settings]').forEach(button=>button.addEventListener('click',()=>{dialog.showModal();window.dispatchEvent(new CustomEvent('life-settings-open'));}));
+  document.querySelectorAll('[data-settings]').forEach(button=>button.addEventListener('click',()=>{lang.value=renderedLanguage();dialog.showModal();window.dispatchEvent(new CustomEvent('life-settings-open'));}));
   initOfflineOption(dialog,t);
   localise();new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;localise();});}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }

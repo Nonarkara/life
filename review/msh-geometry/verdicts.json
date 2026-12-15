@@ -1,15 +1,15 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "c40f6831627a",
- "when": "2026-12-14T14:11:41.275Z",
+ "build": "08670d63e353",
+ "when": "2026-12-15T02:32:53.273Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "navRetries": 0,
  "languages": [
   {
    "lang": "en",
-   "build": "c40f6831627a",
-   "when": "2026-12-14T14:03:49.912Z",
+   "build": "08670d63e353",
+   "when": "2026-12-15T02:25:47.492Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
@@ -21,8 +21,8 @@
   },
   {
    "lang": "th",
-   "build": "c40f6831627a",
-   "when": "2026-12-14T14:05:44.328Z",
+   "build": "08670d63e353",
+   "when": "2026-12-15T02:27:32.030Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
@@ -34,8 +34,8 @@
   },
   {
    "lang": "zh-CN",
-   "build": "c40f6831627a",
-   "when": "2026-12-14T14:07:44.329Z",
+   "build": "08670d63e353",
+   "when": "2026-12-15T02:29:19.080Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
@@ -47,8 +47,8 @@
   },
   {
    "lang": "ja",
-   "build": "c40f6831627a",
-   "when": "2026-12-14T14:09:43.968Z",
+   "build": "08670d63e353",
+   "when": "2026-12-15T02:31:06.647Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,
@@ -60,8 +60,8 @@
   },
   {
    "lang": "ko",
-   "build": "c40f6831627a",
-   "when": "2026-12-14T14:11:41.238Z",
+   "build": "08670d63e353",
+   "when": "2026-12-15T02:32:53.257Z",
    "verdict": "PASS",
    "counts": {
     "high": 0,

@@ -126,5 +126,13 @@ try{
  await branch.reload({waitUntil:'domcontentloaded'});
  await branch.locator('#load-state').waitFor({state:'detached'});
  assert.equal(JSON.parse(await read(branch)).cash,fork.cash);
+ // The cutoff itself, not just its fields in the save: after reload the
+ // abandoned review at 20 is not offered back, even to a reader aged past it.
+ const agesAfterReload=await branch.evaluate(async key=>{
+  const m=await import('/course/checkpoints.js');
+  const saved=JSON.parse(localStorage.getItem(key));
+  return m.pointAges(localStorage,{...saved,age:25,stage:'review'});
+ },SAVE_KEY);
+ assert.ok(!agesAfterReload.includes(20),'abandoned review stays unavailable after reload: '+agesAfterReload);
  await branch.close();
 }finally{await browser.close();}

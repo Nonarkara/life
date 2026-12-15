@@ -19,6 +19,58 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
+# Current state — 15 December 2026 · Independent audit of Codex PR #13
+
+Build `08670d63e353` (commit on `main` after `0a09b94`). Codex's claims
+verified independently: live bytes byte-identical at all three URLs, 756
+tests and 23 probes reproduced, and the save-side rewind cutoff design
+holds — refused rewinds leave the checkpoint shelf byte-identical under
+every writer refusal kind. A blind audit plus rendered probes found:
+
+- Guide → intake dropped a URL-chosen language on the conditions sheet's
+  link (and on every intake link when a saved life exists): the rewrite in
+  `manual.js` covered only the overview/bar actions, and only when no saved
+  life waited. All internal entry links (intake/course/study) now carry the
+  explicit language. The entry probe now clicks the conditions link and
+  pins the saved-life overview href.
+- After a pack failure at startup, re-choosing the same language never
+  retried (announce only on change) and Settings showed the failed language
+  while rendering English. Announce now fires whenever the pack is missing;
+  the select syncs to the rendered language on open. Probe covers
+  abort → English at the deadline → re-pick → Thai, and a pack slower than
+  4s landing afterwards.
+- `keepPoint` trusted a failed read as an empty shelf: one transient read
+  failure wiped every kept review, and a refused verification read after a
+  landed write pruned records that had stored fine. A keep that cannot read
+  now refuses; a landed write is believed.
+- A stale pre-branch tab could overwrite the branched shelf and silently
+  lose the branch's own new reviews; `keepPoint` now refuses when the shelf
+  belongs to another branch. A fresh keep inside a branch (turning-point
+  restore) zeroed the back-count while tagging the record with the branch
+  id, defeating the save-side count; it now carries the branch backs.
+- `goBack`/`forgetAfter` threw on denied reads and missing
+  `crypto.getRandomValues` where every sibling degrades; they now refuse
+  cleanly / degrade the branch id. `rewindTo` computes the stale-review
+  message from point existence, so a kept-but-invalid review no longer
+  borrows the "no longer kept" text.
+- `save-recovery-probe` now asserts the abandoned ages stay unavailable
+  after reload (mutation-proven: removing the cutoff fails it, where the
+  old probe passed).
+
+Verified on `08670d63e353`: 760/760 tests, i18n-guard 603/0, name-guard
+243/0, probes 23/23, product audit PASS (0 high, 0 medium), MSH audit PASS
+all five languages (0 blocking), class geometry 7/7, slop S0/S1/S2 = 0,
+readiness PASS.
+
+Accepted, unchanged: the 4s entry deadline is the definition of
+"unavailable" (a slower pack flips English→chosen on arrival, coherently);
+cross-tab check-then-set windows in `saveSession` are synchronous turns in
+real tabs and cannot interleave mid-write; `keepCurrentPoint`'s ownership
+guard remains string-matched only (no fixture drives a stale tab through a
+journey advance).
+
+---
+
 # Current state — 14 December 2026 · Independent audit of the Gemini overnight ship
 
 Build `c40f6831627a` (commit on `main` after `15871e6`). Gemini's ship

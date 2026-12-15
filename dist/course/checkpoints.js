@@ -41,7 +41,13 @@ const through=(points,age)=>Object.fromEntries(Object.entries(points).filter(([a
 // even alone, nothing is written and the record stays as it was.
 const write=(storage,p)=>{
  const latest=Math.max(...Object.keys(p.points).map(Number));
- for(let tries=0;tries<20;tries++){try{const raw=JSON.stringify(p);storage.setItem(KEY,raw);return storage.getItem(KEY)===raw?raw:false;}catch{const first=Object.keys(p.points).map(Number).filter(a=>a!==latest).sort((a,b)=>a-b)[0];if(first===undefined)return false;delete p.points[first];}}
+ for(let tries=0;tries<20;tries++){
+  let raw;try{raw=JSON.stringify(p);storage.setItem(KEY,raw);}catch{const first=Object.keys(p.points).map(Number).filter(a=>a!==latest).sort((a,b)=>a-b)[0];if(first===undefined)return false;delete p.points[first];continue;}
+  // localStorage writes are all-or-nothing, so a successful setItem landed.
+  // A verification read that is itself refused must not read as a failed
+  // write and prune a record that is already safely stored.
+  try{return storage.getItem(KEY)===raw?raw:false;}catch{return raw;}
+ }
  return false;
 };
 // A new life (`fresh`, the first review at ten) starts a new record and notes which scenes this device
@@ -49,20 +55,33 @@ const write=(storage,p)=>{
 // forgets any later ones: after going back, the years ahead have not happened yet.
 export function keepPoint(storage,state,fresh=false,met=null){
  if(!storage||state?.stage!=='review'||!Number.isInteger(state.age))return false;
+ // Never overwrite a shelf we could not read: a transient read failure is
+ // not an empty record, and writing over it would delete every kept review.
+ if(!fresh){try{storage.getItem(KEY);}catch{return false;}}
  const was=fresh?empty(state.seed,met?[...met]:null):pointsFor(storage,state);
+ // A shelf kept under another branch belongs to that timeline. A stale tab
+ // still living the pre-branch life must not overwrite (and silently lose)
+ // the branch's own kept reviews; reload joins the branch and can keep again.
+ if(!fresh&&was.branchId&&state.checkpointBranch?.id!==was.branchId)return false;
+ // A fresh keep for a turning-point restore is the same branch continuing,
+ // not a new life: its back-count comes from the save's cutoff, not zero.
+ if(fresh&&state.checkpointBranch)was.backs=state.checkpointBranch.backs;
  const points=Object.fromEntries(Object.entries(was.points).filter(([age])=>Number(age)<state.age));points[state.age]=state;
  return !!write(storage,{seed:state.seed,backs:was.backs,met:was.met,branchId:state.checkpointBranch?.id,points});
 }
 // Put the cutoff in the active save, alongside the new timeline. Preparing a
 // branch never overwrites the checkpoint key. A refused save therefore has
 // nothing to restore, even if the browser refuses every subsequent write.
+// The id only has to differ from the shelf's branchId, so where
+// crypto.getRandomValues is unavailable (insecure origins, some webviews)
+// the branch id degrades to Math.random instead of refusing the rewind.
 function branchFrom(point,backs){
-  const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-');
+  let id;try{id=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-');}catch{id=Date.now().toString(36)+'-'+Math.floor(Math.random()*0xffffffff).toString(36)+'-'+Math.floor(Math.random()*0xffffffff).toString(36);}
  return {...point,checkpointBranch:{id,age:point.age,backs}};
 }
 export function forgetAfter(storage,state,current=state){
  if(!storage||!state)return null;
- const raw=storage.getItem(KEY);
+ let raw;try{raw=storage.getItem(KEY);}catch{return null;}
  const record=pointsFor(storage,current,raw);
  return branchFrom(state,record.backs);
 }
@@ -77,7 +96,7 @@ export function pointAges(storage,state){
 // the rewind count or makes the reviews in its abandoned future unavailable.
 export function goBack(storage,state,age,valid=()=>true){
  if(!storage||!state)return null;
- const raw=storage.getItem(KEY);
+ let raw;try{raw=storage.getItem(KEY);}catch{return null;}
  const record=pointsFor(storage,state,raw),point=record.points[age];
  if(!point||point.seed!==state.seed||point.age!==age||point.stage!=='review'||!valid(point))return null;
  return branchFrom(point,record.backs+1);

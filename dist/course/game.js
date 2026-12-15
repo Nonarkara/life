@@ -391,7 +391,7 @@ function takeBranch(prepare,trigger,missingReview=false){
 }
 function rewindTo(age,trigger){
  const previous=previousLife(state,{restartedAt:age});
- return takeBranch(()=>{const point=goBack(store,state,age,validate);return point&&{...point,previous};},trigger,true);
+ return takeBranch(()=>{const point=goBack(store,state,age,validate);return point&&{...point,previous};},trigger,!pointAges(store,state).includes(age));
 }
 // Rewind controls sit at the exit from the route map.
 function renderRewind(root){

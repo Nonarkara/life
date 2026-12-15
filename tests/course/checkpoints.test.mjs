@@ -185,3 +185,67 @@ test('a late checkpoint from the same birth cannot reopen the abandoned future',
  assert.equal(goBack(storage,advanced,20).age,20);
  assert.equal(timesBack(storage,advanced),1);
 });
+
+test('storage that refuses reads, and a browser without crypto.getRandomValues, refuse cleanly',()=>{
+ // goBack/forgetAfter read the shelf directly; a SecurityError there must be
+ // a refusal (null), not a throw — every sibling read already degrades so.
+ const denied={getItem(){throw new Error('SecurityError');},setItem(){},removeItem(){}};
+ const start=born();
+ assert.equal(goBack(denied,start,10),null);
+ assert.equal(forgetAfter(denied,start),null);
+ assert.deepEqual(pointAges(denied,start),[]);
+ // The branch id only has to differ from the shelf's: without crypto the
+ // rewind still prepares, with a Math.random id.
+ const storage=box();keepPoint(storage,{...start,age:15});keepPoint(storage,{...start,age:20});
+ const savedCrypto=globalThis.crypto;
+ Object.defineProperty(globalThis,'crypto',{value:undefined,configurable:true});
+ try{
+  const branch=goBack(storage,{...start,age:25},15);
+  assert.ok(branch,'a rewind still prepares without crypto');
+  assert.equal(typeof branch.checkpointBranch.id,'string');
+  assert.ok(branch.checkpointBranch.id.length>0);
+ }finally{Object.defineProperty(globalThis,'crypto',{value:savedCrypto,configurable:true});}
+});
+
+test('one transient read failure while keeping a review loses nothing',()=>{
+ // The read that loads the prior record fails once: that is not an empty
+ // shelf, and overwriting from it used to delete every kept review.
+ const at=age=>({seed:7,age,stage:'review',health:80,wellbeing:70,cash:0});
+ const flaky={data:{},reads:0,failOnRead:-1,
+  getItem(k){this.reads++;if(this.reads===this.failOnRead)throw new Error('SecurityError');return this.data[k]??null;},
+  setItem(k,v){this.data[k]=String(v);},removeItem(k){delete this.data[k];}};
+ keepPoint(flaky,at(10));keepPoint(flaky,at(15));keepPoint(flaky,at(20));
+ const before=flaky.data['life-checkpoints-v1'];
+ flaky.reads=0;flaky.failOnRead=1;
+ assert.equal(keepPoint(flaky,at(25)),false,'a keep that could not read refuses');
+ assert.equal(flaky.data['life-checkpoints-v1'],before,'the shelf is byte-identical');
+ // And a verification read refused after a landed write prunes nothing.
+ flaky.reads=0;flaky.failOnRead=3; // pre-check, load, then the post-write verify
+ assert.equal(keepPoint(flaky,at(25)),true);
+ assert.deepEqual(Object.keys(JSON.parse(flaky.data['life-checkpoints-v1']).points).map(Number).sort((a,b)=>a-b),[10,15,20,25]);
+});
+
+test('a stale tab cannot overwrite the shelf of the branch it does not live',()=>{
+ const at=age=>({seed:7,age,stage:'review',health:80,wellbeing:70,cash:0});
+ const storage=box();keepPoint(storage,at(15));keepPoint(storage,at(20));
+ const branch=goBack(storage,at(25),15);assert.ok(branch);
+ const branched20={...branch,age:20,stage:'review'};
+ assert.equal(keepPoint(storage,branched20),true,'the branch keeps its own reviews');
+ assert.equal(keepPoint(storage,at(25)),false,'the pre-branch tab is refused');
+ assert.equal(goBack(storage,branched20,20)?.age,20,'the branch review survives the stale tab');
+ assert.equal(timesBack(storage,branched20),1);
+});
+
+test('a fresh keep inside a branch carries the branch back-count, not zero',()=>{
+ // Turning-point restore keeps a point fresh inside the branched life; the
+ // shelf is then tagged with the branch id, so the save-side backs override
+ // never fires — the count must come from the branch itself.
+ const at=age=>({seed:7,age,stage:'review',health:80,wellbeing:70,cash:0});
+ const storage=box();keepPoint(storage,at(15));keepPoint(storage,at(20));
+ const first=goBack(storage,at(25),15);
+ keepPoint(storage,{...first,age:20});
+ const second=goBack(storage,{...first,age:20},15);
+ assert.equal(second.checkpointBranch.backs,2);
+ keepPoint(storage,{...second,age:15},true);
+ assert.equal(timesBack(storage,second),2);
+});

@@ -33,7 +33,19 @@ async function checkManual(page,lang,width){
  await page.getByRole('region',{name:translate('Record & research',lang),exact:true}).waitFor();
  const query=new URL(page.url()).searchParams;
  if(explicit)assert.equal(query.get('lang'),lang);
-
+ // The conditions sheet's own way into intake carries the language too.
+ // A URL-chosen language lives only in memory, so an unrewritten href
+ // silently drops it — the overview rewrite alone does not cover this link.
+ if(explicit){
+  await page.locator('.menu [data-sheet="conditions"]').click();
+  const conditionsAction=page.locator('#conditions a.begin');
+  await conditionsAction.waitFor();
+  assert.equal(new URL(await conditionsAction.getAttribute('href'),page.url()).searchParams.get('lang'),lang,'conditions link carries lang');
+  await conditionsAction.click();
+  await page.waitForURL(url=>url.searchParams.get('lang')===lang&&url.pathname.endsWith('/intake/'),{waitUntil:'domcontentloaded'});
+  await waitForLanguage(page,lang);
+  await page.getByRole('heading',{name:translate('Who will you become?',lang),exact:true}).waitFor();
+ }
 }
 async function checkIntake(page,lang){
  const heading=page.getByRole('heading',{name:translate('Who will you become?',lang),exact:true});
@@ -111,5 +123,44 @@ try{
  await checkIntake(fallback,'en');
  assert.equal(await fallback.locator('html').getAttribute('lang'),'en');
  await fallback.close();
+ // A pack that failed at startup must be retriable in-page: the settings
+ // select shows the rendered language (en), so choosing Thai is a real
+ // change and reloads the pack instead of stranding the page in English.
+ const retry=await browser.newPage({viewport:{width:390,height:844}});
+ let aborted=false;
+ await retry.route(/\/language\/th-[a-f0-9]+\.js/,async route=>{
+  if(!aborted){aborted=true;return route.abort();}
+  return route.continue();
+ });
+ await retry.goto(base+'/intake/?lang=th',{waitUntil:'commit'});
+ await retry.locator(pending).waitFor({state:'detached',timeout:9000});
+ assert.equal(await retry.locator('html').getAttribute('lang'),'en');
+ await retry.locator('[data-settings]').first().click();
+ const languageSelect=retry.locator('#setting-language');
+ assert.equal(await languageSelect.inputValue(),'en','the select shows the rendered language, not the failed preference');
+ await languageSelect.selectOption('th');
+ await waitForLanguage(retry,'th');
+ await retry.getByRole('heading',{name:translate('Who will you become?','th'),exact:true}).waitFor();
+ await retry.close();
+ // With a saved life waiting, the overview route rewrite is skipped (the
+ // bar action belongs to the saved life); its intake link must still carry
+ // an explicit language chosen only in the URL.
+ const savedLife=await browser.newPage({viewport:{width:390,height:844}});
+ await savedLife.addInitScript(()=>localStorage.setItem('life-course-v2',JSON.stringify({stage:'review',age:10,birth:{place:'Bangkok'}})));
+ await savedLife.goto(base+'/start/?lang=th',{waitUntil:'domcontentloaded'});
+ await waitForLanguage(savedLife,'th');
+ const overviewHref=await savedLife.locator('#overview .actions a.begin').first().getAttribute('href');
+ assert.equal(new URL(overviewHref,base).searchParams.get('lang'),'th','overview link carries lang with a saved life: '+overviewHref);
+ await savedLife.close();
+ // A pack slower than the 4s deadline opens the English entry first, then
+ // still lands and re-localises when it arrives — never stranded.
+ const slow=await browser.newPage({viewport:{width:390,height:844}});
+ await slow.route(/\/language\/th-[a-f0-9]+\.js/,async route=>{await new Promise(resolve=>setTimeout(resolve,5500));await route.continue().catch(()=>{});});
+ await slow.goto(base+'/intake/?lang=th',{waitUntil:'commit'});
+ await slow.locator(pending).waitFor({state:'detached',timeout:9000});
+ assert.equal(await slow.locator('html').getAttribute('lang'),'en','deadline opens English');
+ await waitForLanguage(slow,'th');
+ await slow.getByRole('heading',{name:translate('Who will you become?','th'),exact:true}).waitFor();
+ await slow.close();
  console.log('Five locales at 390, 391 and 1440 px. Delayed and unavailable language packs checked.');
 }finally{await browser.close();}
