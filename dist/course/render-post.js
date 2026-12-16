@@ -74,7 +74,8 @@ export function createPost(renderer,scene,camera){
   setSize(w,h,coarse=0){const dpr=devicePixelRatio||1,cell=Math.max(2,Math.round(1.4*dpr))+coarse,gw=Math.ceil(w*dpr/cell),gh=Math.ceil(h*dpr/cell);renderer.setPixelRatio(1);renderer.setSize(gw,gh,false);composer.setPixelRatio(1);composer.setSize(gw,gh);retro.uniforms.grid.value.set(gw,gh);},
   // The eye-level moments build a new scene each time and share this same finish.
   use(nextScene,nextCamera){renderPass.scene=nextScene;renderPass.camera=nextCamera;},
-  setNight(lit){retro.uniforms.night.value=lit;if((lit>.5)!==night){night=lit>.5;apply();}},
+  // Dusk keeps its warm colours: half-mixed moonlight only turns them grey.
+  setNight(lit){retro.uniforms.night.value=T.MathUtils.smoothstep(lit,.45,1);if((lit>.5)!==night){night=lit>.5;apply();}},
   // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. `pace` is how often
   // the caller means to paint: the world asks for 30 a second, so 33 ms is on time, not slow. 0 means a still picture: nothing to judge.
   render(pace=1000/30){
