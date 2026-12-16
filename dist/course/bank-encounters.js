@@ -181,10 +181,10 @@ export const BANK_ENCOUNTERS=[
   o('no','Keep your money where it is',{wellbeing:-1},"Your sister-in-law asked at every meal what you were afraid of."),
   o('some','Put in a small amount',{cash:-20000,later:[{after:5,cash:8000,wellbeing:-1,text:"The fund collapsed. The court listed thousands of depositors, and you got back a few baht in the hundred."}]},"The first month's interest came in an envelope with your name typed on it."),
   o('all','Put in the land money',{cash:-120000,wellbeing:2,later:[{after:5,cash:12000,wellbeing:-9,text:"She was arrested and the tankers were never found. Your receipt was still in the Buddha cabinet."}]},"You took the bus to Bangkok with it in your waistband, and held on to the rail with one hand.")],{year:1984}),
- scene('b_teacher_coop','money',30,50,[era(1975),of('bureaucratic_class')],'The teachers\' co-operative',
-  "The teachers' co-operative will lend you eight times your salary against your signature and two colleagues'. Everyone in the staff room has done it. The pension is a long way off, and you have promised your sister to see her girl through a private college.",[
-  o('no','Do not sign',{wellbeing:-1},"The girl went to the provincial college. Two colleagues asked you to sign for them instead."),
-  o('sign','Sign and borrow',{cash:80000,wellbeing:1,later:[{after:15,cash:-160000,wellbeing:-4,text:"The deduction came off before the pay reached you. On the first of the month you had four hundred baht."}]},"She went to the private college. They took it out of your salary at source, before you saw it.")]),
+ scene('b_teacher_coop','money',30,50,[era(1975),of('bureaucratic_class')],'The co-operative loan',
+  "The local co-operative will lend you the tuition money if you can find two guarantors. A girl in the family has a place at a private college. She brings the envelope to dinner and leaves it by your plate.",[
+  o('no','Do not sign',{wellbeing:-1},"She went to the provincial college. The morning she left, you carried her bag to the bus."),
+  o('sign','Sign and borrow',{cash:80000,wellbeing:1,later:[{after:15,cash:-160000,wellbeing:-4,text:"After the loan payment on the first of the month, you had four hundred baht left."}]},"She went to the private college. You kept the repayment slip under the rice tin so you would see it every morning.")]),
 
  // Work and moving
  scene('b_taxi_lease','work',25,50,[era(1992,2015),city,male],'Six hundred a day',
@@ -289,10 +289,10 @@ export const BANK_ENCOUNTERS=[
   o('go','Take the post',{cash:30000,wellbeing:1,skills:{eq:2},risk:.02,deathCause:"You took the post in Yala. A motorcycle slowed beside the school pickup on a morning in the rains."},"The children stood up when you came in. The escort sat at the back with his rifle and copied the alphabet."),
   o('pay','Pay the clerk',{cash:-60000,wellbeing:-3},"You got a school in Songkhla. A colleague asked how, and you talked about the weather.")]),
  scene('b_south_market','work',30,60,[era(2005,2015),at('pak-phanang')],'The Tuesday run to Pattani',
-  "You have driven dried fish to the market in Pattani every Tuesday for twenty years. Last month a bomb went off by the stall next to yours. Your buyer there has known you since before his children were born.",[
-  o('stop','Stop going',{cash:-18000,wellbeing:-2},"He rang once in the Ramadan month. You did not know what to say about the weather either."),
-  o('go','Keep going on Tuesdays',{cash:12000,wellbeing:-1,skills:{drive:1},risk:.01,deathCause:"You kept going on Tuesdays. It was the second bomb that killed people, the one that waited."},"You changed the day and parked in a different place. He came out with tea, like before."),
-  o('meet','Meet him halfway at Hat Yai',{cash:2000,wellbeing:1,skills:{eq:1}},"You met at a petrol station. His boy had grown, and he sat in the truck.")]),
+  "A trader in Pattani has offered you the Tuesday dried-fish run. You have already paid for the first load. Last month a bomb went off beside his stall. He rings to ask if you are still coming.",[
+  o('stop','Sell the load close to home',{cash:-18000,wellbeing:-2},"You sold it for less than you paid. The trader called once during Ramadan. You spoke about the weather."),
+  o('go','Take the Tuesday run',{cash:12000,wellbeing:-1,skills:{drive:1},risk:.01,deathCause:"You took the Tuesday run. A second explosion killed several people at the market."},"The trader brought you tea. After that first Tuesday you agreed to do the run on a different day."),
+  o('meet','Meet him halfway at Hat Yai',{cash:2000,wellbeing:1,skills:{eq:1}},"You met at a petrol station. He brought his son, who helped move the sacks.")]),
 
  // Phones, gigs, scams
  scene('b_good_morning','connection',55,75,[era(2013)],'Pictures of lotus flowers',

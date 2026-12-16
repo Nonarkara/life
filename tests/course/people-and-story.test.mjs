@@ -66,6 +66,50 @@ test('the grandmother who raised you is not "a grandparent"',()=>{
 test('the shooting claims no testimony the player never gave',()=>{
  assert.doesNotMatch(ENCOUNTERS.find(e=>e.id==='d_attack').prompt,/evidence|last year/);
 });
+test('a clerk can face the college loan without being given a teaching career',()=>{
+ const run=929;
+ let state=begin(configureLife(newLife(run*7919+13),{birthYear:1970,class:'bureaucratic_class'}));
+ for(let step=0;step<120&&state.stage==='review';step++){
+  const pending=state.story.pending;
+  if(pending?.id==='b_teacher_coop')break;
+  if(pending){
+   const options=encounterById(pending.id).options.filter(o=>choiceAvailable(state,o));
+   state=resolveEncounter(state,options[(run+step)%options.length].id,.05);
+   continue;
+  }
+  const pivot=pendingPivots(state)[0];
+  if(pivot){
+   const options=openOptions(pivot,state);
+   state=applyPivot(state,pivot,options[(run+step)%options.length].id);
+   continue;
+  }
+  state=live(state);
+ }
+ assert.equal(state.age,35);
+ assert.ok(state.story.seen.some(r=>r.id==='r_actor_1'&&r.choice==='clerk'));
+ assert.equal(state.story.pending?.id,'b_teacher_coop');
+ const scene=encounterById(state.story.pending.id);
+ assert.match(scene.prompt,/two guarantors/);
+ assert.doesNotMatch(scene.title+' '+scene.prompt,/teacher|staff room/i);
+ const saved=JSON.parse(JSON.stringify(state));
+ assert.ok(validate(saved),'a life with a pending loan still loads');
+ const expected=[['no',0],['sign',80000]];
+ for(const [id,cash] of expected){
+  const result=resolveEncounter(saved,id,.05);
+  assert.equal(result.story.seen.at(-1).choice,id);
+  assert.equal(result.story.seen.at(-1).effects.cash,cash);
+  assert.equal(result.finance.available-saved.finance.available,cash);
+ }
+});
+test('a new delivery route and a watch purchase do not invent decades of work',()=>{
+ const delivery=encounterById('b_south_market');
+ const watch=encounterById('g_rolex');
+ assert.match(delivery.prompt,/offered you the Tuesday dried-fish run/);
+ assert.doesNotMatch(delivery.prompt+' '+watch.prompt,/twenty years/);
+ assert.deepEqual(delivery.options.map(({id,cash})=>[id,cash]).sort(),[
+  ['go',12000],['meet',2000],['stop',-18000],
+ ]);
+});
 test('a partner with a name is called by it, and someone alone is not given one',()=>{
  const at25={...begin(configureLife(newLife(2),{birthYear:1981})),age:25},paired=applyPivot({...at25,story:{...at25.story,pending:null}},pivotById('partner-choice'),'your-own');
  const name=paired.story.people.partner;
