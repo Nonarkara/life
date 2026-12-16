@@ -14,9 +14,9 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 // ponytail: palette is per-channel levels, not a fixed 16-colour table; swap for a LUT if exact palettes matter.
 const Retro={
- uniforms:{tDiffuse:{value:null},grid:{value:new T.Vector2(1,1)},time:{value:0},outline:{value:1},levels:{value:16}},
+ uniforms:{tDiffuse:{value:null},grid:{value:new T.Vector2(1,1)},time:{value:0},outline:{value:1},night:{value:0},levels:{value:16}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 grid;uniform float time,outline,levels;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 grid;uniform float time,outline,levels,night;varying vec2 vUv;
  float b2(vec2 a){return fract(a.x*.5+a.y*a.y*.75);}
  float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
  float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
@@ -24,14 +24,21 @@ const Retro={
  vec3 at(vec2 g){return texture2D(tDiffuse,(g+.5)/grid).rgb;}
  void main(){
   vec2 g=floor(vUv*grid);vec3 c=at(g);
-  float l=luma(c),e=0.;
-  if(outline>.5){e=max(max(abs(l-luma(at(g+vec2(1.,0.)))),abs(l-luma(at(g+vec2(0.,1.))))),max(abs(l-luma(at(g-vec2(1.,0.)))),abs(l-luma(at(g-vec2(0.,1.))))));}
+  float l=luma(c),ink=0.;
+  // One unbroken pen line: compare the two sides of a pixel, and ink only the darker side.
+  if(outline>.5){
+   float r=luma(at(g+vec2(1.,0.))),w=luma(at(g-vec2(1.,0.))),u=luma(at(g+vec2(0.,1.))),d0=luma(at(g-vec2(0.,1.)));
+   float ex=abs(r-w),ey=abs(u-d0),mid=ex>ey?(r+w)*.5:(u+d0)*.5;
+   ink=smoothstep(.2,.36,max(ex,ey))*step(l,mid);
+  }
   // Minimalist architectural print grade: luminous warm paper highlights, cool ink shadows, crisp subtle lines.
   c=pow(c,vec3(.92));c=mix(vec3(luma(c)),c,1.16);c=mix(c,c*vec3(1.04,1.01,.95),.45);
   c=mix(c+(vec3(.14,.23,.27)-c)*.14,c,smoothstep(.08,.55,l));
+  // Moonlight: what is not lit by a lamp turns blue, so the warm windows carry the scene.
+  float lamp=smoothstep(.2,.42,(c.r-c.b)/max(c.r,.01))*smoothstep(.15,.3,l);
+  c=mix(c,vec3(luma(c))*vec3(.62,.86,1.3)*.78+c*vec3(.18,.24,.34)+vec3(.012,.026,.05),night*(1.-lamp)*.78);
   float d=b4(g)-.5;c=floor(c*(levels-1.)+.5+d*.14)/(levels-1.);
-  float edge=step(.26,e)*(1.-step(.78,l));
-  c=mix(c,vec3(.1,.16,.15),edge*.52);
+  c=mix(c,vec3(.1,.16,.15),ink*.5);
   c+=(hash(g)-.5)*.008;
   float v=distance(vUv,vec2(.5));c*=1.-smoothstep(.5,.92,v)*.12;
   gl_FragColor=vec4(c,1.);}`
@@ -64,7 +71,7 @@ export function createPost(renderer,scene,camera){
   setSize(w,h,coarse=1){const dpr=devicePixelRatio||1,cell=Math.max(2,Math.round(1.4*dpr*coarse)),gw=Math.ceil(w*dpr/cell),gh=Math.ceil(h*dpr/cell);renderer.setPixelRatio(1);renderer.setSize(gw,gh,false);composer.setPixelRatio(1);composer.setSize(gw,gh);retro.uniforms.grid.value.set(gw,gh);},
   // The eye-level moments build a new scene each time and share this same finish.
   use(nextScene,nextCamera){renderPass.scene=nextScene;renderPass.camera=nextCamera;},
-  setNight(on){if(on!==night){night=on;apply();}},
+  setNight(lit){retro.uniforms.night.value=lit;if((lit>.5)!==night){night=lit>.5;apply();}},
   // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. `pace` is how often
   // the caller means to paint: the world asks for 30 a second, so 33 ms is on time, not slow.
   render(pace=1000/30){

@@ -109,3 +109,10 @@ verdict, with the same reading order in the document and on a phone.
 Adapted from [Inkline Town by Sandro Maglione](https://github.com/SandroMaglione/inkline-town/tree/2a0fe9a71a612339c6c1d0dc528cf9bc0b146842),
 particularly the way its phone HUD keeps the active task beside the town and
 folds secondary controls. Life uses its existing renderer, controls and records.
+
+## World finish — 16 December 2026
+The owner asked for a more artistic, more communicative picture that costs the device less.
+- The canvas is the pixel grid (`render-post.js` `setSize`); CSS enlarges it with `image-rendering: pixelated`. Never draw finer than the grid.
+- Amber ring under the feet = the player. It is the only ring in the world.
+- Night is moonlight blue everywhere a lamp does not reach; lamplit rooms and windows stay warm.
+- Ink is one continuous line on the darker side of an edge. Ground is a broad soft wash; walls darken at the foot. No textures.

@@ -202,6 +202,8 @@ function createScene(original){
  const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),a=g.createRadialGradient(32,32,2,32,32,31);a.addColorStop(0,'rgba(0,0,0,.62)');a.addColorStop(.5,'rgba(0,0,0,.34)');a.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=a;g.fillRect(0,0,64,64);return new T.CanvasTexture(c);})();
  const MAX_SHADOWS=24,quad=new T.PlaneGeometry(1,1);quad.rotateX(-Math.PI/2);
  const decals=new T.InstancedMesh(quad,new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,color:'#202428',toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),MAX_SHADOWS);decals.frustumCulled=false;decals.count=0;board.add(decals);
+ // Amber is the player everywhere in this game; in a crowd it is the ring under their own feet.
+ const you=new T.Mesh(new T.RingGeometry(.27,.32,28).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#f59e0b',toneMapped:false,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));you.visible=false;board.add(you);
  // --- the cast
  const actors={mother:createCharacter({shirt:'#718979',sex:'female',plain:true}),father:createCharacter({shirt:'#87735c',plain:true}),player:createCharacter({shirt:'#bd914d',plain:true}),partner:createCharacter({shirt:'#8a7a6a',plain:true}),kid:createCharacter({shirt:'#b5553c',plain:true})};
  for(const actor of Object.values(actors)){board.add(actor.root);actor.root.visible=false;}
@@ -294,6 +296,7 @@ function createScene(original){
   const parentsHere=here===homeRegion(state.birth,age)||childhoodAway(state.birth,age);
   for(const name of ['mother','father']){const a=actors[name];if(!(parentsHere&&family[name])){a.root.visible=false;continue;}place(a,relabel(walkEnv(name),P,name),{elder:age+28>=60||!!household(state.birth)[name]?.elder||childhoodAway(state.birth,age),scale:1});}
   if(age>=1)place(actors.player,relabel(activity,P,'player'),{elder:age>=60,scale:statureOf(age)});else actors.player.root.visible=false;
+  you.visible=age>=1&&actors.player.root.visible;if(you.visible){you.position.copy(actors.player.root.position);you.position.y+=.016;you.scale.setScalar(Math.max(.7,statureOf(age))*Math.max(1,cam.span/11));}
   // A partner shares the player's mornings and evenings at home; by day they are out.
   const [roomX,roomZ]=context.residence.base,familyHome=context.residence.id==='family';
   if(family.partner&&(t<8||t>=46))place(actors.partner,familyHome?{x:roomX+.82,y:roomZ+2.45,dx:0,dy:0,moving:false,facing:-Math.PI/2,pose:'cook'}:{x:roomX+3.35,y:roomZ+1.95,dx:0,dy:0,moving:false,facing:Math.PI,pose:'rest'},{elder:age>=62,scale:.98});else actors.partner.root.visible=false;
@@ -320,7 +323,7 @@ function createScene(original){
   sunDir.set(Math.cos(az)*Math.cos(hour.el),Math.sin(hour.el),.62*Math.sin(az)*Math.cos(hour.el)+.28).normalize();
   // A step of the sun is the only thing that needs a new shadow map; a paused day costs nothing.
   const step=Math.floor(t*2);if(step!==shadowStep){shadowStep=step;const [cx,cz]=W(clampZone(focus.x),5.5);sun.target.position.set(cx,0,cz);sun.position.copy(sun.target.position).addScaledVector(sunDir,70);sun.updateMatrixWorld();sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;}
-  nightGlow.value=hour.lit*.85;glow.intensity=hour.lit*4.2;glow.position.set(context.residence.base[0]+1.4,1.3,context.residence.base[1]+2);if(mumAtStove){glow.position.set(3.45,1,5.8);glow.intensity=Math.max(glow.intensity,2.4+Math.sin(time*19)*.7);}
+  nightGlow.value=hour.lit*.85;glow.intensity=hour.lit*7.5;glow.position.set(context.residence.base[0]+1.4,1.3,context.residence.base[1]+2);if(mumAtStove){glow.position.set(3.45,1,5.8);glow.intensity=Math.max(glow.intensity,2.4+Math.sin(time*19)*.7);}
   // Weather is the place's, drawn around wherever the life is.
   snow.visible=plan.climate==='cold';rain.visible=(world.flood.visible||plan.rainy&&t>=28&&t<40)&&!snow.visible;
   if(snow.visible){snow.position.set(focus.x,0,focus.y);const p=snowGeo.attributes.position.array;for(let i=0;i<600;i++){p[i*3+1]=(9+((i*0.37)%9)-(time*.55+i*.013)%9)%9;p[i*3]=((i*7.31)%24)-12+Math.sin(time*.6+i)*.15;}snowGeo.attributes.position.needsUpdate=true;}
@@ -362,7 +365,7 @@ function createScene(original){
   // Nothing moved: keep the last picture, spend nothing.
   const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
-  post.setNight(hour.lit>.5);post.render();
+  post.setNight(hour.lit);post.render();
  }
  return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
  }catch(error){disposeScene(scene,renderer,canvas);throw error;}

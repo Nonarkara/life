@@ -95,10 +95,20 @@ export function createBatch(){
 // Windows glow through one shared number, so the whole town lights up from a single write.
 export const nightGlow={value:0};
 export const glowColor={value:new T.Color('#ffc27a')};
+// Hand-painted surfaces without a texture: ground is laid on in broad uneven washes, and a wall
+// darkens toward its foot, which seats a building on the land.
+const PAINT=`
+float spot(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float wash(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(spot(i),spot(i+vec2(1.,0.)),f.x),mix(spot(i+vec2(0.,1.)),spot(i+vec2(1.,1.)),f.x),f.y);}
+float paint(vec3 p,vec3 n){
+ if(n.y>.9&&p.y<.05){return .94+wash(p.xz*.45)*.09;}
+ if(abs(n.y)<.5)return mix(.78,1.,smoothstep(-.05,.95,p.y));
+ return 1.;
+}`;
 function withGlow(shader){
  shader.uniforms.uNight=nightGlow;shader.uniforms.uGlow=glowColor;
- shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float glow;varying float vGlow;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGlow=glow;');
- shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGlow;uniform float uNight;uniform vec3 uGlow;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uGlow*vGlow*uNight;');
+ shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float glow;varying float vGlow;varying vec3 vSpot,vFace;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGlow=glow;vSpot=position;vFace=normal;');
+ shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGlow;varying vec3 vSpot,vFace;uniform float uNight;uniform vec3 uGlow;'+PAINT).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=paint(vSpot,vFace);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uGlow*vGlow*uNight;');
 }
 // One material per batch because a cutaway fades one building, never the town. Programs are shared.
 export function worldMaterial(){const material=new T.MeshLambertMaterial({vertexColors:true});material.onBeforeCompile=withGlow;material.customProgramCacheKey=()=>'diorama-world';return material;}
