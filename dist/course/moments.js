@@ -21,6 +21,8 @@ const pick=(seed,age,list)=>{let h=2166136261;for(const c of `${seed}/${age}/mom
 export const MOMENT_TEXTS=[...new Set([...BANDS.flatMap(b=>b[2]),...Object.values(PLACES).flat()])];
 export function momentFor(state,age){
  const band=BANDS.find(([lo,hi])=>age>=lo&&age<=hi)?.[2]??BANDS[0][2];
+ // A grandchild is in the room only for someone who raised a child long enough ago.
+ const flags=state.story?.flags??{},grandparent=flags.parent!==undefined&&flags.childLost===undefined&&age-flags.parent>=25;
  const place=age>=18?PLACES[homeRegion(state.birth,18)]??[]:[];
- return pick(state.seed,age,[...band,...place]);
+ return pick(state.seed,age,[...band.filter(x=>grandparent||!x.includes('grandchild')),...place]);
 }

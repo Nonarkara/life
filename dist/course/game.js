@@ -37,7 +37,9 @@ import {FOCUSES,FOCUS_HINTS,focusEvidence} from './motivations.js';
 import {initConsole} from './console.js';
 import {openFinance,choiceAvailable,netWorth,monthlyFlow,setBudget} from './finance.js';
 import {renderEnding,balanceRecap} from './ending.js';
-import {rememberedMoments} from './recap.js';
+import {rememberedMoments,chapterStory} from './recap.js';
+import {chapterStoryView} from './chapter-story.js';
+import {questionFor,namePartner} from './people.js';
 import {rememberedLeagueWinner} from './replay-echoes.js';
 import {newStory,encounterById,storyContext,storyText,resolveEncounter,setFamiliar,familiarIds} from './encounters.js';
 import {metScenes,rememberScenes} from './scene-memory.js';
@@ -246,8 +248,9 @@ function questions(){
    when.textContent=t('Age {n}').replace('{n}',String(datedYear-by))+' · '+datedYear;
    badges.append(when);
   }}
- const question=document.createElement('h2');question.id='pivot-title';question.textContent=pivot.heading??pivot.prompt;
- const context=document.createElement('p');context.className='decision-context';context.textContent=pivot.heading?t(pivot.prompt)+' '+t(pivot.context):pivot.context;
+ const say=text=>namePartner(text,state),asked=questionFor(pivot,state);
+ const question=document.createElement('h2');question.id='pivot-title';question.textContent=pivot.heading??asked.prompt;
+ const context=document.createElement('p');context.className='decision-context';context.textContent=pivot.heading?t(asked.prompt)+' '+t(asked.context):asked.context;
  const householdDue=crisisHousehold(state);
  if(householdDue&&pivot.job===1996){
   const guardian=localName(familyGuardians(state)[1].name);
@@ -277,10 +280,10 @@ function questions(){
   } else {
     const button=document.createElement('button');button.type='button';button.className='pivot-option';
     const number=choiceSymbol(choiceSymbolKey(option,{pivot}));
-    const label=document.createElement('span');label.className='pivot-label';label.textContent=option.label;
+    const label=document.createElement('span');label.className='pivot-label';label.textContent=say(option.label);
     const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;
     button.append(number,label,cost,...popLine(pivot.id,option.id));
-    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:option.label,text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
+    button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:say(option.label),text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
  const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,question,context,...(marketChart?[marketChart]:[]));
@@ -614,7 +617,18 @@ function motorbikeMemory(life){
  motorbikeMemoryView=details;
  return details;
 }
+// The story of the chapter that just ended, until it has been read. It is known by seed and age, so a
+// rewind or another life drops it. The tab remembers it, so a reload does not lose the page.
+const STORY_KEY='life-story-unread',storyMark=()=>state.seed+':'+state.age;
+let storyDue=null,storyNode=null;
+try{if(!july)storyDue=sessionStorage.getItem(STORY_KEY);}catch{}
+function tellChapter(){
+ if(july||state.stage!=='review')return;
+ closeStory();storyDue=storyMark();try{sessionStorage.setItem(STORY_KEY,storyDue);}catch{}
+}
+function closeStory(){storyNode?.remove();storyDue=storyNode=null;try{sessionStorage.removeItem(STORY_KEY);}catch{}}
 const decisionStage=initDecisionStage({onDismiss:key=>{
+ if(key?.startsWith('story:')){closeStory();render();return;}
  dismissedDecision=key;
  const origin=offerVisit?.job?'career-offer':offerVisit?.market?'market-offer':offerVisit?.league?'football-seasons':null;
  offerVisit=null;
@@ -634,12 +648,20 @@ const decisionStage=initDecisionStage({onDismiss:key=>{
 }});
 function syncDecisionStage(){
  childUI.hide();yearUI.hide();
+ if(storyDue&&(storyDue!==storyMark()||state.stage!=='review'))closeStory();
  motorbikeArt.hidden=true;
  motorbikeArt.replaceChildren();
  if(travelEvent){decisionStage.show([yearUI.show(travelEvent,travelEvent.origin==='crisis'?localName(familyGuardians(state)[1].name):undefined)],{key:'year:'+travelEvent.age+':'+travelEvent.id,label:'year-event-title',event:travelEvent});return;}
  if(state.stage==='birth'){const q=pendingChildChoice(state,age),key='child:'+q?.age;if(childResult){decisionStage.show([childUI.show(null,childResult)],{key:'child-result:'+state.childhood.choices.length,label:'child-title',result:true});return;}if(q&&dismissedDecision!==key){const prompt=isSchoolPreviewLife(state)&&q.age===9?{...q,context:'Through the wall, you hear the adults talking. There is money for one more year of school. They think your cousin should be the one to go.'}:q;decisionStage.show([childUI.show(prompt,null)],{key,label:'child-title'});return;}decisionStage.hide();return;}
  if(state.stage!=='review'||travel){decisionStage.hide();return;}
  const pending=state.story?.pending;
+ if(storyDue){
+  const lines=chapterStory(state.history.at(-1)),by=birthYearOf(state);
+  if(lines.length){
+   if(!storyNode){storyNode=chapterStoryView(lines,{age:state.age,year:by===null?null:by+state.age,onContinue:()=>{closeStory();render();}});document.body.append(storyNode);}
+   decisionStage.show([storyNode],{key:'story:'+storyMark(),label:'chapter-story-title'});return;
+  }
+ }
  if(decisionOutcome){$('title').textContent=decisionOutcome.label;decisionStage.show([$ ('title'),$('choice-result')],{key:decisionOutcome.key,label:'title',scenario:encounterById(decisionOutcome.scenario)??{id:decisionOutcome.scenario},result:true});return;}
  // A pivot bookmarked after dismissing an incident restores that visible choice.
  // The unresolved incident remains recorded and returns after the replayed choice.
@@ -688,7 +710,7 @@ function showResult(before,after,details={}){
  const sceneId=answer?.pivot??answer?.id;
  if(sceneId&&(details.record||sceneId.startsWith('r_')||sceneId.startsWith('family_exam')||sceneId.startsWith('teen_')||sceneId.startsWith('proposal_')||['care_returns','commitment'].includes(sceneId)||sceneId.startsWith('s_'))){
   const pivot=details.record?pivotById(sceneId):null;
-  const title=pivot?(pivot.heading??pivot.prompt):encounterById(sceneId)?.title;
+  const title=pivot?(pivot.heading??questionFor(pivot,before).prompt):encounterById(sceneId)?.title;
   keepTurningPoint(store,before,{scene:sceneId,title,answer:details.label,met:familiarIds()});
  }
  let box=$('choice-result');if(!box){box=document.createElement('section');box.id='choice-result';box.setAttribute('role','status');$('editor').before(box);}
@@ -807,6 +829,7 @@ function advanceJourney(){
  travel=null;age=state.age;
  tab=pendingPivots(state).length?'questions':state.age===15||state.age===20?'profile':'priorities';
  if(state.stage==='recap')mode='course';
+ tellChapter();
  render();keepPoint(store,state);focusChapter();
 }
 function stepJourney(){

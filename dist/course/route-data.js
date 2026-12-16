@@ -798,7 +798,7 @@ export const ROUTE_DATA=[{"route":"scholar","fit":{"classes":["low_class","worki
         "max": 40,
         "category": "health",
         "title": "The fever",
-        "prompt": "Your son is hot and limp and the clinic in town says the hospital. Before the gold card you paid for every bed. After it you pay for the bus and the days you are not in the field.",
+        "prompt": "You have a son now. Tonight he is hot and limp, and the clinic in town says the hospital. Before the gold card you paid for every bed. After it you pay for the bus and the days you are not in the field.",
         "options": [
         {
           "id": "wait",
@@ -1029,7 +1029,7 @@ export const ROUTE_DATA=[{"route":"scholar","fit":{"classes":["low_class","worki
         "max": 65,
         "category": "family",
         "title": "Nobody to take you",
-        "prompt": "The hospital is free, and the appointment is at eight. There is no one to take you. Your children's numbers ring and ring, and the 600 baht came on the tenth.",
+        "prompt": "The hospital is free, and the appointment is at eight. There is no one to take you. The numbers you know by heart ring and ring, and the 600 baht came on the tenth.",
         "options": [
         {
           "id": "ask",

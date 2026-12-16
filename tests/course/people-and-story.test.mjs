@@ -1,0 +1,78 @@
+// A scene may only speak of people and events this life has, and a chapter's story is told, not filed.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newLife,configureLife,begin,live,validate,flagsOf} from '../../dist/course/sim.js';
+import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
+import {encounterById,resolveEncounter,ENCOUNTERS} from '../../dist/course/encounters.js';
+import {choiceAvailable} from '../../dist/course/finance.js';
+import {siblingsOf,siblingList,raisedByGrandmother} from '../../dist/course/birth-order.js';
+import {familyRecord} from '../../dist/course/family-record.js';
+import {chapterStory} from '../../dist/course/recap.js';
+import {hasPartner,namePartner,questionFor} from '../../dist/course/people.js';
+import {pivotById} from '../../dist/course/pivots.js';
+
+const YEARS=[1949,1955,1970,1975,1981,1990,1997,2000];
+// Walk many lives once; every test below reads the same walk.
+const offers=[],chapters=[];
+for(let i=1;i<=900;i++){
+ let s=begin(configureLife(newLife(i*7919+13),{birthYear:YEARS[i%8],...(i%2?{class:'low_class'}:{})}));
+ for(let g=0;s.stage==='review'&&g<200;g++){
+  const pending=s.story?.pending;
+  if(pending){
+   offers.push([pending.id,s]);const scene=encounterById(pending.id),open=scene.options.filter(o=>choiceAvailable(s,o));
+   const stay=pending.id==='b_left_behind'&&i%3?open.find(o=>o.id==='stay'):null;
+   s=resolveEncounter(s,(stay??open[(i*31+g)%open.length]).id,.05);continue;
+  }
+  const p=pendingPivots(s)[0];if(p){const open=openOptions(p,s);s=applyPivot(s,p,open[(i+g)%open.length].id);continue;}
+  const next=live(s);if(next.age===s.age)break;s=next;chapters.push([s.history.at(-1),s]);
+ }
+ if(i%30===0)assert.ok(validate(JSON.parse(JSON.stringify(s))),'life '+i+' still loads');
+}
+test('the birth card and the persona panel count the same brothers and sisters',()=>{
+ for(let i=1;i<=200;i++){const s=begin(configureLife(newLife(i*31),{birthYear:YEARS[i%8]}));
+  assert.equal(familyRecord(s).sibCount,siblingsOf(s).total-1);
+  assert.equal(siblingList(s).filter(x=>x.older).length,siblingsOf(s).order-1);}
+});
+test('no scene names a relative this life does not have',()=>{
+ const introduces=new Set(['r_isan_daughter_2','r_rice_debt_2','r_rice_debt_4','care_returns','love','teen_boundaries','teen_parenthood']);
+ let checked=0;
+ for(const [id,s] of offers){
+  const e=encounterById(id),said=e.title+' '+e.prompt;if(introduces.has(id))continue;
+  if(/\byour (older |younger )?brother\b(?!-in-law)/i.test(said)){checked++;assert.ok(siblingList(s).some(x=>x.male),id);}
+  if(/\byour (older |younger )?sister\b(?!-in-law)/i.test(said)){checked++;assert.ok(siblingList(s).some(x=>!x.male),id);}
+  if(/\byour (son|daughter|child|children|grandchild)\b/i.test(said)){checked++;assert.notEqual(flagsOf(s).parent,undefined,id);}
+  if(/\byour partner\b|\{partner\}/i.test(said)){checked++;assert.ok(hasPartner(s),id);}
+  if(id==='b_left_behind'){checked++;assert.ok(siblingsOf(s).total>1);}
+ }
+ assert.ok(checked>300,'enough scenes to mean something: '+checked);
+});
+test('the grandmother who raised you is not "a grandparent"',()=>{
+ const own=offers.filter(([id])=>id==='m_grandmother'),other=offers.filter(([id])=>id==='m_grandparent');
+ assert.ok(own.length>0&&other.length>0);
+ assert.ok(own.every(([,s])=>raisedByGrandmother(s)));assert.ok(other.every(([,s])=>!raisedByGrandmother(s)));
+});
+test('the shooting claims no testimony the player never gave',()=>{
+ assert.doesNotMatch(ENCOUNTERS.find(e=>e.id==='d_attack').prompt,/evidence|last year/);
+});
+test('a partner with a name is called by it, and someone alone is not given one',()=>{
+ const at25={...begin(configureLife(newLife(2),{birthYear:1981})),age:25},paired=applyPivot({...at25,story:{...at25.story,pending:null}},pivotById('partner-choice'),'your-own');
+ const name=paired.story.people.partner;
+ assert.ok(paired.pivots.at(-1).note.includes(name));
+ assert.ok(questionFor(pivotById('parent-ill'),paired).context.startsWith(name));
+ assert.equal(namePartner('Share it with your partner',paired),'Share it with '+name);
+ assert.doesNotMatch(questionFor(pivotById('parent-ill'),at25).context,/partner/i);
+ assert.doesNotMatch(questionFor(pivotById('house-travel'),at25).prompt,/partner/i);
+ assert.ok(!openOptions(pivotById('parent-ill'),at25).some(o=>o.id==='split'));
+});
+test('every chapter has a story, short, led by what an earlier choice brought back',()=>{
+ let answered=0;
+ for(const [row] of chapters){
+  const lines=chapterStory(row);
+  assert.ok(lines.length>=1&&lines.length<=3,'lines '+lines.length);assert.ok(lines.join(' ').length<520,lines.join(' '));
+  assert.equal(new Set(lines).size,lines.length);
+  assert.doesNotMatch(lines.join(' '),/\d\. \d+%/,'a decimal stays whole');
+  if(row.consequences?.length){answered++;assert.equal(lines[0],row.consequences[0].text);}
+  for(const e of row.events??[])if(e.origin==='life')assert.ok(!lines.some(l=>l.includes(e.text)),'a moment with its own card is not told twice');
+ }
+ assert.ok(answered>50);
+});

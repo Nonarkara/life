@@ -44,7 +44,7 @@ try{
  const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('life-course-v2')));
  const seen=page.locator('.decision-dialog[open]');
  const review=page.locator('.school-review');
- const next=page.locator('#year-event-continue:visible,#decision-continue:visible,#next-moment:visible').first();
+ const next=page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible,#next-moment:visible').first();
  const shot=async label=>{if(filePrefix)await page.screenshot({path:filePrefix+'-'+label+'.png'});};
  await page.goto(base+'/?lang='+language,{waitUntil:'domcontentloaded'});
  const ordinary=page.locator('#overview .actions .begin');
@@ -88,7 +88,7 @@ try{
    const nextId=await next.evaluateAll(els=>els[0]?.id??null);
    if(nextId){
     if(watching&&nextId==='next-moment'){
-     await page.locator('#year-event-continue:visible,.decision-dialog[open],.school-review:visible').first().waitFor();
+     await page.locator('#chapter-story-continue:visible,#year-event-continue:visible,.decision-dialog[open],.school-review:visible').first().waitFor();
     }else await page.locator('#'+nextId+':visible').click().catch(()=>{});
     continue;
    }

@@ -1,5 +1,6 @@
 // Deterministic, specific family details (named parents/guardians, occupations,
 // and siblings) derived from a life's seed, class, and household without mutating save state.
+import {siblingList} from './birth-order.js';
 import {rand} from './rand.js';
 import {t,preferences} from './i18n.js';
 import {household} from './regions.js';
@@ -51,7 +52,7 @@ export function familyRecord(life){
  const guardians=familyGuardians(life).map(({name,job,role})=>
   `${localName(name)} · ${t(role[0].toUpperCase()+role.slice(1))} · ${t(job)}`).join(' / ');
 
- const sibCount=Math.floor(rand(seed,0,'fam-sib-n')*4);
+ const siblings=siblingList(life),sibCount=siblings.length;
  let siblingsText;
  if(sibCount===0){
   siblingsText=t('Only child');
@@ -59,12 +60,12 @@ export function familyRecord(life){
   const used=new Set();
   const list=[];
   for(let i=0;i<sibCount;i++){
-   const isMale=rand(seed,i+1,'fam-sib-sex')<.5;
+   const {male:isMale,older}=siblings[i];
    const pool=isMale?BROTHER_NAMES:SISTER_NAMES;
    let name=pool[Math.floor(rand(seed,i+1,'fam-sib-name')*pool.length)];
    while(used.has(name))name=pool[(pool.indexOf(name)+1)%pool.length];
    used.add(name);
-   const role=rand(seed,i+1,'fam-sib-role')<.5
+   const role=older
     ?(isMale?t('older brother'):t('older sister'))
     :(isMale?t('younger brother'):t('younger sister'));
    list.push(`${localName(name)} (${role})`);

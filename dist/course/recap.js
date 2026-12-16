@@ -14,10 +14,26 @@ export function rememberedMoments(state){
   const outcomes=(state.story?.seen??[]).filter(e=>e.age===row.age).map(e=>e.outcome);
   let outside=row.event??'';
   for(const outcome of outcomes)outside=outside.replace(outcome,'');
-  const sentences=outside.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[];
+  const sentences=outside.split(/(?<=[.!?])\s+/); // at a space, so 13.3% stays whole
   const consequential=sentences.map(s=>s.trim()).filter(s=>s&&!routine.has(s));
   const text=[...consequential,...outcomes].join(' ');
   if(text)moments.push({age:row.age,text});
  }
  return moments;
+}
+// What the last five years were, in two or three lines, read once before the next decision.
+// Answers to earlier choices come first, then this life's own years, then the country's. Moments that
+// already had a card of their own on the way are not told twice.
+export function chapterStory(row){
+ if(!row)return [];
+ const events=row.events??[],answers=(row.consequences??[]).map(c=>c.text),era=events.filter(e=>e.origin==='era');
+ const carded=events.filter(e=>e.origin==='life'||e.origin==='crisis').map(e=>e.text);
+ let own=row.event??'';
+ for(const told of [...answers,...carded,...era.map(e=>e.text)])own=own.replace(told,'');
+ const sentences=own.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+ const telling=sentences.filter(s=>!routine.has(s)).join(' ');
+ // The heaviest year of the five speaks for the country.
+ const country=[...era].sort((a,b)=>Math.abs(b.wellbeing??0)-Math.abs(a.wellbeing??0))[0]?.text;
+ const lines=[...answers.slice(0,2),telling,country].filter(Boolean).slice(0,3);
+ return lines.length?lines:[sentences.join(' ')].filter(Boolean);
 }

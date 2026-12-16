@@ -4,6 +4,7 @@
 // the other answers are lived instead. The seed is the same in every branch,
 // so the luck is shared and the comparison is fair: the only difference
 // between two roads is the choice.
+import {questionFor} from './people.js';
 import {live,clamp} from './sim.js';
 import {applyPivot,pivotById,openOptions} from './pivots.js';
 
@@ -62,7 +63,7 @@ export function stationAlternatives(state){
       const row=lived.history.at(-1);
       if(!row)continue;
       roads.push({
-        station:state.age,pivot:pivot.id,question:pivot.prompt,taken:record.choice,
+        station:state.age,pivot:pivot.id,question:questionFor(pivot,variant).prompt,taken:record.choice,
         option:option.id,label:option.label,cost:option.cost??'',
         cash:row.cash,health:row.health,wellbeing:row.wellbeing,event:row.event,
       });

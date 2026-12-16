@@ -24,7 +24,7 @@ test('background encounters require actual context, pause time and charge once t
   const cls=CLASS_KEYS.find(c=>e.eligible({intake:{class:c},finance:{debt:1},pathway:'work'}));assert.ok(cls);
   let s=begin(configureLife(newLife(e.id==='class_debt'?1:31),{class:cls}));
   while(s.age<25&&s.stage==='review'){if(s.story.pending){const p=encounterById(s.story.pending.id);s=resolveEncounter(s,p.options.find(o=>choiceAvailable(s,o)).id,.2);}if(e.id==='class_debt'&&s.age===20)s={...s,pathway:'college',major:'medicine'};s=live(s);}
-  assert.equal(s.age,25);s={...s,pathway:'work',story:{...s.story,pending:null}};
+  assert.equal(s.age,25);s={...s,pathway:'work',story:{...s.story,pending:null},...(e.id==='class_family_time'?{pivotFlags:{...s.pivotFlags,parent:20}}:{})}; // a school event needs a child
   assert.ok(validate(s));assert.ok(eligibleEncounters(s).some(c=>c.id===e.id),e.id+JSON.stringify({stage:s.stage,debt:s.finance.debt,seen:s.story.seen.map(e=>[e.id,e.age])}));
   const pending=offerEncounter(s,.2,c=>c.id===e.id);assert.equal(pending.story.pending.id,e.id);assert.equal(live(pending),pending);
   const choice=e.options.find(o=>choiceAvailable(pending,o)),before=JSON.stringify(pending),after=resolveEncounter(pending,choice.id,.2);

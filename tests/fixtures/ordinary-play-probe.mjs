@@ -58,7 +58,7 @@ async function play(birth,watch,toEnd=false){
   const dialog=page.locator('.decision-dialog[open]');
   const plan=page.locator('.chapter-choice:visible');
   const button=page.locator('#commit:visible:enabled');
-  const next=page.locator('#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
+  const next=page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
   const options=dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled');
   if(discovery){
    await page.goto(base+'/?lang='+language,{waitUntil:'domcontentloaded'});

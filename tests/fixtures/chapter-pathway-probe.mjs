@@ -91,7 +91,7 @@ try{
   await commit.click();
   for(let step=0;step<20;step++){
    if((await snapshot()).age===25)break;
-   await page.locator('#year-event-continue:visible,#next-moment:visible').first().click();
+   await page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#next-moment:visible').first().click();
   }
   const played=await snapshot();
   assert.equal(played.age,25);

@@ -9,6 +9,8 @@ import {JULY_EPISODE,crisisQuestions} from './crisis-chapter.js';
 //
 // These are authored game decisions, not advice about a real life.
 import {flagsOf,rand} from './sim.js';
+import {hasPartner,namePartner} from './people.js';
+import {siblingList} from './birth-order.js';
 import {REGIONS,regionIdFor,homeRegion} from './regions.js';
 import {MARKET_PIVOTS,marketFits} from './market-moments.js';
 import {LEAGUE_PIVOTS,leagueFits} from './league-bets.js';
@@ -203,10 +205,10 @@ export const PIVOTS=[
   options:[
    {id:'family',label:'Take the family’s road',cost:'A safer marriage, and a quieter room.',
     effects:{wellbeing:-2,cash:6000},flags:{married:25},locks:{eq:2},
-    note:'You took the road your family had smoothed for you.'},
+    note:'You married {partner}. Your family had smoothed the road for you.'},
    {id:'your-own',label:'Choose the person you want',cost:'Your mother is disappointed, and says so for years.',
     effects:{wellbeing:4,skills:{eq:1}},flags:{married:25,defiedFamily:true},
-    note:'You chose the person your family did not choose for you.'},
+    note:'You chose {partner}, the person your family did not choose for you.'},
    {id:'wait',label:'Wait a year and decide with more distance',cost:'A year of waiting is not a year of yours.',
     effects:{wellbeing:-1,skills:{iq:1}},
     note:'You waited a year before choosing anyone.'}
@@ -296,11 +298,12 @@ export const PIVOTS=[
   id:'parent-ill',station:40,
   prompt:'Your mother is ill and the family needs someone home for the months it will take.',
   context:'Your partner is working. Your work is waiting. Someone has to be at the bedside.',
+  alone:{context:'Your work is waiting. Someone has to be at the bedside.'},
   options:[
    {id:'care',label:'You go home and care for her',cost:'Your own work stops for a while.',
     effects:{cash:-15000,wellbeing:3,skills:{eq:2}},flags:{caredForMother:true},locks:{eq:3},
     note:'You went home to care for your mother.'},
-   {id:'split',label:'Share it with your partner',cost:'Neither of you is fully there.',
+   {id:'split',together:true,label:'Share it with your partner',cost:'Neither of you is fully there.',
     effects:{cash:-5000,wellbeing:-1,skills:{eq:1}},
     note:'You shared the caring with your partner.'},
    {id:'pay',label:'Pay for care and stay at work',cost:'Care is bought, not given. She notices.',
@@ -455,6 +458,7 @@ export const PIVOTS=[
   id:'house-travel',station:65,
   prompt:'Your partner wants to sell the house and travel while you are still able. The family is close by.',
   context:'Selling is easy once. The people who would visit are not coming back.',
+  alone:{prompt:'There is a fair offer for the house. You could sell it and travel while you are still able. The family is close by.'},
   options:[
    {id:'sell',label:'Sell the house and go',cost:'The money and the leaving, together.',
     effects:{cash:20000,wellbeing:5,health:-2,flags:{soldHouse:true}},
@@ -581,7 +585,7 @@ const ADDED={
  'parent-language':s=>during(s,1930,1985)&&s.seed%2===0&&['market','slum','condo','villa'].includes(regionOf(s)?.style),
  'coast-boat':s=>during(s,1930,1990)&&regionOf(s)?.style==='coast',
  'village-buffalo':s=>during(s,1930,1985)&&regionOf(s)?.style==='village',
- 'girl-school':s=>during(s,1930,1975)&&sexOf(s)==='female'&&['low_class','working_class'].includes(bornClass(s)),
+ 'girl-school':s=>siblingList(s).some(x=>x.male)&&during(s,1930,1975)&&sexOf(s)==='female'&&['low_class','working_class'].includes(bornClass(s)),
  'temple-boy':s=>during(s,1930,1975)&&sexOf(s)==='male'&&notRich(s)&&PROVINCES.includes(homeRegion(s.birth,s.age)),
  'go-abroad':s=>during(s,1935,1985)&&(s.pathway==='college'||!!s.major)&&regionOf(s)?.country==='TH',
  'child-city':hasSchoolAgeChild,
@@ -619,7 +623,7 @@ function available(option,state){
   return true;
 }
 export const openOptions=(pivot,state)=>{
- const year=birthYearOf(state),open=pivot.options.filter(option=>available(option,state)&&(option.from===undefined||year===null||year+state.age>=option.from));
+ const year=birthYearOf(state),open=pivot.options.filter(option=>(!option.together||hasPartner(state))&&available(option,state)&&(option.from===undefined||year===null||year+state.age>=option.from));
  // A question with no answer would be a dead end. If the circumstances close
  // every door, the question is asked plainly instead.
  return open.length?open:pivot.options;
@@ -672,7 +676,7 @@ export function applyPivot(state,pivot,optionId){
   // A move takes effect at the next station: scenes already asked at this age belong to the place you were.
   if(option.moveTo&&next.finance)next.finance={...next.finance,region:option.moveTo,regionSince:state.age+5};
   const record={
-    station:state.age,pivot:pivot.id,choice:option.id,note:option.note,
+    station:state.age,pivot:pivot.id,choice:option.id,note:namePartner(option.note?.replaceAll('{partner}',state.story?.people?.partner??'your partner'),state),
     locks:{...(option.locks??{})},effects,skills,flags,
     pathway:option.pathway,
     moved:option.moveTo?{region:state.finance?.region,regionSince:state.finance?.regionSince,to:option.moveTo,since:state.age+5}:undefined,

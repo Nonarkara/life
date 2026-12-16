@@ -152,11 +152,12 @@ ${error.message}`,{cause:error});
      await page.locator('.chapter-choice:visible').first().waitFor();
      assert.equal((await snapshot()).pivots.filter(record=>record.pivot===p.id).length,1);
     }
-    let noDecisionImpact;
+    let noDecisionImpact,told='';
     for(let step=0;step<80;step++){
      const life=await snapshot();
      if(await dialog.count()){
-      const next=dialog.locator('#year-event-continue:visible,#decision-continue:visible');
+      const next=dialog.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible');
+      if(life.age>=result.age&&await dialog.locator('#chapter-story').count())told=await dialog.locator('#chapter-story').innerText();
       if(await next.count()){await next.first().click();continue;}
       const pager=dialog.locator('.decision-pager:visible');
       if(await pager.count()&&(await pager.textContent()).includes('→'))await pager.click();
@@ -175,6 +176,7 @@ ${error.message}`,{cause:error});
      }
      await page.locator('#commit').click();
     }
+    assert.ok(told.includes(translate(result.text,language)),kind+' outcome opens the chapter story');
     const arrived=await snapshot(),row=arrived.history.at(-1);
     assert.equal(arrived.age,result.age);
     assert.ok(row.event.includes(result.text),'the later review ledger records the declined offer');

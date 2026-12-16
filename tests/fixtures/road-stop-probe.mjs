@@ -78,7 +78,7 @@ try{
  await advance.click();
  for(let step=0;step<12;step++){
   if((await read()).age===35)break;
-  await page.locator('#year-event-continue:visible,#next-moment:visible').first().click();
+  await page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#next-moment:visible').first().click();
  }
  assert.equal((await read()).age,35);
  const ending=await read();
@@ -87,7 +87,7 @@ try{
  const receipt=page.locator('.chapter-receipt:visible').filter({hasText:visit});
  for(let step=0;step<12;step++){
   if(await receipt.count())break;
-  const action=page.locator('.decision-dialog[open] .decision-pager:visible,.decision-dialog[open] .pivot-option:visible,.decision-dialog[open] .encounter-choice:visible,#decision-continue:visible').first();
+  const action=page.locator('.decision-dialog[open] .decision-pager:visible,.decision-dialog[open] .pivot-option:visible,.decision-dialog[open] .encounter-choice:visible,#decision-continue:visible,#chapter-story-continue:visible').first();
   await action.click();
  }
  await receipt.waitFor();

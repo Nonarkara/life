@@ -6,7 +6,7 @@ const byPlate=new Map(PALETTES.map(p=>[p.plate,p]));
 const ids=text=>new Set(text.split(' '));
 const pressured=ids('treatment class_family_business class_debt class_ambition class_overtime class_connections class_expectations class_family_pressure class_support_pressure class_housing_pressure class_family_time class_posting_pressure class_name_pressure class_heirloom class_photo class_water_offering class_lantern class_record class_name_plaque th_bangkok_accounting th_bank_merger bully flood_help hard_marriage l_bottom l_borrow l_boss m_debt m_leverage m_crash m_vanished child-roof child-sponsor college-cost stall-paper flood-repair flood-move parent-ill share-offer');
 const hopeful=ids('friend love commitment parenthood mentor friend_late dog l_friends l_kind m_pet project_return');
-const somber=ids('remember remember_mother l_funeral m_grandparent');
+const somber=ids('remember remember_mother l_funeral m_grandparent m_grandmother');
 export const DECISION_TONES={
  urgent:'Urgent moment · time is paused',
  pressured:'Under pressure · time is paused',

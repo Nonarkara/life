@@ -1,3 +1,5 @@
+import {claimsOf} from './people.js';
+import {siblingList,raisedByGrandmother} from './birth-order.js';
 import {RELATIONSHIP_FORKS,proposesFirst,encounterChoice} from './relationship-forks.js';
 import {familyGuardians} from './family-record.js';
 import {rand} from './rand.js';
@@ -149,7 +151,7 @@ ENCOUNTERS.push({...remembrance,id:'remember_mother',min:70,max:70});
 useCategories(id=>byIdLate(id)?.category);
 // House rule: an encounter's first option costs nothing, so a life with an empty purse is never stuck on a question it cannot answer.
 for(const e of ENCOUNTERS){const i=e.options.findIndex(x=>!(x.cash<0)&&!x.requires);if(i>0)e.options=[e.options[i],...e.options.filter((x,k)=>k!==i)];}
-const byId=new Map(ENCOUNTERS.map(e=>[e.id,e]));
+const byId=new Map(ENCOUNTERS.map(e=>[e.id,e])),CLAIMS=new Map(ENCOUNTERS.map(e=>[e.id,claimsOf(e)]));
 export const encounterById=id=>byId.get(id);
 // Scenes this device has met in earlier lives (scene-memory.js). Used only by freshly drawn lives (state.novelty).
 let familiar=new Set();export const setFamiliar=ids=>{familiar=new Set(ids);};export const familiarIds=()=>[...familiar];
@@ -162,8 +164,9 @@ export function eligibleEncounters(state){
 export function offerEncounter(state,roll,keep=()=>true){
  // Offer-time gates. They are not eligibility rules, so a save that already met the scene stays valid.
  // The labourer's road opens at twenty, after the answers at fifteen that lead to it; a classroom bully is not met by someone who has left school.
- const OFFER={b_divorce_papers:s=>together(s),parenthood:s=>together(s),commitment:s=>!proposesFirst(s),proposal_first:s=>!s.story.seen.some(e=>e.id==='commitment'),r_border_pm_1:s=>s.age>=20,bully:s=>s.age<20||['school','college'].includes(s.history?.at(-1)?.pathway)};
- let eligible=eligibleEncounters(state).filter(keep).filter(e=>!OFFER[e.id]||OFFER[e.id](state)).filter(e=>!kinGated(e.id,state.birth?.household)).filter(e=>e.id!=='flood_help'||!state.intake?.class||rand(state.seed,0,'spine:flood_help')<.55);if(!eligible.length)return state;
+ const grandmotherToCome=s=>raisedByGrandmother(s)&&!s.story.seen.some(e=>e.id==='m_grandmother');
+ const OFFER={m_grandparent:s=>!raisedByGrandmother(s),l_funeral:s=>!grandmotherToCome(s),b_left_behind:s=>siblingList(s).length>0,b_south_market:s=>s.age>=40,b_street_clear:s=>s.age>=35,g_rolex:s=>s.age>=40,b_divorce_papers:s=>together(s),parenthood:s=>together(s),commitment:s=>!proposesFirst(s),proposal_first:s=>!s.story.seen.some(e=>e.id==='commitment'),r_border_pm_1:s=>s.age>=20,bully:s=>s.age<20||['school','college'].includes(s.history?.at(-1)?.pathway)};
+ let eligible=eligibleEncounters(state).filter(keep).filter(e=>!OFFER[e.id]||OFFER[e.id](state)).filter(e=>CLAIMS.get(e.id).every(test=>test(state))).filter(e=>!kinGated(e.id,state.birth?.household)).filter(e=>e.id!=='flood_help'||!state.intake?.class||rand(state.seed,0,'spine:flood_help')<.55);if(!eligible.length)return state;
  // An ordinary scene this device met in an earlier life steps aside while an unmet ordinary one, of a
  // different kind from the last scene, is waiting. Story beats, class urgency, arc beats and dated
  // history are never displaced, and replays, shared codes and the daily life are left alone.

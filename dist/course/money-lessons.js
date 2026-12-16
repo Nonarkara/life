@@ -2,6 +2,7 @@
 // most lives reach 60 with too little, too late. Effects are authored game design, not
 // forecasts. Choosing to invest is real in this game: autoInvest() buys funds every period,
 // so the compounding shows up on the balance sheet, not only in the text.
+import {raisedByGrandmother} from './birth-order.js';
 import {experiencedFundLoss,marketFollowup} from './market-evidence.js';
 const opt=(id,label,effects,outcome,later=[])=>({id,label,...effects,outcome,later});
 const L=(after,effects,text,when)=>({after,...effects,text,when});
@@ -61,7 +62,11 @@ export const MONEY_LESSONS=[
   opt('burn','Quit everything and start over',{cash:-60000,wellbeing:3},'You quit, sold things and left.',[L(5,{wellbeing:4},'Starting over was hard and it was yours.',s=>s.seed%2===0),L(5,{cash:-30000,wellbeing:-5},'The same greyness followed you to the new place.',s=>s.seed%2===1)]) ]},
  {id:'m_grandparent',category:'family',min:25,max:25,priority:1,lesson:'The people who raised your parents carry the family’s memory. Ask them while you can.',title:'A grandparent dies',prompt:'Your grandparent has died after a short illness. There is a funeral to arrange and stories no one wrote down.',eligible:s=>s.seed%2===0,options:[
   opt('stay','Attend the rites, then go back to work',{wellbeing:-2},'You helped with the rites and went back to work a week later.'),
-  opt('stories','Help, and record the family’s stories',{cash:-3000,wellbeing:-1,skills:{eq:1}},'You sat with the elders and wrote down what they remembered.',[L(15,{wellbeing:3},'The stories you kept became your children’s and cousins’ history.')]) ]},
+  opt('stories','Help, and record the family’s stories',{cash:-3000,wellbeing:-1,skills:{eq:1}},'You sat with the elders and wrote down what they remembered.',[L(15,{wellbeing:3},'The stories you kept became the family’s history.')]) ]},
+ {id:'m_grandmother',category:'family',min:25,max:25,priority:1,lesson:'Whoever raised you knows you in a way nobody else will. Ask them things while you can.',title:'The grandmother who raised you',prompt:'Your grandmother has died, in the house where she raised you. The family comes from Bangkok on the night bus. At the temple they ask you what she liked to eat, because you are the one who would know.',eligible:s=>s.seed%2===0&&raisedByGrandmother(s),options:[
+  opt('sit','Sit up with her all three nights',{wellbeing:-3},'On the last night you told her about the bus stop. You said you had not minded as much as she thought.',[L(10,{wellbeing:2},'You still talk to your grandmother when you cook. Nobody in the house finds it strange any more.')]),
+  opt('cook','Cook her dish for the offering yourself',{cash:-1000,wellbeing:-2,skills:{eq:1}},'You made it the way she did, with too much chilli. Three relatives asked who had cooked it.',[L(10,{wellbeing:2},'Every year you cook your grandmother’s dish on the day she died. This year a cousin asked you to write it down.')]),
+  opt('leave','Go back to work after the cremation',{wellbeing:-4},'You caught the first bus. Her house key was still in your pocket when you got off.',[L(10,{wellbeing:-1},'Your grandmother’s house has been sold. Her key does not open anything now, and you have kept it.')]) ]},
  {id:'m_pet',category:'family',min:35,max:75,priority:1,lesson:'Grief for an animal is real grief. It measures how much ordinary days were shared.',title:'Your dog is dying',prompt:'Your dog is old and in pain. The vet says it is time.',eligible:s=>{const d=s.story?.flags?.dog;return d!==undefined&&s.age-d===10;},options:[
   opt('stay','Stay with them to the end',{wellbeing:-3,flag:'dogDied'},'You held your dog while the vet worked. The house was very quiet after.',[L(5,{wellbeing:2},'Walks still started at the old time, out of habit. It made you smile.')]),
   opt('treat','Pay for treatment to buy more time',{cash:-25000,wellbeing:-2,flag:'dogDied'},'You paid for treatment. Some good weeks came, then the end.') ]},

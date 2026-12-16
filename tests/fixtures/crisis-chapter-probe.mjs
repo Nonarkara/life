@@ -78,7 +78,7 @@ try{
     assert.ok((await dialog.innerText()).includes(t(story)));
     if(process.env.CRISIS_SHOTS)await page.screenshot({path:process.env.CRISIS_SHOTS+'-'+slot+'-crisis.png'});
    }
-   const next=page.locator('#year-event-continue:visible,#decision-continue:visible,#child-continue:visible,#next-moment:visible').first();
+   const next=page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible,#child-continue:visible,#next-moment:visible').first();
    if(await next.count()){await next.click();continue;}
    await readChoices();
    const options=dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled');

@@ -9,4 +9,8 @@ export function siblingsOf(state){
  const order=1+Math.floor(o*total);
  return {total,order,lostBefore:rand(state.seed,0,'sibs-lost')<(LOST[y]??.03)};
 }
+// The same brothers and sisters, one by one. The birth card names them and scenes are checked against them.
+export const siblingList=state=>{const {total,order}=siblingsOf(state);return Array.from({length:total-1},(_,i)=>({male:rand(state.seed,i+1,'fam-sib-sex')<.5,older:i<order-1}));};
+// The grandmother of "One child on the bus". Where a grandparent already is the household, that death has its own place in the story.
+export const raisedByGrandmother=s=>(s.story?.seen??[]).some(e=>e.id==='b_left_behind'&&e.choice==='stay')&&!['grandmother','grandfather'].includes(s.birth?.household);
 export const orderLabel=({total,order})=>total===1?['Only child']:order===1?['Eldest of {n}',total]:order===total?['Youngest of {n}',total]:['Child number {k} of {n}',total,order];

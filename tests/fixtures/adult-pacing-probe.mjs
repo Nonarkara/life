@@ -54,7 +54,7 @@ try {
   for (let step = 0; step < 240; step++) {
     const life = await read();
     if (life.stage === 'recap') break;
-    const next = dialog.locator('#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
+    const next = dialog.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
     if (await next.count()) {
       await next.click();
       continue;

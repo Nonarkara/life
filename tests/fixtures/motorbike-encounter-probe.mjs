@@ -57,7 +57,7 @@ try {
    for(let step=0;step<48;step++){
     const dialog=page.locator('.decision-dialog[open]');
     if(await dialog.count()){
-     const next=dialog.locator('#decision-continue:visible,#year-event-continue:visible');
+     const next=dialog.locator('#decision-continue:visible,#chapter-story-continue:visible,#year-event-continue:visible');
      if(await next.count()){await next.first().click();continue;}
      await dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled').first().click();
      continue;

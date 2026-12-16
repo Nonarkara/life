@@ -118,7 +118,7 @@ try{
  assert.ok(response.fromServiceWorker());
  await page.locator('#birth-card[open] #birth-begin').click();
  await page.locator('#arrival-choice:visible').click();
- const next=page.locator('#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
+ const next=page.locator('#chapter-story-continue:visible,#year-event-continue:visible,#decision-continue:visible,#child-continue:visible').first();
  const chooseOrdinary=dialog.locator('.pivot-option:visible:enabled,.encounter-choice:visible:enabled').first();
  const commit=page.locator('#commit:visible:enabled');
  const plan=page.locator('.chapter-choice:visible').first();
@@ -131,7 +131,7 @@ try{
    await page.waitForFunction(key=>{
     const life=JSON.parse(localStorage.getItem(key));
     if(life?.age>=10)return true;
-    const actions='#year-event-continue,#decision-continue,#child-continue,'+
+    const actions='#chapter-story-continue,#year-event-continue,#decision-continue,#child-continue,'+
      '.decision-dialog[open] :is(.pivot-option,.encounter-choice),.chapter-choice,#next-moment,#commit';
     return [...document.querySelectorAll(actions)].some(el=>!el.disabled&&
      el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
