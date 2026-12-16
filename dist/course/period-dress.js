@@ -4,6 +4,11 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {lightRamp} from './art-direction.js';
+import {figureSphere} from './character-anime.js';
+// Costumes share their paint: one program and one material per kind, not one per person.
+const paints=new Map(),paint=(key,make)=>{if(!paints.has(key))paints.set(key,make());return paints.get(key);};
+// The skull of each model, measured once; the standing pose is the same for everyone who wears it.
+const skulls=new Map();
 // Rings of {y,rx,rz,z}, low to high, skinned into one surface.
 function loft(rings,seg=18,close=true,from=0,to=Math.PI*2){const p=[],idx=[];rings.forEach((r,j)=>{for(let i=0;i<=seg;i++){const a=from+(to-from)*i/seg;p.push(Math.sin(a)*r.rx+(r.x??0),r.y,Math.cos(a)*r.rz+(r.z??0));}});for(let j=0;j<rings.length-1;j++)for(let i=0;i<seg;i++){const a=j*(seg+1)+i,b=a+seg+1;idx.push(a,a+1,b,b,a+1,b+1);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(idx);g.computeVertexNormals();return g;}
 const UP=new T.Vector3(0,1,0);
@@ -94,27 +99,46 @@ export function dressPeriod(actor,outfit,{elder=false,warm=[.93,.84,.76],matte=f
   else{ball(mid.clone().setY(.03),.036,.026,.09,skinTone,leg);if(outfit.feet==='sandals'){const g=new T.BoxGeometry(.095,.016,.25);g.translate(mid.x,.009,mid.z);weigh(g,leg,dark);const st=new T.BoxGeometry(.09,.012,.024);st.translate(mid.x,.062,mid.z+.03);weigh(st,leg,dark);}}
  }
  // Hats and hair live on the head bone. Use skinned bounds so quantized GLBs never inflate into a body-sized dome.
- let headBox=null;model.align.traverse(o=>{if(o.isSkinnedMesh&&/face/i.test(o.name)){o.computeBoundingBox();const b=o.boundingBox;if(b&&!b.isEmpty()){const c0=body.worldToLocal(o.localToWorld(b.min.clone())),c1=body.worldToLocal(o.localToWorld(b.max.clone()));const cand={min:new T.Vector3(Math.min(c0.x,c1.x),Math.min(c0.y,c1.y),Math.min(c0.z,c1.z)),max:new T.Vector3(Math.max(c0.x,c1.x),Math.max(c0.y,c1.y),Math.max(c0.z,c1.z))};const sx=cand.max.x-cand.min.x,sy=cand.max.y-cand.min.y,sz=cand.max.z-cand.min.z;if(sx>.05&&sx<.45&&sy>.05&&sy<.45&&sz>.05&&sz<.45)headBox=cand;}}});
+ const known=skulls.get(model.id),wide=model.align.scale.x;let headBox=known?{min:known.min.clone(),max:known.max.clone()}:null;if(known)for(const v of [headBox.min,headBox.max])v.set(v.x*wide,v.y,v.z*wide);
+ if(!known)model.align.traverse(o=>{if(o.isSkinnedMesh&&/face/i.test(o.name)){o.computeBoundingBox();const b=o.boundingBox;if(b&&!b.isEmpty()){const c0=body.worldToLocal(o.localToWorld(b.min.clone())),c1=body.worldToLocal(o.localToWorld(b.max.clone()));const cand={min:new T.Vector3(Math.min(c0.x,c1.x),Math.min(c0.y,c1.y),Math.min(c0.z,c1.z)),max:new T.Vector3(Math.max(c0.x,c1.x),Math.max(c0.y,c1.y),Math.max(c0.z,c1.z))};const sx=cand.max.x-cand.min.x,sy=cand.max.y-cand.min.y,sz=cand.max.z-cand.min.z;if(sx>.05&&sx<.45&&sy>.05&&sy<.45&&sz>.05&&sz<.45)headBox=cand;}}});
+ if(!known&&headBox){const flat=v=>new T.Vector3(v.x/wide,v.y,v.z/wide);skulls.set(model.id,{min:flat(headBox.min),max:flat(headBox.max)});}
  if(!headBox)headBox={min:new T.Vector3(head.x-.1,head.y-.02,head.z-.11),max:new T.Vector3(head.x+.1,head.y+.22,head.z+.11)};
  if(hair&&headBox)buildHair(hair,headBox,{weigh,lofted,ball,box,SEG,neck,chest,ids,tip,hairColor:elder?(hair.grey??'#b4b2aa'):hair.color});
  if(outfit.hat&&headBox){const cx=(headBox.min.x+headBox.max.x)/2,cz=(headBox.min.z+headBox.max.z)/2,top=headBox.max.y,rx=(headBox.max.x-headBox.min.x)/2;if(outfit.hat==='ngob'){const g=new T.ConeGeometry(rx*2.5,.13,14,1,true);g.translate(cx,top+.015,cz);weigh(g,SEG.head,'#c8b078');}else if(outfit.hat==='cap'){ball(new T.Vector3(cx,top-.03,cz),rx*1.08,.075,rx*1.1,outfit.hatColor??'#3f5a70',SEG.head);box(rx*1.2,.012,.09,cx,top-.055,cz+rx*1.1,outfit.hatColor??'#3f5a70',0,SEG.head);}else if(outfit.hat==='knit')ball(new T.Vector3(cx,top-.025,cz),rx*1.14,.095,rx*1.16,outfit.hatColor??'#a5533f',SEG.head);}
  const geometry=mergeGeometries(parts,false);for(const p of parts)p.dispose();
  geometry.computeVertexNormals();
- const material=matte?new T.MeshLambertMaterial({vertexColors:true}):new T.MeshToonMaterial({vertexColors:true,gradientMap:lightRamp()});
- const mesh=new T.SkinnedMesh(geometry,material);mesh.frustumCulled=false;mesh.castShadow=!matte;mesh.receiveShadow=!matte;body.add(mesh);
+ const material=paint('cloth'+matte,()=>matte?new T.MeshLambertMaterial({vertexColors:true}):new T.MeshToonMaterial({vertexColors:true,gradientMap:lightRamp()}));
+ const mesh=new T.SkinnedMesh(geometry,material);mesh.frustumCulled=false;mesh.boundingSphere=figureSphere();mesh.castShadow=!matte;mesh.receiveShadow=!matte;body.add(mesh);
  actor.root.updateMatrixWorld(true);
  const skeleton=new T.Skeleton(boneList);
  mesh.bind(skeleton,mesh.matrixWorld.clone());
  // The modern clothes go; hair darkens to the people of this place, and greys with age.
- const hidden=[],made=[material],swapped=[];
+ const hidden=[],swapped=[];
  model.align.traverse(o=>{if(!o.isSkinnedMesh)return;const prior=o.material;
   if(/body/i.test(o.name)){o.visible=false;hidden.push(o);return;}
-  if(/hair/i.test(o.name)){if(hair){o.visible=false;hidden.push(o);return;}const hairMat=new T.MeshToonMaterial({map:elder?null:o.material.map,gradientMap:lightRamp(),alphaTest:elder?0:.35,side:T.DoubleSide,color:elder?'#b4b2aa':'#4a4744'});made.push(hairMat);o.material=hairMat;swapped.push([o,prior]);if(matte)o.castShadow=false;return;}
-  const faceMat=new T.MeshToonMaterial({map:o.material.map,gradientMap:lightRamp(),alphaTest:.35,side:T.DoubleSide,color:new T.Color().setRGB(...warm,T.SRGBColorSpace)});// The source irises are red; people here have brown eyes.
-  faceMat.onBeforeCompile=c=>{c.fragmentShader=c.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(diffuseColor.r>diffuseColor.g*3.4&&diffuseColor.r>diffuseColor.b*3.4)diffuseColor.rgb=vec3(.1,.055,.035)*(.5+diffuseColor.r);');};made.push(faceMat);o.material=faceMat;swapped.push([o,prior]);if(matte)o.castShadow=false;
+  if(/hair/i.test(o.name)){if(hair){o.visible=false;hidden.push(o);return;}const hairMat=paint(['hair',model.id,elder].join(),()=>new T.MeshToonMaterial({map:elder?null:prior.map,gradientMap:lightRamp(),alphaTest:elder?0:.35,side:T.DoubleSide,color:elder?'#b4b2aa':'#4a4744'}));o.material=hairMat;swapped.push([o,prior]);if(matte)o.castShadow=false;return;}
+  const faceMat=paint(['face',model.id,...warm].join(),()=>{const faceMat=new T.MeshToonMaterial({map:prior.map,gradientMap:lightRamp(),alphaTest:.35,side:T.DoubleSide,color:new T.Color().setRGB(...warm,T.SRGBColorSpace)});// The source irises are red; people here have brown eyes.
+  faceMat.onBeforeCompile=c=>{c.fragmentShader=c.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(diffuseColor.r>diffuseColor.g*3.4&&diffuseColor.r>diffuseColor.b*3.4)diffuseColor.rgb=vec3(.1,.055,.035)*(.5+diffuseColor.r);');};return faceMat;});o.material=faceMat;swapped.push([o,prior]);if(matte)o.castShadow=false;
  });
+ const wake=restBones(model,boneList);
  if(headBone)headBone.scale.setScalar(headScale);
- return ()=>{body.remove(mesh);geometry.dispose();skeleton.dispose();for(const x of made)x.dispose();for(const o of hidden)o.visible=true;for(const [o,prior] of swapped)o.material=prior;};
+ return ()=>{wake();body.remove(mesh);geometry.dispose();skeleton.dispose();for(const o of hidden)o.visible=true;for(const [o,prior] of swapped)o.material=prior;};
+}
+// A model has about 105 bones, most of them fingers, skirt and hair that a costume has replaced.
+// Only the bones that move something still on show are placed each frame; the rest wait.
+const reach=new Map();
+function bonesOf(o){
+ const {skinIndex:I,skinWeight:W}=o.geometry.attributes;
+ if(!reach.has(o.geometry)){const used=new Set();for(let i=0;i<I.count;i++)for(let k=0;k<4;k++)if(W.getComponent(i,k)>0)used.add(I.getComponent(i,k));reach.set(o.geometry,[...used]);}
+ return reach.get(o.geometry);
+}
+function restBones(model,worn){
+ const live=new Set(worn),slept=[],trimmed=[],offset=new T.Matrix4();
+ model.align.traverseVisible(o=>{if(!o.isSkinnedMesh)return;const used=bonesOf(o),k=o.skeleton;for(const i of used)live.add(k.bones[i]);
+  k.update=()=>{for(const i of used)offset.multiplyMatrices(k.bones[i].matrixWorld,k.boneInverses[i]).toArray(k.boneMatrices,i*16);if(k.boneTexture)k.boneTexture.needsUpdate=true;};trimmed.push(k);});
+ for(const b of [...live])for(let p=b.parent;p&&p!==model.align&&!live.has(p);p=p.parent)live.add(p);
+ model.align.traverse(o=>{if(o.isBone&&!live.has(o)){o.updateMatrixWorld=()=>{};slept.push(o);}});
+ return ()=>{for(const o of slept)delete o.updateMatrixWorld;for(const k of trimmed)delete k.update;};
 }
 // Hair is a cap over the skull plus whatever this person's style adds, all on the head bone.
 function buildHair(hair,box,{weigh,lofted,ball,box:cube,SEG,neck,chest,ids,tip,hairColor}){

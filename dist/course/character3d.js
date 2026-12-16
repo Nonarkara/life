@@ -4,6 +4,7 @@ import {illustratedMaterial,inkOutline,faceTexture} from './art-direction.js';
 // Bodies differ by sex, build, height, skin, hair and clothing; every option is
 // built once and shown or recoloured by setLook, so a look change costs nothing.
 const ACTIVITY_KEYS=['x','y','dx','dy','pose','moving','facing','distance'];
+function placeIfSeen(force){if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);}
 export const HAIR_STYLES=['short','crop','side','long','bob','bun','ponytail'];
 export function createCharacter({shirt='#bd914d',skin='#b88b69',hair='#323b34',height=1,sex='male',hairStyle,build=1,bottom='#364744',skirt,plain=false}={}){
  const root=new T.Group(),body=new T.Group();body.rotation.order='YXZ';root.add(body);
@@ -184,5 +185,8 @@ export function createCharacter({shirt='#bd914d',skin='#b88b69',hair='#323b34',h
   if(want!==expression){expression=want;const tex=faceTexture(want,{lashes:look.sex==='female',elder});if(tex){headMat.map=tex;headMat.needsUpdate=true;}}
   if(elder){body.rotation.x+=look.stoop?.0:.06;if(!look.greyed){look.greyed=true;hairMat.color.set('#b4b6ae');}}else if(look.greyed){look.greyed=false;hairMat.color.set(look.hair);}
  }
+ // Most of a figure is usually out of sight: props it is not holding, the drawn body under a
+ // costume, whole people who are elsewhere. Nothing hidden needs a place until it is shown.
+ body.traverse(o=>{o.updateMatrixWorld=placeIfSeen;});root.updateMatrixWorld=function(force){if(this.visible||force)T.Object3D.prototype.updateMatrixWorld.call(this,force);};
  return {root,update,setLook,anchors:{head,torso},rig:{body,head,legs,arms,bodyParts,look}};
 }

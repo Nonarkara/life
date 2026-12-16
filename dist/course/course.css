@@ -173,7 +173,7 @@ header>a{font-size:18px}
 .moment-renderer{position:absolute;z-index:1;display:block;opacity:0;transition:opacity .55s ease-out;pointer-events:none}.moment-renderer.on{opacity:1}.moment-renderer[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.moment-renderer{transition:none}}
 
-body.moment-open #world{transform:none!important;transition:none!important}.stage .moment-renderer{image-rendering:auto;aspect-ratio:auto;max-height:none;min-height:0}
+body.moment-open #world{transform:none!important;transition:none!important}.stage .moment-renderer{image-rendering:pixelated;aspect-ratio:auto;max-height:none;min-height:0}
 
 /* Top console: one bar. Phone first, MSH: every box is its text plus padding. */
 .has-top-console body>header,body.has-top-console>header{padding:4px 12px}

@@ -14,16 +14,16 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 // ponytail: palette is per-channel levels, not a fixed 16-colour table; swap for a LUT if exact palettes matter.
 const Retro={
- uniforms:{tDiffuse:{value:null},resolution:{value:new T.Vector2(1,1)},cell:{value:2},time:{value:0},outline:{value:1},levels:{value:16}},
+ uniforms:{tDiffuse:{value:null},grid:{value:new T.Vector2(1,1)},time:{value:0},outline:{value:1},levels:{value:16}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 resolution;uniform float cell,time,outline,levels;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 grid;uniform float time,outline,levels;varying vec2 vUv;
  float b2(vec2 a){return fract(a.x*.5+a.y*a.y*.75);}
  float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
  float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
  float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
- vec3 at(vec2 g){return texture2D(tDiffuse,(g+.5)*cell/resolution).rgb;}
+ vec3 at(vec2 g){return texture2D(tDiffuse,(g+.5)/grid).rgb;}
  void main(){
-  vec2 g=floor(vUv*resolution/cell);vec3 c=at(g);
+  vec2 g=floor(vUv*grid);vec3 c=at(g);
   float l=luma(c),e=0.;
   if(outline>.5){e=max(max(abs(l-luma(at(g+vec2(1.,0.)))),abs(l-luma(at(g+vec2(0.,1.))))),max(abs(l-luma(at(g-vec2(1.,0.)))),abs(l-luma(at(g-vec2(0.,1.))))));}
   // Minimalist architectural print grade: luminous warm paper highlights, cool ink shadows, crisp subtle lines.
@@ -37,26 +37,39 @@ const Retro={
   gl_FragColor=vec4(c,1.);}`
 };
 
+// Is this device keeping up? A gap over 400 ms is a pause, a page being read or a one-off load,
+// never a frame rate, so it is left out. The first window (shader compiles) is ignored.
+export function paceWatch(window){
+ let last=0,spent=0,frames=0,windows=0;
+ return (now,pace=1000/30)=>{
+  const gap=now-last,known=last>0;last=now;if(!known||gap>400)return null;
+  spent+=gap/pace;if(++frames<window)return null;
+  const late=spent/frames;spent=frames=0;return windows++===0?null:late>1.7?'slow':late<1.25?'easy':null;
+ };
+}
 export function createPost(renderer,scene,camera){
- const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:2});
+ const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:4});
  const composer=new EffectComposer(renderer,target);
- const bloom=new UnrealBloomPass(new T.Vector2(1,1),.2,.5,.92);
+ const bloom=new UnrealBloomPass(new T.Vector2(1,1),.35,.5,.76);
  const retro=new ShaderPass(Retro);
  const renderPass=new RenderPass(scene,camera);composer.addPass(renderPass);composer.addPass(bloom);composer.addPass(new OutputPass());composer.addPass(retro);
  // Tier 1: everything. Tier 0: no outline and no glow, so colours never jump.
- let tier=1,frames=0,spent=0,last=0,windows=0,calm=0;
- const apply=()=>{bloom.enabled=tier>=1;retro.uniforms.outline.value=tier>=1?1:0;};
+ const watch=paceWatch(90);let tier=1,calm=0;
+ let night=false;const apply=()=>{bloom.enabled=tier>=1&&night;retro.uniforms.outline.value=tier>=1?1:0;};
+ apply();
  return {
-  // Crisp miniature pixel grid: light enough to keep faces and rooms clean on phones.
-  setSize(w,h,ratio){composer.setPixelRatio(ratio);composer.setSize(w,h);retro.uniforms.resolution.value.set(w*ratio,h*ratio);retro.uniforms.cell.value=Math.max(1.5,Math.round((w<560?1.25:1.5)*ratio));},
+  // The canvas is the pixel grid itself. The browser enlarges it (image-rendering: pixelated), and
+  // a cell is a whole number of screen pixels, so every cell is the same size and perfectly sharp.
+  // Nothing is drawn finer than it will be seen. `coarse` is how far a struggling device backs off.
+  setSize(w,h,coarse=1){const dpr=devicePixelRatio||1,cell=Math.max(2,Math.round(1.4*dpr*coarse)),gw=Math.ceil(w*dpr/cell),gh=Math.ceil(h*dpr/cell);renderer.setPixelRatio(1);renderer.setSize(gw,gh,false);composer.setPixelRatio(1);composer.setSize(gw,gh);retro.uniforms.grid.value.set(gw,gh);},
   // The eye-level moments build a new scene each time and share this same finish.
   use(nextScene,nextCamera){renderPass.scene=nextScene;renderPass.camera=nextCamera;},
-  setNight(night){bloom.strength=night?.35:0;bloom.threshold=night?.76:.99;},
-  // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. The first
-  // window (shader compiles) is ignored; a struggling device steps down, a recovered one steps back up.
-  render(){
-   const now=performance.now();if(last)spent+=Math.min(100,now-last);last=now;retro.uniforms.time.value=now/1000;
-   if(++frames===90){const avg=spent/89;if(windows++>0){if(avg>24&&tier>0){tier--;apply();}else if(avg<15&&tier<1&&++calm>=3){tier++;apply();calm=0;}}frames=0;spent=0;}
+  setNight(on){if(on!==night){night=on;apply();}},
+  // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. `pace` is how often
+  // the caller means to paint: the world asks for 30 a second, so 33 ms is on time, not slow.
+  render(pace=1000/30){
+   const now=performance.now();retro.uniforms.time.value=now/1000;
+   const verdict=watch(now,pace);if(verdict==='slow'&&tier>0){tier--;apply();}else if(verdict==='easy'&&tier<1&&++calm>=3){tier++;apply();calm=0;}
    composer.render();
   },
   get tier(){return tier;},

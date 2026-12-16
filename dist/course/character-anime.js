@@ -14,6 +14,9 @@ const HEIGHT=1.8,HANG=1.38;
 export const animeAssetBase=moduleURL=>new URL('../course/anime/cast/',moduleURL);
 const base=animeAssetBase(import.meta.url);
 let cast=null,pending=null;
+// Figures are never culled, and only transparent things need a true depth to sort by. Without a
+// sphere of its own the renderer poses every vertex of each new costume on the CPU to find one.
+export const figureSphere=()=>new T.Sphere(new T.Vector3(0,.9,0),1.2);
 export function loadAnimeCast(){
  if(cast||typeof fetch==='undefined')return Promise.resolve(cast);
  if(!pending)pending=Promise.all(Object.entries(FILES).map(async([id,row])=>{
@@ -78,9 +81,10 @@ export function attachAnime(actor){
  let model=null,wardrobe={top:'#bd8334',bottom:'#303e4c',trim:'#ddd7c6',pattern:0,bottomPattern:0};
  function build(id){
   const source=cast[id],visual=clone(source.gltf.scene),align=new T.Group();align.rotation.y=source.row.turn;align.add(visual);
-  const box=new T.Box3().setFromObject(align),scale=HEIGHT/(box.max.y-box.min.y);align.scale.setScalar(scale);align.position.y=-box.min.y*scale;
+  // Every figure from one model stands the same, so its thousands of vertices are measured once.
+  const box=source.box??=new T.Box3().setFromObject(align),scale=HEIGHT/(box.max.y-box.min.y);align.scale.setScalar(scale);align.position.y=-box.min.y*scale;
   const material=makeVisitorMaterial(source.map,wardrobe),skeletons=new Set();
-  visual.traverse(o=>{if(o.isSkinnedMesh){o.material=material;o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;skeletons.add(o.skeleton);}});
+  visual.traverse(o=>{if(o.isSkinnedMesh){o.material=material;o.frustumCulled=false;o.boundingSphere=figureSphere();o.castShadow=true;o.receiveShadow=true;skeletons.add(o.skeleton);}});
   const bones={};for(const key in source.names){const b=visual.getObjectByName(source.names[key]);if(b)bones[key]=b;}
   const drive=createAnimePoseDriver(bones,align,actor.rig);
   body.add(align);

@@ -23,7 +23,7 @@ import {crowdRoster,crowdActivity,youthRoster} from './diorama-cast.js';
 import {visitorWardrobe,applyWardrobe,setVisitorTopColour} from './cast-wardrobe.js';
 import {youthsInOwnClothes} from './moment-plan.js';
 import {furnishHome,buildHomeShell} from './home3d.js';
-import {createPost} from './render-post.js';
+import {createPost,paceWatch} from './render-post.js';
 import {buildOpenHouses,posts} from './open-houses3d.js';
 import {setHomeLift} from './district-layout.js';
 import {lotLift} from './diorama-plan.js';
@@ -78,14 +78,15 @@ function hourAt(t,out){
 function createScene(original){
  const canvas=document.createElement('canvas');canvas.className='world-renderer';canvas.setAttribute('role','img');original.before(canvas);
  let renderer;
- try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',stencil:false});}catch(error){canvas.remove();throw error;}
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1;
+ try{renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance',stencil:false});}catch(error){canvas.remove();throw error;}
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
- const scene=new T.Scene();try{scene.background=new T.Color('#d6ccb5');
+ const scene=new T.Scene();scene.matrixWorldAutoUpdate=false;// update() places everything once; the renderer need not do it again.
+ try{scene.background=new T.Color('#d6ccb5');
  const camera=new T.PerspectiveCamera(FOV,1,4,260);
  const hemi=new T.HemisphereLight('#f4e9c6','#6a8c91',1);scene.add(hemi);
  const sun=new T.DirectionalLight('#fff2d1',2.5);sun.castShadow=true;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.intensity=.6;sun.shadow.radius=4;scene.add(sun,sun.target);
- const coarse=matchMedia?.('(pointer: coarse)')?.matches;sun.shadow.mapSize.set(coarse?1536:2048,coarse?1536:2048);
+ const coarse=matchMedia?.('(pointer: coarse)')?.matches;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);
  Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:1,far:150});
  // The table the model stands on: only the shadow is drawn, over the sky colour.
  const table=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.28}));table.rotation.x=-Math.PI/2;table.position.y=-1.3;table.receiveShadow=true;scene.add(table);
@@ -193,7 +194,7 @@ function createScene(original){
  // Weather: snow where the place is cold, rain in the flood years.
  const flakes=new Float32Array(600*3);for(let i=0;i<600;i++){flakes[i*3]=Math.random()*24-12;flakes[i*3+1]=Math.random()*9;flakes[i*3+2]=Math.random()*24-12;}
  const snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(flakes,3));
- const snow=new T.Points(snowGeo,new T.PointsMaterial({color:'#ffffff',size:2.4,sizeAttenuation:false,transparent:true,opacity:.85,depthWrite:false}));snow.visible=false;snow.frustumCulled=false;board.add(snow);
+ const snow=new T.Points(snowGeo,new T.PointsMaterial({color:'#ffffff',size:1.8,sizeAttenuation:false,transparent:true,opacity:.85,depthWrite:false}));snow.visible=false;snow.frustumCulled=false;board.add(snow);
  const drops=new Float32Array(400*6),dropY=new Float32Array(400);for(let i=0;i<400;i++){const x=Math.random()*24-12,z=Math.random()*24-12;dropY[i]=Math.random()*9;drops.set([x,dropY[i],z,x+.04,dropY[i]-.38,z+.04],i*6);}
  const rainGeo=new T.BufferGeometry();rainGeo.setAttribute('position',new T.BufferAttribute(drops,3));
  const rain=new T.LineSegments(rainGeo,new T.LineBasicMaterial({color:'#c9d8dc',transparent:true,opacity:.45,depthWrite:false}));rain.visible=false;rain.frustumCulled=false;board.add(rain);
@@ -229,19 +230,28 @@ function createScene(original){
   actor.undress?.();actor.undress=null;actor.rig.look.headScale=1;actor.rig.look.stoop=0;actor.update(STAND,age,1e7,{world:FIGURE,scale:1});
   const model=actor.anime.model();if(model)applyWardrobe(model.material,visitorWardrobe(index,false));actor.dressStamp=stamp;
  }
+ // A new chapter re-dresses up to 28 people. Done in one frame that froze a phone for seconds, so
+ // the family goes first and the street follows, a few milliseconds of sewing per frame.
+ let wardrobe=[];
+ function dressNext(){
+  const end=performance.now()+6;
+  do wardrobe.shift()();while(wardrobe.length&&performance.now()<end);
+  lastSignature='';if(wardrobe.length)window.dispatchEvent(new Event('life-stage-art'));
+ }
  function applyLooks(state,age,here,born,plan,family,time){
+  wardrobe=[];
   const hh=household(state.birth),seed=state.seed,withGrandparents=childhoodAway(state.birth,age),year=plan.year;
   const parentAge=n=>age+26+rand(seed,0,n+'-gap')*6;
-  for(const name of ['mother','father']){const mem=withGrandparents?{sex:name==='mother'?'female':'male',elder:true}:hh[name],from=withGrandparents?here:born,elder=!!mem.elder||parentAge(name)>=60,look=appearance(rand,seed,(withGrandparents?'grand-':'')+name,from,{sex:mem.sex,elder});actors[name].setLook(look);dressActor(actors[name],(withGrandparents?'grand-':'')+name,mem.sex,state,Math.min(90,parentAge(name)),year,{elder,place:plan.place,stoop:elder?.12:0});}
+  for(const name of ['mother','father'])wardrobe.push(()=>{const mem=withGrandparents?{sex:name==='mother'?'female':'male',elder:true}:hh[name],from=withGrandparents?here:born,elder=!!mem.elder||parentAge(name)>=60,look=appearance(rand,seed,(withGrandparents?'grand-':'')+name,from,{sex:mem.sex,elder});actors[name].setLook(look);dressActor(actors[name],(withGrandparents?'grand-':'')+name,mem.sex,state,Math.min(90,parentAge(name)),year,{elder,place:plan.place,stoop:elder?.12:0});});
   const sex=state.intake?.sex??['female','male','intersex'][Math.floor(rand(seed,0,'intake-sex')*3)];
   const look=appearance(rand,seed,'player',born,{sex});
-  actors.player.setLook({...look,shirt:outfitFor(state,'player',sex,age,year,{place:plan.place}).top});dressActor(actors.player,'player',sex,state,age,year,{elder:age>=60,place:plan.place,headScale:headFor(age),stoop:age>=68?.15:age>=60?.08:0});
-  if(family.partner){const ps=rand(seed,0,'partner-sex')<.92?(sex==='female'?'male':'female'):sex;actors.partner.setLook(appearance(rand,seed,'partner',here,{sex:ps}));dressActor(actors.partner,'partner',ps,state,age,year,{elder:age>=62,place:plan.place,stoop:age>=68?.12:0});}
-  if(family.child){const ks=rand(seed,0,'kid-sex')<.5?'female':'male';actors.kid.setLook(appearance(rand,seed,'kid',here,{sex:ks}));dressActor(actors.kid,'kid',ks,state,Math.max(1,family.childAge),year,{place:plan.place,headScale:headFor(family.childAge)});}
+  wardrobe.unshift(()=>{actors.player.setLook({...look,shirt:outfitFor(state,'player',sex,age,year,{place:plan.place}).top});dressActor(actors.player,'player',sex,state,age,year,{elder:age>=60,place:plan.place,headScale:headFor(age),stoop:age>=68?.15:age>=60?.08:0});});
+  if(family.partner)wardrobe.push(()=>{const ps=rand(seed,0,'partner-sex')<.92?(sex==='female'?'male':'female'):sex;actors.partner.setLook(appearance(rand,seed,'partner',here,{sex:ps}));dressActor(actors.partner,'partner',ps,state,age,year,{elder:age>=62,place:plan.place,stoop:age>=68?.12:0});});
+  if(family.child)wardrobe.push(()=>{const ks=rand(seed,0,'kid-sex')<.5?'female':'male';actors.kid.setLook(appearance(rand,seed,'kid',here,{sex:ks}));dressActor(actors.kid,'kid',ks,state,Math.max(1,family.childAge),year,{place:plan.place,headScale:headFor(family.childAge)});});
   lotRoster=plan.abroad?[]:lotCast(plan.rung,seed,age);
-  lotRoster.forEach((row,i)=>{const a=lots[i],elder=row.age>=60,key='lot'+row.rung+row.who;a.setLook(appearance(rand,seed+row.salt*13,key,here,{sex:row.sex,elder}));dressActor(a,key,row.sex,state,row.dressAge??row.age,year,{elder,place:plan.place,cls:row.cls,headScale:headFor(row.age),stoop:elder?.12:0});});
+  lotRoster.forEach((row,i)=>wardrobe.push(()=>{const a=lots[i],elder=row.age>=60,key='lot'+row.rung+row.who;a.setLook(appearance(rand,seed+row.salt*13,key,here,{sex:row.sex,elder}));dressActor(a,key,row.sex,state,row.dressAge??row.age,year,{elder,place:plan.place,cls:row.cls,headScale:headFor(row.age),stoop:elder?.12:0});}));
   roster=[...crowdRoster(plan),...youthRoster(plan,age)];
-  roster.forEach((row,i)=>{const a=crowd[i];a.setLook(appearance(rand,seed+row.salt,'crowd'+row.salt,here,{sex:row.sex,elder:row.elder}));if(row.youth){if(youthsInOwnClothes(year))wearOwnClothes(a,seed+row.salt*37,row.age);else dressActor(a,'youth'+row.salt,row.sex,state,row.age,year,{place:plan.place});return;}dressActor(a,'crowd'+row.salt,row.sex,state,row.child?10:30,year,{elder:row.elder,place:plan.place,stoop:row.elder?.12:0,monk:row.robe,headScale:row.child?1.2:1});});
+  roster.forEach((row,i)=>wardrobe.push(()=>{const a=crowd[i];a.setLook(appearance(rand,seed+row.salt,'crowd'+row.salt,here,{sex:row.sex,elder:row.elder}));if(row.youth){if(youthsInOwnClothes(year))wearOwnClothes(a,seed+row.salt*37,row.age);else dressActor(a,'youth'+row.salt,row.sex,state,row.age,year,{place:plan.place});return;}dressActor(a,'crowd'+row.salt,row.sex,state,row.child?10:30,year,{elder:row.elder,place:plan.place,stoop:row.elder?.12:0,monk:row.robe,headScale:row.child?1.2:1});}));
  }
  let roster=[];
  let lost=false;canvas.addEventListener('webglcontextlost',()=>{
@@ -251,13 +261,13 @@ function createScene(original){
  });
  const hour={sky:new T.Color(),sun:new T.Color(),hs:new T.Color(),hg:new T.Color(),i:1,h:1,el:1,lit:0};
  const focus3=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster(),mood=new T.Color(),shadowM=new T.Matrix4(),shadowScale=new T.Vector3(),sunDir=new T.Vector3();
- let lastFrame=0,frameSum=0,frames=0,quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
+ const pace=paceWatch(60);let quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
  const post=createPost(renderer,scene,camera);
  const cam={x:5.3,z:5.3,span:8},pinAt=new T.Vector3();
  function update(state,age,time,{homeFrame=false,tour=false,pick=null,animating=true,focusSchoolOutcome=false,camera:cameraView="follow"}={}){
   if(lost)throw new Error('Graphics context lost');
   const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
-  if(w!==width||h!==height){width=w;height=h;const dpr=devicePixelRatio||1;renderer.setPixelRatio(Math.min(dpr,[1,1.5,2][quality],Math.sqrt(2.6e6/(w*h))));renderer.setSize(w,h,false);post.setSize(w,h,renderer.getPixelRatio());camera.aspect=w/h;lastSignature='';}
+  if(w!==width||h!==height){width=w;height=h;post.setSize(w,h,[1.5,1.25,1][quality]);camera.aspect=w/h;lastSignature='';}
   const plan=townPlan(state,age),here=plan.regionId,born=regionIdFor(state.birth),family=familyAt(state,age);
   // A move glides across the studio floor; a new life, a reload or reduced motion cuts.
   if(!animating||quietMotion||cameraView!=='follow'||lastSeed!==state.seed){
@@ -270,6 +280,7 @@ function createScene(original){
   if(!world||appliedKey!==plan.key){appliedKey=plan.key;buildWorld(plan);scenery.update(plan);lastLooks='';camReady=false;shadowStep=null;}
   const looks=[appliedKey,state.seed,state.birth?.household,state.intake?.sex,Math.floor(age/5),family.partner,family.child,castReady].join('/');
   if(looks!==lastLooks){lastLooks=looks;applyLooks(state,age,here,born,plan,family,time);}
+  if(wardrobe.length)dressNext();
   const label=original.getAttribute('aria-label')??'Your growing world';
   if(canvas.getAttribute('aria-label')!==label)canvas.setAttribute('aria-label',label);
   const context=routineContext(state,age),goal=state.profiles.at(-1)?.profile.aim??'balance',t=((time%60)+60)%60;
@@ -277,7 +288,8 @@ function createScene(original){
   // Cast placement ----------------------------------------------------------------
   const P=plan,manualWork=context.pathway==='vocational'&&age>=15&&age<60;
   let shadowCount=0;
-  const place=(a,act,opts,y)=>{a.root.visible=true;a.update(act,age,time,{...opts,world:FIGURE});const px=act.x,pz=act.y,fy=y??floorAt(px,pz);a.root.position.y=fy;if(shadowCount<MAX_SHADOWS){const sca=opts.scale??1,len=fy>.1?.55*sca:Math.min(2.2,.6/Math.max(.28,Math.tan(hour.el)))*sca+.25,[sx,sz]=W(sunDir.x,sunDir.z),L=Math.hypot(sx,sz)||1;shadowM.makeRotationY(Math.atan2(-sz,sx));shadowM.scale(shadowScale.set(len*1.3,1,.36*sca));shadowM.setPosition(px-sx/L*len*.5,fy+.012,pz-sz/L*len*.5);decals.setMatrixAt(shadowCount++,shadowM);}};
+  // Nobody steps out half dressed: a figure waits for its first costume.
+  const place=(a,act,opts,y)=>{if(a.anime&&!a.dressStamp){a.root.visible=false;return;}a.root.visible=true;a.update(act,age,time,{...opts,world:FIGURE});const px=act.x,pz=act.y,fy=y??floorAt(px,pz);a.root.position.y=fy;if(shadowCount<MAX_SHADOWS){const sca=opts.scale??1,len=fy>.1?.55*sca:Math.min(2.2,.6/Math.max(.28,Math.tan(hour.el)))*sca+.25,[sx,sz]=W(sunDir.x,sunDir.z),L=Math.hypot(sx,sz)||1;shadowM.makeRotationY(Math.atan2(-sz,sx));shadowM.scale(shadowScale.set(len*1.3,1,.36*sca));shadowM.setPosition(px-sx/L*len*.5,fy+.012,pz-sz/L*len*.5);decals.setMatrixAt(shadowCount++,shadowM);}};
   const walkEnv=name=>routine(name,age,time,goal,context);
   const parentsHere=here===homeRegion(state.birth,age)||childhoodAway(state.birth,age);
   for(const name of ['mother','father']){const a=actors[name];if(!(parentsHere&&family[name])){a.root.visible=false;continue;}place(a,relabel(walkEnv(name),P,name),{elder:age+28>=60||!!household(state.birth)[name]?.elder||childhoodAway(state.birth,age),scale:1});}
@@ -346,7 +358,7 @@ function createScene(original){
   // A building in the way is lifted off the board; its slab stays.
   for(const entry of buildings){const off=age>=1&&hidden.has(entry.group);for(const material of surfacesOf(entry))material.visible=!off;}
   // A phone that cannot hold the frame rate gives up sharpness before it gives up motion.
-  const now=performance.now();if(lastFrame){frameSum+=Math.min(120,now-lastFrame);if(++frames===60){const avg=frameSum/59;frames=0;frameSum=0;if(avg>44&&quality>0){quality--;width=0;}else if(avg<26&&quality<2&&++calm>=4){quality++;calm=0;width=0;}}}lastFrame=now;
+  const verdict=animating?pace(performance.now()):null;if(verdict==='slow'&&quality>0){quality--;width=0;}else if(verdict==='easy'&&quality<2&&++calm>=4){quality++;calm=0;width=0;}
   // Nothing moved: keep the last picture, spend nothing.
   const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
