@@ -113,6 +113,6 @@ folds secondary controls. Life uses its existing renderer, controls and records.
 ## World finish — 16 December 2026
 The owner asked for a more artistic, more communicative picture that costs the device less.
 - The canvas is the pixel grid (`render-post.js` `setSize`); CSS enlarges it with `image-rendering: pixelated`. Never draw finer than the grid.
-- Amber ring under the feet = the player. It is the only ring in the world.
+- Amber arrowhead over the head = the player, drawn through furniture and at every zoom. Nothing else in the world carries one.
 - Night is moonlight blue everywhere a lamp does not reach; lamplit rooms and windows stay warm.
 - Ink is one continuous line on the darker side of an edge. Ground is a broad soft wash; walls darken at the foot. No textures.

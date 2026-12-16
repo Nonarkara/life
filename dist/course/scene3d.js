@@ -203,7 +203,8 @@ function createScene(original){
  const MAX_SHADOWS=24,quad=new T.PlaneGeometry(1,1);quad.rotateX(-Math.PI/2);
  const decals=new T.InstancedMesh(quad,new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,color:'#202428',toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),MAX_SHADOWS);decals.frustumCulled=false;decals.count=0;board.add(decals);
  // Amber is the player everywhere in this game; in a crowd it is the ring under their own feet.
- const you=new T.Mesh(new T.RingGeometry(.27,.32,28).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#f59e0b',toneMapped:false,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));you.visible=false;board.add(you);
+ // This is you: an amber arrowhead over the player, drawn through furniture and at every distance.
+ const you=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,0,0,.17,.24,0,-.17,.24,0],3)),new T.MeshBasicMaterial({color:'#f59e0b',toneMapped:false,transparent:true,depthTest:false,depthWrite:false}));you.renderOrder=9;you.visible=false;scene.add(you);
  // --- the cast
  const actors={mother:createCharacter({shirt:'#718979',sex:'female',plain:true}),father:createCharacter({shirt:'#87735c',plain:true}),player:createCharacter({shirt:'#bd914d',plain:true}),partner:createCharacter({shirt:'#8a7a6a',plain:true}),kid:createCharacter({shirt:'#b5553c',plain:true})};
  for(const actor of Object.values(actors)){board.add(actor.root);actor.root.visible=false;}
@@ -240,20 +241,22 @@ function createScene(original){
   do wardrobe.shift()();while(wardrobe.length&&performance.now()<end);
   lastSignature='';if(wardrobe.length)window.dispatchEvent(new Event('life-stage-art'));
  }
+ // Someone new waits out of sight until dressed, so nobody wears the last person's face.
+ function fit(seed,a,who,job){const id=seed+who;if(a.who!==id){a.who=id;a.waiting=true;}return ()=>{job();a.waiting=false;};}
  function applyLooks(state,age,here,born,plan,family,time){
   wardrobe=[];
   const hh=household(state.birth),seed=state.seed,withGrandparents=childhoodAway(state.birth,age),year=plan.year;
   const parentAge=n=>age+26+rand(seed,0,n+'-gap')*6;
-  for(const name of ['mother','father'])wardrobe.push(()=>{const mem=withGrandparents?{sex:name==='mother'?'female':'male',elder:true}:hh[name],from=withGrandparents?here:born,elder=!!mem.elder||parentAge(name)>=60,look=appearance(rand,seed,(withGrandparents?'grand-':'')+name,from,{sex:mem.sex,elder});actors[name].setLook(look);dressActor(actors[name],(withGrandparents?'grand-':'')+name,mem.sex,state,Math.min(90,parentAge(name)),year,{elder,place:plan.place,stoop:elder?.12:0});});
+  for(const name of ['mother','father'])wardrobe.push(fit(seed,actors[name],(withGrandparents?'grand-':'')+name,()=>{const mem=withGrandparents?{sex:name==='mother'?'female':'male',elder:true}:hh[name],from=withGrandparents?here:born,elder=!!mem.elder||parentAge(name)>=60,look=appearance(rand,seed,(withGrandparents?'grand-':'')+name,from,{sex:mem.sex,elder});actors[name].setLook(look);dressActor(actors[name],(withGrandparents?'grand-':'')+name,mem.sex,state,Math.min(90,parentAge(name)),year,{elder,place:plan.place,stoop:elder?.12:0});}));
   const sex=state.intake?.sex??['female','male','intersex'][Math.floor(rand(seed,0,'intake-sex')*3)];
   const look=appearance(rand,seed,'player',born,{sex});
-  wardrobe.unshift(()=>{actors.player.setLook({...look,shirt:outfitFor(state,'player',sex,age,year,{place:plan.place}).top});dressActor(actors.player,'player',sex,state,age,year,{elder:age>=60,place:plan.place,headScale:headFor(age),stoop:age>=68?.15:age>=60?.08:0});});
-  if(family.partner)wardrobe.push(()=>{const ps=rand(seed,0,'partner-sex')<.92?(sex==='female'?'male':'female'):sex;actors.partner.setLook(appearance(rand,seed,'partner',here,{sex:ps}));dressActor(actors.partner,'partner',ps,state,age,year,{elder:age>=62,place:plan.place,stoop:age>=68?.12:0});});
-  if(family.child)wardrobe.push(()=>{const ks=rand(seed,0,'kid-sex')<.5?'female':'male';actors.kid.setLook(appearance(rand,seed,'kid',here,{sex:ks}));dressActor(actors.kid,'kid',ks,state,Math.max(1,family.childAge),year,{place:plan.place,headScale:headFor(family.childAge)});});
+  wardrobe.unshift(fit(seed,actors.player,'player',()=>{actors.player.setLook({...look,shirt:outfitFor(state,'player',sex,age,year,{place:plan.place}).top});dressActor(actors.player,'player',sex,state,age,year,{elder:age>=60,place:plan.place,headScale:headFor(age),stoop:age>=68?.15:age>=60?.08:0});}));
+  if(family.partner)wardrobe.push(fit(seed,actors.partner,'partner',()=>{const ps=rand(seed,0,'partner-sex')<.92?(sex==='female'?'male':'female'):sex;actors.partner.setLook(appearance(rand,seed,'partner',here,{sex:ps}));dressActor(actors.partner,'partner',ps,state,age,year,{elder:age>=62,place:plan.place,stoop:age>=68?.12:0});}));
+  if(family.child)wardrobe.push(fit(seed,actors.kid,'kid',()=>{const ks=rand(seed,0,'kid-sex')<.5?'female':'male';actors.kid.setLook(appearance(rand,seed,'kid',here,{sex:ks}));dressActor(actors.kid,'kid',ks,state,Math.max(1,family.childAge),year,{place:plan.place,headScale:headFor(family.childAge)});}));
   lotRoster=plan.abroad?[]:lotCast(plan.rung,seed,age);
-  lotRoster.forEach((row,i)=>wardrobe.push(()=>{const a=lots[i],elder=row.age>=60,key='lot'+row.rung+row.who;a.setLook(appearance(rand,seed+row.salt*13,key,here,{sex:row.sex,elder}));dressActor(a,key,row.sex,state,row.dressAge??row.age,year,{elder,place:plan.place,cls:row.cls,headScale:headFor(row.age),stoop:elder?.12:0});}));
+  lotRoster.forEach((row,i)=>wardrobe.push(fit(seed,lots[i],'lot'+row.rung+row.who,()=>{const a=lots[i],elder=row.age>=60,key='lot'+row.rung+row.who;a.setLook(appearance(rand,seed+row.salt*13,key,here,{sex:row.sex,elder}));dressActor(a,key,row.sex,state,row.dressAge??row.age,year,{elder,place:plan.place,cls:row.cls,headScale:headFor(row.age),stoop:elder?.12:0});})));
   roster=[...crowdRoster(plan),...youthRoster(plan,age)];
-  roster.forEach((row,i)=>wardrobe.push(()=>{const a=crowd[i];a.setLook(appearance(rand,seed+row.salt,'crowd'+row.salt,here,{sex:row.sex,elder:row.elder}));if(row.youth){if(youthsInOwnClothes(year))wearOwnClothes(a,seed+row.salt*37,row.age);else dressActor(a,'youth'+row.salt,row.sex,state,row.age,year,{place:plan.place});return;}dressActor(a,'crowd'+row.salt,row.sex,state,row.child?10:30,year,{elder:row.elder,place:plan.place,stoop:row.elder?.12:0,monk:row.robe,headScale:row.child?1.2:1});}));
+  roster.forEach((row,i)=>wardrobe.push(fit(seed,crowd[i],'crowd'+row.salt,()=>{const a=crowd[i];a.setLook(appearance(rand,seed+row.salt,'crowd'+row.salt,here,{sex:row.sex,elder:row.elder}));if(row.youth){if(youthsInOwnClothes(year))wearOwnClothes(a,seed+row.salt*37,row.age);else dressActor(a,'youth'+row.salt,row.sex,state,row.age,year,{place:plan.place});return;}dressActor(a,'crowd'+row.salt,row.sex,state,row.child?10:30,year,{elder:row.elder,place:plan.place,stoop:row.elder?.12:0,monk:row.robe,headScale:row.child?1.2:1});})));
  }
  let roster=[];
  let lost=false;canvas.addEventListener('webglcontextlost',()=>{
@@ -263,13 +266,13 @@ function createScene(original){
  });
  const hour={sky:new T.Color(),sun:new T.Color(),hs:new T.Color(),hg:new T.Color(),i:1,h:1,el:1,lit:0};
  const focus3=new T.Vector3(),eye=new T.Vector3(),ray=new T.Raycaster(),mood=new T.Color(),shadowM=new T.Matrix4(),shadowScale=new T.Vector3(),sunDir=new T.Vector3();
- const pace=paceWatch(60);let quality=2,calm=0,lastCut='',width=0,height=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
+ const pace=paceWatch(60);let quality=2,calm=0,lastCut='',width=0,height=0,ratio=0,lastLooks='',lastTime=null,shadowStep=null,camReady=false,camSpan=0,lastSignature='',cutTick=0,hidden=new Set();
  const post=createPost(renderer,scene,camera);
  const cam={x:5.3,z:5.3,span:8},pinAt=new T.Vector3();
  function update(state,age,time,{homeFrame=false,tour=false,pick=null,animating=true,focusSchoolOutcome=false,camera:cameraView="follow"}={}){
   if(lost)throw new Error('Graphics context lost');
   const w=canvas.clientWidth,h=canvas.clientHeight;if(w<2||h<2)return;
-  if(w!==width||h!==height){width=w;height=h;post.setSize(w,h,[1.5,1.25,1][quality]);camera.aspect=w/h;lastSignature='';}
+  if(w!==width||h!==height||devicePixelRatio!==ratio){width=w;height=h;ratio=devicePixelRatio;post.setSize(w,h,2-quality);camera.aspect=w/h;lastSignature='';}
   const plan=townPlan(state,age),here=plan.regionId,born=regionIdFor(state.birth),family=familyAt(state,age);
   // A move glides across the studio floor; a new life, a reload or reduced motion cuts.
   if(!animating||quietMotion||cameraView!=='follow'||lastSeed!==state.seed){
@@ -291,12 +294,16 @@ function createScene(original){
   const P=plan,manualWork=context.pathway==='vocational'&&age>=15&&age<60;
   let shadowCount=0;
   // Nobody steps out half dressed: a figure waits for its first costume.
-  const place=(a,act,opts,y)=>{if(a.anime&&!a.dressStamp){a.root.visible=false;return;}a.root.visible=true;a.update(act,age,time,{...opts,world:FIGURE});const px=act.x,pz=act.y,fy=y??floorAt(px,pz);a.root.position.y=fy;if(shadowCount<MAX_SHADOWS){const sca=opts.scale??1,len=fy>.1?.55*sca:Math.min(2.2,.6/Math.max(.28,Math.tan(hour.el)))*sca+.25,[sx,sz]=W(sunDir.x,sunDir.z),L=Math.hypot(sx,sz)||1;shadowM.makeRotationY(Math.atan2(-sz,sx));shadowM.scale(shadowScale.set(len*1.3,1,.36*sca));shadowM.setPosition(px-sx/L*len*.5,fy+.012,pz-sz/L*len*.5);decals.setMatrixAt(shadowCount++,shadowM);}};
+  const place=(a,act,opts,y)=>{if(a.waiting||a.anime&&!a.dressStamp){a.root.visible=false;return;}a.root.visible=true;a.update(act,age,time,{...opts,world:FIGURE});const px=act.x,pz=act.y,fy=y??floorAt(px,pz);a.root.position.y=fy;if(shadowCount<MAX_SHADOWS){const sca=opts.scale??1,len=fy>.1?.55*sca:Math.min(2.2,.6/Math.max(.28,Math.tan(hour.el)))*sca+.25,[sx,sz]=W(sunDir.x,sunDir.z),L=Math.hypot(sx,sz)||1;shadowM.makeRotationY(Math.atan2(-sz,sx));shadowM.scale(shadowScale.set(len*1.3,1,.36*sca));shadowM.setPosition(px-sx/L*len*.5,fy+.012,pz-sz/L*len*.5);decals.setMatrixAt(shadowCount++,shadowM);}};
   const walkEnv=name=>routine(name,age,time,goal,context);
   const parentsHere=here===homeRegion(state.birth,age)||childhoodAway(state.birth,age);
   for(const name of ['mother','father']){const a=actors[name];if(!(parentsHere&&family[name])){a.root.visible=false;continue;}place(a,relabel(walkEnv(name),P,name),{elder:age+28>=60||!!household(state.birth)[name]?.elder||childhoodAway(state.birth,age),scale:1});}
   if(age>=1)place(actors.player,relabel(activity,P,'player'),{elder:age>=60,scale:statureOf(age)});else actors.player.root.visible=false;
-  you.visible=age>=1&&actors.player.root.visible;if(you.visible){you.position.copy(actors.player.root.position);you.position.y+=.016;you.scale.setScalar(Math.max(.7,statureOf(age))*Math.max(1,cam.span/11));}
+  you.visible=age>=1&&actors.player.root.visible;if(you.visible){
+   const seated=/^(eat|study|work|floor|rest|ride|recover)$/.test(homeFrame?'eat':activity.pose);
+   you.position.copy(actors.player.root.position).applyMatrix4(board.matrix);you.position.y+=FIGURE*1.8*statureOf(age)*(seated?.9:1)+.1;
+   you.quaternion.copy(camera.quaternion);you.scale.setScalar(.75*Math.max(1,cam.span/9));
+  }
   // A partner shares the player's mornings and evenings at home; by day they are out.
   const [roomX,roomZ]=context.residence.base,familyHome=context.residence.id==='family';
   if(family.partner&&(t<8||t>=46))place(actors.partner,familyHome?{x:roomX+.82,y:roomZ+2.45,dx:0,dy:0,moving:false,facing:-Math.PI/2,pose:'cook'}:{x:roomX+3.35,y:roomZ+1.95,dx:0,dy:0,moving:false,facing:Math.PI,pose:'rest'},{elder:age>=62,scale:.98});else actors.partner.root.visible=false;
@@ -323,7 +330,7 @@ function createScene(original){
   sunDir.set(Math.cos(az)*Math.cos(hour.el),Math.sin(hour.el),.62*Math.sin(az)*Math.cos(hour.el)+.28).normalize();
   // A step of the sun is the only thing that needs a new shadow map; a paused day costs nothing.
   const step=Math.floor(t*2);if(step!==shadowStep){shadowStep=step;const [cx,cz]=W(clampZone(focus.x),5.5);sun.target.position.set(cx,0,cz);sun.position.copy(sun.target.position).addScaledVector(sunDir,70);sun.updateMatrixWorld();sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;}
-  nightGlow.value=hour.lit*.85;glow.intensity=hour.lit*7.5;glow.position.set(context.residence.base[0]+1.4,1.3,context.residence.base[1]+2);if(mumAtStove){glow.position.set(3.45,1,5.8);glow.intensity=Math.max(glow.intensity,2.4+Math.sin(time*19)*.7);}
+  nightGlow.value=hour.lit*.85;glow.intensity=hour.lit*5.5;glow.position.set(context.residence.base[0]+1.4,1.3,context.residence.base[1]+2);if(mumAtStove){glow.position.set(3.45,1,5.8);glow.intensity=Math.max(glow.intensity,2.4+Math.sin(time*19)*.7);}
   // Weather is the place's, drawn around wherever the life is.
   snow.visible=plan.climate==='cold';rain.visible=(world.flood.visible||plan.rainy&&t>=28&&t<40)&&!snow.visible;
   if(snow.visible){snow.position.set(focus.x,0,focus.y);const p=snowGeo.attributes.position.array;for(let i=0;i<600;i++){p[i*3+1]=(9+((i*0.37)%9)-(time*.55+i*.013)%9)%9;p[i*3]=((i*7.31)%24)-12+Math.sin(time*.6+i)*.15;}snowGeo.attributes.position.needsUpdate=true;}
@@ -365,7 +372,7 @@ function createScene(original){
   // Nothing moved: keep the last picture, spend nothing.
   const signature=[w,h,time,age,plan.key,moodName,dock,cam.x.toFixed(3),cam.z.toFixed(3),cam.span.toFixed(3),cameraView,cutKey,family.partner].join('|');
   if(signature===lastSignature&&!renderer.shadowMap.needsUpdate)return;lastSignature=signature;
-  post.setNight(hour.lit);post.render();
+  post.setNight(hour.lit);post.render(animating?undefined:0);
  }
  return {canvas,update,memory:()=>({...renderer.info.memory,frame:renderer.info.render.frame,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,programs:renderer.info.programs?.length}),dispose(){gone=true;disposeWorld();scenery.dispose();for(const a of [...Object.values(actors),...crowd,...lots]){a.undress?.();a.anime?.detach();}tourLine.remove();post.dispose();disposeScene(scene,renderer,canvas);}};
  }catch(error){disposeScene(scene,renderer,canvas);throw error;}

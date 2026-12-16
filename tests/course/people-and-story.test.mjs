@@ -46,6 +46,18 @@ test('no scene names a relative this life does not have',()=>{
  }
  assert.ok(checked>300,'enough scenes to mean something: '+checked);
 });
+test('no choice, outcome or late question assumes a child or a partner either',()=>{
+ const child=/\byour (?:own )?(?:(?:grand)?(?:sons?|daughters?|child|children)|kids?)\b(?!-in-law)/i,partner=/\byour (?:partner|wife|husband|spouse)\b/i;
+ let checked=0;
+ for(const [id,s] of offers){if(id.startsWith('r_')||['l_early_family','care_returns','teen_parenthood','teen_boundaries','love'].includes(id))continue;
+  const e=encounterById(id),all=[e.title,e.prompt,...e.options.flatMap(o=>[o.label,o.outcome,...(o.later??[]).map(l=>l.text)])].join(' ');
+  if(child.test(all)){checked++;assert.notEqual(flagsOf(s).parent,undefined,id);}
+  if(partner.test(all)){checked++;assert.ok(hasPartner(s),id);}
+ }
+ assert.ok(checked>0);
+ assert.ok(offers.some(([id])=>id==='b_allowance'),'old age still has its allowance');
+ assert.doesNotMatch(JSON.stringify(pivotById('empty-house')),/your (own )?children/i);
+});
 test('the grandmother who raised you is not "a grandparent"',()=>{
  const own=offers.filter(([id])=>id==='m_grandmother'),other=offers.filter(([id])=>id==='m_grandparent');
  assert.ok(own.length>0&&other.length>0);

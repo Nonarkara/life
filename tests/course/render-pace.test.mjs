@@ -8,3 +8,4 @@ test('a steady 30 frames a second is on time, and reading a page is not slowness
  assert.deepEqual([...new Set(run(Array(120).fill(100),100))],['easy'],'a close-up that only breathes is meant to paint slowly');
 });
 test('a phone that really is slow is noticed',()=>assert.deepEqual([...new Set(run(Array(120).fill(80)))],['slow']));
+test('a phone that cannot manage two frames a second is noticed too',()=>assert.ok(run(Array(20).fill(700)).includes('slow')));

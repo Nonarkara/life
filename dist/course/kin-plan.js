@@ -1998,17 +1998,17 @@ export const KIN_SCENES={
    "You sold the family house after your mother died.": "You sold the family house after your {mother} died."
   },
   "custom": {
-   "Her things go to strangers, and the money goes to your children.": {
-    "FF": "His things go to strangers, and the money goes to your children."
+   "Her things go to strangers, and so do the rooms.": {
+    "FF": "His things go to strangers, and so do the rooms."
    }
   },
   "customLang": {
-   "Her things go to strangers, and the money goes to your children.": {
+   "Her things go to strangers, and so do the rooms.": {
     "FF": {
-     "th": "ข้าวของของพ่ออีกคนไปอยู่กับคนแปลกหน้า เงินไปถึงลูกๆ ของคุณ",
-     "zh-CN": "他的东西给了陌生人，钱给了你的孩子。",
-     "ja": "もう一人の父の物は見知らぬ人へ、金は子どもたちへ。",
-     "ko": "다른 아버지의 물건은 낯선 이들에게, 돈은 자식들에게 간다."
+     "th": "ข้าวของของพ่ออีกคนไปอยู่กับคนแปลกหน้า ห้องก็เช่นกัน",
+     "zh-CN": "他的东西给了陌生人，房间也是。",
+     "ja": "もう一人の父の物は見知らぬ人へ、部屋もまた。",
+     "ko": "다른 아버지의 물건은 낯선 이들에게 가고, 방들도 그렇다."
     }
    }
   }

@@ -106,7 +106,7 @@ function frame(now){
  for(const {a} of built.people)a.root.position.y=built.lift;
  for(const f of built.flicker)f.material.color.setScalar(.82+Math.sin(clock*23)*.05+Math.sin(clock*7)*.08);
  if(stage.shadows>0){stage.shadows--;renderer.shadowMap.needsUpdate=true;}
- stage.post.use(built.scene,camera);stage.post.setNight(plan.night?.6:0);stage.post.render(t>=1?100:33);
+ stage.post.use(built.scene,camera);stage.post.render(t>=1?100:33);
 }
 function closeBuilt(){if(!stage?.built)return;cancelAnimationFrame(stage.raf);for(const {a,undress} of stage.built.people){undress();a.anime?.detach();}disposeBuilt(stage.built);stage.built=null;stage.id=null;stage.key=null;}
 export const momentMemory=()=>stage?{...stage.renderer.info.memory,frame:stage.renderer.info.render.frame}:null;

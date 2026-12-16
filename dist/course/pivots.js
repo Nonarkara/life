@@ -474,13 +474,13 @@ export const PIVOTS=[
   prompt:'The house is empty now. Your mother’s things are still in the rooms.',
   context:'Selling clears the rooms and fills an account. Keeping leaves the rooms as they are.',
   options:[
-   {id:'sell',label:'Sell it',cost:'Her things go to strangers, and the money goes to your children.',
+   {id:'sell',label:'Sell it',cost:'Her things go to strangers, and so do the rooms.',
     effects:{cash:30000,wellbeing:-5},
     note:'You sold the family house after your mother died.'},
    {id:'keep',label:'Keep it',cost:'An empty house with a full mortgage, and the family in it.',
     effects:{cash:-6000,wellbeing:4,flags:{keptHouse:true}},
     note:'You kept the family house and lived in it.'},
-   {id:'give',label:'Give it to a niece who has no home',cost:'Your own children get nothing from it.',
+   {id:'give',label:'Give it to a niece who has no home',cost:'You get no money from it.',
     effects:{cash:0,wellbeing:6,skills:{eq:1},flags:{gaveHouse:true}},
     note:'You gave the family house to a niece who had nowhere.'}
   ]

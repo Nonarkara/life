@@ -4,6 +4,8 @@ import {illustratedMaterial,inkOutline,faceTexture} from './art-direction.js';
 // Bodies differ by sex, build, height, skin, hair and clothing; every option is
 // built once and shown or recoloured by setLook, so a look change costs nothing.
 const ACTIVITY_KEYS=['x','y','dx','dy','pose','moving','facing','distance'];
+// Everyone is built from the same few round parts, so each size is made once.
+const balls=new Map(),ballOf=r=>{if(!balls.has(r))balls.set(r,new T.SphereGeometry(r,22,16));return balls.get(r);};
 function placeIfSeen(force){if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,force);}
 export const HAIR_STYLES=['short','crop','side','long','bob','bun','ponytail'];
 export function createCharacter({shirt='#bd914d',skin='#b88b69',hair='#323b34',height=1,sex='male',hairStyle,build=1,bottom='#364744',skirt,plain=false}={}){
@@ -11,7 +13,7 @@ export function createCharacter({shirt='#bd914d',skin='#b88b69',hair='#323b34',h
  const material=color=>plain?new T.MeshLambertMaterial({color}):illustratedMaterial(color,{character:true});
  const cloth=material(shirt),flesh=material(skin),trousers=material(bottom),shoe=material('#253733'),hairMat=material(hair),paper=material('#efe6d3'),skirtMat=material(bottom);
  const mesh=(g,m,parent,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
- const sphere=(r,m,parent,x,y,z,sx=1,sy=1,sz=1)=>{const o=mesh(new T.SphereGeometry(r,22,16),m,parent,x,y,z);o.scale.set(sx,sy,sz);return o;};
+ const sphere=(r,m,parent,x,y,z,sx=1,sy=1,sz=1)=>{const o=mesh(ballOf(r),m,parent,x,y,z);o.scale.set(sx,sy,sz);return o;};
  const torso=sphere(.26,cloth,body,0,1.09,0,.88,1.08,.52);
  const hips=sphere(.2,trousers,body,0,.86,0,1,.55,.62);
  mesh(new T.CylinderGeometry(.06,.07,.1,12),flesh,body,0,1.41,0);

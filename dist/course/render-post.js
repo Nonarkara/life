@@ -35,7 +35,7 @@ const Retro={
   c=pow(c,vec3(.92));c=mix(vec3(luma(c)),c,1.16);c=mix(c,c*vec3(1.04,1.01,.95),.45);
   c=mix(c+(vec3(.14,.23,.27)-c)*.14,c,smoothstep(.08,.55,l));
   // Moonlight: what is not lit by a lamp turns blue, so the warm windows carry the scene.
-  float lamp=smoothstep(.2,.42,(c.r-c.b)/max(c.r,.01))*smoothstep(.15,.3,l);
+  float lamp=max(smoothstep(.2,.42,(c.r-c.b)/max(c.r,.01))*smoothstep(.15,.3,l),smoothstep(.62,.8,l));
   c=mix(c,vec3(luma(c))*vec3(.62,.86,1.3)*.78+c*vec3(.18,.24,.34)+vec3(.012,.026,.05),night*(1.-lamp)*.78);
   float d=b4(g)-.5;c=floor(c*(levels-1.)+.5+d*.14)/(levels-1.);
   c=mix(c,vec3(.1,.16,.15),ink*.5);
@@ -45,11 +45,14 @@ const Retro={
 };
 
 // Is this device keeping up? A gap over 400 ms is a pause, a page being read or a one-off load,
-// never a frame rate, so it is left out. The first window (shader compiles) is ignored.
+// never a frame rate, so it is left out; several in a row are a device that cannot cope. The first
+// window (shader compiles) is ignored.
 export function paceWatch(window){
- let last=0,spent=0,frames=0,windows=0;
+ let last=0,spent=0,frames=0,windows=0,stuck=0;
  return (now,pace=1000/30)=>{
-  const gap=now-last,known=last>0;last=now;if(!known||gap>400)return null;
+  const gap=now-last,known=last>0;last=now;if(!known)return null;
+  if(gap>400){if(++stuck<6)return null;stuck=0;return 'slow';}
+  stuck=0;
   spent+=gap/pace;if(++frames<window)return null;
   const late=spent/frames;spent=frames=0;return windows++===0?null:late>1.7?'slow':late<1.25?'easy':null;
  };
@@ -67,16 +70,16 @@ export function createPost(renderer,scene,camera){
  return {
   // The canvas is the pixel grid itself. The browser enlarges it (image-rendering: pixelated), and
   // a cell is a whole number of screen pixels, so every cell is the same size and perfectly sharp.
-  // Nothing is drawn finer than it will be seen. `coarse` is how far a struggling device backs off.
-  setSize(w,h,coarse=1){const dpr=devicePixelRatio||1,cell=Math.max(2,Math.round(1.4*dpr*coarse)),gw=Math.ceil(w*dpr/cell),gh=Math.ceil(h*dpr/cell);renderer.setPixelRatio(1);renderer.setSize(gw,gh,false);composer.setPixelRatio(1);composer.setSize(gw,gh);retro.uniforms.grid.value.set(gw,gh);},
+  // Nothing is drawn finer than it will be seen. `coarse` is how many screen pixels bigger a struggling device makes each cell.
+  setSize(w,h,coarse=0){const dpr=devicePixelRatio||1,cell=Math.max(2,Math.round(1.4*dpr))+coarse,gw=Math.ceil(w*dpr/cell),gh=Math.ceil(h*dpr/cell);renderer.setPixelRatio(1);renderer.setSize(gw,gh,false);composer.setPixelRatio(1);composer.setSize(gw,gh);retro.uniforms.grid.value.set(gw,gh);},
   // The eye-level moments build a new scene each time and share this same finish.
   use(nextScene,nextCamera){renderPass.scene=nextScene;renderPass.camera=nextCamera;},
   setNight(lit){retro.uniforms.night.value=lit;if((lit>.5)!==night){night=lit>.5;apply();}},
   // Frame-to-frame time includes the GPU, which is what a slow phone runs out of. `pace` is how often
-  // the caller means to paint: the world asks for 30 a second, so 33 ms is on time, not slow.
+  // the caller means to paint: the world asks for 30 a second, so 33 ms is on time, not slow. 0 means a still picture: nothing to judge.
   render(pace=1000/30){
    const now=performance.now();retro.uniforms.time.value=now/1000;
-   const verdict=watch(now,pace);if(verdict==='slow'&&tier>0){tier--;apply();}else if(verdict==='easy'&&tier<1&&++calm>=3){tier++;apply();calm=0;}
+   const verdict=pace?watch(now,pace):null;if(verdict==='slow'&&tier>0){tier--;apply();}else if(verdict==='easy'&&tier<1&&++calm>=3){tier++;apply();calm=0;}
    composer.render();
   },
   get tier(){return tier;},

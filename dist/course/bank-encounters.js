@@ -296,8 +296,8 @@ export const BANK_ENCOUNTERS=[
 
  // Phones, gigs, scams
  scene('b_good_morning','connection',55,75,[era(2013)],'Pictures of lotus flowers',
-  "Your grandchild has put LINE on your phone. There is a family group, and a picture of a lotus every morning. A friend has sent news that lemon water cures cancer, and your sister-in-law has stopped her pills.",[
-  o('send','Send the lotus back and leave it',{wellbeing:2},"Your phone filled up by April. The girl at the shop deleted your grandchildren by accident and you got them back."),
+  "The girl at the phone shop has put LINE on your phone. There is a family group, and a picture of a lotus every morning. A friend has sent news that lemon water cures cancer, and your sister-in-law has stopped her pills.",[
+  o('send','Send the lotus back and leave it',{wellbeing:2},"Your phone filled up by April. The girl at the shop deleted the family by accident and you got them back."),
   o('ring','Ring your sister-in-law',{wellbeing:1,skills:{eq:1}},"She told you she had read it on the Internet. You went on Sunday and looked in the pill box."),
   o('forward','Forward it to everyone, just in case',{wellbeing:1},"Eleven people replied with a thumb and a lotus.")]),
  scene('b_officer_call','money',55,75,[era(2012)],'The officer on the telephone',
@@ -437,7 +437,7 @@ export const BANK_ENCOUNTERS=[
   o('baby','Stay and raise the baby',{wellbeing:1,health:-2},"You carried the baby round the same yard where you had carried her mother."),
   o('white','Shave your head and go to the wat',{wellbeing:4,skills:{eq:2}},"The first week your scalp burned. Your niece's little girl came and looked at you through the fence.")]),
  scene('b_allowance','money',60,75,[era(2012),poor],'Six hundred a month',
-  "The sub-district office will pay you six hundred baht a month for being old. It has to be registered in person, and it comes into a bank account you would have to open. Your grandson says he can hold the card.",[
+  "The sub-district office will pay you six hundred baht a month for being old. It has to be registered in person, and it comes into a bank account you would have to open. A boy from your lane says he can hold the card.",[
   o('self','Go and open the account yourself',{wellbeing:2,skills:{drive:1}},"You put your thumb on the pad and they said press softer."),
   o('grandson','Give him the card',{wellbeing:1},"He brought you some of it, on some months."),
   o('none','Leave it, you have managed this long',{wellbeing:-1},"The headman asked twice. You said it was for people who needed it.")]),
@@ -454,7 +454,7 @@ export const BANK_ENCOUNTERS=[
   "At a coffee shop near Silom in 2014, a programmer friend slides a thumb drive across the table: ten Bitcoin for a hundred thousand baht. Everyone else at the table laughs and orders iced tea.",[
   o('laugh','Laugh with the table and pay for the tea',{wellbeing:1,later:[{after:5,wellbeing:-4,text:"You checked the price of ten coins on your phone and closed the tab without speaking."}]},"You kept your savings in the bank. It earned one percent."),
   o('one','Buy one coin for ten thousand baht',{cash:-10000,wellbeing:1,later:[{after:5,cash:250000,wellbeing:4,text:"That single coin paid off your debt when the market climbed."}]},"You wrote the twelve words on the back of a receipt and taped it inside your wardrobe."),
-  o('all','Buy all ten and hold the drive',{cash:-100000,wellbeing:-2,skills:{drive:1},later:[{after:5,cash:2400000,wellbeing:8,text:"Ten coins turned a rented room into a house paid in cash."}]},"Your partner asked why the savings account was empty. You did not sleep well for three years.")],{year:2014}),
+  o('all','Buy all ten and hold the drive',{cash:-100000,wellbeing:-2,skills:{drive:1},later:[{after:5,cash:2400000,wellbeing:8,text:"Ten coins turned a rented room into a house paid in cash."}]},"The bank book said zero. You did not sleep well for three years.")],{year:2014}),
  scene('b_gut_or_boss','work',25,45,[],'Your gut or your boss',
   "You found a flaw in the shipment before it left the warehouse. Your boss tells you to sign the sheet anyway or find another desk by Monday.",[
   o('sign','Sign the sheet and keep your job',{wellbeing:-4,cash:15000,later:[{after:5,wellbeing:-3,text:"The buyer eventually found the flaw. Your signature was the only one on the page."}]},"Your boss nodded once. You stared at the ceiling fan until midnight."),
@@ -469,7 +469,7 @@ export const BANK_ENCOUNTERS=[
   o('passion','Give the prototype five years of your life',{cash:-8000,wellbeing:4,skills:{craft:2,drive:2},later:[{after:5,cash:140000,wellbeing:6,text:"The third version worked. Your parents came to the workshop and asked how the machine ran."}]},"The first two years were instant noodles and solder smoke. You never once looked at the clock.")]),
  scene('b_venice_east','family',15,30,[era(1949,1975)],'Venice of the East',
   "You grew up where the canal was the street: teak stilts in the water, the morning alms boat, and the postman paddling to the steps. This year the municipality is filling the khlong with sand to pour a four-lane road.",[
-  o('water','Move deeper into the orchard canals',{wellbeing:3,skills:{eq:1},later:[{after:10,wellbeing:2,text:"Your grandchildren learned to swim before they walked, in the last quiet khlong in the district."}]},"You kept the paddle on the porch and the water under the floorboards."),
+  o('water','Move deeper into the orchard canals',{wellbeing:3,skills:{eq:1},later:[{after:10,wellbeing:2,text:"The children next door learned to swim before they walked, in the last quiet khlong in the district."}]},"You kept the paddle on the porch and the water under the floorboards."),
   o('road','Open a shophouse facing the new asphalt',{cash:-12000,wellbeing:2,skills:{drive:1},later:[{after:10,cash:160000,wellbeing:3,text:"The road brought lorries and customers all day. Only in the rains did the water remember where the canal had been."}]},"You sold the family sampan for timber money and learned the sound of engines.")]),
  scene('b_drunk_keys','health',20,50,[],'Everyone says you are fine to drive',
   "It is one in the morning outside a wedding. You have had four glasses, you feel invincible, and your friends are waving from the pavement telling you that the police never check the back road.",[
