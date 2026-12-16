@@ -101,6 +101,15 @@ test('a clerk can face the college loan without being given a teaching career',(
   assert.equal(result.finance.available-saved.finance.available,cash);
  }
 });
+test('a new delivery route and a watch purchase do not invent decades of work',()=>{
+ const delivery=encounterById('b_south_market');
+ const watch=encounterById('g_rolex');
+ assert.match(delivery.prompt,/offered you the Tuesday dried-fish run/);
+ assert.doesNotMatch(delivery.prompt+' '+watch.prompt,/twenty years/);
+ assert.deepEqual(delivery.options.map(({id,cash})=>[id,cash]).sort(),[
+  ['go',12000],['meet',2000],['stop',-18000],
+ ]);
+});
 test('a partner with a name is called by it, and someone alone is not given one',()=>{
  const at25={...begin(configureLife(newLife(2),{birthYear:1981})),age:25},paired=applyPivot({...at25,story:{...at25.story,pending:null}},pivotById('partner-choice'),'your-own');
  const name=paired.story.people.partner;
