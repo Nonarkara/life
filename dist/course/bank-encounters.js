@@ -181,10 +181,10 @@ export const BANK_ENCOUNTERS=[
   o('no','Keep your money where it is',{wellbeing:-1},"Your sister-in-law asked at every meal what you were afraid of."),
   o('some','Put in a small amount',{cash:-20000,later:[{after:5,cash:8000,wellbeing:-1,text:"The fund collapsed. The court listed thousands of depositors, and you got back a few baht in the hundred."}]},"The first month's interest came in an envelope with your name typed on it."),
   o('all','Put in the land money',{cash:-120000,wellbeing:2,later:[{after:5,cash:12000,wellbeing:-9,text:"She was arrested and the tankers were never found. Your receipt was still in the Buddha cabinet."}]},"You took the bus to Bangkok with it in your waistband, and held on to the rail with one hand.")],{year:1984}),
- scene('b_teacher_coop','money',30,50,[era(1975),of('bureaucratic_class')],'The teachers\' co-operative',
-  "The teachers' co-operative will lend you eight times your salary against your signature and two colleagues'. Everyone in the staff room has done it. The pension is a long way off, and you have promised your sister to see her girl through a private college.",[
-  o('no','Do not sign',{wellbeing:-1},"The girl went to the provincial college. Two colleagues asked you to sign for them instead."),
-  o('sign','Sign and borrow',{cash:80000,wellbeing:1,later:[{after:15,cash:-160000,wellbeing:-4,text:"The deduction came off before the pay reached you. On the first of the month you had four hundred baht."}]},"She went to the private college. They took it out of your salary at source, before you saw it.")]),
+ scene('b_teacher_coop','money',30,50,[era(1975),of('bureaucratic_class')],'The co-operative loan',
+  "The local co-operative will lend you the tuition money if you can find two guarantors. A girl in the family has a place at a private college. She brings the envelope to dinner and leaves it by your plate.",[
+  o('no','Do not sign',{wellbeing:-1},"She went to the provincial college. The morning she left, you carried her bag to the bus."),
+  o('sign','Sign and borrow',{cash:80000,wellbeing:1,later:[{after:15,cash:-160000,wellbeing:-4,text:"After the loan payment on the first of the month, you had four hundred baht left."}]},"She went to the private college. You kept the repayment slip under the rice tin so you would see it every morning.")]),
 
  // Work and moving
  scene('b_taxi_lease','work',25,50,[era(1992,2015),city,male],'Six hundred a day',
