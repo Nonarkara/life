@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {THAI_ENCOUNTERS} from '../../dist/course/thai-encounters.js';
-import {ENCOUNTERS,resolveEncounter} from '../../dist/course/encounters.js';
+import {ENCOUNTERS,eligibleEncounters,resolveEncounter} from '../../dist/course/encounters.js';
 import {thaiStudyLife} from '../../dist/study/thai-life-state.js';
 import {validate,live,replay} from '../../dist/course/sim.js';
 import {netWorth,choiceAvailable,personalFlow} from '../../dist/course/finance.js';
@@ -162,4 +162,19 @@ test('1949–2026 historical cohorts and seven Thai eras survive birthcode round
    }
   }
  }
+});
+
+test('the Eee Tan poster can reach a dated Bangkok life without reopening earned memories',()=>{
+ const id='th_mitr_cameo';
+ const seen=thaiStudyLife(id);
+ const fresh={...seen,story:{...seen.story,pending:null}};
+ assert.equal(fresh.age,15);
+ assert.ok(eligibleEncounters(fresh).some(scene=>scene.id===id));
+ const at=(birthYear,region)=>({...fresh,intake:{...fresh.intake,birthYear},birth:{...fresh.birth,birthYear,region,moves:[],childhood:null},finance:undefined});
+ for(const state of [at(1975,'khlong-toei'),at(1955,'nakhon-sawan'),at(undefined,'khlong-toei')]){
+  assert.ok(!eligibleEncounters(state).some(scene=>scene.id===id));
+ }
+ const after=resolveEncounter(seen,'watch',.2);
+ assert.ok(validate(after));
+ assert.ok(!eligibleEncounters(after).some(scene=>scene.id===id));
 });

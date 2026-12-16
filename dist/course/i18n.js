@@ -55,7 +55,12 @@ function translateUncached(input,language='en'){
   let result=source,carried=[];
   // Named story sentences also occur inside longer life-record paragraphs.
   for(const[key,value]of map){if(!/\{(?:friend|partner)\}/.test(key))continue;const names=[];const pattern=key.split(/(\{(?:friend|partner)\})/).map(part=>/^\{/.test(part)?(names.push(part.slice(1,-1)),'([A-Za-z]+)'):part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');result=result.replace(new RegExp(pattern,'g'),(...match)=>{let out=value;names.forEach((name,i)=>{out=out.replaceAll('{'+name+'}',translate(match[i+1],language));});carried.push(out);return out;});}
-  for(const[key,value]of [...map].filter(([key])=>!key.includes('{')&&key.length>2).sort((a,b)=>b[0].length-a[0].length)){if(result.includes(key)){result=result.replaceAll(key,value);carried.push(value);}}
+  // Phrase replacement respects word boundaries, so a key never rewrites part
+  // of a longer word ("Car" inside "Caretaker", "10 / 10 points" inside
+  // "210 / 10 points"). The boundary class is the word characters words()
+  // below recognises, plus digits and underscore; a key that starts or ends
+  // in whitespace carries its own boundary and needs no guard.
+  for(const[key,value]of [...map].filter(([key])=>!key.includes('{')&&key.length>2).sort((a,b)=>b[0].length-a[0].length)){if(!result.includes(key))continue;const escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const lead=!/^\s/.test(key),tail=!/\s$/.test(key);const rx=new RegExp((lead?'(^|[^A-Za-z0-9\'’_-])':'')+escaped+(tail?'(?![A-Za-z0-9\'’_-])':''),'g');const next=result.replace(rx,(m,p1)=>lead?p1+value:value);if(next!==result){result=next;carried.push(value);}}
   const clean=!englishLeft(result,source,carried);
   return {text:clean?result:source,clean};
 }
@@ -103,7 +108,7 @@ function englishLeft(result,source,carried){
   return words(source).some(w=>w.length>1&&have.has(w)&&!kept.has(w)&&!LATIN_KEPT.has(w));
 }
 export let preferences={language:'en',size:'standard',motion:false,stage:'hybrid',palette:'auto'};
-if(typeof localStorage!=='undefined')try{const p=JSON.parse(localStorage.getItem('life-preferences-v1'));if(p){if(Object.hasOwn(languages,p.language))preferences.language=p.language;if(['standard','large','extra'].includes(p.size))preferences.size=p.size;preferences.motion=p.motion===true;if(p.stage==='isometric')preferences.stage='isometric';}}catch{}
+try{const p=JSON.parse(globalThis.localStorage?.getItem('life-preferences-v1'));if(p){if(Object.hasOwn(languages,p.language))preferences.language=p.language;if(['standard','large','extra'].includes(p.size))preferences.size=p.size;preferences.motion=p.motion===true;if(p.stage==='isometric')preferences.stage='isometric';}}catch{}
 if(typeof window!=='undefined'&&window.location?.search){try{const q=new URLSearchParams(window.location.search).get('lang');if(q&&Object.hasOwn(languages,q))preferences.language=q;}catch{}}
 // What a caller is about to show: the translation, retold for this life's household. Text that is
 // translated before it reaches the page (the ending, the share card) is covered here, not only in localise.
@@ -130,7 +135,7 @@ function announcePack(language){
 if(typeof window!=='undefined'&&preferences.language!=='en')announcePack(preferences.language);
 const textSources=new WeakMap(),attributeSources=new WeakMap();let queued=false;
 export function localise(root=document.body){
-  document.documentElement.lang=preferences.language;if(!document.documentElement.dataset.originalTitle)document.documentElement.dataset.originalTitle=document.title;document.title=t(document.documentElement.dataset.originalTitle);document.documentElement.dataset.textSize=preferences.size;
+  document.documentElement.lang=renderedLanguage();if(!document.documentElement.dataset.originalTitle)document.documentElement.dataset.originalTitle=document.title;document.title=t(document.documentElement.dataset.originalTitle);document.documentElement.dataset.textSize=preferences.size;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
   while(node=walker.nextNode()){if(node.parentElement?.closest('script,style,[data-native]'))continue;const raw=node.nodeValue;if(!raw.trim())continue;let record=textSources.get(node);if(!record||raw!==record.last)record={source:raw,last:raw};const src=record.source.trim(),next=record.source.replace(src,t(src));if(raw!==next)node.nodeValue=next;record.last=next;textSources.set(node,record);}
   for(const el of root.querySelectorAll('[aria-label],[title],[placeholder]')){let records=attributeSources.get(el)??{};for(const attr of ['aria-label','title','placeholder']){if(!el.hasAttribute(attr))continue;const raw=el.getAttribute(attr);let record=records[attr];if(!record||raw!==record.last)record={source:raw,last:raw};const next=t(record.source);if(next!==raw)el.setAttribute(attr,next);record.last=next;records[attr]=record;}attributeSources.set(el,records);}
@@ -138,14 +143,17 @@ export function localise(root=document.body){
 // When a household's plan arrives, every line already on the page is retold.
 onKinReady(()=>{if(typeof document!=='undefined'&&document.body)localise();});
 export function applyPreferences(p){
- const previous=preferences.language;
  preferences={...preferences,...p};
  if(!Object.hasOwn(languages,preferences.language))preferences.language='en';
  if(!['hybrid','isometric'].includes(preferences.stage))preferences.stage='hybrid';
  preferences.palette='auto';
  try{localStorage.setItem('life-preferences-v1',JSON.stringify({...preferences,v:3}));}catch{}
  const {language}=preferences;
- if(language!==previous&&language!=='en'&&!packs.has(language))announcePack(language);
+ // Announce whenever the chosen pack is missing, not only when the choice
+ // changed: a pack that failed to load at startup (the 4s entry fallback
+ // opened the page in English) must be retriable by choosing the language
+ // again, and loadPack already dedupes the in-flight request.
+ if(language!=='en'&&!packs.has(language))announcePack(language);
  localise();
  window.dispatchEvent(new CustomEvent('life-preferences'));
 }
@@ -153,7 +161,7 @@ export function initSettings(){
   const dialog=document.createElement('dialog');dialog.id='settings-dialog';dialog.setAttribute('aria-label','Settings');dialog.innerHTML=`<form method="dialog"><div class="settings-head"><h2>Settings</h2><button type="submit">Close</button></div><label for="setting-language">Language</label><select id="setting-language" data-native>${Object.entries(languages).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select><label for="setting-size">Text size</label><select id="setting-size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select><label for="setting-stage">World</label><select id="setting-stage"><option value="hybrid">Diorama with line-drawn moments</option><option value="isometric">Isometric diorama</option></select><label class="motion-setting"><input type="checkbox" id="setting-sfx"> <span>Sound effects</span></label><label class="motion-setting"><input type="checkbox" id="setting-motion"> <span>Reduce motion</span></label><p class="fine">Saved on this device.</p></form>`;document.body.append(dialog);
   const lang=dialog.querySelector('#setting-language'),size=dialog.querySelector('#setting-size'),sfx=dialog.querySelector('#setting-sfx'),motion=dialog.querySelector('#setting-motion'),stage=dialog.querySelector('#setting-stage');lang.value=preferences.language;size.value=preferences.size;sfx.checked=isSfxEnabled();motion.checked=preferences.motion;stage.value=preferences.stage;
   lang.onchange=()=>applyPreferences({language:lang.value});size.onchange=()=>applyPreferences({size:size.value});sfx.onchange=()=>{setSfxEnabled(sfx.checked);if(sfx.checked)playSfx('choose');};motion.onchange=()=>applyPreferences({motion:motion.checked});stage.onchange=()=>applyPreferences({stage:stage.value});
-  document.querySelectorAll('[data-settings]').forEach(button=>button.addEventListener('click',()=>{dialog.showModal();window.dispatchEvent(new CustomEvent('life-settings-open'));}));
+  document.querySelectorAll('[data-settings]').forEach(button=>button.addEventListener('click',()=>{lang.value=renderedLanguage();dialog.showModal();window.dispatchEvent(new CustomEvent('life-settings-open'));}));
   initOfflineOption(dialog,t);
   localise();new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;localise();});}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }

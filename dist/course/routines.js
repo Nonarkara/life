@@ -2,7 +2,7 @@
 // Paths use the same world coordinates as the room and its furniture.
 import {INTERIORS,SCHOOL_APPROACH} from './interior-layout.js';
 import {RESIDENCES,WORKPLACES,locationContext} from './locations.js';
-import {recordedCommute,commuteSchedule} from './biography.js';
+import {recordedRecovery,recordedCommute,commuteSchedule} from './biography.js';
 import {REGIONS,regionIdFor,childhoodAway,homeRegion,pondDx} from './regions.js';
 export const HOME={mother:[5,6.25],father:[6.4,6.25],player:[5.7,5.8]};
 export const HOME_FACING={mother:Math.PI/2,father:-Math.PI/2,player:0};
@@ -50,7 +50,7 @@ export function routine(actor,age,time,goal='balance',context={}){
  if(actor==='player'&&age<3)return infant(age,t,time);
  const home=actor==='player'&&age>=20?(context.residence??RESIDENCES.family):RESIDENCES.family;
  const originHome=actor==='player'?home.origin:HOME[actor];
- if(actor==='player'&&age>=20&&context.recovering)return {x:originHome[0],y:originHome[1],dx:0,dy:0,moving:false,facing:HOME_FACING.player,pose:t<8?'eat':t>=48?'rest':'recover',action:'Recovering at home',phase:dayPhase(time)};
+ if(actor==='player'&&age>=20&&context.recovering)return {x:originHome[0],y:originHome[1],dx:0,dy:0,moving:false,facing:HOME_FACING.player,pose:context.recoveryChoice?'recover':t<8?'eat':t>=48?'rest':'recover',action:'Recovering at home',phase:dayPhase(time)};
  let key=actor==='mother'?(age<1?'care':age<3?'floorCare':context.householdWork??'stall'):actor==='father'?'work':age<6?'home':age<18?'school':age>=60?'garden':goal==='sport'?'sport':goal==='art'?'art':'work';
  if(actor==='player'){
   if(age>=3&&age<4)key='fall';
@@ -96,12 +96,14 @@ export function routineContext(state,age=state.age){
  const region=childhoodAway(state.birth,age)?state.birth.childhood.region:homeRegion(state.birth,age);
  const style=REGIONS[region]?.style;
  const householdWork=style==='market'?'stall':style==='village'?'fieldWork':'familyWork',pond=pondDx(region);
- const completed=state.history?.filter(row=>row.age<=age).at(-1),activity=state.history?.filter(row=>(row.from??row.age)<=age).at(-1);return {pondDx:pond,...locationContext(state,age),householdWork,commute:recordedCommute(state,age,activity?.pathway??(age===state.age?state.pathway:undefined)),pathway:activity?.pathway??(age===state.age?state.pathway:undefined),recovering:(completed?.health??100)<60&&/health setback/.test(completed?.event??'')};}
+ const completed=state.history?.filter(row=>row.age<=age).at(-1),activity=state.history?.filter(row=>(row.from??row.age)<=age).at(-1);const recoveryChoice=age>=20&&recordedRecovery(state,age);return {pondDx:pond,...locationContext(state,age),householdWork,commute:recordedCommute(state,age,activity?.pathway??(age===state.age?state.pathway:undefined)),pathway:activity?.pathway??(age===state.age?state.pathway:undefined),recoveryChoice, recovering:recoveryChoice||(completed?.health??100)<60&&/health setback/.test(completed?.event??'')};}
 
 // Quick review should show the recorded activity when it already has a scene.
 // The same still frame can be recovered on reload without storing camera state.
 export function reviewSceneTime(state){
- if(state.stage!=='review'||![20,25,30].includes(state.age))return null;
+ if(state.stage!=='review')return null;
+ if(recordedRecovery(state))return 4;
+ if(![20,25,30].includes(state.age))return null;
  const row=state.history?.at(-1);
  if(row?.age!==state.age||!['school','college','work','vocational','independent'].includes(row.pathway))return null;
  return 24;

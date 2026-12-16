@@ -167,6 +167,21 @@ function invited(){
  $('birth-title').textContent=t(daily?'Today’s life':'A life was sent to you');
  $('birth-again').hidden=true;$('birth-card').showModal();$('birth-card').scrollTop=0;$('birth-begin').focus({preventScroll:true});
 }
+// The guide is also a way out of a shared intake link. Carry its explicit
+// language back to the guide, including when a visitor changes it in Settings.
+const guideLanguage=new URLSearchParams(location.search).get('lang');
+if(Object.hasOwn(languages,guideLanguage)){
+ const links=document.querySelectorAll('header .brand, header .menu a');
+ const localizeGuideLinks=()=>{
+  for(const link of links){
+   const url=new URL(link.href);
+   url.searchParams.set('lang',preferences.language);
+   link.href=url.href;
+  }
+ };
+ localizeGuideLinks();
+ window.addEventListener('life-preferences',localizeGuideLinks);
+}
 window.addEventListener('life-language-ready',()=>{
  draw();classNote();eraNote();archive();
  if(drawn&&$('birth-card').open)card(drawn);

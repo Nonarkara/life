@@ -11,7 +11,7 @@ function show(id,push=true){
  if(!sheets.some(s=>s.id===id))id='overview';
  for(const s of sheets)s.hidden=s.id!==id;
  for(const b of menu)b.setAttribute('aria-pressed',String(b.dataset.sheet===id));
- if(push)history.replaceState(null,'',id==='overview'?location.pathname:'#'+id);
+ if(push)history.replaceState(null,'',location.pathname+location.search+(id==='overview'?'':'#'+id));
  menu.find(b=>b.dataset.sheet===id)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 for(const b of document.querySelectorAll('[data-sheet]'))b.addEventListener('click',()=>show(b.dataset.sheet));
@@ -28,15 +28,24 @@ try{const saved=JSON.parse(localStorage.getItem('life-course-v2')),el=document.g
  const params=new URLSearchParams(location.search);
  const featured=params.get('featured')==='school';
  const validLanguage=/^(en|th|zh-CN|ja|ko)$/.test(params.get('lang')??'');
- if(featured||document.getElementById('last-life').hidden){
-  const target=new URL('../intake/',location.href);
-  target.searchParams.set(featured?'featured':'next',featured?'school':'1');
-  const route=()=>{
-   if(validLanguage)target.searchParams.set('lang',preferences.language);
+ const route=()=>{
+  if(featured||document.getElementById('last-life').hidden){
+   const target=new URL('../intake/',location.href);
+   target.searchParams.set(featured?'featured':'next',featured?'school':'1');
    for(const link of document.querySelectorAll('.bar-actions .begin,#overview .actions .begin'))link.href=target.href;
-  };
-  addEventListener('life-preferences',route);route();
- }
+  }
+  // Every other way out of the guide (the conditions sheet's own link, the
+  // course and study doors) carries an explicit language too: a URL-chosen
+  // language lives only in memory until Settings is tapped, so without this
+  // a deep-linked guide silently drops it on the next page.
+  if(validLanguage)for(const link of document.querySelectorAll('a[href]')){
+   const url=new URL(link.href);
+   if(url.origin!==location.origin||!/\/(intake|course|study)\//.test(url.pathname+'/'))continue;
+   url.searchParams.set('lang',preferences.language);
+   link.href=url.href;
+  }
+ };
+ addEventListener('life-preferences',route);route();
 }
 // A finite, user-started cover preview. Other input and task changes stop it.
 {const img=document.getElementById('reel-img'),age=document.getElementById('reel-age'),tick=document.getElementById('reel-tick'),button=document.getElementById('reel-play');

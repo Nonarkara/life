@@ -31,7 +31,7 @@ const kept = s => {
   return words.length > 0 && words.every(w => LATIN_KEPT.has(w.toLowerCase()));
 };
 
-const dirs = ['dist/course', 'dist/intake'];
+const dirs = ['dist/course', 'dist/intake', 'dist/start'];
 const files = [];
 for (const dir of dirs) for (const name of readdirSync(dir)) if (name.endsWith('.js')) files.push(join(dir, name));
 

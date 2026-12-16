@@ -39,7 +39,11 @@ const only=process.argv.slice(2),probes=(await readdir('tests/fixtures'))
 if(!probes.length){console.error('no probes matched');process.exit(1);}
 const failureDir=process.env.LIFE_PROBE_FAILURE_DIR;
 const requestedJobs=Number(process.env.LIFE_PROBE_JOBS);
-const concurrency=Number.isSafeInteger(requestedJobs)&&requestedJobs>0?requestedJobs:process.env.CI?2:hosted?3:4;
+// Two at a time everywhere. Four local Chromes starved the heavy 3D probes past
+// their 180s kill on the M5 Max (july-demo, crisis-chapter), while CI at two
+// never did; a default that only passes when the operator remembers an env
+// var is a flake with extra steps. LIFE_PROBE_JOBS still overrides.
+const concurrency=Number.isSafeInteger(requestedJobs)&&requestedJobs>0?requestedJobs:2;
 const suiteStart=Date.now();
 let failed=0,retried=0,cursor=0;
 async function runOnce(file){
@@ -68,7 +72,12 @@ const navigationTimedOut = ({code, signal, stderr}) => code !== 0 && !signal &&
 async function runProbe(file){
  const start=Date.now();
  const first=await runOnce(file);
- const retry=navigationTimedOut(first);
+ // Retry once on either timeout kind: Playwright's navigation timeout, or our
+ // own 180s SIGKILL when CPU contention starved the probe. The kill used to
+ // fail outright (signal set, so navigationTimedOut said no), which is how a
+ // loaded machine turned two healthy probes red. A genuine hang still fails:
+ // the retry is killed the same way and both attempts land in the failure log.
+ const retry=navigationTimedOut(first)||first.signal==='SIGKILL';
  if(retry){
   retried++;
   console.error(file+' first attempt: '+first.stderr.trim());
@@ -92,7 +101,7 @@ async function runProbe(file){
  }
  if(await readFile(join(OUT,'build.json'),'utf8')!==stamp)throw new Error('Build changed during browser probes');
  if(hosted)await verifyStamp();
- console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)${retry?' · retried once after a navigation timeout':''}`);
+ console.log(`${result.code?'✖':'✔'} ${file} (${Date.now()-start} ms)${retry?' · retried once after a timeout':''}`);
 }
 await Promise.all(Array.from({length:Math.min(concurrency,probes.length)},async()=>{
  while(cursor<probes.length)await runProbe(probes[cursor++]);

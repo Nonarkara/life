@@ -1,5 +1,6 @@
 import {residenceAt,recordedFinance,workplaceAt} from './locations.js';
 import {monthlyFlow} from './finance.js';
+export const recordedRecovery=(state,age=state.age)=>(state.story?.seen??[]).some(e=>e.id==='health_rest'&&e.age===Math.floor(age)&&['support','rest'].includes(e.choice));
 // Presentation reads elapsed records only. No new inventory or outcomes are saved.
 export function roomRecord(state,age=state.age){
  const home=residenceAt(state,age),seen=(state.story?.seen??[]).filter(e=>e.age<=age);
@@ -11,7 +12,7 @@ export function roomRecord(state,age=state.age){
   books:purchases.filter(p=>p.key==='book').length,comics:purchases.filter(p=>p.key==='comics').length,
   workspace:age>=20&&activity?.pathway==='independent',
   remembered:seen.some(e=>e.id==='remember'||e.id==='remember_mother'),
-  recovering:seen.some(e=>e.id==='health_rest'&&e.age===Math.floor(age)),
+  recovering:recordedRecovery(state,age),
   moved:home.id!=='family',workplace:workplaceAt(state,age)};
 }
 export function recordedCommute(state,age,pathway){
