@@ -1,6 +1,6 @@
 {
- "build": "0928f9b04414",
- "when": "2026-12-16T02:35:58.827Z",
+ "build": "3febb843aa7e",
+ "when": "2026-12-16T03:22:29.899Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -588,9 +588,9 @@
    "taps": [
     {
      "t": "Life2.0 บริการเซสชันเก้าอี้ ",
-     "w": 278,
+     "w": 283,
      "h": 24,
-     "area": 6661,
+     "area": 6801,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -603,9 +603,9 @@
     },
     {
      "t": "ภาพรวม",
-     "w": 52,
+     "w": 54,
      "h": 40,
-     "area": 2051,
+     "area": 2131,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -618,9 +618,9 @@
     },
     {
      "t": "สี่ขั้นตอน",
-     "w": 54,
+     "w": 56,
      "h": 40,
-     "area": 2142,
+     "area": 2219,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -633,9 +633,9 @@
     },
     {
      "t": "ขั้นตอน",
-     "w": 45,
+     "w": 47,
      "h": 40,
-     "area": 1789,
+     "area": 1850,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -648,9 +648,9 @@
     },
     {
      "t": "เงื่อนไขและการดูแล",
-     "w": 119,
+     "w": 120,
      "h": 40,
-     "area": 4717,
+     "area": 4720,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -663,9 +663,9 @@
     },
     {
      "t": "บันทึกและงานวิจัย",
-     "w": 110,
+     "w": 112,
      "h": 40,
-     "area": 4357,
+     "area": 4440,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -678,9 +678,9 @@
     },
     {
      "t": "การตั้งค่า",
-     "w": 58,
+     "w": 59,
      "h": 38,
-     "area": 2159,
+     "area": 2208,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -693,9 +693,9 @@
     },
     {
      "t": "เล่นตัวอย่าง",
-     "w": 58,
+     "w": 61,
      "h": 28,
-     "area": 1623,
+     "area": 1701,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -710,7 +710,7 @@
      "t": "เริ่มชีวิตใหม่ →",
      "w": 130,
      "h": 38,
-     "area": 4923,
+     "area": 4939,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -723,9 +723,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 173,
+     "w": 181,
      "h": 32,
-     "area": 5548,
+     "area": 5781,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -738,9 +738,9 @@
     },
     {
      "t": "วิธีเล่น",
-     "w": 39,
+     "w": 40,
      "h": 39,
-     "area": 1491,
+     "area": 1540,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -753,9 +753,9 @@
     },
     {
      "t": "English",
-     "w": 49,
+     "w": 51,
      "h": 40,
-     "area": 1944,
+     "area": 2013,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -768,9 +768,9 @@
     },
     {
      "t": "ไทย",
-     "w": 25,
+     "w": 24,
      "h": 40,
-     "area": 986,
+     "area": 965,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -2127,9 +2127,9 @@
    "taps": [
     {
      "t": "Life2.0",
-     "w": 65,
+     "w": 63,
      "h": 24,
-     "area": 1551,
+     "area": 1521,
      "dense": false,
      "siblings": 6,
      "onOneLine": 1,
@@ -2142,51 +2142,6 @@
     },
     {
      "t": "ภาพรวม",
-     "w": 54,
-     "h": 38,
-     "area": 2010,
-     "dense": true,
-     "siblings": 4,
-     "onOneLine": 4,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "เงื่อนไข",
-     "w": 46,
-     "h": 38,
-     "area": 1724,
-     "dense": true,
-     "siblings": 4,
-     "onOneLine": 4,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "การดูแลและความยินยอม",
-     "w": 154,
-     "h": 38,
-     "area": 5789,
-     "dense": true,
-     "siblings": 4,
-     "onOneLine": 4,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "งานวิจัย",
      "w": 52,
      "h": 38,
      "area": 1947,
@@ -2201,10 +2156,55 @@
      "primary": false
     },
     {
+     "t": "เงื่อนไข",
+     "w": 45,
+     "h": 38,
+     "area": 1679,
+     "dense": true,
+     "siblings": 4,
+     "onOneLine": 4,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "การดูแลและความยินยอม",
+     "w": 155,
+     "h": 38,
+     "area": 5801,
+     "dense": true,
+     "siblings": 4,
+     "onOneLine": 4,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "งานวิจัย",
+     "w": 49,
+     "h": 38,
+     "area": 1830,
+     "dense": true,
+     "siblings": 4,
+     "onOneLine": 4,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
      "t": "การตั้งค่า",
-     "w": 59,
+     "w": 58,
      "h": 44,
-     "area": 2591,
+     "area": 2533,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2217,9 +2217,9 @@
     },
     {
      "t": "สุ่มชีวิต →",
-     "w": 121,
+     "w": 116,
      "h": 48,
-     "area": 5798,
+     "area": 5577,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2232,9 +2232,9 @@
     },
     {
      "t": "ชีวิตวันนี้",
-     "w": 55,
+     "w": 52,
      "h": 44,
-     "area": 2421,
+     "area": 2296,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -2247,9 +2247,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 181,
+     "w": 179,
      "h": 44,
-     "area": 7948,
+     "area": 7881,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -2277,9 +2277,9 @@
     },
     {
      "t": "",
-     "w": 186,
+     "w": 182,
      "h": 44,
-     "area": 8165,
+     "area": 7989,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -2382,9 +2382,9 @@
     },
     {
      "t": "",
-     "w": 116,
+     "w": 112,
      "h": 38,
-     "area": 4401,
+     "area": 4247,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2397,9 +2397,9 @@
     },
     {
      "t": "แผนที่ระบุตำแหน่งปัจจุบัน · ",
-     "w": 212,
+     "w": 211,
      "h": 24,
-     "area": 5091,
+     "area": 5059,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2427,9 +2427,9 @@
     },
     {
      "t": "",
-     "w": 245,
+     "w": 236,
      "h": 26,
-     "area": 6243,
+     "area": 6023,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2442,9 +2442,9 @@
     },
     {
      "t": "",
-     "w": 231,
+     "w": 226,
      "h": 26,
-     "area": 5891,
+     "area": 5757,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2457,159 +2457,9 @@
     },
     {
      "t": "",
-     "w": 223,
+     "w": 222,
      "h": 26,
-     "area": 5688,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 220,
-     "h": 26,
-     "area": 5599,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 247,
-     "h": 26,
-     "area": 6297,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 231,
-     "h": 26,
-     "area": 5897,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 241,
-     "h": 26,
-     "area": 6134,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 237,
-     "h": 26,
-     "area": 6044,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 170,
-     "h": 26,
-     "area": 4330,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 233,
-     "h": 26,
-     "area": 5929,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 183,
-     "h": 26,
-     "area": 4657,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 269,
-     "h": 26,
-     "area": 6853,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": true,
-     "tag": "a",
-     "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "",
-     "w": 193,
-     "h": 26,
-     "area": 4929,
+     "area": 5657,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2624,7 +2474,7 @@
      "t": "",
      "w": 216,
      "h": 26,
-     "area": 5515,
+     "area": 5506,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2637,9 +2487,9 @@
     },
     {
      "t": "",
-     "w": 220,
+     "w": 246,
      "h": 26,
-     "area": 5620,
+     "area": 6278,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -2652,9 +2502,159 @@
     },
     {
      "t": "",
-     "w": 263,
+     "w": 226,
      "h": 26,
-     "area": 6710,
+     "area": 5753,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 233,
+     "h": 26,
+     "area": 5946,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 232,
+     "h": 26,
+     "area": 5908,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 167,
+     "h": 26,
+     "area": 4270,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 227,
+     "h": 26,
+     "area": 5796,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 184,
+     "h": 26,
+     "area": 4701,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 264,
+     "h": 26,
+     "area": 6737,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 188,
+     "h": 26,
+     "area": 4795,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 218,
+     "h": 26,
+     "area": 5561,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 224,
+     "h": 26,
+     "area": 5718,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": true,
+     "tag": "a",
+     "sel": "A",
+     "primary": false
+    },
+    {
+     "t": "",
+     "w": 260,
+     "h": 26,
+     "area": 6634,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4119,8 +4119,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 147,
-    "share": 0.174,
+    "px": 146,
+    "share": 0.173,
     "bands": [
      {
       "sel": "header",
@@ -4128,7 +4128,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 45
+      "h": 44
      },
      {
       "sel": ".console-nav",
@@ -4144,9 +4144,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44.78125,
+      "height": 44,
       "contentHeight": 44,
-      "ratio": 1.02
+      "ratio": 1
      },
      {
       "sel": ".console-nav",
@@ -5873,8 +5873,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 114,
-    "share": 0.135,
+    "px": 113,
+    "share": 0.134,
     "bands": [
      {
       "sel": "header",
@@ -5882,7 +5882,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 45
+      "h": 44
      }
     ],
     "bandFit": [
@@ -5894,9 +5894,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44.78125,
+      "height": 44,
       "contentHeight": 44,
-      "ratio": 1.02
+      "ratio": 1
      }
     ]
    },
@@ -6668,8 +6668,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 114,
-    "share": 0.135,
+    "px": 113,
+    "share": 0.134,
     "bands": [
      {
       "sel": "header",
@@ -6677,7 +6677,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 45
+      "h": 44
      }
     ],
     "bandFit": [
@@ -6689,9 +6689,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44.78125,
+      "height": 44,
       "contentHeight": 44,
-      "ratio": 1.02
+      "ratio": 1
      }
     ]
    },
@@ -7463,8 +7463,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 147,
-    "share": 0.174,
+    "px": 146,
+    "share": 0.173,
     "bands": [
      {
       "sel": "header",
@@ -7472,7 +7472,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 45
+      "h": 44
      },
      {
       "sel": ".console-nav",
@@ -7488,9 +7488,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44.78125,
+      "height": 44,
       "contentHeight": 44,
-      "ratio": 1.02
+      "ratio": 1
      },
      {
       "sel": ".console-nav",
@@ -9665,9 +9665,9 @@
     },
     {
      "t": "แผน",
-     "w": 33,
+     "w": 32,
      "h": 32,
-     "area": 1047,
+     "area": 1024,
      "dense": true,
      "siblings": 7,
      "onOneLine": 7,
@@ -9770,9 +9770,9 @@
     },
     {
      "t": "ย้อนกลับไปวัยเด็ก →",
-     "w": 145,
+     "w": 140,
      "h": 44,
-     "area": 6368,
+     "area": 6149,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9830,9 +9830,9 @@
     },
     {
      "t": "การ์ดชีวิต",
-     "w": 83,
+     "w": 80,
      "h": 33,
-     "area": 2762,
+     "area": 2656,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,

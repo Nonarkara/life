@@ -1,6 +1,6 @@
 # Product audit · the Book's ship gate
 
-Base: http://127.0.0.1:52956 · build 77dbe475d1e5 · 2026-12-16T02:13:01.095Z
+Base: http://127.0.0.1:55961 · build 3febb843aa7e · 2026-12-16T03:18:21.975Z
 
 Verdict: **PASS** (0 high, 0 medium)
 
@@ -44,9 +44,9 @@ The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to c
 ## Advisories
 
 - **low** · performance · one view costs 22 requests and 3988 kB of code (3520 kB over the wire). Baseline 4183 kB.  
-  {"weight":{"requests":22,"decoded":4083401,"transferred":3604099},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1209,"buttons":117}}
+  {"weight":{"requests":22,"decoded":4083491,"transferred":3604189},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1209,"buttons":117}}
 - **low** · performance · browser schedules about 60 animation callbacks per second (not renderer FPS)  
-  {"frames":121,"ms":2013}
+  {"frames":121,"ms":2012}
 
 ## Unverified
 

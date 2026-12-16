@@ -82,8 +82,9 @@ async function checkEndingWorld(page,width,language){
  await play.click();
  await page.waitForFunction(start=>window.endingPaints>=start+3,initial);
  await pause.click();
- await countFrames();
- const still=await paints();
+ // People still being dressed when pause is pressed are finished over the next few frames; then it must stop.
+ let still=await countFrames();
+ for(let i=0;i<5;i++){const next=await countFrames();if(next===still)break;still=next;}
  assert.equal(await countFrames(),still,'pausing stops world paints');
  await play.click();
  const beforeHiding=await paints();
