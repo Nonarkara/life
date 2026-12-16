@@ -204,7 +204,9 @@ function createScene(original){
  const decals=new T.InstancedMesh(quad,new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,color:'#202428',toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),MAX_SHADOWS);decals.frustumCulled=false;decals.count=0;board.add(decals);
  // Amber is the player everywhere in this game; in a crowd it is the ring under their own feet.
  // This is you: an amber arrowhead over the player, drawn through furniture and at every distance.
- const you=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,0,0,.17,.24,0,-.17,.24,0],3)),new T.MeshBasicMaterial({color:'#f59e0b',toneMapped:false,transparent:true,depthTest:false,depthWrite:false}));you.renderOrder=9;you.visible=false;scene.add(you);
+ const youShape=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,-.07,0,.25,.29,0,-.25,.29,0, 0,0,0,.17,.24,0,-.17,.24,0],3));
+ {const ink=new T.Color('#0a0e14'),amber=new T.Color('#f59e0b');youShape.setAttribute('color',new T.Float32BufferAttribute([ink,ink,ink,amber,amber,amber].flatMap(c=>c.toArray()),3));}
+ const you=new T.Mesh(youShape,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,transparent:true,depthTest:false,depthWrite:false}));you.renderOrder=9;you.visible=false;scene.add(you);
  // --- the cast
  const actors={mother:createCharacter({shirt:'#718979',sex:'female',plain:true}),father:createCharacter({shirt:'#87735c',plain:true}),player:createCharacter({shirt:'#bd914d',plain:true}),partner:createCharacter({shirt:'#8a7a6a',plain:true}),kid:createCharacter({shirt:'#b5553c',plain:true})};
  for(const actor of Object.values(actors)){board.add(actor.root);actor.root.visible=false;}
@@ -299,11 +301,7 @@ function createScene(original){
   const parentsHere=here===homeRegion(state.birth,age)||childhoodAway(state.birth,age);
   for(const name of ['mother','father']){const a=actors[name];if(!(parentsHere&&family[name])){a.root.visible=false;continue;}place(a,relabel(walkEnv(name),P,name),{elder:age+28>=60||!!household(state.birth)[name]?.elder||childhoodAway(state.birth,age),scale:1});}
   if(age>=1)place(actors.player,relabel(activity,P,'player'),{elder:age>=60,scale:statureOf(age)});else actors.player.root.visible=false;
-  you.visible=age>=1&&actors.player.root.visible;if(you.visible){
-   const seated=/^(eat|study|work|floor|rest|ride|recover)$/.test(homeFrame?'eat':activity.pose);
-   you.position.copy(actors.player.root.position).applyMatrix4(board.matrix);you.position.y+=FIGURE*1.8*statureOf(age)*(seated?.9:1)+.1;
-   you.quaternion.copy(camera.quaternion);you.scale.setScalar(.75*Math.max(1,cam.span/9));
-  }
+  you.visible=age>=1&&actors.player.root.visible;
   // A partner shares the player's mornings and evenings at home; by day they are out.
   const [roomX,roomZ]=context.residence.base,familyHome=context.residence.id==='family';
   if(family.partner&&(t<8||t>=46))place(actors.partner,familyHome?{x:roomX+.82,y:roomZ+2.45,dx:0,dy:0,moving:false,facing:-Math.PI/2,pose:'cook'}:{x:roomX+3.35,y:roomZ+1.95,dx:0,dy:0,moving:false,facing:Math.PI,pose:'rest'},{elder:age>=62,scale:.98});else actors.partner.root.visible=false;
@@ -361,6 +359,12 @@ function createScene(original){
   if(dock)camera.setViewOffset(w,h,dock/2,0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();
   // Cutaways keep the protagonist readable through foreground buildings.
   scene.updateMatrixWorld();camera.updateMatrixWorld(true);
+  // The arrowhead rests just above the head itself, so sitting, lying and growing all carry it along.
+  if(you.visible){
+   const head=actors.player.anime?.model()?.bones?.head??actors.player.anchors.head;
+   you.position.setFromMatrixPosition(head.matrixWorld);you.position.y+=FIGURE*.3*Math.max(.7,statureOf(age))+.08;
+   you.quaternion.copy(camera.quaternion);you.scale.setScalar(.65*Math.max(1,cam.span/7));you.updateMatrixWorld(true);
+  }
   // Where each house sits on the screen, for the labels the birth form puts over them.
   if(pick){const H=h;pick([{rung:P.rung,x:5,z:4.8},...othersOf(P.rung).map(({rung,lot})=>({rung,x:lot[0]+lot[2]/2,z:lot[1]+lot[3]/2}))].map(h=>{const [px,pz]=W(h.x,h.z),v=pinAt.set(px,2.8,pz).project(camera);return {rung:h.rung,x:(v.x+1)/2*w,y:(1-v.y)/2*H};}));}
   if(age>=1&&(changedView||cutTick++%4===0||!hidden.size)){const open=stop?.kind==='town'?[...new Set(lotRoster.map(r=>r.lot))].map(([x,z,w,d])=>anchorAt(x+w/2,z+d/2)):(stop?.kind==='lot'||stop?.kind==='home')?[[-1.4,-1.3],[1.4,-1.3],[-1.4,1.3],[1.4,1.3],[0,0]].map(([a,e])=>anchorAt(stop.x+a,stop.z+e)):Object.values(actors.player.anchors);hidden=obscuringBuildings(camera,open,buildings.map(b=>b.group),ray);}
