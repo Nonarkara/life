@@ -76,3 +76,12 @@ test('every chapter has a story, short, led by what an earlier choice brought ba
  }
  assert.ok(answered>50);
 });
+test('every translation in the packs comes from the source rows, so regenerating them loses nothing',async()=>{
+ const {phrases}=await import('../../dist/course/translations.js');
+ for(const [i,lang] of ['th','zh-CN','ja','ko'].entries()){
+  const source=new Map(phrases.filter(r=>r[i+1]&&r[i+1]!==r[0]).map(r=>[r[0],r[i+1]]));
+  const pack=(await import(`../../dist/course/translations-${lang}.js`)).default;
+  assert.deepEqual([...pack].filter(([k,v])=>source.get(k)!==v).map(([k])=>k),[],lang+': add the row to a *-copy.js file, then run split-translations.mjs');
+  assert.equal(pack.size,source.size,lang);
+ }
+});
