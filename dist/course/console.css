@@ -470,7 +470,7 @@ body.has-plan .plan-title{display:none}
  .plan-foot #commit{min-height:44px!important;padding:4px 12px}
  body.console-mode:not(.birth-stage):not(.recap-stage) .world-bottom{top:auto;bottom:10px;right:8px;padding:0;background:none}
  /* The place name sits on the picture, so it carries its own ground: white on daylight was 2:1. */
- body.console-mode:not(.birth-stage):not(.recap-stage) .world-bottom>p:not(:empty){background:var(--deck);padding:2px 6px;width:fit-content;flex:0 1 auto;justify-self:start}
+ body.console-mode:not(.birth-stage):not(.recap-stage) .world-bottom>p:not(:empty){background:var(--deck);padding:2px 6px;width:fit-content!important;flex:0 1 auto!important;justify-self:start}
  body #overview{min-height:44px!important;padding:0 10px;white-space:nowrap;background:#0a0e14;color:#f3efe3}
  .town-caption{bottom:10px;min-height:32px;display:flex;align-items:center;padding:0 8px;max-width:calc(100% - 112px)}
 }
