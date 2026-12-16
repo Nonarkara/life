@@ -1,6 +1,6 @@
 # MSH audit — ja
 
-Build 08670d63e353 · 2026-12-15T02:31:06.647Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+Build 77dbe475d1e5 · 2026-12-16T02:21:21.785Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
 
 The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).
 
@@ -19,16 +19,16 @@ birth-1440 · chrome 61px (7%, content-site ref 12%) · boxes 2 · fonts 4 · sc
 childhood-390 · chrome 119px (14%, content-site ref 18%) · boxes 3 · fonts 5 · scroller document
 childhood-1024 · chrome 75px (10%, content-site ref 12%) · boxes 3 · fonts 5 · scroller document
 childhood-1440 · chrome 75px (8%, content-site ref 12%) · boxes 2 · fonts 5 · scroller document
-review15-390 · chrome 146px (17%, content-site ref 18%) · boxes 37 · fonts 7 · scroller console-plan
+review15-390 · chrome 146px (17%, content-site ref 18%) · boxes 38 · fonts 7 · scroller console-plan
 review15-1024 · chrome 102px (13%, content-site ref 12%) · boxes 41 · fonts 7 · scroller console-plan
 review15-1440 · chrome 112px (12%, content-site ref 12%) · boxes 6 · fonts 4 · scroller document
-question-390 · chrome 113px (13%, content-site ref 18%) · boxes 5 · fonts 5 · scroller document
+question-390 · chrome 113px (13%, content-site ref 18%) · boxes 6 · fonts 5 · scroller document
 question-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
 question-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
-encounter-390 · chrome 113px (13%, content-site ref 18%) · boxes 5 · fonts 5 · scroller document
+encounter-390 · chrome 113px (13%, content-site ref 18%) · boxes 6 · fonts 5 · scroller document
 encounter-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
 encounter-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
-review40-390 · chrome 146px (17%, content-site ref 18%) · boxes 38 · fonts 6 · scroller console-plan
+review40-390 · chrome 146px (17%, content-site ref 18%) · boxes 39 · fonts 6 · scroller console-plan
 review40-1024 · chrome 102px (13%, content-site ref 12%) · boxes 39 · fonts 6 · scroller console-plan
 review40-1440 · chrome 112px (12%, content-site ref 12%) · boxes 8 · fonts 4 · scroller console-plan
 recap-390 · chrome 102px (12%, content-site ref 18%) · boxes 0 · fonts 8 · scroller HTML

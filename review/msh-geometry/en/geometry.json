@@ -1,6 +1,6 @@
 {
- "build": "08670d63e353",
- "when": "2026-12-15T02:25:47.491Z",
+ "build": "77dbe475d1e5",
+ "when": "2026-12-16T02:14:55.460Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
@@ -4155,7 +4155,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5892,7 +5892,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -6687,7 +6687,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7492,7 +7492,7 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 39,
     "fat": []
    },
    "caps": {
@@ -11854,7 +11854,7 @@
      "t": "Replay this childhood →",
      "w": 176,
      "h": 44,
-     "area": 7737,
+     "area": 7736,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -11914,7 +11914,7 @@
      "t": "",
      "w": 411,
      "h": 40,
-     "area": 16457,
+     "area": 16454,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,

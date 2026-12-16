@@ -1,6 +1,6 @@
 {
- "build": "08670d63e353",
- "when": "2026-12-15T02:31:06.646Z",
+ "build": "77dbe475d1e5",
+ "when": "2026-12-16T02:21:21.784Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -3345,7 +3345,7 @@
      "t": "← 前年",
      "w": 53,
      "h": 32,
-     "area": 1686,
+     "area": 1687,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4161,7 +4161,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5905,7 +5905,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -6700,7 +6700,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7505,7 +7505,7 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 39,
     "fat": []
    },
    "caps": {

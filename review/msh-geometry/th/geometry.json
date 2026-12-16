@@ -1,6 +1,6 @@
 {
- "build": "08670d63e353",
- "when": "2026-12-15T02:27:32.029Z",
+ "build": "77dbe475d1e5",
+ "when": "2026-12-16T02:17:09.930Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -57,9 +57,9 @@
    "taps": [
     {
      "t": "Life2.0",
-     "w": 65,
+     "w": 63,
      "h": 24,
-     "area": 1551,
+     "area": 1521,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -72,9 +72,9 @@
     },
     {
      "t": "ภาพรวม",
-     "w": 50,
+     "w": 48,
      "h": 36,
-     "area": 1813,
+     "area": 1745,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -87,9 +87,9 @@
     },
     {
      "t": "ขั้นตอน",
-     "w": 44,
+     "w": 42,
      "h": 36,
-     "area": 1574,
+     "area": 1522,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -102,9 +102,9 @@
     },
     {
      "t": "วิธีเล่น",
-     "w": 37,
+     "w": 36,
      "h": 36,
-     "area": 1344,
+     "area": 1301,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -117,9 +117,9 @@
     },
     {
      "t": "เงื่อนไข",
-     "w": 43,
+     "w": 42,
      "h": 36,
-     "area": 1545,
+     "area": 1504,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -132,9 +132,9 @@
     },
     {
      "t": "บันทึก",
-     "w": 36,
+     "w": 35,
      "h": 36,
-     "area": 1280,
+     "area": 1261,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -147,9 +147,9 @@
     },
     {
      "t": "การตั้งค่า",
-     "w": 59,
+     "w": 58,
      "h": 38,
-     "area": 2208,
+     "area": 2159,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -162,9 +162,9 @@
     },
     {
      "t": "เล่นตัวอย่าง",
-     "w": 61,
+     "w": 58,
      "h": 28,
-     "area": 1701,
+     "area": 1623,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -179,7 +179,7 @@
      "t": "เริ่มชีวิตใหม่ →",
      "w": 130,
      "h": 44,
-     "area": 5719,
+     "area": 5701,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -192,9 +192,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 181,
+     "w": 173,
      "h": 32,
-     "area": 5781,
+     "area": 5548,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -207,9 +207,9 @@
     },
     {
      "t": "วิธีเล่น",
-     "w": 40,
+     "w": 39,
      "h": 39,
-     "area": 1540,
+     "area": 1491,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -285,9 +285,9 @@
    "taps": [
     {
      "t": "Life2.0",
-     "w": 65,
+     "w": 63,
      "h": 24,
-     "area": 1551,
+     "area": 1521,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -300,9 +300,9 @@
     },
     {
      "t": "ภาพรวม",
-     "w": 54,
+     "w": 52,
      "h": 40,
-     "area": 2131,
+     "area": 2051,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -315,9 +315,9 @@
     },
     {
      "t": "สี่ขั้นตอน",
-     "w": 56,
+     "w": 54,
      "h": 40,
-     "area": 2219,
+     "area": 2142,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -330,9 +330,9 @@
     },
     {
      "t": "ขั้นตอน",
-     "w": 47,
+     "w": 45,
      "h": 40,
-     "area": 1850,
+     "area": 1789,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -345,9 +345,9 @@
     },
     {
      "t": "เงื่อนไขและการดูแล",
-     "w": 120,
+     "w": 119,
      "h": 40,
-     "area": 4720,
+     "area": 4717,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -360,9 +360,9 @@
     },
     {
      "t": "บันทึกและงานวิจัย",
-     "w": 112,
+     "w": 110,
      "h": 40,
-     "area": 4440,
+     "area": 4357,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -375,9 +375,9 @@
     },
     {
      "t": "การตั้งค่า",
-     "w": 59,
+     "w": 58,
      "h": 38,
-     "area": 2208,
+     "area": 2159,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -390,9 +390,9 @@
     },
     {
      "t": "เล่นตัวอย่าง",
-     "w": 61,
+     "w": 58,
      "h": 28,
-     "area": 1701,
+     "area": 1623,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -407,7 +407,7 @@
      "t": "เริ่มชีวิตใหม่ →",
      "w": 130,
      "h": 38,
-     "area": 4939,
+     "area": 4923,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -420,9 +420,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 181,
+     "w": 173,
      "h": 32,
-     "area": 5781,
+     "area": 5548,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -435,9 +435,9 @@
     },
     {
      "t": "วิธีเล่น",
-     "w": 40,
+     "w": 39,
      "h": 39,
-     "area": 1540,
+     "area": 1491,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -450,9 +450,9 @@
     },
     {
      "t": "English",
-     "w": 51,
+     "w": 49,
      "h": 40,
-     "area": 2013,
+     "area": 1944,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -465,9 +465,9 @@
     },
     {
      "t": "ไทย",
-     "w": 24,
+     "w": 25,
      "h": 40,
-     "area": 965,
+     "area": 986,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -588,9 +588,9 @@
    "taps": [
     {
      "t": "Life2.0 บริการเซสชันเก้าอี้ ",
-     "w": 283,
+     "w": 278,
      "h": 24,
-     "area": 6801,
+     "area": 6661,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -603,9 +603,9 @@
     },
     {
      "t": "ภาพรวม",
-     "w": 54,
+     "w": 52,
      "h": 40,
-     "area": 2131,
+     "area": 2051,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -618,9 +618,9 @@
     },
     {
      "t": "สี่ขั้นตอน",
-     "w": 56,
+     "w": 54,
      "h": 40,
-     "area": 2219,
+     "area": 2142,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -633,9 +633,9 @@
     },
     {
      "t": "ขั้นตอน",
-     "w": 47,
+     "w": 45,
      "h": 40,
-     "area": 1850,
+     "area": 1789,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -648,9 +648,9 @@
     },
     {
      "t": "เงื่อนไขและการดูแล",
-     "w": 120,
+     "w": 119,
      "h": 40,
-     "area": 4720,
+     "area": 4717,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -663,9 +663,9 @@
     },
     {
      "t": "บันทึกและงานวิจัย",
-     "w": 112,
+     "w": 110,
      "h": 40,
-     "area": 4440,
+     "area": 4357,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -678,9 +678,9 @@
     },
     {
      "t": "การตั้งค่า",
-     "w": 59,
+     "w": 58,
      "h": 38,
-     "area": 2208,
+     "area": 2159,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -693,9 +693,9 @@
     },
     {
      "t": "เล่นตัวอย่าง",
-     "w": 61,
+     "w": 58,
      "h": 28,
-     "area": 1701,
+     "area": 1623,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -710,7 +710,7 @@
      "t": "เริ่มชีวิตใหม่ →",
      "w": 130,
      "h": 38,
-     "area": 4939,
+     "area": 4923,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -723,9 +723,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 181,
+     "w": 173,
      "h": 32,
-     "area": 5781,
+     "area": 5548,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -738,9 +738,9 @@
     },
     {
      "t": "วิธีเล่น",
-     "w": 40,
+     "w": 39,
      "h": 39,
-     "area": 1540,
+     "area": 1491,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -753,9 +753,9 @@
     },
     {
      "t": "English",
-     "w": 51,
+     "w": 49,
      "h": 40,
-     "area": 2013,
+     "area": 1944,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -768,9 +768,9 @@
     },
     {
      "t": "ไทย",
-     "w": 24,
+     "w": 25,
      "h": 40,
-     "area": 965,
+     "area": 986,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -4119,8 +4119,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 146,
-    "share": 0.173,
+    "px": 147,
+    "share": 0.174,
     "bands": [
      {
       "sel": "header",
@@ -4128,7 +4128,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 44
+      "h": 45
      },
      {
       "sel": ".console-nav",
@@ -4144,9 +4144,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44,
+      "height": 44.78125,
       "contentHeight": 44,
-      "ratio": 1
+      "ratio": 1.02
      },
      {
       "sel": ".console-nav",
@@ -4157,7 +4157,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5873,8 +5873,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 113,
-    "share": 0.134,
+    "px": 114,
+    "share": 0.135,
     "bands": [
      {
       "sel": "header",
@@ -5882,7 +5882,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 44
+      "h": 45
      }
     ],
     "bandFit": [
@@ -5894,14 +5894,14 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44,
+      "height": 44.78125,
       "contentHeight": 44,
-      "ratio": 1
+      "ratio": 1.02
      }
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -6668,8 +6668,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 113,
-    "share": 0.134,
+    "px": 114,
+    "share": 0.135,
     "bands": [
      {
       "sel": "header",
@@ -6677,7 +6677,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 44
+      "h": 45
      }
     ],
     "bandFit": [
@@ -6689,14 +6689,14 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44,
+      "height": 44.78125,
       "contentHeight": 44,
-      "ratio": 1
+      "ratio": 1.02
      }
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7463,8 +7463,8 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 146,
-    "share": 0.173,
+    "px": 147,
+    "share": 0.174,
     "bands": [
      {
       "sel": "header",
@@ -7472,7 +7472,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 44
+      "h": 45
      },
      {
       "sel": ".console-nav",
@@ -7488,9 +7488,9 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 44,
+      "height": 44.78125,
       "contentHeight": 44,
-      "ratio": 1
+      "ratio": 1.02
      },
      {
       "sel": ".console-nav",
@@ -7501,7 +7501,7 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 39,
     "fat": []
    },
    "caps": {

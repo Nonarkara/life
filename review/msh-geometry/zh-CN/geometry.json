@@ -1,6 +1,6 @@
 {
- "build": "08670d63e353",
- "when": "2026-12-15T02:29:19.078Z",
+ "build": "77dbe475d1e5",
+ "when": "2026-12-16T02:19:15.289Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "zh-CN",
@@ -4155,7 +4155,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5769,9 +5769,9 @@
     },
     {
      "t": "考试 IQ 5 · 进取心 3",
-     "w": 97,
+     "w": 96,
      "h": 51,
-     "area": 4881,
+     "area": 4880,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5801,7 +5801,7 @@
      "t": "参加乐队 创造力 5 · EQ 3",
      "w": 100,
      "h": 51,
-     "area": 5060,
+     "area": 5059,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -5816,7 +5816,7 @@
      "t": "活到20岁 →",
      "w": 107,
      "h": 44,
-     "area": 4727,
+     "area": 4726,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -5899,7 +5899,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -6694,7 +6694,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7499,7 +7499,7 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 39,
     "fat": []
    },
    "caps": {
@@ -10685,7 +10685,7 @@
      "t": "试试另一个转折点 →",
      "w": 162,
      "h": 36,
-     "area": 5752,
+     "area": 5751,
      "dense": false,
      "siblings": 79,
      "onOneLine": 1,
