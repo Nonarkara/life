@@ -19,7 +19,54 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Current state — 18 December 2026 · Orchestration after the multi-agent drift
+# Current state — 18 December 2026 · A finished life opens on the world it was lived in
+
+Build `acfc222d9ce7`. The owner's direction for this pass is the game as a
+serious game: pictures that tell the story and move the reader, not decoration.
+
+**The ending had no picture.** A finished life opened on a page of prose, a
+line chart and a timeline; the world the life was actually lived in sat behind a
+button. It now opens on that world — full screen, the place the life ended, with
+the record one control away. Every probe that reads the record closes the world
+first, exactly as a player does (`tests/fixtures/recap-record.mjs`), and the two
+probes that own the ending's contract now assert the new default.
+
+**The chrome ratchet said no, and the threshold did not move.** With the world
+open, the recap's bands measured 151px at 390 (17.9% of the screen against an
+agreed 14.1%), 89px at 1024 (11.6% against 8.7%) and 89px at 1440 (9.9% against
+8.0%) — three blocking findings in every language. Re-baselining would have
+raised the threshold to make a page pass, so the chrome was cut instead:
+
+| surface | before | after |
+| --- | --- | --- |
+| recap-390 | 151px (17.9%) | 73px (8.7%) |
+| recap-1024 | 89px (11.6%) | 48px (6.3%) |
+| recap-1440 | 89px (9.9%) | 48px (5.3%) |
+
+Two causes, both real. The exit control had been appended inside the time
+transport, so at 390 it wrapped to a second row and the header grew from 53px
+to 97px. And two bands around a picture the reader came to look at are one band
+too many: the app header now steps aside while the ending world is open, and the
+world's own band carries the caption, the replay keys, the course view and the
+exit. **The subtraction is real and deliberate:** while the ending world is
+open, the brand, the age and measures, and Settings / New life / Music are not
+on screen. They return when the world closes, which is one control away.
+
+A defect fell out of the change: `balanceRecap` reads `offsetHeight`, so the
+record was being balanced while it was hidden behind the world. It is now
+rebalanced when the world closes, immediately and again on the next frame.
+
+**Verified on `acfc222d9ce7`:** 773 unit tests, 29 of 29 probes, product audit
+PASS (0 high, 0 medium), MSH `BUDGETS_PASS` in en, th, zh-CN, ja and ko, design
+slop S0/S1/S2 = 0, readiness PASS with 0 blocking. **Not done:** the independent
+B1–B18 walk still has no verdict (the auditor must not be the builder), the four
+non-English packs are not certified by native readers, motion feel has not been
+judged on real hardware, and this build is not deployed — the host still serves
+`790d2e1c9e51`.
+
+---
+
+# Previous state — 18 December 2026 · Orchestration after the multi-agent drift
 
 Build `790d2e1c9e51`, commit `86089cd`, level with `origin/main`. Five days of
 other agents' work landed while this session was away — a world-rendering

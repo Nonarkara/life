@@ -1,5 +1,6 @@
 // Build and restart preview first. BASE=https://life.nonarkara.org LANGUAGE=th PLAYWRIGHT_MODULE=/path/playwright/index.mjs node tests/fixtures/persistent-album-probe.mjs
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 import {newLife,begin,live,configureLife,validate} from '../../dist/course/sim.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
@@ -24,7 +25,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'reduce',serviceWorkers:'block'}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({ended,language,enlarged})=>{if(!localStorage.getItem('life-course-v2'))localStorage.setItem('life-course-v2',JSON.stringify(ended));localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:enlarged?'extra':'standard',motion:true}));},{ended,language,enlarged});
-  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});await page.locator('.score-total').waitFor();
+  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});await openRecord(page);await page.locator('.score-total').waitFor();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('life-lives-v1')));
   assert.equal(saved.length,1);assert.ok(saved[0].album.entries.length>0);assert.ok(saved[0].album.notes.length>0);
   assert.equal(saved[0].code,encodeBirth(ended));

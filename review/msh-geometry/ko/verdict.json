@@ -1,7 +1,7 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "790d2e1c9e51",
- "when": "2026-12-17T19:04:14.465Z",
+ "build": "acfc222d9ce7",
+ "when": "2026-12-17T20:05:53.102Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ko",

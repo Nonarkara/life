@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { SAVE_KEY } from '../../dist/course/save.js';
+import { openRecord } from './recap-record.mjs';
 
 const base = process.env.BASE ?? 'http://127.0.0.1:4219';
 const browserType = process.env.PACING_ENGINE === 'webkit' ? webkit : chromium;
@@ -101,6 +102,7 @@ try {
     const pivots = ending.history.flatMap(review => review.pivots ?? []);
     assert.ok(!pivots.some(record => /^(mkt|lg)-/.test(record.pivot)), 'ordinary play opens neither stock offers nor football');
   }
+  await openRecord(page);
   const card = page.locator('.life-card-tools summary');
   await card.click();
   await page.evaluate(() => {

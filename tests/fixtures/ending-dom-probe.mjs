@@ -11,6 +11,7 @@
 // Two: the ending is written in the reader's language, all the way down,
 //     including the metric names and the aria-labels on the chart.
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 import {newLife,begin,live,configureLife,validate} from '../../dist/course/sim.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
@@ -140,6 +141,13 @@ for(const [width,language] of widths){
   await page.route(/\/language\/th-[a-f0-9]+\.js$/,async route=>{await held;await route.continue();});
  }
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
+ // A finished life opens on the world it was lived in. Assert that default here,
+ // then close it: everything below is about the record a player reads after
+ // pressing "Hide growing world", including the held Thai pack, which types
+ // into a card that is behind the world until it is closed.
+ await page.waitForFunction(()=>document.body.classList.contains('show-ending-world'));
+ assert.equal(await page.locator('.stage').isVisible(),true,'the ending opens on the world');
+ await openRecord(page);
  if(releasePack){
   const card=page.locator('.life-card-tools');
   try{
@@ -154,8 +162,8 @@ for(const [width,language] of widths){
  }
  await page.waitForFunction(lang=>document.querySelector('#recap')?.dataset.language===lang,language);
  await page.evaluate(()=>document.fonts.ready);
- // The existing layout checks run on an untouched recap. Exercise its world
- // after those measurements so a user-driven focus move cannot skew them.
+ // The layout checks run on the record. Exercise its world after those
+ // measurements so a user-driven focus move cannot skew them.
  if(worldOnly){
   await checkEndingWorld(page,width,language);
   assert.deepEqual(errors,[]);

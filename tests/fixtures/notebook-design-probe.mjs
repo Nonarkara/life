@@ -1,6 +1,7 @@
 // Build and restart preview first. BASE=https://life.nonarkara.org LANGUAGE=th PLAYWRIGHT_MODULE=/path/playwright/index.mjs node tests/fixtures/notebook-design-probe.mjs
 // Covers visual task budgets and real history, fresh, active, and restored-decision flows.
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 import {newLife,begin,live,configureLife,validate} from '../../dist/course/sim.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
@@ -33,6 +34,7 @@ try{
   localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:'standard',motion:true}));
  },{ended,language});
  await seedPage.goto(base+'/course/',{waitUntil:'domcontentloaded'});
+ await openRecord(seedPage);
  await seedPage.locator('.score-total').waitFor({timeout:45000});
  const seeded=await seedPage.evaluate(()=>{
   const entries=JSON.parse(localStorage.getItem('life-lives-v1'));

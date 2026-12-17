@@ -83,13 +83,18 @@ export async function playFreshLife({language,width=390,height=844}){
 
   const life=await read();
   assert.equal(life.stage,'recap','the life reached its ending (last age seen: '+lastAge+', steps: '+steps+')');
-  await page.locator('.ending-verdict').waitFor();
+  // The record exists, but a finished life opens on the world it was lived in,
+  // so the verdict is behind the world rather than in front of the player.
+  await page.waitForFunction(()=>document.body.classList.contains('show-ending-world'));
+  assert.equal(await page.locator('.ending-verdict').count(),1,'the record is written behind the world');
 
-  // The ending screen must not offer transport keys that drive nothing. The stage is
-  // hidden here, so a visible transport is a dead control.
-  const transport=await page.evaluate(()=>{
+  // A life ends on the place it was lived. The world opens by itself, so the
+  // transport is live and must drive something; then closing the world must take
+  // it away, because a control that drives nothing is worse than no control.
+  const readTransport=()=>page.evaluate(()=>{
    const el=document.querySelector('#transport');
    const stage=document.querySelector('.stage');
+   const fast=document.querySelector('#transport .transport-fast');
    if(!el)return null;
    const rect=el.getBoundingClientRect();
    return {
@@ -97,10 +102,12 @@ export async function playFreshLife({language,width=390,height=844}){
     display:getComputedStyle(el).display,
     width:Math.round(rect.width),
     height:Math.round(rect.height),
+    fastHidden:fast?fast.hasAttribute('hidden'):null,
     stageDisplay:stage?getComputedStyle(stage).display:null,
     endingWorld:document.body.classList.contains('show-ending-world')
    };
   });
+  const transport=await readTransport();
 
   const htmlLang=await page.evaluate(()=>document.documentElement.lang);
   const seconds=Math.round((Date.now()-started)/1000);
@@ -113,13 +120,21 @@ export async function playFreshLife({language,width=390,height=844}){
   }));
 
   assert.equal(htmlLang,language,'the page is really in '+language);
-  // ending-dom-probe.mjs holds the whole ending contract on a simulated life. This
-  // is the same one rule on the path a stranger actually takes: a finished life
-  // whose stage is hidden must not offer transport keys that drive nothing.
   assert.ok(transport,'the transport exists in the markup');
-  assert.equal(transport.endingWorld,false,'the ending world is closed at the recap');
-  assert.equal(transport.hiddenAttribute,true,'the closed recap hides the transport');
-  assert.equal(transport.display,'none','the closed recap renders no transport');
+  assert.equal(transport.endingWorld,true,'a finished life opens on the world it was lived in');
+  assert.notEqual(transport.stageDisplay,'none','the world is on screen at the ending');
+  assert.equal(transport.hiddenAttribute,false,'the transport is live while the world is open');
+  assert.notEqual(transport.display,'none','the transport renders while the world is open');
+  assert.equal(transport.fastHidden,true,'a finished life cannot fast-forward');
+
+  // Closing the world must leave no dead keys behind.
+  await page.locator('#ending-world-close').click();
+  await page.waitForFunction(()=>!document.body.classList.contains('show-ending-world'));
+  const closed=await readTransport();
+  assert.equal(closed.hiddenAttribute,true,'the closed recap hides the transport');
+  assert.equal(closed.display,'none','the closed recap renders no transport');
+  assert.equal(closed.stageDisplay,'none','the closed recap hides the stage');
+
   assert.deepEqual(consoleErrors,[],'no console errors');
   assert.deepEqual(pageErrors,[],'no page errors');
   assert.deepEqual(httpFailures,[],'no 4xx or 5xx responses');

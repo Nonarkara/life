@@ -18,6 +18,7 @@ import {planBucket} from '../../dist/course/bucket-list.js';
 import {dealtStops,setStop} from '../../dist/course/life-collection.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {SAVE_KEY} from '../../dist/course/save.js';
+import {openRecord} from './recap-record.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4543';
 
@@ -48,6 +49,7 @@ try{
   },s);
   await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#recap')?.dataset.language==='en');
+  await openRecord(page);
 
   const share=page.locator('.ending-share');
   await share.waitFor();

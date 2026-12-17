@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 import {begin,configureLife,live,newLife} from '../../dist/course/sim.js';
 import {applyPivot,openOptions,pendingPivots} from '../../dist/course/pivots.js';
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
@@ -47,6 +48,7 @@ async function open(state,width,height,size='normal'){
   localStorage.setItem('life-preferences-v1',JSON.stringify({language:'th',size,motion:false}));
  },{state,size});
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
+ await openRecord(page);
  return {page,errors,releasePack};
 }
 try{

@@ -1,5 +1,6 @@
 // Play ordinary shared births through the public entry and chapter controls.
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 import {configureLife,newLife,validate} from '../../dist/course/sim.js';
 import {encodeBirth} from '../../dist/course/birthcode.js';
 import {SAVE_KEY} from '../../dist/course/save.js';
@@ -95,6 +96,7 @@ async function play(birth,watch,toEnd=false){
   for(let step=0;step<240;step++){
    const life=await read();
    if(life.stage==='recap'){
+    await openRecord(page);
     await page.locator('.ending-verdict').waitFor();
     if(discovery&&replayed){finalLife=life;break;}
     assert.ok(toEnd&&(review||discovery)&&!replayed);
@@ -133,6 +135,7 @@ async function play(birth,watch,toEnd=false){
      };
      const first=await notebook();
      await first.getByRole('link',{name:t('Open the ending'),exact:true}).click();
+     await openRecord(page);
      await page.locator('.ending-verdict:visible').waitFor();
      assert.deepEqual((await read()).history,ending.history);
      const second=await notebook();

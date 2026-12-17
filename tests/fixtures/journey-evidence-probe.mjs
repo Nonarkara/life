@@ -1,6 +1,7 @@
 // Build first; restart the preview server after every build.
 // BASE=https://life.nonarkara.org PLAYWRIGHT_MODULE=/absolute/path/playwright/index.mjs node tests/fixtures/journey-evidence-probe.mjs
 import assert from 'node:assert/strict';
+import {openRecord} from './recap-record.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 import {newLife,begin,live,configureLife,validate} from '../../dist/course/sim.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
@@ -25,7 +26,7 @@ const language=process.env.LANGUAGE||'en';
 for(const [width,enlarged] of [[390,false],[1024,false],[1440,false],[390,true]]){
  const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({s,enlarged,language})=>{localStorage.setItem('life-course-v2',JSON.stringify(s));localStorage.setItem('life-preferences-v1',JSON.stringify({language,size:enlarged?'extra':'standard',motion:true}));},{s,enlarged,language});await page.goto((process.env.BASE||'http://127.0.0.1:4287')+'/course/',{waitUntil:'domcontentloaded'});
- const summary=page.getByText(language==='th'?'สิ่งที่เก็บไว้จากชีวิตนี้':'What you kept from this life',{exact:true});await summary.waitFor({state:'visible'});await summary.scrollIntoViewIfNeeded();await summary.click();
+ const summary=page.getByText(language==='th'?'สิ่งที่เก็บไว้จากชีวิตนี้':'What you kept from this life',{exact:true});await openRecord(page);await summary.waitFor({state:'visible'});await summary.scrollIntoViewIfNeeded();await summary.click();
  await page.screenshot({path:`/tmp/journey-review-${width}${enlarged?'-enlarged':''}.png`});
  const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,album:document.querySelector('.ending-score details').innerText,breakdown:document.querySelector('.score-breakdown').innerText,total:Number(document.querySelector('.score-total').innerText)}));
  assert.equal(metrics.overflow,false,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).map(e=>[e.tagName,e.className,e.getBoundingClientRect().toJSON(),getComputedStyle(e).position,getComputedStyle(e).width,getComputedStyle(e).minWidth]).slice(0,12))));assert.ok(metrics.album.includes(language==='th'?'ห้องสมุด':'Spend a day at the library'));assert.equal([...metrics.breakdown.matchAll(/\+(\d+)/g)].reduce((n,m)=>n+Number(m[1]),0),metrics.total);assert.deepEqual(errors,[]);
