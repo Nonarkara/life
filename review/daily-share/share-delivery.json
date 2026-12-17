@@ -1,65 +1,125 @@
 {
-  "build": "a1367512e453",
+  "build": "790d2e1c9e51",
   "checks": [
     {
       "url": "https://life.nonarkara.org/intake/",
       "match": true,
-      "sha256": "7854371c8589618280ccff0eb186b50dfc3881703aede92a6a643c4a544a7fc5",
-      "expected": "7854371c8589618280ccff0eb186b50dfc3881703aede92a6a643c4a544a7fc5"
+      "sha256": "ae319b0abba77c4791cce4b142c9eca02778d47bd13093d293948e112c24b737",
+      "expected": "ae319b0abba77c4791cce4b142c9eca02778d47bd13093d293948e112c24b737"
     },
     {
       "url": "https://life.nonarkara.org/intake/intake.js",
       "match": true,
-      "sha256": "8b76a00f36e7a03648c1fdfc87f4d5421d8d9d04562ce4a927f50334b0486706",
-      "expected": "8b76a00f36e7a03648c1fdfc87f4d5421d8d9d04562ce4a927f50334b0486706"
+      "sha256": "0c1f7b9b5e82ef5f27d4d0a6bf571ac37357c72cc786cfb7768146c878216159",
+      "expected": "0c1f7b9b5e82ef5f27d4d0a6bf571ac37357c72cc786cfb7768146c878216159"
     },
     {
       "url": "https://life.nonarkara.org/course/birthcode.js",
       "match": true,
-      "sha256": "23b6f024c6a5045c532e58d5221f11d70252264c0dfa0d61b0a9511a68314963",
-      "expected": "23b6f024c6a5045c532e58d5221f11d70252264c0dfa0d61b0a9511a68314963"
+      "sha256": "acca56e640c7277cfad4145793d18cc50fe6778ebef55d407e41c8b52f1eabad",
+      "expected": "acca56e640c7277cfad4145793d18cc50fe6778ebef55d407e41c8b52f1eabad"
     },
     {
       "url": "https://life.nonarkara.org/course/share-result.js",
       "match": true,
-      "sha256": "1553131474766c12a2ba92601f00bac75e718b3e40d7e871553139444810e488",
-      "expected": "1553131474766c12a2ba92601f00bac75e718b3e40d7e871553139444810e488"
+      "sha256": "0c6e089ad5be95ee1fe98129034754febe22821924eba48e75636e4d1ea30f40",
+      "expected": "0c6e089ad5be95ee1fe98129034754febe22821924eba48e75636e4d1ea30f40"
+    },
+    {
+      "url": "https://life.nonarkara.org/course/card-preparation.js",
+      "match": true,
+      "sha256": "9b32d074ab449709687be98d82ca81fd83e5dfca95166332cfc54a8e2c4f40ae",
+      "expected": "9b32d074ab449709687be98d82ca81fd83e5dfca95166332cfc54a8e2c4f40ae"
+    },
+    {
+      "url": "https://life.nonarkara.org/course/card-view.js",
+      "match": true,
+      "sha256": "e3ab66ed5172c244b6ae05fbcaafb13a67f12053f355c19697b3e120cd6f23dc",
+      "expected": "e3ab66ed5172c244b6ae05fbcaafb13a67f12053f355c19697b3e120cd6f23dc"
+    },
+    {
+      "url": "https://life.nonarkara.org/course/life-card.js",
+      "match": true,
+      "sha256": "65e7b86d7af85259886fe0ced943eb2ccfb5ddaa0e2b7c9e0e19c5ebd0458801",
+      "expected": "65e7b86d7af85259886fe0ced943eb2ccfb5ddaa0e2b7c9e0e19c5ebd0458801"
+    },
+    {
+      "url": "https://life.nonarkara.org/course/ending.js",
+      "match": true,
+      "sha256": "8cf441cd35dca2c71bf251e788ffc4a1a22b38e0c43fb0a6bcac77cf5e3320a4",
+      "expected": "8cf441cd35dca2c71bf251e788ffc4a1a22b38e0c43fb0a6bcac77cf5e3320a4"
     },
     {
       "url": "https://life.nonarkara.org/study/share-result.html",
       "match": true,
-      "sha256": "56dfc40130ec93b03a676f38f8525dd636ddca7e95ed8da2727d89df2623e393",
-      "expected": "56dfc40130ec93b03a676f38f8525dd636ddca7e95ed8da2727d89df2623e393"
+      "sha256": "5e69061d7a1318613047a26a365014818d7621cc22ff98ae74875e70ecc705f9",
+      "expected": "5e69061d7a1318613047a26a365014818d7621cc22ff98ae74875e70ecc705f9"
+    },
+    {
+      "url": "https://life.nonarkara.org/study/share-result.js",
+      "match": true,
+      "sha256": "0ac2d15ff8f099e67e94118156796691a358f3329ddb63da05da743388b7eb8e",
+      "expected": "0ac2d15ff8f099e67e94118156796691a358f3329ddb63da05da743388b7eb8e"
     },
     {
       "url": "https://life-5wz.pages.dev/intake/",
       "match": true,
-      "sha256": "7854371c8589618280ccff0eb186b50dfc3881703aede92a6a643c4a544a7fc5",
-      "expected": "7854371c8589618280ccff0eb186b50dfc3881703aede92a6a643c4a544a7fc5"
+      "sha256": "ae319b0abba77c4791cce4b142c9eca02778d47bd13093d293948e112c24b737",
+      "expected": "ae319b0abba77c4791cce4b142c9eca02778d47bd13093d293948e112c24b737"
     },
     {
       "url": "https://life-5wz.pages.dev/intake/intake.js",
       "match": true,
-      "sha256": "8b76a00f36e7a03648c1fdfc87f4d5421d8d9d04562ce4a927f50334b0486706",
-      "expected": "8b76a00f36e7a03648c1fdfc87f4d5421d8d9d04562ce4a927f50334b0486706"
+      "sha256": "0c1f7b9b5e82ef5f27d4d0a6bf571ac37357c72cc786cfb7768146c878216159",
+      "expected": "0c1f7b9b5e82ef5f27d4d0a6bf571ac37357c72cc786cfb7768146c878216159"
     },
     {
       "url": "https://life-5wz.pages.dev/course/birthcode.js",
       "match": true,
-      "sha256": "23b6f024c6a5045c532e58d5221f11d70252264c0dfa0d61b0a9511a68314963",
-      "expected": "23b6f024c6a5045c532e58d5221f11d70252264c0dfa0d61b0a9511a68314963"
+      "sha256": "acca56e640c7277cfad4145793d18cc50fe6778ebef55d407e41c8b52f1eabad",
+      "expected": "acca56e640c7277cfad4145793d18cc50fe6778ebef55d407e41c8b52f1eabad"
     },
     {
       "url": "https://life-5wz.pages.dev/course/share-result.js",
       "match": true,
-      "sha256": "1553131474766c12a2ba92601f00bac75e718b3e40d7e871553139444810e488",
-      "expected": "1553131474766c12a2ba92601f00bac75e718b3e40d7e871553139444810e488"
+      "sha256": "0c6e089ad5be95ee1fe98129034754febe22821924eba48e75636e4d1ea30f40",
+      "expected": "0c6e089ad5be95ee1fe98129034754febe22821924eba48e75636e4d1ea30f40"
+    },
+    {
+      "url": "https://life-5wz.pages.dev/course/card-preparation.js",
+      "match": true,
+      "sha256": "9b32d074ab449709687be98d82ca81fd83e5dfca95166332cfc54a8e2c4f40ae",
+      "expected": "9b32d074ab449709687be98d82ca81fd83e5dfca95166332cfc54a8e2c4f40ae"
+    },
+    {
+      "url": "https://life-5wz.pages.dev/course/card-view.js",
+      "match": true,
+      "sha256": "e3ab66ed5172c244b6ae05fbcaafb13a67f12053f355c19697b3e120cd6f23dc",
+      "expected": "e3ab66ed5172c244b6ae05fbcaafb13a67f12053f355c19697b3e120cd6f23dc"
+    },
+    {
+      "url": "https://life-5wz.pages.dev/course/life-card.js",
+      "match": true,
+      "sha256": "65e7b86d7af85259886fe0ced943eb2ccfb5ddaa0e2b7c9e0e19c5ebd0458801",
+      "expected": "65e7b86d7af85259886fe0ced943eb2ccfb5ddaa0e2b7c9e0e19c5ebd0458801"
+    },
+    {
+      "url": "https://life-5wz.pages.dev/course/ending.js",
+      "match": true,
+      "sha256": "8cf441cd35dca2c71bf251e788ffc4a1a22b38e0c43fb0a6bcac77cf5e3320a4",
+      "expected": "8cf441cd35dca2c71bf251e788ffc4a1a22b38e0c43fb0a6bcac77cf5e3320a4"
     },
     {
       "url": "https://life-5wz.pages.dev/study/share-result.html",
       "match": true,
-      "sha256": "56dfc40130ec93b03a676f38f8525dd636ddca7e95ed8da2727d89df2623e393",
-      "expected": "56dfc40130ec93b03a676f38f8525dd636ddca7e95ed8da2727d89df2623e393"
+      "sha256": "5e69061d7a1318613047a26a365014818d7621cc22ff98ae74875e70ecc705f9",
+      "expected": "5e69061d7a1318613047a26a365014818d7621cc22ff98ae74875e70ecc705f9"
+    },
+    {
+      "url": "https://life-5wz.pages.dev/study/share-result.js",
+      "match": true,
+      "sha256": "0ac2d15ff8f099e67e94118156796691a358f3329ddb63da05da743388b7eb8e",
+      "expected": "0ac2d15ff8f099e67e94118156796691a358f3329ddb63da05da743388b7eb8e"
     }
   ]
 }

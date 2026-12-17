@@ -10,7 +10,7 @@ fills the block at the bottom.
 
 ## What to look at
 
-Live: <https://life.nonarkara.org> · build `08670d63e353`.
+Live: <https://life.nonarkara.org> · build `790d2e1c9e51`.
 
 The captures are the ones the geometry sweep took of that build, at the three
 widths the Book asks for. They are in `review/msh-geometry/en/`, named
@@ -103,18 +103,33 @@ Unverified:
 
 ## Two things the builder saw and did not change
 
-Both are decisions, not defects, and both are cheap to overrule.
+Both are decisions, not defects, and both are cheap to overrule. Both were
+re-measured on build `790d2e1c9e51`.
 
 1. **The "Life course" control is hidden for the first ten years of a life.**
    `render()` in `dist/course/game.js` sets `#overview.hidden` whenever
-   `state.stage === 'birth'`, which is ages 0–10. The "Follow life" camera
-   select is present the whole time. Measured at 390, 1024 and 1440: the
-   control is `display:none`, not off-screen and not covered. It reappears at
-   the first five-year review. Say if a reader should be able to open the
-   course view at age 6.
+   `state.stage === 'birth'`, which is ages 0–10. Measured at 390 and 1440 on
+   this build: the control is `hidden` and `display:none` at age 0, and it is
+   back on screen at age 15 (`review/msh-geometry/en/review15-390.png`). The
+   "Follow life" camera select is present the whole time. Say if a reader
+   should be able to open the course view at age 6.
 
-2. **The top band and the footer band both carry the edition.** The top reads
-   "Life2.0 · Chair Session Service · Screen Edition 2026"; the footer reads
-   "Life2.0 · Screen Edition 2026 · V2026.1". The footer also carries the
-   version and the URL, which the top does not, so they are not one message
-   twice — but the edition is repeated. Say if it should be said once.
+2. **The landing page says the edition twice, in two bands.** The top band
+   reads `Life2.0 · CHAIR SESSION SERVICE · SCREEN EDITION 2026`; the footer
+   reads `LIFE2.0 · SCREEN EDITION 2026 · V2026.1`. The source strings are
+   lowercase — `Chair session service`, `Screen edition 2026`, `v2026.1` in
+   `dist/start/index.html`, `dist/intake/index.html` and the translation packs
+   — and CSS uppercases them, so a case-sensitive search for the printed form
+   finds nothing. Both bands are visible in
+   `review/msh-geometry/en/landing-1440.png`.
+
+   The footer also carries the URL, which the top does not, so they are not
+   one message twice — but the edition is repeated, and two stacked bands
+   saying one thing is a shape this project has ruled against before. Say if
+   it should be said once.
+
+   This is a landing-route observation only. The **course** console has no
+   `<footer>` at all, and its top band carries age, the year's money, the
+   three gauges, the transport keys and the overflow menu — no edition line.
+
+

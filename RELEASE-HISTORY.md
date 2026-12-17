@@ -19,7 +19,57 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Current state — 15 December 2026 · Independent audit of Codex PR #13
+# Current state — 18 December 2026 · Orchestration after the multi-agent drift
+
+Build `790d2e1c9e51`, commit `86089cd`, level with `origin/main`. Five days of
+other agents' work landed while this session was away — a world-rendering
+overhaul, a storytelling pass, co-operative loan and Pattani scenes, place
+names that fit on phones. The tree builds what the host serves.
+
+**Everything committed as evidence was stale.** The MSH captures and verdicts
+and the product audit named `3febb843aa7e`, the deploy receipt `f9ea2cc8019f`,
+the walk sheet `08670d63e353`. A receipt reading `state: current` is not a
+fresh receipt. All four now name `790d2e1c9e51`.
+
+**A property that had only ever been proved by hand is now a gate.**
+`tests/fixtures/first-visit-*-probe.mjs` — five probes, one per shipped
+language — start from an empty browser at 390×844 and play a whole life to its
+ending. They fail on any console error, page error, failed request or 4xx/5xx,
+require the page to really be in the language asked for, and require the
+finished life's transport to be hidden. Each red was seen before the green: a
+dead transport at the recap (the defect fixed on 13 December), a console
+error, a 404, and an app that stops answering clicks.
+
+**The share promise had never been pressed.** `verify-result-sharing.py`
+compares deployed bytes; nothing in the release path touched the button.
+`tests/fixtures/shared-life-probe.mjs` presses Copy, takes whatever the UI
+actually produced — the clipboard, or the manual fallback when copying fails —
+opens that link in an empty browser, and requires the same birth **and** the
+road the sharer took. That road is the `them` parameter: age at death, three
+measures, and every pivot choice. Seen red two ways: a link that opens a fresh
+life, and a link that drops the road.
+
+**Five PRs closed, none merged.** #2, #3 and #7 are superseded — main carries
+their fixes by other routes, checked file by file rather than by title. #5
+conflicts with the merged world overhaul. #6's product half is already main as
+`01c4fd2`; its one unmerged piece is the standalone pixel chapter, which would
+need its own audit lane before it could ship. Every closing comment records
+what was and was not carried, and the branches are kept.
+
+**The walk sheet was wrong twice, and is right now.** Its claim that the
+edition appears in both a top band and a footer was first "corrected" away,
+because the printed strings are lowercase in source and uppercased by CSS and a
+case-sensitive search found nothing. The correction was itself false. The
+landing route does say the edition twice — `Life2.0 · CHAIR SESSION SERVICE ·
+SCREEN EDITION 2026` above and `LIFE2.0 · SCREEN EDITION 2026 · V2026.1`
+below — and the sheet now says so, with the source strings named so the next
+search cannot miss them. The course console has no footer and no edition line.
+
+Open, and not the builder's to close: the edition is still said twice on the
+landing route, which is the two-bands-saying-one-thing shape this project has
+ruled against before.
+
+
 
 Build `08670d63e353` (commit on `main` after `0a09b94`). Codex's claims
 verified independently: live bytes byte-identical at all three URLs, 756

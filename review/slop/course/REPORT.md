@@ -1,12 +1,17 @@
 # Slop check — the families this repo has no other instrument for
 
-Target: http://127.0.0.1:51269
+Target: http://127.0.0.1:56613
 Widths: 390, 1024, 1440
-Generated: 2026-12-16T03:30:38.858Z
+Generated: 2026-12-17T19:04:33.986Z
 
-**S0 0 · S1 0 · S2 0 · advisory 0**
+**S0 0 · S1 0 · S2 0 · advisory 3**
 
 No finding. The measured families are clean at every width.
+
+## Advisory
+- SP-12 @390 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
+- SP-12 @1024 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
+- SP-12 @1440 `p#arrival-count` — {"spillBottom":14,"lines":1,"clips":false}
 
 ## Unverified
 

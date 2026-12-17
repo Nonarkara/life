@@ -21,7 +21,7 @@
       "role": "gate",
       "inVerify": true,
       "reads": "the built tree, in a real browser",
-      "rule": "Nineteen browser probes over the shipped routes. They re-throw on failure."
+      "rule": "Every fixture named *-probe.mjs, over the shipped routes, in a real browser. They re-throw on failure. The count is not written down here on purpose: a number in prose drifts the moment a probe is added, and a stale number reads exactly like a fresh one."
     },
     {
       "file": "audit-product.mjs",
@@ -376,7 +376,7 @@
     {
       "file": "release-readiness.mjs",
       "role": "tool",
-      "reads": "scripts/instruments.json, review/product-audit/report.json, review/msh-geometry/verdict.json, out/build.json",
+      "reads": "scripts/instruments.json, review/product-audit/report.json, review/msh-geometry/verdicts.json, out/build.json",
       "rule": "Derives RELEASE-READINESS.md from the gates. It is not a gate: it cannot fail a build, it can only report what the gates said."
     },
     {
