@@ -1,6 +1,6 @@
 {
  "build": "acfc222d9ce7",
- "when": "2026-12-17T20:04:11.633Z",
+ "when": "2026-12-20T17:54:07.263Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -3100,7 +3100,7 @@
      "t": "← 前年",
      "w": 53,
      "h": 32,
-     "area": 1686,
+     "area": 1687,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
