@@ -306,8 +306,20 @@ try {
     const chrome=bands.reduce((n,x)=>n+x.b.height,0);
     // B1 task visibility: the primary action and the headline, in the first screen.
     const action=[...document.querySelectorAll('button,a[href]')].filter(seen).map(el=>({el,r:el.getBoundingClientRect(),label:(el.getAttribute('aria-label')||el.textContent||'').trim()}));
-    const primary=action.filter(a=>!/fast forward|review pace|time stops/i.test(a.label)&&/answer|commit|choose|begin|continue|start|play/i.test(a.label)).map(a=>({label:a.label,top:Math.round(a.r.top)}));
-    const belowFold=primary.filter(a=>a.top>vh);
+    const fullyShown=({el,r})=>{
+      if(r.top<0||r.left<0||r.bottom>vh||r.right>vw)return false;
+      for(let parent=el.parentElement;parent;parent=parent.parentElement){
+        const style=getComputedStyle(parent),clip=parent.getBoundingClientRect();
+        if(/auto|scroll|hidden|clip/.test(style.overflowY)&&(r.top<clip.top||r.bottom>clip.bottom))return false;
+        if(/auto|scroll|hidden|clip/.test(style.overflowX)&&(r.left<clip.left||r.right>clip.right))return false;
+      }
+      return true;
+    };
+    const plan=document.body.matches('.has-plan.plan-active:not(.decision-open)');
+    const primary=action.filter(a=>plan?a.el.id==='commit':!/fast forward|review pace|time stops/i.test(a.label)&&/answer|commit|choose|begin|continue|start|play/i.test(a.label))
+      .map(a=>({label:a.label,top:Math.round(a.r.top),bottom:Math.round(a.r.bottom),visible:fullyShown(a)}));
+    const belowFold=primary.filter(a=>!a.visible);
+    if(plan&&!primary.length)belowFold.push({label:'Plan action missing'});
     // B3 box fit: the worst text-to-box gap inside the panels.
     const boxes=[...document.querySelectorAll('.deck-panel,.console-panel,.card,article')].filter(seen);
     let worstFit=null;
@@ -367,8 +379,7 @@ try {
   await open(390, 844);
   await client.shot('audit-390.png');
   const phone = await client.evaluate(`({taps:[...document.querySelectorAll('button,a[href],input,select')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({e,r:e.getBoundingClientRect()})).map(x=>{
-      const st=getComputedStyle(x.e);
-      const dense=!!x.e.closest('.console-nav,.tabs,.transport,.plan-steps,.plan-seg,.plan-row,.plan-card,.plan-strip,.allocation-row,.event-list,.graphs,.snapshot-stats,.money-pane');
+      const dense=!x.e.matches('#commit,#overview,.transport-key,.top-more,.top-slots')&&!!x.e.closest('.console-nav,.tabs,.plan-steps,.plan-seg,.plan-row,.plan-card,.plan-strip,.allocation-row,.event-list,.graphs,.snapshot-stats,.money-pane');
       return {tag:x.e.tagName,id:x.e.id||'',label:(x.e.getAttribute('aria-label')||x.e.textContent||'').trim().slice(0,22),w:Math.round(x.r.width),h:Math.round(x.r.height),inline:x.e.tagName==='A'&&!!x.e.closest('p,li,details,.method,.fine,.hint,.focus-source'),dense};
     }).filter(x=>x.r===undefined||true).filter(x=>x.h>0),overflow:document.documentElement.scrollHeight-document.documentElement.clientHeight,
     overlap:(()=>{const s=document.querySelector('.stage').getBoundingClientRect(),r=document.querySelector('.console-reader').getBoundingClientRect();

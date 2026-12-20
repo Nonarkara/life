@@ -57,13 +57,42 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,onChosen=()
   if(ladderOpen(s)){const c=card('Where you live'),i=cards.length,was=rungAt(s,s.age-.5),now=s.finance.rung??birthRung(s),income=monthlyFlow(s,s.history?.at(-1)).income;for(const[to,verb]of [[was+1,'Move up: '],[was,'Stay: '],[was-1,'Move down: ']]){if(to<0||to>TOP)continue;const can=to<=was||canAfford(to,income),b=option(t(verb)+t(RUNGS[to].label),to===now,()=>{apply(setRung(getState(),to));onChosen();after(i);},can?'฿'+RUNGS[to].rent.toLocaleString('en')+t(' a month'):t('Rent is too high for this income'));b.disabled=!can;c.append(b);}cards.push(c);}
   // Live
   {const year=birthYearOf(s);const lines=year===null||s.age<15?[]:climateLines(year+s.age);foot.replaceChildren(el('p','plan-signal',lines[0]??t('Ages {a} to {b}').replace('{a}',s.age).replace('{b}',s.age+5)),commit);commit.hidden=false;}
-  const left=strip.scrollLeft;strip.replaceChildren(...cards);strip.scrollLeft=left;
+  const left=strip.scrollLeft;if(shown>=0&&strip.children[shown])measure.unobserve(strip.children[shown]);strip.replaceChildren(...cards);strip.scrollLeft=left;
   steps.replaceChildren(...cards.map((c,i)=>{const b=el('button','plan-step',c.firstChild.textContent);b.type='button';b.onclick=()=>go(i);return b;}));
   shown=-1;mark();
  }
- function mark(){const w=strip.clientWidth||1,i=Math.round(strip.scrollLeft/(strip.children[0]?.offsetWidth+8||w));[...steps.children].forEach((b,n)=>b.setAttribute('aria-current',n===i?'step':'false'));if(i!==shown){shown=i;const a=steps.children[i];if(a)steps.scrollLeft=a.offsetLeft-steps.offsetLeft-16;fit(i);}}
- // On a phone the panel is as tall as the card on show. The rest belongs to the world.
- function fit(i){const body=document.body;if(body.classList.contains('decision-open'))return;if(innerWidth>899||root.hidden){strip.style.height='';body.style.removeProperty('--rpg-height');return;}const c=strip.children[i],dock=root.closest('.rpg-dock');if(!c||!dock)return;const top=strip.getBoundingClientRect().top-dock.getBoundingClientRect().top,tail=foot.offsetHeight+12,h=Math.min(Math.round(innerHeight*.5),Math.ceil(top+c.offsetHeight+tail));strip.style.height=h-top-tail+'px';body.style.setProperty('--rpg-height',h+'px');}
+ const measure = new ResizeObserver(()=>fit(shown));
+ measure.observe(steps);
+ measure.observe(foot);
+ function mark(){
+  const width=strip.children[0]?.offsetWidth;
+  if(!width)return;
+  const index=Math.min(strip.children.length-1,Math.round(strip.scrollLeft/(width+8)));
+  [...steps.children].forEach((button,n)=>button.setAttribute('aria-current',n===index?'step':'false'));
+  if(index===shown)return;
+  if(shown>=0&&strip.children[shown])measure.unobserve(strip.children[shown]);
+  shown=index;
+  steps.scrollLeft=steps.children[index].offsetLeft-steps.offsetLeft-16;
+  measure.observe(strip.children[index]);
+  fit(index);
+ }
+ // Only the visible Plan card can set the dock height.
+ function fit(index){
+  const body=document.body;
+  const card=strip.children[index],dock=root.closest('.rpg-dock');
+  if(innerWidth>=1280||root.hidden){
+   strip.style.height='';
+   body.style.removeProperty('--plan-height');
+   return;
+  }
+  if(!card||!dock||!root.getClientRects().length||body.classList.contains('decision-open'))return;
+  const top=strip.getBoundingClientRect().top-dock.getBoundingClientRect().top;
+  const tail=foot.offsetHeight+12;
+  const room=Math.max(44,Math.floor(innerHeight/2-top-tail));
+  const height=Math.min(card.offsetHeight,room);
+  strip.style.height=height+'px';
+  body.style.setProperty('--plan-height',Math.ceil(top+height+tail)+'px');
+ }
  addEventListener('resize',()=>fit(shown));
  strip.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
  return {draw(){root.hidden=false;document.body.classList.add('has-plan');draw();},hide(){if(root.hidden)return;root.hidden=true;document.body.classList.remove('has-plan');commitHome.append(commit);fit(shown);}};
