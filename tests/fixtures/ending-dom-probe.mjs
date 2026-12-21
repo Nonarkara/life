@@ -38,6 +38,23 @@ const MONEY=['Household buffer','Personal net worth'];
 const THAI_METRICS=['สุขภาพร่างกาย','ความเป็นอยู่ที่ดี'];
 const THAI_MONEY=['เงินสำรองครอบครัว','ทรัพย์สินสุทธิส่วนตัว'];
 const worldOnly=process.env.ENDING_WORLD_ONLY==='1';
+// A clipped exit can still pass a center hit test when the stage hides overflow.
+const narrow=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,reducedMotion:'reduce'});
+await narrow.addInitScript(life=>{
+ localStorage.setItem('life-course-v2',JSON.stringify(life));
+ localStorage.setItem('life-preferences-v1',JSON.stringify({language:'th',size:'extra',motion:true}));
+},s);
+await narrow.goto(base+'/course/?lang=th',{waitUntil:'domcontentloaded'});
+const exit=narrow.locator('#ending-world-close');
+await exit.waitFor();
+await narrow.waitForFunction(()=>document.querySelector('#recap')?.dataset.language==='th');
+await narrow.evaluate(()=>document.fonts.ready);
+const bounds=await exit.boundingBox();
+assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=320&&bounds.y>=0&&bounds.y+bounds.height<=568&&bounds.height>=44,
+ 'Thai Extra record control must fit the narrow screen: '+JSON.stringify(bounds));
+await exit.tap();
+await narrow.locator('.replay-childhood').waitFor();
+await narrow.close();
 const widths=worldOnly?['en','th','zh-CN','ja','ko'].map(language=>[390,language]):
  [[1024,'en'],[1440,'en'],[390,'en'],[1024,'th']];
 async function checkEndingWorld(page,width,language){

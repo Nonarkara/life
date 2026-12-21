@@ -463,7 +463,7 @@ const reducedWorldMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let recapAnchor=0;
 // A life ends on the place it was lived. The record is the second thing a player
 // reads, not the first: the world opens by itself when a life reaches its recap,
-// and "Hide growing world" takes them to the record. A new life resets this, so
+// and "Read your life record" takes them to the record. A new life resets this, so
 // the next ending opens the same way.
 let endingAutoOpened=false;
 
@@ -853,7 +853,8 @@ function describeScene(shownAge,focusSchoolOutcome){
  if($('world').getAttribute('aria-label')!==label)$('world').setAttribute('aria-label',label);
  if(focusSchoolOutcome)return t(activity.action);
  const by=birthYearOf(state);
- const endingLine=state.stage==='recap'?[verdictTitle(state,t),t('Age {n}').replace('{n}',String(state.age)),...(by!==null?[`${by}–${by+state.age}`]:[])].join(' · '):null;
+ // Keep the two years on the same line when a narrow caption wraps.
+ const endingLine=state.stage==='recap'?[verdictTitle(state,t),t('Age {n}').replace('{n}',String(state.age)),...(by!==null?[`${by}\u2060–\u2060${by+state.age}`]:[])].join(' · '):null;
  return mode==='course'?'Amber: the life you lived · one line per place · rings mark a move.':
   state.stage==='recap'?endingLine:routineCaption(shownAge,elapsed,goal,context);
 }

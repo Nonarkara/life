@@ -123,6 +123,8 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
    around a picture the reader came to look at are one band too many. */
 .console-mode.recap-stage.show-ending-world>header{display:none}
 .console-mode.recap-stage.show-ending-world .world-bottom{flex-wrap:wrap;row-gap:2px}
+.recap-stage.show-ending-world .world-tools{max-width:100%;flex-wrap:wrap;justify-content:flex-end;gap:6px 10px}
+.recap-stage.show-ending-world #overview{min-height:44px}
 .world-tools #ending-world-close{min-height:44px;padding:0 12px;white-space:nowrap;background:var(--amber);color:#142c2b;border-color:var(--amber);font-weight:600}
 .world-tools #ending-world-close:hover,.world-tools #ending-world-close:focus-visible{background:#e89408;color:#0e1f1e}
 .encounter-plate{margin:0 0 8px;border-radius:2px;overflow:hidden;aspect-ratio:21/9;max-height:152px;background:#1a2b29}
