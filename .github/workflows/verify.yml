@@ -7,27 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  # Fast (<2 min) check on every PR and push without burning Actions minutes on
-  # Chromium downloads and 30-minute browser sweeps. Full browser verification runs
-  # on the M5 Max Studio via studio-ops/studio-verify.sh (and below on demand).
-  quick-check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .node-version
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm test
-      - run: npm run slop:selftest
-      - run: node scripts/i18n-guard.mjs
-      - run: npm run name
-
   verify:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # The path runs the geometry sweep in every language the product ships:
     # five languages × nine stages × three widths. Measured on an M5 Max that
