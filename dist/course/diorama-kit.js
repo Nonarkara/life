@@ -101,9 +101,9 @@ const PAINT=`
 float spot(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float wash(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(spot(i),spot(i+vec2(1.,0.)),f.x),mix(spot(i+vec2(0.,1.)),spot(i+vec2(1.,1.)),f.x),f.y);}
 float paint(vec3 p,vec3 n){
- if(n.y>.9&&p.y<.05){return .97+wash(p.xz*.45)*.06;}
- if(abs(n.y)<.5)return mix(.78,1.,smoothstep(-.05,.95,p.y));
- return 1.;
+ if(n.y>.9&&p.y<.05){return .96+wash(p.xz*.42)*.07+wash(p.xz*1.9)*.02;}
+ if(abs(n.y)<.5)return mix(.78,1.,smoothstep(-.05,.95,p.y))*(.98+wash(vec2(p.x+p.z,p.y*1.4)*1.2)*.04);
+ return .985+wash(p.xz*.9)*.03;
 }`;
 function withGlow(shader){
  shader.uniforms.uNight=nightGlow;shader.uniforms.uGlow=glowColor;

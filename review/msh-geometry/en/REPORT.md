@@ -1,6 +1,6 @@
 # MSH audit — en
 
-Build acfc222d9ce7 · 2026-12-20T17:48:58.339Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+Build 31db8905da6e · 2026-12-21T10:10:01.016Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
 
 The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).
 
@@ -25,15 +25,15 @@ review15-1440 · chrome 112px (12%, content-site ref 12%) · boxes 6 · fonts 4 
 question-390 · chrome 113px (13%, content-site ref 18%) · boxes 6 · fonts 5 · scroller document
 question-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
 question-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
-encounter-390 · chrome 113px (13%, content-site ref 18%) · boxes 6 · fonts 5 · scroller document
-encounter-1024 · chrome 73px (10%, content-site ref 12%) · boxes 4 · fonts 5 · scroller document
-encounter-1440 · chrome 77px (9%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
+encounter-390 · chrome 113px (13%, content-site ref 18%) · boxes 7 · fonts 5 · scroller document
+encounter-1024 · chrome 73px (10%, content-site ref 12%) · boxes 5 · fonts 5 · scroller document
+encounter-1440 · chrome 77px (9%, content-site ref 12%) · boxes 6 · fonts 5 · scroller document
 review40-390 · chrome 146px (17%, content-site ref 18%) · boxes 39 · fonts 6 · scroller console-plan
 review40-1024 · chrome 102px (13%, content-site ref 12%) · boxes 37 · fonts 6 · scroller console-plan
 review40-1440 · chrome 112px (12%, content-site ref 12%) · boxes 8 · fonts 4 · scroller document
-recap-390 · chrome 73px (9%, content-site ref 18%) · boxes 1 · fonts 1 · scroller document
-recap-1024 · chrome 48px (6%, content-site ref 12%) · boxes 0 · fonts 1 · scroller document
-recap-1440 · chrome 48px (5%, content-site ref 12%) · boxes 0 · fonts 1 · scroller document
+recap-390 · chrome 73px (9%, content-site ref 18%) · boxes 2 · fonts 1 · scroller document
+recap-1024 · chrome 48px (6%, content-site ref 12%) · boxes 1 · fonts 1 · scroller document
+recap-1440 · chrome 48px (5%, content-site ref 12%) · boxes 1 · fonts 1 · scroller document
 
 
 ## Findings

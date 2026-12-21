@@ -8553,4 +8553,11 @@ export default new Map([
   ["Your father dies. Familiar places carry different memories.", "아빠가 돌아가셨습니다. 익숙한 곳은 다른 기억을 품습니다."],
   ["Your grandfather dies. Familiar places carry different memories.", "할아버지가 돌아가셨습니다. 익숙한 곳은 다른 기억을 품습니다."],
   [", p. ", ", "],
+  ["Thailand · 1949–2026", "태국 · 1949–2026"],
+  ["Step into a Thai life.", "한 태국인의 삶으로 들어가 보세요."],
+  ["A birth year, a household, and a lifetime unfold around you.", "태어난 해, 가족, 그리고 한 평생이 눈앞에 펼쳐집니다."],
+  ["Birth record", "출생 기록"],
+  ["Life2.0 · Thailand", "Life2.0 · 태국"],
+  ["Thailand · open calendar", "태국 · 열린 달력"],
+  ["Read your life record →", "인생 기록 읽기 →"],
 ]);

@@ -3431,3 +3431,10 @@ phrases.push(["Your grandfather dies. The family has to find a different rhythm.
 phrases.push(["Your father dies. Familiar places carry different memories.","พ่อเสียชีวิต สถานที่คุ้นเคยเก็บความทรงจำที่ต่างออกไป","爸爸去世了。熟悉的地方装着不同的记忆。","父が亡くなった。馴染の場所は別の記憶を宿す。","아빠가 돌아가셨습니다. 익숙한 곳은 다른 기억을 품습니다."]);
 phrases.push(["Your grandfather dies. Familiar places carry different memories.","คุณตาเสียชีวิต สถานที่คุ้นเคยเก็บความทรงจำที่ต่างออกไป","爷爷去世了。熟悉的地方装着不同的记忆。","祖父が亡くなった。馴染の場所は別の記憶を宿す。","할아버지가 돌아가셨습니다. 익숙한 곳은 다른 기억을 품습니다."]);
 phrases.push([", p. ", ", หน้า ", "，第 ", "、", ", "]);
+phrases.push(["Thailand · 1949–2026","ประเทศไทย · 1949–2026","泰国 · 1949–2026","タイ · 1949–2026","태국 · 1949–2026"]);
+phrases.push(["Step into a Thai life.","ก้าวเข้าสู่ชีวิตหนึ่งใต้มุมเมืองไทย","走进一段泰国人生。","ひとつのタイの人生へ踏み出す。","한 태국인의 삶으로 들어가 보세요."]);
+phrases.push(["A birth year, a household, and a lifetime unfold around you.","ปีเกิด ครอบครัว และหนึ่งชีวิตจะค่อย ๆ คลี่ออกตรงหน้าคุณ","出生年份、家庭与一整段人生将在你眼前展开。","生まれた年、家族、そしてひとつの人生が目の前に広がります。","태어난 해, 가족, 그리고 한 평생이 눈앞에 펼쳐집니다."]);
+phrases.push(["Birth record","ทะเบียนการเกิด","出生记录","出生記録","출생 기록"]);
+phrases.push(["Life2.0 · Thailand","Life2.0 · ประเทศไทย","Life2.0 · 泰国","Life2.0 · タイ","Life2.0 · 태국"]);
+phrases.push(["Thailand · open calendar","ประเทศไทย · ปฏิทินเปิด","泰国 · 开放年代","タイ · 自由な時代","태국 · 열린 달력"]);
+phrases.push(["Read your life record →","อ่านบันทึกชีวิตของคุณ →","阅读你的人生记录 →","人生の記録を読む →","인생 기록 읽기 →"]);

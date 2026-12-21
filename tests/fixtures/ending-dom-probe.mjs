@@ -45,7 +45,7 @@ async function checkEndingWorld(page,width,language){
  const pause=page.locator('#transport .transport-pause');
  const fast=page.locator('#transport .transport-fast');
  const open=page.getByRole('button',{name:translate('Growing world',language),exact:true});
- const close=page.getByRole('button',{name:translate('Hide growing world',language),exact:true});
+ const close=page.getByRole('button',{name:translate('Read your life record →',language),exact:true});
  const saved=()=>page.evaluate(()=>localStorage.getItem('life-course-v2'));
  const paints=()=>page.evaluate(()=>window.endingPaints);
  const countFrames=()=>page.evaluate(()=>new Promise(resolve=>{
@@ -143,7 +143,7 @@ for(const [width,language] of widths){
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
  // A finished life opens on the world it was lived in. Assert that default here,
  // then close it: everything below is about the record a player reads after
- // pressing "Hide growing world", including the held Thai pack, which types
+ // pressing "Read your life record →", including the held Thai pack, which types
  // into a card that is behind the world until it is closed.
  await page.waitForFunction(()=>document.body.classList.contains('show-ending-world'));
  assert.equal(await page.locator('.stage').isVisible(),true,'the ending opens on the world');

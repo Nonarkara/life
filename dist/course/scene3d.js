@@ -127,14 +127,37 @@ function createScene(original){
   buildOpenHouses(batchOf(root),plan,r=>roomHas(plan.year,[0,0,1,2,2,3][r],plan.marks,false,rand(plan.seed,r,'sewing')),lift=>{const g=group();g.position.y=lift;return batchOf(g);});
   const road=batchOf(root);
   // Lit desks and work corners the routines already use.
-  const manual=group(),office=group(),desks=plan.farm?[taskDesks[0]]:taskDesks;for(const [x,z] of desks)table(x,z,.75,root);if(plan.farm){const p2=batchOf(root);p2.box(10.4,5.25,-.022,3.9,1.55,.012,'#8ea27a');for(let x=10.5;x<14.2;x+=.3)for(let z=5.35;z<6.75;z+=.3)p2.box(x,z,-.012,.03,.03,.1,'#7fa05a');}
+  const manual=group(),office=group(),desks=plan.farm?[taskDesks[0]]:taskDesks;for(const [x,z] of desks)table(x,z,.75,root);
+  if(plan.farm){const p2=batchOf(root);p2.box(10.4,5.25,-.022,3.9,1.55,.012,'#8ea27a');for(let x=10.5;x<14.2;x+=.3)for(let z=5.35;z<6.75;z+=.3)p2.box(x,z,-.012,.03,.03,.1,'#7fa05a');}
+  else{
+   // Sheltered Thai neighborhood office pavilion around the local work desks so workers are never stranded in the rain.
+   const wx=10.35,wz=5.2,ww=2.95,wd=1.85,wp=batchOf(root);
+   wp.box(wx,wz,-.015,ww,wd,.035,plan.palette.floor);
+   for(let px=wx+.25;px<wx+ww;px+=.5)wp.box(px,wz,.02,.008,wd,.002,'#9c917b');
+   wp.box(wx,wz,.02,ww,.08,m(2.6),plan.palette.wall);
+   wp.box(wx,wz,.02,.08,wd,m(1.8),plan.palette.wall);
+   wp.box(wx,wz,.02,.08,wd,.06,plan.palette.accent);
+   for(const lx of [wx+.55,wx+1.75]){wp.box(lx,wz+.085,.02+m(.95),.72,.014,m(1.05),'#a9c4c4',1);wp.box(lx-.03,wz+.085,.02+m(.95)-.025,.78,.024,.028,'#7d6951');}
+   wp.box(wx+2.58,wz+.09,.02+m(1.25),.26,.018,m(.36),'#d8cbb0');
+   const canopyLocal=group();canopyLocal.userData.cutawayBounds={x:wx-.15,z:wz-.1,w:ww+.25,d:wd+.2};
+   const cl=batchOf(canopyLocal);
+   cl.box(wx-.1,wz-.08,.02+m(2.6),ww+.24,wd+.18,.07,'#8e826c');
+   cl.box(wx-.1,wz+wd+.06,.02+m(2.45),ww+.24,.06,.15,plan.palette.accent);
+   for(const px of [wx+ww-.06])cl.box(px,wz+wd-.08,.02,.05,.05,m(2.58),'#6f6858');
+   register(canopyLocal);
+  }
   const classroom=group(),room=INTERIORS.school,[sx,sz,sw,sd]=room.bounds,b=batchOf(classroom);
   b.box(sx,sz,-.016,sw,sd,.016,plan.palette.floor);
+  for(let px=sx+.25;px<sx+sw;px+=.25)b.box(px,sz,0,.008,sd,.002,'#a49982');
   for(const [index,[x,z,w,d]] of wallEdges(room).entries()){
-   const height=index===0?m(1.65):m(.45);
+   const height=index===0?m(2.35):m(.45);
    b.box(x,z,0,w,d,height,plan.palette.wall);
   }
+  // Eaves overhang, blackboard and wooden chalk rail so the room reads unmistakably as a Thai schoolroom.
+  b.box(sx-.06,sz-.04,m(2.35),sw+.12,.48,.06,plan.palette.roofs[0]);
+  b.box(sx+.16,sz+.09,m(.85),.38,.012,m(.85),'#a9c4c4',1);
   b.box(9.65,1.16,m(.8),1.8,.03,m(.5),'#394d43');
+  b.box(9.62,1.18,m(.8)-.025,1.86,.05,.03,'#7d6951');
   const [deskX,deskZ,deskW]=room.furniture[1];
   table(deskX,deskZ,deskW,classroom);chair(deskX+.32,deskZ-.35,0,0,classroom);
   chair(...SCHOOL_SEAT,0,0,classroom);chair(11.3,5.8,0,0,office);if(!plan.farm)chair(12.4,5.8,0,0,root);batchOf(office).box(11.06,6.2,tableTop+.04,.3,.2,.02,'#536760');batchOf(office).box(11.06,6.37,tableTop+.05,.3,.02,.2,'#526a66');batchOf(manual).box(11.08,6.24,tableTop+.04,.3,.18,.08,'#bea37a');

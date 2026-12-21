@@ -8553,4 +8553,11 @@ export default new Map([
   ["Your father dies. Familiar places carry different memories.", "พ่อเสียชีวิต สถานที่คุ้นเคยเก็บความทรงจำที่ต่างออกไป"],
   ["Your grandfather dies. Familiar places carry different memories.", "คุณตาเสียชีวิต สถานที่คุ้นเคยเก็บความทรงจำที่ต่างออกไป"],
   [", p. ", ", หน้า "],
+  ["Thailand · 1949–2026", "ประเทศไทย · 1949–2026"],
+  ["Step into a Thai life.", "ก้าวเข้าสู่ชีวิตหนึ่งใต้มุมเมืองไทย"],
+  ["A birth year, a household, and a lifetime unfold around you.", "ปีเกิด ครอบครัว และหนึ่งชีวิตจะค่อย ๆ คลี่ออกตรงหน้าคุณ"],
+  ["Birth record", "ทะเบียนการเกิด"],
+  ["Life2.0 · Thailand", "Life2.0 · ประเทศไทย"],
+  ["Thailand · open calendar", "ประเทศไทย · ปฏิทินเปิด"],
+  ["Read your life record →", "อ่านบันทึกชีวิตของคุณ →"],
 ]);

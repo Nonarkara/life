@@ -20,6 +20,7 @@ import {initChildhoodView} from './childhood-view.js';
 import {choiceSymbol,choiceSymbolKey,questionCategory,questionCategoryBadge} from './choice-symbols.js';
 import {decisionTempo} from './decision-tempo.js';
 import {initDecisionStage} from './decision-stage.js';
+import {createEncounterBanner} from './encounter-plate.js';
 import {saveSession} from './save.js';
 import {openRouteView} from './route-view.js';
 import {placeDeckAction} from './deck-action.js';
@@ -455,7 +456,7 @@ endingStage.id='ending-world';
 const endingWorldClose=document.createElement('button');
 endingWorldClose.type='button';
 endingWorldClose.id='ending-world-close';
-endingWorldClose.textContent='Hide growing world';
+endingWorldClose.textContent='Read your life record →';
 endingWorldClose.hidden=true;
 endingWorldClose.setAttribute('aria-controls',endingStage.id);
 const reducedWorldMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -607,7 +608,14 @@ function loadMotorbikeArt(holder,options,onReady){
  }).catch(()=>{holder.hidden=true;});
 }
 function encounterArt(pending){
- if(pending.id!==MOTORBIKE_ENCOUNTER)return [];
+ if(pending.id!==MOTORBIKE_ENCOUNTER){
+  const scene=encounterById(pending.id);
+  if(!scene)return [];
+  const banner=createEncounterBanner(state,scene,t);
+  motorbikeArt.append(banner);
+  motorbikeArt.hidden=false;
+  return [motorbikeArt];
+ }
  const holder=document.createElement('div');
  holder.hidden=true;
  motorbikeArt.append(holder);
@@ -844,8 +852,10 @@ function describeScene(shownAge,focusSchoolOutcome){
   t('Age {n}: {place}. {activity}.').replace('{n}',String(year)).replace('{place}',t(place)).replace('{activity}',t(activity.action).replace(/\.$/,'')));
  if($('world').getAttribute('aria-label')!==label)$('world').setAttribute('aria-label',label);
  if(focusSchoolOutcome)return t(activity.action);
+ const by=birthYearOf(state);
+ const endingLine=state.stage==='recap'?[verdictTitle(state,t),t('Age {n}').replace('{n}',String(state.age)),...(by!==null?[`${by}–${by+state.age}`]:[])].join(' · '):null;
  return mode==='course'?'Amber: the life you lived · one line per place · rings mark a move.':
-  state.stage==='recap'?'A metaphorical world. A very particular life.':routineCaption(shownAge,elapsed,goal,context);
+  state.stage==='recap'?endingLine:routineCaption(shownAge,elapsed,goal,context);
 }
 let watchingJourney=false;
 const nextMoment=document.createElement('button');

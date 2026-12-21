@@ -17,7 +17,7 @@ import {GOLD_PCTS,setGoldPct,goldPrice} from './gold.js';
 import {GOALS,STOPS,dealtGoals,canChooseGoals,activeGoals,setGoals,dealtStops,canStop,setStop} from './life-collection.js';
 import {PRIORITIES,prioritiesFor} from './priorities.js';
 import {climateLines} from './world-voice.js';
-import {birthYearOf} from './thai-history.js';
+import {birthYearOf,thaiEraForState} from './thai-history.js';
 import {t} from './i18n.js';
 import {lifeWarning} from './period-ledger.js';
 import {renderYearPanel,outlookLine} from './year-panel.js';
@@ -97,6 +97,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const heading=el('h2','chapter-heading',t('Your next five years'));
   heading.id='chapter-heading';
   heading.tabIndex=-1;
+  const eraInfo=thaiEraForState(s,s.age);
+  const eraLine=eraInfo?el('p','chapter-era',`${eraInfo.year}–${eraInfo.year+5} · ${t(eraInfo.era.title)}`):null;
   const held=Object.values(locksFor(s)).reduce((sum,n)=>sum+n,0);
   const cost=el('p','chapter-cost',held?t('Pick one. Earlier promises already use {n} of your 10 points.').replace('{n}',held):t('Spend 10 effort points. Pick one.'));
   const choices=el('div','chapter-choices');
@@ -137,8 +139,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   if(rememberedRide&&!advanced){
    const top=el('div','chapter-memory-heading');
    top.append(heading,rememberedRide);
-   quick.replaceChildren(top,cost,choices);
-  }else quick.replaceChildren(heading,cost,choices);
+   quick.replaceChildren(top,...(eraLine?[eraLine]:[]),cost,choices);
+  }else quick.replaceChildren(heading,...(eraLine?[eraLine]:[]),cost,choices);
   const crisis=quick.hidden?null:crisisRecord(s);
   if(crisis){
    const review=el('section','school-review');

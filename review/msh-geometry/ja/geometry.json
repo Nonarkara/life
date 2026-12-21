@@ -1,6 +1,6 @@
 {
- "build": "acfc222d9ce7",
- "when": "2026-12-20T17:54:07.263Z",
+ "build": "31db8905da6e",
+ "when": "2026-12-21T10:15:53.787Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -194,7 +194,7 @@
      "t": "1997年7月をプレイ →",
      "w": 150,
      "h": 32,
-     "area": 4801,
+     "area": 4800,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -585,10 +585,10 @@
    },
    "taps": [
     {
-     "t": "Life2.0 チェアセッション・サービス · スクリー",
-     "w": 343,
+     "t": "Life2.0 タイ · 1949–2026",
+     "w": 178,
      "h": 24,
-     "area": 8232,
+     "area": 4284,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -2263,9 +2263,9 @@
     },
     {
      "t": "はじめの条件を選ぶ",
-     "w": 396,
+     "w": 344,
      "h": 44,
-     "area": 17408,
+     "area": 15137,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -2293,9 +2293,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2308,9 +2308,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2323,9 +2323,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2338,9 +2338,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2413,9 +2413,9 @@
     },
     {
      "t": "図鑑と16のタイ歴史人生",
-     "w": 692,
+     "w": 602,
      "h": 32,
-     "area": 22156,
+     "area": 19266,
      "dense": false,
      "siblings": 17,
      "onOneLine": 1,
@@ -6700,7 +6700,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 7,
     "fat": []
    },
    "caps": {
@@ -6713,7 +6713,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6724,7 +6724,7 @@
      }
     ],
     "titleSize": 21,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -6900,7 +6900,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.534,
+   "hero": 0.404,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6937,7 +6937,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 5,
     "fat": []
    },
    "caps": {
@@ -6950,7 +6950,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -7179,7 +7179,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.691,
+   "hero": 0.589,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -7216,7 +7216,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7229,7 +7229,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -9592,7 +9592,7 @@
     ]
    },
    "boxes": {
-    "count": 1,
+    "count": 2,
     "fat": []
    },
    "caps": {
@@ -9655,10 +9655,10 @@
      "primary": false
     },
     {
-     "t": "成長する世界を閉じる",
-     "w": 140,
+     "t": "人生の記録を読む →",
+     "w": 135,
      "h": 44,
-     "area": 6160,
+     "area": 5928,
      "dense": true,
      "siblings": 4,
      "onOneLine": 4,
@@ -9704,7 +9704,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9767,10 +9767,10 @@
      "primary": false
     },
     {
-     "t": "成長する世界を閉じる",
-     "w": 140,
+     "t": "人生の記録を読む →",
+     "w": 135,
      "h": 44,
-     "area": 6160,
+     "area": 5928,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9813,7 +9813,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9876,10 +9876,10 @@
      "primary": false
     },
     {
-     "t": "成長する世界を閉じる",
-     "w": 140,
+     "t": "人生の記録を読む →",
+     "w": 135,
      "h": 44,
-     "area": 6160,
+     "area": 5928,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,

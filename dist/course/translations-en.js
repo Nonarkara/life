@@ -8577,4 +8577,11 @@ export default new Map([
   ["Your father dies. Familiar places carry different memories.", "Your father dies. Familiar places carry different memories."],
   ["Your grandfather dies. Familiar places carry different memories.", "Your grandfather dies. Familiar places carry different memories."],
   [", p. ", ", p. "],
+  ["Thailand · 1949–2026", "Thailand · 1949–2026"],
+  ["Step into a Thai life.", "Step into a Thai life."],
+  ["A birth year, a household, and a lifetime unfold around you.", "A birth year, a household, and a lifetime unfold around you."],
+  ["Birth record", "Birth record"],
+  ["Life2.0 · Thailand", "Life2.0 · Thailand"],
+  ["Thailand · open calendar", "Thailand · open calendar"],
+  ["Read your life record →", "Read your life record →"],
 ]);

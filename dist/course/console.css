@@ -111,7 +111,7 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
 .console-mode.recap-stage .ending-visual{gap:24px}
 .console-mode.recap-stage .resources{display:block}
 .console-mode.recap-stage.show-ending-world{height:100dvh;overflow:hidden}
-.console-mode.recap-stage.show-ending-world main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:calc(100dvh - var(--life-header-height,45px));overflow:hidden}
+.console-mode.recap-stage.show-ending-world main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:100dvh;overflow:hidden}
 .console-mode.recap-stage.show-ending-world .stage{display:flex;grid-column:1;grid-row:1;min-height:0;width:100%;height:100%;flex-direction:column;overflow:hidden}
 .console-mode.recap-stage.show-ending-world .stage canvas{flex:1;min-height:0;height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
 .console-mode.recap-stage.show-ending-world :is(.rpg-dock,.top-world,.top-slots){display:none}
@@ -123,7 +123,12 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
    around a picture the reader came to look at are one band too many. */
 .console-mode.recap-stage.show-ending-world>header{display:none}
 .console-mode.recap-stage.show-ending-world .world-bottom{flex-wrap:wrap;row-gap:2px}
-.world-tools #ending-world-close{min-height:44px;padding:0 10px;white-space:nowrap}
+.world-tools #ending-world-close{min-height:44px;padding:0 12px;white-space:nowrap;background:var(--amber);color:#142c2b;border-color:var(--amber);font-weight:600}
+.world-tools #ending-world-close:hover,.world-tools #ending-world-close:focus-visible{background:#e89408;color:#0e1f1e}
+.encounter-plate{margin:0 0 8px;border-radius:2px;overflow:hidden;aspect-ratio:21/9;max-height:152px;background:#1a2b29}
+.encounter-plate img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){.encounter-plate{max-height:104px;margin-bottom:6px}}
+.chapter-era{margin:2px 0 4px;font-size:calc(12px * var(--reading-scale));color:var(--muted);line-height:1.35}
 @media(min-width:900px){
  .world-tools .transport-key{width:32px;height:32px;min-width:32px;min-height:32px}
 }

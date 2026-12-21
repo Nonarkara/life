@@ -1,6 +1,6 @@
 {
- "build": "acfc222d9ce7",
- "when": "2026-12-20T17:50:40.948Z",
+ "build": "31db8905da6e",
+ "when": "2026-12-21T10:11:51.360Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -480,9 +480,9 @@
     },
     {
      "t": "中文",
-     "w": 30,
+     "w": 31,
      "h": 40,
-     "area": 1185,
+     "area": 1209,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -587,10 +587,10 @@
    },
    "taps": [
     {
-     "t": "Life2.0 บริการเซสชันเก้าอี้ ",
-     "w": 283,
+     "t": "Life2.0 ประเทศไทย · 1949–202",
+     "w": 220,
      "h": 24,
-     "area": 6801,
+     "area": 5282,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -783,9 +783,9 @@
     },
     {
      "t": "中文",
-     "w": 30,
+     "w": 31,
      "h": 40,
-     "area": 1185,
+     "area": 1209,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -2262,9 +2262,9 @@
     },
     {
      "t": "เลือกเงื่อนไขเริ่มต้น",
-     "w": 396,
+     "w": 344,
      "h": 44,
-     "area": 17408,
+     "area": 15137,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -2292,9 +2292,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2307,9 +2307,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2322,9 +2322,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2337,9 +2337,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 43,
-     "area": 17012,
+     "area": 14793,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2412,9 +2412,9 @@
     },
     {
      "t": "สมุดบันทึกการค้นพบและ 16 ชีว",
-     "w": 692,
+     "w": 602,
      "h": 32,
-     "area": 22156,
+     "area": 19266,
      "dense": false,
      "siblings": 17,
      "onOneLine": 1,
@@ -6696,7 +6696,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 7,
     "fat": []
    },
    "caps": {
@@ -6709,7 +6709,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6896,7 +6896,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.533,
+   "hero": 0.402,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6933,7 +6933,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 5,
     "fat": []
    },
    "caps": {
@@ -6946,7 +6946,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -7175,7 +7175,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.691,
+   "hero": 0.589,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -7212,7 +7212,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7225,7 +7225,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -9588,7 +9588,7 @@
     ]
    },
    "boxes": {
-    "count": 1,
+    "count": 2,
     "fat": []
    },
    "caps": {
@@ -9651,10 +9651,10 @@
      "primary": false
     },
     {
-     "t": "ซ่อนโลกที่เติบโต",
-     "w": 100,
+     "t": "อ่านบันทึกชีวิตของคุณ →",
+     "w": 156,
      "h": 44,
-     "area": 4393,
+     "area": 6852,
      "dense": true,
      "siblings": 4,
      "onOneLine": 4,
@@ -9700,7 +9700,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9763,10 +9763,10 @@
      "primary": false
     },
     {
-     "t": "ซ่อนโลกที่เติบโต",
-     "w": 100,
+     "t": "อ่านบันทึกชีวิตของคุณ →",
+     "w": 156,
      "h": 44,
-     "area": 4393,
+     "area": 6852,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9809,7 +9809,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9872,10 +9872,10 @@
      "primary": false
     },
     {
-     "t": "ซ่อนโลกที่เติบโต",
-     "w": 100,
+     "t": "อ่านบันทึกชีวิตของคุณ →",
+     "w": 156,
      "h": 44,
-     "area": 4393,
+     "area": 6852,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,

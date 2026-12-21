@@ -1,4 +1,6 @@
-/* Form L-2026: the session order, laid out as one pamphlet spread like the overview. */
+/* Intake setup page, laid out as one pamphlet spread with footer anchored at bottom. */
+body.intake-page{min-height:100dvh;display:flex;flex-direction:column}
+body.intake-page main.folio{flex:1 0 auto}
 .intake-page .menu a{padding:6px 0;color:var(--muted);text-decoration:none;white-space:nowrap}
 .intake-page .menu a:hover{color:var(--ink)}
 .intake-page .overview.intake{grid-template-columns:1.1fr 1fr 1.1fr}

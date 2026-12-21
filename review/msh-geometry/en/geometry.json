@@ -1,6 +1,6 @@
 {
- "build": "acfc222d9ce7",
- "when": "2026-12-20T17:48:58.337Z",
+ "build": "31db8905da6e",
+ "when": "2026-12-21T10:10:00.032Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
@@ -585,10 +585,10 @@
    },
    "taps": [
     {
-     "t": "Life2.0 CHAIR SESSION SERVIC",
-     "w": 401,
+     "t": "Life2.0 THAILAND · 1949–2026",
+     "w": 232,
      "h": 24,
-     "area": 9634,
+     "area": 5571,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -2260,9 +2260,9 @@
     },
     {
      "t": "Choose starting conditions",
-     "w": 396,
+     "w": 344,
      "h": 44,
-     "area": 17408,
+     "area": 15137,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -2290,9 +2290,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 42,
-     "area": 16616,
+     "area": 14449,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2305,9 +2305,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 42,
-     "area": 16616,
+     "area": 14449,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2320,9 +2320,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 42,
-     "area": 16616,
+     "area": 14449,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2335,9 +2335,9 @@
     },
     {
      "t": "",
-     "w": 396,
+     "w": 344,
      "h": 42,
-     "area": 16616,
+     "area": 14449,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -2410,9 +2410,9 @@
     },
     {
      "t": "Almanac & 16 historical Thai",
-     "w": 692,
+     "w": 602,
      "h": 32,
-     "area": 22156,
+     "area": 19266,
      "dense": false,
      "siblings": 17,
      "onOneLine": 1,
@@ -2666,10 +2666,7 @@
    ],
    "scrollers": [],
    "pageScroller": null,
-   "voidBand": {
-    "from": 876,
-    "to": 888
-   },
+   "voidBand": null,
    "overlap": [],
    "hero": 0,
    "errs": [],
@@ -6687,7 +6684,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 7,
     "fat": []
    },
    "caps": {
@@ -6700,7 +6697,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6887,7 +6884,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.535,
+   "hero": 0.405,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6924,7 +6921,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 5,
     "fat": []
    },
    "caps": {
@@ -6937,7 +6934,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -7166,7 +7163,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.691,
+   "hero": 0.589,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -7203,7 +7200,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 6,
     "fat": []
    },
    "caps": {
@@ -7216,7 +7213,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -9579,7 +9576,7 @@
     ]
    },
    "boxes": {
-    "count": 1,
+    "count": 2,
     "fat": []
    },
    "caps": {
@@ -9642,10 +9639,10 @@
      "primary": false
     },
     {
-     "t": "Hide growing world",
-     "w": 122,
+     "t": "Read your life record →",
+     "w": 155,
      "h": 44,
-     "area": 5357,
+     "area": 6812,
      "dense": true,
      "siblings": 4,
      "onOneLine": 4,
@@ -9691,7 +9688,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9754,10 +9751,10 @@
      "primary": false
     },
     {
-     "t": "Hide growing world",
-     "w": 122,
+     "t": "Read your life record →",
+     "w": 155,
      "h": 44,
-     "area": 5357,
+     "area": 6812,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9766,7 +9763,7 @@
      "inline": false,
      "tag": "button",
      "sel": "ending-world-close",
-     "primary": false
+     "primary": true
     }
    ],
    "scrollers": [],
@@ -9800,7 +9797,7 @@
     ]
    },
    "boxes": {
-    "count": 0,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -9863,10 +9860,10 @@
      "primary": false
     },
     {
-     "t": "Hide growing world",
-     "w": 122,
+     "t": "Read your life record →",
+     "w": 155,
      "h": 44,
-     "area": 5357,
+     "area": 6812,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9875,7 +9872,7 @@
      "inline": false,
      "tag": "button",
      "sel": "ending-world-close",
-     "primary": false
+     "primary": true
     }
    ],
    "scrollers": [],
