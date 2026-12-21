@@ -11,12 +11,11 @@ import re
 import subprocess
 import tempfile
 import time
-from urllib.request import urlopen
 
 
 ROOT = Path("/Volumes/Data/Projects/life")
 STATE = ROOT / "studio-ops/state"
-NODE = ROOT / "studio-phase-a/tools/node-v26.0.0-darwin-arm64/bin"
+NODE = Path(os.environ.get("LIFE_NODE_BIN", ROOT / "studio-phase-a/tools/node-v26.0.0-darwin-arm64/bin"))
 ALIAS = "https://studio-preview.life-5wz.pages.dev"
 
 
@@ -66,12 +65,15 @@ def check_host(base, files):
         try:
             observed = {}
             for name, route in routes.items():
-                with urlopen(base + route, timeout=20) as response:
-                    observed[name] = digest(response.read())
+                content = subprocess.check_output([
+                    "/usr/bin/curl", "--fail", "--silent", "--show-error",
+                    "--max-time", "20", base + route,
+                ])
+                observed[name] = digest(content)
                 if observed[name] != files[name]:
                     raise ValueError(f"Hosted bytes differ on {base}{route}")
             return observed
-        except (OSError, ValueError):
+        except (OSError, subprocess.CalledProcessError, ValueError):
             if attempt == 5:
                 raise
             time.sleep(3)
