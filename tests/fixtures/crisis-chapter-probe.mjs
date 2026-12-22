@@ -13,7 +13,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('life-course-v2')));
   await page.addInitScript(({language,size})=>localStorage.setItem('life-preferences-v1',JSON.stringify({language,size,motion:false})),{language,size});
-  await page.goto(base+'/intake/?player='+slot+'&lang='+language);
+  await page.goto(base+'/intake/?player='+slot+'&lang='+language,{waitUntil:'domcontentloaded'});
   await page.locator('#birth-card[open] #birth-begin').click();
   await page.locator('#arrival-choice:visible').click();
   const dialog=page.locator('.decision-dialog[open]');

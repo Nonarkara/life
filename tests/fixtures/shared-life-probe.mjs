@@ -90,7 +90,7 @@ try{
    await page2.goto(base+match[1],{waitUntil:'domcontentloaded'});
    await page2.locator('#birth-card[open] #birth-begin').waitFor();
    await page2.locator('#birth-card[open] #birth-begin').tap();
-   await page2.waitForURL('**/course/**');
+   await page2.waitForURL('**/course/**',{waitUntil:'domcontentloaded'});
    const drawn=await page2.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);
    assert.equal(encodeBirth(drawn),code,'the shared link reopens the same birth');
    // The link carries more than a birth: `them` is the sharer's age at death,

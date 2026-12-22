@@ -15,43 +15,52 @@ export function plateForEncounter(state, scene, manifest = null) {
   const has = key => !manifest?.plates || Object.hasOwn(manifest.plates, key);
   const pick = (...keys) => keys.find(has) ?? keys[keys.length - 1] ?? null;
 
-  // Dramatic beat plates take priority for signature moments.
+  // Major pivot & encounter mappings so every decision carries grounded Thai atmosphere.
+  if (/(^lg-|sport|ball|league|football|swim|match)/i.test(id)) {
+    return pick('beat-court', 'court');
+  }
+  if (/(child-sponsor|school-apprentice|partner-business|class_family_business)/i.test(id)) {
+    return pick('shop', 'street-dusk');
+  }
   if (/(love|date|dating|partner|marry|wedding|commitment|crush|heart)/i.test(id)) {
     return pick('beat-bridge', 'street-dusk');
   }
   if (/(fight|attack|bully|gang|brawl|scam|rob|assault)/i.test(id)) {
     return pick(/bully|school/i.test(id) ? 'beat-classroom' : 'beat-alley', 'street-night');
   }
-  if (/(bike|bicycle|lane|run|flood)/i.test(id) && age < 25) {
+  if (/(child-water-bike|bike|bicycle|lane|run)/i.test(id) && age < 25) {
     return pick('beat-lane', 'street-day');
   }
-  if (/(sport|ball|league|football|swim|match)/i.test(id)) {
-    return pick('beat-court', 'court');
+  if (/(^flood-repair$|school-leave|site|construct)/i.test(id)) {
+    return pick('site', 'street-day');
+  }
+  if (/(flood)/i.test(id) && age < 25) {
+    return pick('beat-lane', 'street-day');
   }
   if (/(hospital|clinic|organ|dialysis|dengue|tb|asthma|ill|sick|injury|doctor|treatment|death|funeral|stroke|cancer|health_rest)/i.test(id) || cat === 'health') {
     return pick('hospital', 'bedroom-night');
   }
-  if (/(school|exam|college|study|teacher|tutor|university|scholarship|uniform|grad)/i.test(id) || cat === 'study') {
+  if (/(college-cost|school-fall-climb|family_exam|school|exam|college|study|teacher|tutor|university|scholarship|uniform|grad)/i.test(id) || cat === 'study') {
     const schoolStyle = ABROAD_STYLES.has(abroadStyle) ? `school@${abroadStyle}` : null;
     return pick(...(schoolStyle ? [schoolStyle] : []), 'school', 'beat-classroom');
   }
-  if (/(site|flood-repair|construct)/i.test(id)) {
-    return pick('site', 'street-day');
-  }
-  if (/(abroad|tokyo|london|boston|singapore|migration|geo_arbitrage|year-abroad)/i.test(id)) {
+  if (/(year-abroad|geo_arbitrage|abroad|tokyo|london|boston|singapore|migration)/i.test(id)) {
     return pick('abroad', 'street-day');
   }
-  if (/(stall|market|shop|pawn|gold|loan|debt|deposit|bank|savings|top_up|customer)/i.test(id)) {
-    return pick(age < 25 ? 'stall' : 'shop', 'street-dusk');
+  if (/(child-sponsor|school-apprentice|partner-business|class_family_business|stall|market|shop|pawn|gold|loan|debt|deposit|bank|savings|top_up|customer)/i.test(id)) {
+    return pick(age < 25 && !/(partner-business|class_family_business|child-sponsor|school-apprentice)/i.test(id) ? 'stall' : 'shop', 'street-dusk');
   }
-  if (/(work|job|office|career|boss|promotion|salary|business|merger|company|factory|build|trade|driver|apprentice|craft)/i.test(id) || cat === 'work') {
+  if (/(promotion-away|share-offer|city-pay|^job-|work|job|office|career|boss|promotion|salary|business|merger|company|factory|build|trade|driver|apprentice|craft)/i.test(id) || cat === 'work') {
     const workStyle = ABROAD_STYLES.has(abroadStyle) ? `work@${abroadStyle}` : null;
     return pick(...(workStyle ? [workStyle] : []), 'work', 'shop');
   }
-  if (/(home|family|mother|father|grand|parent|house|rent|empty-house|take-in|remember|temple|monk|robe|merit)/i.test(id) || cat === 'family') {
+  if (/(child-roof|empty-house|take-in|m_house|m_grandparent|home|family|mother|father|grand|parent|house|rent|remember|temple|monk|robe|merit)/i.test(id) || cat === 'family') {
     const style = regionIdFor(state?.birth) === 'khlong-toei' ? 'slum' : HOME_STYLES.has(abroadStyle) ? abroadStyle : null;
     const key = style ? `home-day@${style}` : 'home-day';
     return pick(key, 'home-day', 'bedroom-day');
+  }
+  if (/(three-roads|leave)/i.test(id)) {
+    return pick('street-dusk', 'street-day');
   }
   if (age < 12) return pick('home-day', 'beat-lane');
   return pick('street-dusk', 'street-day');

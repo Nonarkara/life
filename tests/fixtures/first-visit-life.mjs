@@ -37,11 +37,11 @@ export async function playFreshLife({language,width=390,height=844}){
   // a share link would carry.
   await page.goto(base+'/?lang='+language,{waitUntil:'domcontentloaded'});
   await act(page.locator('a.begin:visible').first());
-  await page.waitForURL('**/intake/**');
+  await page.waitForURL('**/intake/**',{waitUntil:'domcontentloaded'});
   // The birth card opens a moment after the route does; never race it.
   await page.locator('#birth-card[open] #birth-begin').waitFor();
   await act(page.locator('#birth-card[open] #birth-begin'));
-  await page.waitForURL('**/course/**');
+  await page.waitForURL('**/course/**',{waitUntil:'domcontentloaded'});
 
   const dialog=page.locator('.decision-dialog[open]');
   const plan=page.locator('.chapter-choice:visible');

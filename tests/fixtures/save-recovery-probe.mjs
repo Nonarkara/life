@@ -20,7 +20,7 @@ try{
  await stale.locator('#load-state').waitFor({state:'detached'});
  await writer.goto(base+'/intake/?birth='+replacementCode,{waitUntil:'domcontentloaded'});
  await writer.locator('#birth-card[open] #birth-begin').click();
- await writer.waitForURL('**/course/');
+ await writer.waitForURL('**/course/',{waitUntil:'domcontentloaded'});
  await writer.locator('#load-state').waitFor({state:'detached'});
  const active=JSON.parse(await read(writer));
  assert.equal(encodeBirth(active),replacementCode);

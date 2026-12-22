@@ -6,7 +6,7 @@ import {isSchoolPreviewLife,schoolReview} from './school-preview.js';
 // card; each choice moves you to the next card, and the far right card lives the years.
 import {formatForeknowledge,foreknowledgeForChapter} from './replay-echoes.js';
 import {AXES} from './sim.js';
-import {chapterPathways,chapterPlans,chapterReceipt,effortFrom} from './chapter-play.js';
+import {chapterPathways,chapterPlans,chapterPromiseNote,chapterReceipt,effortFrom} from './chapter-play.js';
 export {effortFrom} from './chapter-play.js';
 import {locksFor} from './pivots.js';
 import {MAJORS} from './life-choices.js';
@@ -100,7 +100,9 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const eraInfo=thaiEraForState(s,s.age);
   const eraLine=eraInfo?el('p','chapter-era',`${eraInfo.year}–${eraInfo.year+5} · ${t(eraInfo.era.title)}`):null;
   const held=Object.values(locksFor(s)).reduce((sum,n)=>sum+n,0);
+  const promiseNote=held?chapterPromiseNote(s):null;
   const cost=el('p','chapter-cost',held?t('Pick one. Earlier promises already use {n} of your 10 points.').replace('{n}',held):t('Spend 10 effort points. Pick one.'));
+  if(promiseNote){const echo=el('span','chapter-promise',' · '+t(promiseNote));cost.append(echo);cost.title=t(promiseNote);}
   const choices=el('div','chapter-choices');
   for(const plan of chapterPlans(s)){
    const active=chosen&&s.profile.priority===plan.id&&AXES.every(a=>s.effort[a.key]===plan.effort[a.key]);
@@ -110,7 +112,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    option.dataset.chapterPlan=plan.id;
    option.setAttribute('aria-pressed',String(active));
    option.title=AXES.map(a=>t(axisName(a))+' '+plan.effort[a.key]).join(' · ');
-   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>(a.key==='iq'||a.key==='eq'?axisName(a):t(axisName(a)))+' '+plan.effort[a.key]).join(' · ')));
+   const cueText=PRIORITIES[plan.id]?.cue;
+   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>(a.key==='iq'||a.key==='eq'?axisName(a):t(axisName(a)))+' '+plan.effort[a.key]).join(' · ')),...(cueText?[el('span','chapter-cue',t(cueText))]:[]));
    option.onclick=()=>{
     readEffort(plan);
     apply({...getState(),effort:plan.effort,profile:plan.profile,chapterChoiceAge:s.age});

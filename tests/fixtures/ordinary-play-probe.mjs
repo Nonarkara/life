@@ -64,10 +64,10 @@ async function play(birth,watch,toEnd=false){
   if(discovery){
    await page.goto(base+'/?lang='+language,{waitUntil:'domcontentloaded'});
    await act(page.locator('a.begin:visible').first());
-   await page.waitForURL('**/intake/**');
+   await page.waitForURL('**/intake/**',{waitUntil:'domcontentloaded'});
   }else await page.goto(base+'/intake/?birth='+code+'&lang='+language,{waitUntil:'domcontentloaded'});
   await act(page.locator('#birth-card[open] #birth-begin'));
-  await page.waitForURL('**/course/**');
+  await page.waitForURL('**/course/**',{waitUntil:'domcontentloaded'});
   const skip=page.locator('#arrival-choice:visible,#skip-child-tutorial:visible').first();
   const firstChoice=page.locator('.decision-dialog[open],.chapter-choice:visible,#childhood-decide:visible').first();
   await skip.or(firstChoice).first().waitFor();

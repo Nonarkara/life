@@ -150,6 +150,24 @@ try {
     }
     throw last;
   };
+  const fontCache = new Map();
+  const attachFontCache = ctx => ctx.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, async route => {
+    const url = route.request().url();
+    if (!fontCache.has(url)) {
+      fontCache.set(url, (async () => {
+        try {
+          const res = await route.fetch({ timeout: 8000 });
+          const ct = res.headers()['content-type'] || 'application/octet-stream';
+          return { status: res.status(), contentType: ct, headers: { 'access-control-allow-origin': '*' }, body: await res.body() };
+        } catch {
+          return null;
+        }
+      })());
+    }
+    const hit = await fontCache.get(url);
+    if (hit) await route.fulfill(hit);
+    else await route.abort();
+  });
   for (const lang of LANGS) {
    const langOut = join(out, lang);
    fs.mkdirSync(langOut, { recursive: true });
@@ -158,6 +176,7 @@ try {
     if (only && !only.split(',').includes(stage)) continue;
     for (const [w, h] of SIZES) {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+      await attachFontCache(ctx);
       const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
       await page.addInitScript(language => { try { localStorage.setItem('life-preferences-v1', JSON.stringify({ language, size: 'normal', motion: false, stage: 'painted', v: 2 })); } catch { } }, lang);
       if (stage === 'landing') await go(page, BASE + '/start/');

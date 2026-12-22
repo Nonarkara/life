@@ -34,6 +34,7 @@ export function withoutZeroClauses(template,counts){
 import {encounterById,storyText,ENCOUNTERS} from './encounters.js';
 import {metScenes} from './scene-memory.js';
 import {kitchenFeeds} from './diorama-plan.js';
+import {birthYearOf,thaiEraForYear} from './thai-history.js';
 import {POPULATION} from './population.js';
 const NS='http://www.w3.org/2000/svg';let resizeObserver,releaseCard;
 const baseMetrics=[['health','Physical health','#192e2c'],['wellbeing','Wellbeing','#a35d00'],['cash','Household buffer','#a32750']];
@@ -154,7 +155,16 @@ export function renderEnding(root,state,{storage}={}){
  send.textContent=t('Share this result');
  const sendResult=async copying=>{const action=copying?copy:send;action.disabled=true;manual.hidden=true;preview.hidden=false;status.hidden=false;status.textContent=t('Preparing share…');try{const payload=resultShare(state,{score:reading?.score,translate:t,themCode});const outcome=await (copying?copyShare:deliverShare)(payload,navigator,{onWaiting:()=>{status.textContent=t('Still waiting for sharing. You can copy the text below.');manual.value=payload.text+' '+payload.url;manual.hidden=false;preview.hidden=true;}});status.textContent=t({copied:'Copied. Paste it anywhere.',shared:'Passed to your device’s sharing system.',cancelled:'Sharing cancelled.',unavailable:'This birth cannot be shared.',manual:'Sharing was unavailable. Select and copy the text below.'}[outcome]);if(outcome==='manual'){manual.value=payload.text+' '+payload.url;manual.hidden=false;preview.hidden=true;manual.focus();manual.select();}}finally{action.disabled=false;}};send.onclick=()=>sendResult(false);copy.onclick=()=>sendResult(true);
  const preview=document.createElement('p');preview.className='fine';preview.textContent=(resultShare(state,{score:reading?.score,translate:t,themCode})?.text??'').replace(/[:：]\s*$/,'.');share.append(preview);
- const cardTools=lifeCardView(state,storage);releaseCard=cardTools.destroy;share.append(...(link?[send,copy]:[]),cardTools.root,status,manual);data.append(share);
+ const cardTools=lifeCardView(state,storage);releaseCard=cardTools.destroy;share.append(...(link?[send,copy]:[]),cardTools.root,status,manual);
+ const by=birthYearOf(state);
+ if(by!==null){
+  const startEra=thaiEraForYear(by),endEra=thaiEraForYear(by+state.age);
+  const eraLine=startEra&&endEra?(startEra.id===endEra.id
+   ?t('Born {a} · {era}').replace('{a}',String(by)).replace('{era}',t(startEra.title))
+   :t('Born {a}–{b} · From {from} to {to}').replace('{a}',String(by)).replace('{b}',String(by+state.age)).replace('{from}',t(startEra.title)).replace('{to}',t(endEra.title))):'';
+  if(eraLine){const eraP=document.createElement('p');eraP.className='verdict-era';eraP.textContent=eraLine;share.append(eraP);}
+ }
+ data.append(share);
  const frame=document.createElement('div');frame.className='ending-visual';
  const chart=document.createElementNS(NS,'svg');chart.classList.add('ending-chart');chart.setAttribute('role','group');chart.setAttribute('aria-label','Health, wellbeing and cash across age');
  const detail=document.createElement('section');detail.className='ending-reading';
@@ -269,7 +279,11 @@ export function balanceRecap(root){
  const focused=group.some(node=>node.contains(document.activeElement))?document.activeElement:null;
  if(route.parentElement!==lead)anchor.after(...group);
  if(matchMedia('(min-width:960px)').matches){
-  const strain=()=>{const l=lead.offsetHeight,d=data.offsetHeight;return Math.abs(l-d)/Math.max(1,Math.min(120,Math.max(l,d)*.22));};
+  const openExtra=col=>[...col.querySelectorAll('details[open]')].reduce((sum,d)=>{
+   const s=d.querySelector(':scope > summary');
+   return sum+Math.max(0,d.offsetHeight-(s?s.offsetHeight:0));
+  },0);
+  const strain=()=>{const l=lead.offsetHeight-openExtra(lead),d=data.offsetHeight-openExtra(data);return Math.abs(l-d)/Math.max(1,Math.min(120,Math.max(l,d)*.22));};
   const before=strain();
   if(before>1){
    const band=root.querySelector(':scope > .ending-lessons,:scope > .almanac-drawer');

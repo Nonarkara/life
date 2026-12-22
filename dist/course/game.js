@@ -294,7 +294,8 @@ function questions(){
     button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:say(option.label),text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
- const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,question,context,...(marketChart?[marketChart]:[]));
+ const pivotBanner=!marketChart?createEncounterBanner(state,pivot,t):null;
+ const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,...(pivotBanner?[pivotBanner]:[]),question,context,...(marketChart?[marketChart]:[]));
  const winner=rememberedLeagueWinner(state,pivot);
  if(winner){
   const memory=document.createElement('p');

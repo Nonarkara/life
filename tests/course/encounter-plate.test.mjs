@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {plateForEncounter} from '../../dist/course/encounter-plate.js';
+import {PIVOTS} from '../../dist/course/pivots.js';
 
 const manifest = JSON.parse(readFileSync('dist/course/anime/manifest.json', 'utf8'));
 const plates = Object.keys(manifest.plates);
@@ -21,11 +22,23 @@ test('plateForEncounter maps key life scenes to real manifest plates', () => {
     [{age: 30}, {id: 'flood-repair', category: 'money'}, 'site'],
     [{age: 50}, {id: 'remember_mother', category: 'family'}, 'home-day'],
     [{age: 28}, {id: 'year-abroad', category: 'work'}, 'abroad'],
+    [{age: 20}, {id: 'partner-business', category: 'work'}, 'shop'],
+    [{age: 15}, {id: 'school-apprentice', category: 'study'}, 'shop'],
+    [{age: 15}, {id: 'school-leave', category: 'study'}, 'site'],
+    [{age: 30}, {id: 'lg-2016', category: 'sport'}, 'beat-court'],
   ];
   for (const [state, scene, expected] of cases) {
     const key = plateForEncounter(state, scene, manifest);
     assert.ok(plates.includes(key), `plate ${key} for ${scene.id} missing in manifest`);
     assert.equal(key, expected, `unexpected plate for ${scene.id}`);
+  }
+});
+
+test('every PIVOT in pivots.js resolves to a real manifest plate', () => {
+  assert.ok(PIVOTS.length > 0);
+  for (const pivot of PIVOTS) {
+    const key = plateForEncounter({age: pivot.station ?? 25}, pivot, manifest);
+    assert.ok(key && plates.includes(key), `pivot ${pivot.id} mapped to invalid plate ${key}`);
   }
 });
 
