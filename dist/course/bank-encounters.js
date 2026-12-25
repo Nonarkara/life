@@ -173,7 +173,7 @@ export const BANK_ENCOUNTERS=[
   o('temple','Ask the abbot to speak to the hospital',{wellbeing:1,skills:{eq:1}},"The bill came down by a third. The abbot wrote the rest in a notebook and did not mention it again.")]),
  scene('b_chit','money',30,55,[era(1960),of('working_class','middle_class','low_class')],'The woman who runs the share',
   "Twenty market women each put in two thousand a month and bid for the pot. You have been in it six years. This month the woman who runs it has not opened her shop, and you hold the second-largest bid.",[
-  o('wait','Wait and say nothing yet',{wellbeing:-3,cash:-20000},"The shutter stayed down. By Friday someone had written on it in chalk."),
+  o('wait','Wait and say nothing yet',{aftermath:true,wellbeing:-3,cash:-20000},"The shutter stayed down. By Friday someone had written on it in chalk."),
   o('house','Go to her house with the others',{wellbeing:-1,skills:{drive:1},later:[{after:5,cash:12000,text:"She paid it back at three hundred a week for years. She brought it herself and would not sit down."}]},"She was on the floor with her mother and a bag packed. She said the name of a person who owed her."),
   o('police','Go to the police',{cash:-1500,wellbeing:-2},"The sergeant's wife was in the same share. He took the statement very carefully.")]),
  scene('h_oil_share','money',25,60,[year(1984)],'Six and a half per cent a month',
@@ -473,8 +473,8 @@ export const BANK_ENCOUNTERS=[
   o('road','Open a shophouse facing the new asphalt',{cash:-12000,wellbeing:2,skills:{drive:1},later:[{after:10,cash:160000,wellbeing:3,text:"The road brought lorries and customers all day. Only in the rains did the water remember where the canal had been."}]},"You sold the family sampan for timber money and learned the sound of engines.")]),
  scene('b_drunk_keys','health',20,50,[],'Everyone says you are fine to drive',
   "It is one in the morning outside a wedding. You have had four glasses, you feel invincible, and your friends are waving from the pavement telling you that the police never check the back road.",[
-  o('sleep','Lock the doors and sleep in the back seat until dawn',{wellbeing:1,skills:{iq:1}},"Your neck hurt in the morning and your friends teased you at lunch. Everyone got home."),
-  o('drive','Turn the key and take the back road',{health:-14,wellbeing:-18,cash:-80000,later:[{after:5,wellbeing:-6,text:"Even after the sentence and the compensation were finished, you never drove at night again."}]},"A motorbike came out of a soi without a headlight. The court cells smelled of wet concrete, and two families were never the same.")]),
+  o('sleep','Lock the doors and sleep in the back seat until dawn',{symbol:'clock',wellbeing:1,skills:{iq:1}},"Your neck hurt in the morning and your friends teased you at lunch. Everyone got home."),
+  o('drive','Turn the key and take the back road',{aftermath:true,symbol:'travel',health:-14,wellbeing:-18,cash:-80000,later:[{after:5,wellbeing:-6,text:"Even after the sentence and the compensation were finished, you never drove at night again."}]},"A motorbike came out of a soi without a headlight. The court cells smelled of wet concrete, and two families were never the same.")]),
  scene('b_divorce_papers','family',30,55,[],'Two signatures on the kitchen table',
   "Neither of you cheated; you simply stopped speaking the same language over ten thousand small evenings. The district-office divorce paper is on the table beside the rice cooker, and your pride wants to win the argument more than it wants peace.",[
   o('peace','Sign quietly and split what is left without a lawyer',{wellbeing:2,skills:{eq:2},later:[{after:5,wellbeing:5,text:"Five years on, you had coffee together for twenty minutes and wished each other well."}]},"The clerk stamped both copies before noon. The house was very quiet, and nobody hated anyone."),

@@ -1,6 +1,6 @@
 {
- "build": "31db8905da6e",
- "when": "2026-12-21T10:10:00.032Z",
+ "build": "052ca67f7591",
+ "when": "2026-12-25T07:11:34.317Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
@@ -4152,14 +4152,15 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 36,
     "fat": []
    },
    "caps": {
-    "fonts": 7,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
      18,
@@ -4467,6 +4468,36 @@
      "primary": false
     },
     {
+     "t": "Gain three in your weakest s",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "Give people four points or m",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
      "t": "Live to age 20 →",
      "w": 134,
      "h": 44,
@@ -4483,9 +4514,9 @@
     },
     {
      "t": "Adjust the plan",
-     "w": 115,
+     "w": 90,
      "h": 44,
-     "area": 5076,
+     "area": 3975,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -4725,23 +4756,23 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 331,
+     "client": 345,
      "scroll": 620,
-     "share": 0.39,
+     "share": 0.41,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 331,
+     "client": 345,
      "scroll": 846,
-     "share": 0.39,
+     "share": 0.41,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.484,
+   "hero": 0.468,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4788,7 +4819,7 @@
     ]
    },
    "boxes": {
-    "count": 41,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5103,13 +5134,13 @@
      "primary": false
     },
     {
-     "t": "Exams IQ 5 · Drive 3",
-     "w": 82,
-     "h": 44,
-     "area": 3627,
-     "dense": true,
+     "t": "Exams IQ 5 · Drive 3 Cram sc",
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5119,12 +5150,12 @@
     },
     {
      "t": "A sport Physique 5 · Drive 3",
-     "w": 115,
-     "h": 44,
-     "area": 5077,
-     "dense": true,
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5134,17 +5165,47 @@
     },
     {
      "t": "Playing in a band Creativity",
-     "w": 125,
-     "h": 44,
-     "area": 5484,
-     "dense": true,
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "Gain three in your weakest s",
+     "w": 215,
+     "h": 44,
+     "area": 9447,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "Give people four points or m",
+     "w": 192,
+     "h": 44,
+     "area": 8454,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5209,9 +5270,9 @@
     },
     {
      "t": "A life with room to breathe ",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5224,9 +5285,9 @@
     },
     {
      "t": "No particular focus Security",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5299,9 +5360,9 @@
     },
     {
      "t": "Household buffer history",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5329,9 +5390,9 @@
     },
     {
      "t": "Body, mind & personality",
-     "w": 880,
+     "w": 379,
      "h": 35,
-     "area": 30800,
+     "area": 13265,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5344,9 +5405,9 @@
     },
     {
      "t": "Rules, sources & what this p",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -5362,9 +5423,9 @@
      "w": 46,
      "h": 18,
      "area": 822,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5377,9 +5438,9 @@
      "w": 77,
      "h": 18,
      "area": 1388,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5392,9 +5453,9 @@
      "w": 108,
      "h": 18,
      "area": 1949,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5403,33 +5464,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 207,
-     "scroll": 592,
-     "share": 0.27,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 207,
-     "scroll": 569,
-     "share": 0.27,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 207,
-     "scroll": 705,
-     "share": 0.27,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.643,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5476,12 +5515,13 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 4,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -5758,13 +5798,13 @@
      "primary": false
     },
     {
-     "t": "Exams IQ 5 · Drive 3",
-     "w": 82,
-     "h": 44,
-     "area": 3627,
-     "dense": true,
+     "t": "Exams IQ 5 · Drive 3 Cram sc",
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5774,12 +5814,12 @@
     },
     {
      "t": "A sport Physique 5 · Drive 3",
-     "w": 115,
-     "h": 44,
-     "area": 5077,
-     "dense": true,
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5789,17 +5829,47 @@
     },
     {
      "t": "Playing in a band Creativity",
-     "w": 125,
-     "h": 44,
-     "area": 5484,
-     "dense": true,
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "Gain three in your weakest s",
+     "w": 215,
+     "h": 44,
+     "area": 9447,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "Give people four points or m",
+     "w": 192,
+     "h": 44,
+     "area": 8454,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5852,7 +5922,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.686,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5889,7 +5959,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -5902,7 +5972,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6039,8 +6109,8 @@
     {
      "t": "Study part time while you wo",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6054,8 +6124,8 @@
     {
      "t": "Start work and pay for it yo",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6069,8 +6139,8 @@
     {
      "t": "Sit the provincial scholarsh",
      "w": 362,
-     "h": 74,
-     "area": 26788,
+     "h": 57,
+     "area": 20634,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6089,7 +6159,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.436,
+   "hero": 0.381,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6126,7 +6196,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6139,7 +6209,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6321,8 +6391,8 @@
     {
      "t": "Study part time while you wo",
      "w": 515,
-     "h": 58,
-     "area": 29895,
+     "h": 41,
+     "area": 21133,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6336,8 +6406,8 @@
     {
      "t": "Start work and pay for it yo",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6351,8 +6421,8 @@
     {
      "t": "Sit the provincial scholarsh",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6368,7 +6438,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.626,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6405,7 +6475,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6418,7 +6488,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6600,8 +6670,8 @@
     {
      "t": "Study part time while you wo",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6615,8 +6685,8 @@
     {
      "t": "Start work and pay for it yo",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6630,8 +6700,8 @@
     {
      "t": "Sit the provincial scholarsh",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6684,7 +6754,7 @@
     ]
    },
    "boxes": {
-    "count": 7,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6834,8 +6904,8 @@
     {
      "t": "Ask the school for another m",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6849,8 +6919,8 @@
     {
      "t": "Borrow from the man who lend",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6862,10 +6932,10 @@
      "primary": false
     },
     {
-     "t": "Pawn the necklace 33% chose ",
+     "t": "Pawn the necklace",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6884,7 +6954,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.405,
+   "hero": 0.441,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6921,7 +6991,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -7116,8 +7186,8 @@
     {
      "t": "Ask the school for another m",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7131,8 +7201,8 @@
     {
      "t": "Borrow from the man who lend",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7144,10 +7214,10 @@
      "primary": false
     },
     {
-     "t": "Pawn the necklace 33% chose ",
+     "t": "Pawn the necklace",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7200,7 +7270,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -7395,8 +7465,8 @@
     {
      "t": "Ask the school for another m",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7410,8 +7480,8 @@
     {
      "t": "Borrow from the man who lend",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7423,10 +7493,10 @@
      "primary": false
     },
     {
-     "t": "Pawn the necklace 33% chose ",
+     "t": "Pawn the necklace",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7489,16 +7559,18 @@
     ]
    },
    "boxes": {
-    "count": 39,
+    "count": 37,
     "fat": []
    },
    "caps": {
-    "fonts": 6,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
+     17,
      18,
      24
     ],
@@ -7509,7 +7581,7 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 24,
+      "size": 17,
       "text": "Your next five years"
      },
      {
@@ -7548,7 +7620,7 @@
       "text": "Your life and the life you did"
      }
     ],
-    "titleSize": 24,
+    "titleSize": 18,
     "bodySize": 12
    },
    "taps": [
@@ -7778,6 +7850,21 @@
      "primary": false
     },
     {
+     "t": "Try independent work Take a ",
+     "w": 158,
+     "h": 44,
+     "area": 6952,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": false,
+     "tag": "select",
+     "sel": "chapter-pathway",
+     "primary": false
+    },
+    {
      "t": "Family EQ 5 · Drive 3",
      "w": 354,
      "h": 44,
@@ -7823,18 +7910,33 @@
      "primary": false
     },
     {
-     "t": "Try independent work Take a ",
-     "w": 158,
+     "t": "See one new place on the roa",
+     "w": 171,
      "h": 44,
-     "area": 6952,
+     "area": 7524,
      "dense": false,
-     "siblings": 1,
+     "siblings": 2,
      "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
+     "actionable": true,
+     "primaryCandidate": true,
      "inline": false,
-     "tag": "select",
-     "sel": "chapter-pathway",
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": true
+    },
+    {
+     "t": "Add a quarter to what you ow",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -7842,9 +7944,9 @@
      "w": 134,
      "h": 44,
      "area": 5886,
-     "dense": false,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -7854,12 +7956,12 @@
     },
     {
      "t": "Road stop",
-     "w": 81,
+     "w": 63,
      "h": 44,
-     "area": 3585,
-     "dense": false,
+     "area": 2764,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 2,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -7869,12 +7971,12 @@
     },
     {
      "t": "Adjust the plan",
-     "w": 115,
+     "w": 90,
      "h": 44,
-     "area": 5076,
-     "dense": false,
+     "area": 3975,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8286,7 +8388,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 40,
     "fat": []
    },
    "caps": {
@@ -8620,13 +8722,13 @@
      "primary": false
     },
     {
-     "t": "Family EQ 5 · Drive 3",
-     "w": 86,
-     "h": 44,
-     "area": 3787,
-     "dense": true,
+     "t": "Family EQ 5 · Drive 3 Put th",
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8635,13 +8737,13 @@
      "primary": false
     },
     {
-     "t": "Career Drive 5 · IQ 3",
-     "w": 82,
-     "h": 44,
-     "area": 3627,
-     "dense": true,
+     "t": "Career Drive 5 · IQ 3 Climb ",
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8650,13 +8752,13 @@
      "primary": false
     },
     {
-     "t": "Balance Physique 5 · EQ 3",
-     "w": 105,
-     "h": 44,
-     "area": 4610,
-     "dense": true,
+     "t": "Balance Physique 5 · EQ 3 Gu",
+     "w": 360,
+     "h": 52,
+     "area": 18894,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8692,6 +8794,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "See one new place on the roa",
+     "w": 185,
+     "h": 44,
+     "area": 8143,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": true
+    },
+    {
+     "t": "Add a quarter to what you ow",
+     "w": 183,
+     "h": 44,
+     "area": 8034,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -8756,9 +8888,9 @@
     },
     {
      "t": "A life with room to breathe ",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8771,9 +8903,9 @@
     },
     {
      "t": "No particular focus Security",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8846,9 +8978,9 @@
     },
     {
      "t": "Household buffer history",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -8981,9 +9113,9 @@
     },
     {
      "t": "Body, mind & personality",
-     "w": 880,
+     "w": 379,
      "h": 35,
-     "area": 30800,
+     "area": 13265,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8996,9 +9128,9 @@
     },
     {
      "t": "Rules, sources & what this p",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9014,9 +9146,9 @@
      "w": 46,
      "h": 18,
      "area": 822,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9029,9 +9161,9 @@
      "w": 77,
      "h": 18,
      "area": 1388,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9044,9 +9176,9 @@
      "w": 108,
      "h": 18,
      "area": 1949,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9055,33 +9187,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 255,
-     "scroll": 592,
-     "share": 0.33,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 255,
-     "scroll": 691,
-     "share": 0.33,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 255,
-     "scroll": 1112,
-     "share": 0.33,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.581,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9128,12 +9238,13 @@
     ]
    },
    "boxes": {
-    "count": 8,
+    "count": 6,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -9425,13 +9536,13 @@
      "primary": false
     },
     {
-     "t": "Family EQ 5 · Drive 3",
-     "w": 86,
-     "h": 44,
-     "area": 3787,
-     "dense": true,
+     "t": "Family EQ 5 · Drive 3 Put th",
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9440,13 +9551,13 @@
      "primary": false
     },
     {
-     "t": "Career Drive 5 · IQ 3",
-     "w": 82,
-     "h": 44,
-     "area": 3627,
-     "dense": true,
+     "t": "Career Drive 5 · IQ 3 Climb ",
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9455,13 +9566,13 @@
      "primary": false
     },
     {
-     "t": "Balance Physique 5 · EQ 3",
-     "w": 105,
-     "h": 44,
-     "area": 4610,
-     "dense": true,
+     "t": "Balance Physique 5 · EQ 3 Gu",
+     "w": 454,
+     "h": 52,
+     "area": 23838,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9497,6 +9608,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "See one new place on the roa",
+     "w": 185,
+     "h": 44,
+     "area": 8143,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": true
+    },
+    {
+     "t": "Add a quarter to what you ow",
+     "w": 183,
+     "h": 44,
+     "area": 8034,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -9549,7 +9690,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.609,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9738,11 +9879,11 @@
     {
      "t": "Life course",
      "w": 55,
-     "h": 32,
-     "area": 1775,
-     "dense": true,
+     "h": 44,
+     "area": 2440,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9757,7 +9898,7 @@
      "area": 6812,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9847,11 +9988,11 @@
     {
      "t": "Life course",
      "w": 55,
-     "h": 32,
-     "area": 1775,
-     "dense": true,
+     "h": 44,
+     "area": 2440,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9866,7 +10007,7 @@
      "area": 6812,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,

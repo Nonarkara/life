@@ -16,6 +16,7 @@ import {leaveWorld} from './life-verdict.js';
 import {GOLD_PCTS,setGoldPct,goldPrice} from './gold.js';
 import {GOALS,STOPS,dealtGoals,canChooseGoals,activeGoals,setGoals,dealtStops,canStop,setStop} from './life-collection.js';
 import {PRIORITIES,prioritiesFor} from './priorities.js';
+import {DARES,DARE_KEPT,DARE_BROKEN,dealtDares,dareAt,dareOnPlan,takeDare} from './chapter-dares.js';
 import {climateLines} from './world-voice.js';
 import {birthYearOf,thaiEraForState} from './thai-history.js';
 import {t} from './i18n.js';
@@ -26,7 +27,7 @@ const BUDGETS=[['thrift','Save hard',{save:35,fun:5,learn:5}],['even','Keep it e
 const signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'±0';
 const axisName=a=>a.key==='iq'?'IQ':a.key==='eq'?'EQ':a.label;
 export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,rewind,onChosen=()=>{},canWatch,watch,july,motorbikeMemory,guardian,replaySchoolReview,otherSchoolReview,careerOffer}){
- const compact=matchMedia('(max-width:540px)');
+ const compact=matchMedia('(max-width:540px)'),besideWorld=matchMedia('(min-width:1000px) and (max-width:1279px) and (min-height:600px) and (orientation:landscape)');
  const shortLandscape=matchMedia('(max-width:899px) and (orientation:landscape) and (max-height:500px)');
  const root=el('section','life-plan');root.id='life-plan';root.setAttribute('aria-label','The next five years');root.hidden=true;mount.prepend(root);
  const steps=el('div','plan-steps');steps.setAttribute('role','group');steps.setAttribute('aria-label',t('The next five years'));const strip=el('div','plan-strip');const foot=el('div','plan-foot');const world=el('aside','plan-world');world.setAttribute('aria-label',t('The year around you'));const quick=el('section','chapter-play'),switcher=el('button','chapter-switch'),watchButton=el('button','chapter-watch','Watch these years');
@@ -117,7 +118,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    option.onclick=()=>{
     readEffort(plan);
     apply({...getState(),effort:plan.effort,profile:plan.profile,chapterChoiceAge:s.age});
-    onChosen();
+    onChosen(plan.id);
    };
    choices.append(option);
   }
@@ -127,7 +128,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const receipt=last?el('p','chapter-receipt',[
    lastPriority?t('Last chapter')+' · '+t(lastPriority):t('Last chapter'), ...last.gains.slice(0,2).map(([key,gain])=>t(axisName(AXES.find(a=>a.key===key)))+' '+signed(gain)),
    t('Health')+' '+signed(last.health), t('Wellbeing')+' '+signed(last.wellbeing),
-   ...(last.worth==null?[]:[t('Net worth')+' '+signed(last.worth).replace(/(\d+)/,n=>'฿'+Number(n).toLocaleString('en'))]),
+   ...(last.worth==null?[]:[t('Net worth')+' '+signed(last.worth).replace(/(\d+)/,n=>'\u2060฿'+Number(n).toLocaleString('en'))]),
    ...(visit?[t('Road stop')+' · '+t(visit.label)]:[])
   ].join(' · ')):null;
   const previous=s.previous?.history?.find(r=>r.age===s.age&&r.from===row?.from);
@@ -242,6 +243,14 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    if(pathwayFocused)selects.querySelector('#chapter-pathway')?.focus({preventScroll:true});
 
   }
+  const dareFocused=document.activeElement?.dataset.dare,dares=quick.hidden?[]:dealtDares(s);
+  if(dares.length){
+   const box=el('div','chapter-dares'),name=el('p','chapter-stake',t('Take a dare, or don’t.')+' · '+t('Done: wellbeing {a}. Not done: {b}.').replace('{a}',signed(DARE_KEPT)).replace('{b}',signed(DARE_BROKEN))),taken=dareAt(s)?.id;name.id='chapter-dares-title';
+   box.setAttribute('role','group');box.setAttribute('aria-labelledby',name.id);box.append(name);
+   for(const id of dares){const b=el('button','chapter-dare',t(DARES[id].label)+(DARES[id].about?' · '+t(axisName(AXES.find(a=>a.key===DARES[id].about(s)))):''));b.type='button';b.dataset.dare=id;b.setAttribute('aria-pressed',String(taken===id));b.onclick=()=>apply(takeDare(getState(),id));box.append(b);}
+   if(taken){const sure=dareOnPlan(s);box.append(el('p','chapter-stake',t(sure===null?'The years decide.':sure?'This plan does it.':'This plan does not get there.')));}
+   quick.append(box);if(dareFocused)box.querySelector('[data-dare="'+dareFocused+'"]')?.focus({preventScroll:true});
+  }
   if(selected&&!quick.hidden)quick.querySelector('[data-chapter-plan="'+selected+'"]')?.focus({preventScroll:true});
   watchButton.hidden=blocked||(!chosen&&!advanced);
   commit.disabled=!blocked&&!chosen&&!advanced;
@@ -281,8 +290,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const restoreSwitchFocus=document.activeElement===switcher;
   if(sideAction)commitHome.append(commit);
   const offer = !blocked && careerOffer?.(s);
-  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer?[offer]:[]),...(compactRoad?[roadToggle,compactRoad]:[]),
-   watchButton,switcher,...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[]));
+  // On a phone the foot stays in reach, so it carries only what can be pressed.
+  const small=globalThis.matchMedia?.('(max-width:720px)').matches&&!quick.hidden,records=[...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[])];
+  const tiny=small&&matchMedia('(max-width:360px)').matches;
+  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer&&!small?[offer]:[]),...(compactRoad?[roadToggle,compactRoad]:[]),
+   ...(small?tiny?[]:[switcher]:[watchButton,switcher,...records]));
+  if(small){const more=el('div','chapter-more');more.append(...(tiny?[switcher]:[]),...(offer?[offer]:[]),watchButton);quick.append(more,...(eraLine?[eraLine]:[]),...records);const pick=quick.querySelector(':scope>.chapter-selects');if(pick&&heading.parentElement===quick)heading.after(pick);}
   if(advanced&&rememberedRide)foot.append(rememberedRide);
   if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
   if(commitFocused)commit.focus({preventScroll:true});
@@ -329,7 +342,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   if(body.classList.contains('decision-open'))return;
   if(root.hidden||(v&&v!=='plan')){strip.style.height='';body.style.removeProperty('--rpg-height');return;}
   const c=strip.children[i],dock=root.closest('.rpg-dock');if(!dock)return;
-  if(innerWidth>=1280){strip.style.height=c?c.offsetHeight+'px':'';body.style.removeProperty('--rpg-height');return;}
+  if(innerWidth>=1280||besideWorld.matches){strip.style.height=c?c.offsetHeight+'px':'';body.style.removeProperty('--rpg-height');return;}
   const panel=!quick.hidden?quick:!strip.hidden?strip:foot;
   const top=panel.getBoundingClientRect().top-dock.getBoundingClientRect().top;
   const tail=tools.offsetHeight+(panel===foot?0:foot.offsetHeight)+(c?0:6)+20;
@@ -339,9 +352,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   let budget=limit;
   if(portraitPhone){
    // Long native-script rows can wrap on different fonts. Give first-screen
-   // space to Advance before the optional actions or receipt below it.
+   // space to the choices, with the foot under them, before the optional dare or receipt.
    const scrollTop=root.closest('#console-plan')?.scrollTop??0;
-   const untilAdvance=panel===quick?Math.ceil(commit.getBoundingClientRect().bottom-dock.getBoundingClientRect().top+scrollTop+8):0;
+   const reach=part=>part?Math.ceil(part.getBoundingClientRect().bottom-dock.getBoundingClientRect().top+scrollTop+foot.offsetHeight+4):0;
+   // The choices always clear the foot. The dares may too, as long as the world keeps its share of the screen.
+   const spare=Math.floor(innerHeight*.54-(document.querySelector('.stage')?.getBoundingClientRect().top??0));
+   const untilAdvance=panel===quick?Math.max(reach(quick.querySelector('.chapter-choices')),Math.min(spare,reach(quick.querySelector('.chapter-dares')))):0;
    budget=Math.min(limit,Math.max(Math.round(innerHeight*.45),untilAdvance));
   }
   const h=Math.min(budget,Math.ceil(top+content+tail));

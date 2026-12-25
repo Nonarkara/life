@@ -74,10 +74,11 @@ export function furnishHome({root,batchOf,group,chair,plan}){
  if(bare){b.box(5.75,3.2,FLOOR+.24,1,.62,.2,'#a58a5e');b.ball(5.9,FLOOR+.13,3.82,.13,.13,.012,'#23282a',8);b.ball(6.6,FLOOR+.13,3.82,.13,.13,.012,'#23282a',8);for(let i=0;i<4;i++)b.ball(5.95+i*.2,FLOOR+.5,3.4+(i%2)*.2,.14,.1,.14,['#d9d2c0','#c9a14a','#7f8a78'][i%3],6);b.ball(4.05,FLOOR+.14,3.3,.22,.16,.18,'#7f8a78',7);b.ball(4.45,FLOOR+.13,3.28,.2,.14,.16,'#a08a68',7);}
  else{b.box(6.62,3.22,FLOOR,.22,.22,.2,'#a5533f');b.ball(6.73,FLOOR+.35,3.33,.17,.22,.17,'#4f7a4a',7);}
  if(plan.homeKind==='villa'&&!plan.abroad){b.box(2.55,2.6,-.015,.45,4.4,.01,'#7f9a68');b.box(2.5,2.6,0,.07,4.4,m(1.8),'#e6e0d0');b.box(2.5,2.6,0,4.5,.07,m(1.8),'#e6e0d0');}
- storeys(b,plan,wall);
+ // A small screen shows the home and two floors over it; the rest of a tower would shrink the person to a dot.
+ const upper=group();storeys(b,batchOf(upper),plan,wall);
  // Height marks and shelves come from inhabited3d; the kitchen stool stays out of every route.
  void KITCHEN;
- return {update(state,age,context,time,cooking=false){const feeds=kitchenFeeds(state,age);plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;if(!cooking)return;
+ return {upper,update(state,age,context,time,cooking=false){const feeds=kitchenFeeds(state,age);plates.forEach((p,i)=>{p.visible=i<feeds;});fire.visible=cooking;wok.visible=cooking||poor===false;steam.visible=cooking;if(!cooking)return;
   // Every few seconds the wok catches: the whole ring leaps, and the pan is tossed.
   const flare=Math.max(0,Math.sin(time*1.7))**8,toss=flare*.05;tongues.forEach((g,i)=>{g.scale.y=.7+Math.abs(Math.sin(time*(17+i*1.3)+i*2.1))*.75+flare*2.2;g.scale.x=g.scale.z=.85+Math.sin(time*23+i)*.2;});wok.position.y=fy+.13+toss;wok.rotation.z=Math.sin(time*5.5)*.05+toss;steam.position.y=(time*.35)%.14;}};
 }
@@ -86,10 +87,11 @@ furnishHome.metrics={seat:.235,tableTop:m(.73)};
 // doll's house, so a condo child sees the tower they live in and a shophouse child the family above the shop.
 // ponytail: storey counts are authored per kind, not drawn from any survey. They match the closed shell in buildHomeShell (KINDS floors; the villa's upper storey under its hip).
 const ABOVE={shophouse:2,flat:3,condo:7,villa:1};
-function storeys(b,plan,wall){
+const NEAR=2;
+function storeys(near,far,plan,wall){
  const n=ABOVE[plan.homeKind]??0;if(!n||plan.abroad)return;
  const S=m(3),base=FLOOR+WALL,acc=plan.palette.accent,r=lifeR(plan.seed),condo=plan.homeKind==='condo'||plan.homeKind==='flat';
- for(let f=0;f<n;f++){const y=base+f*S;
+ for(let f=0;f<n;f++){const y=base+f*S,b=f<NEAR?near:far;
   b.box(3,3,y,4,.08,S,wall);b.box(3,3,y,.08,3.6,S,wall);
   // The floor above, open to the street: a strip deep enough to hold someone else's life.
   b.box(3,3,y-.03,4,1.05,.06,'#c9c3b1');b.box(3,3,y-.03,1.05,3.6,.06,'#c9c3b1');
@@ -101,8 +103,8 @@ function storeys(b,plan,wall){
   if(f>0||condo)b.box(3,4.03,y+.03,4,.02,.02,acc);
  }
  // Keep the goods on the doorstep when the facade is cut away.
- if(plan.homeKind==='shophouse'){for(let i=0;i<4;i++){const x=3.12+i*.32;b.box(x,6.66,0,.28,.3,.18,'#8a6c4c');for(let k=0;k<3;k++)b.ball(x+.06+k*.08,.22,6.81,.05,.045,.05,['#d9a92e','#b5553c','#6f8a3f','#e6d9b8'][(i+k)%4],6);}}
- const top=base+n*S;b.box(2.95,2.95,top,4.1,1.15,.08,'#a7a497');b.box(2.95,2.95,top,1.15,3.7,.08,'#a7a497');
+ if(plan.homeKind==='shophouse'){for(let i=0;i<4;i++){const x=3.12+i*.32;near.box(x,6.66,0,.28,.3,.18,'#8a6c4c');for(let k=0;k<3;k++)near.ball(x+.06+k*.08,.22,6.81,.05,.045,.05,['#d9a92e','#b5553c','#6f8a3f','#e6d9b8'][(i+k)%4],6);}}
+ const top=base+n*S,b=n>NEAR?far:near;b.box(2.95,2.95,top,4.1,1.15,.08,'#a7a497');b.box(2.95,2.95,top,1.15,3.7,.08,'#a7a497');
 }
 const lifeR=seed=>{let h=(seed*2654435761)>>>0;return ()=>{h=(h+0x6d2b79f5)>>>0;let t=Math.imul(h^h>>>15,h|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};};
 // Everything that closes the dollhouse when the player is out in the street.

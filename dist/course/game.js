@@ -290,7 +290,7 @@ function questions(){
     const number=choiceSymbol(choiceSymbolKey(option,{pivot}));
     const label=document.createElement('span');label.className='pivot-label';label.textContent=say(option.label);
     const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;
-    button.append(number,label,cost,...popLine(pivot.id,option.id));
+    button.append(number,label,cost);
     button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:say(option.label),text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
@@ -613,6 +613,7 @@ function encounterArt(pending){
   const scene=encounterById(pending.id);
   if(!scene)return [];
   const banner=createEncounterBanner(state,scene,t);
+  if(!banner)return [];
   motorbikeArt.append(banner);
   motorbikeArt.hidden=false;
   return [motorbikeArt];
@@ -708,7 +709,7 @@ function syncDecisionStage(){
  if(storyDue){
   const lines=chapterStory(state.history.at(-1)),by=birthYearOf(state);
   if(lines.length){
-   if(!storyNode){storyNode=chapterStoryView(lines,{age:state.age,year:by===null?null:by+state.age,onContinue:()=>{closeStory();render();}});document.body.append(storyNode);}
+   if(!storyNode){storyNode=chapterStoryView(lines,{dare:state.history.at(-1)?.dare,age:state.age,year:by===null?null:by+state.age,onContinue:()=>{closeStory();render();}});document.body.append(storyNode);}
    decisionStage.show([storyNode],{key:'story:'+storyMark(),label:'chapter-story-title'});return;
   }
  }
@@ -733,7 +734,7 @@ function renderEncounter(){
  const sceneMemory=state.previous?.story?.seen;
  const prior=Array.isArray(sceneMemory)?sceneMemory.find(e=>e.id===scene.id&&e.age===state.age):null;
  const priorOption=scene.options.find(o=>o.id===prior?.choice);
- renderEncounterChoices(root,state,scene,{formatMoney:money,extra:choice=>popLine(scene.id,choice.id),onChoose:choice=>{if(state.story?.pending?.id!==scene.id||state.story.pending.age!==state.age)return;const before=state;state=resolveEncounter(state,choice.id,rand(state.seed,state.age,'encounter-result'));if(state!==before){playSfx('choose');showResult(before,state,{label:storyText(choice.label,before.story)});}render();}});
+ renderEncounterChoices(root,state,scene,{formatMoney:money,onChoose:choice=>{if(state.story?.pending?.id!==scene.id||state.story.pending.age!==state.age)return;const before=state;state=resolveEncounter(state,choice.id,rand(state.seed,state.age,'encounter-result'));if(state!==before){playSfx('choose');showResult(before,state,{label:storyText(choice.label,before.story)});}render();}});
  if(priorOption){
   const memory=document.createElement('details');
   memory.className='encounter-replay-memory';
@@ -752,9 +753,10 @@ function renderEncounter(){
 
 }
 // After every choice: one sentence of what happened, then which numbers moved and by how much.
-// What the pretend lives chose, on the button itself: you decide with the data in front of you.
+// What the pretend lives chose, told once the choice is made. Before it, a share is a hint about the
+// right answer; after it, it is company.
 let population=null;import('./population.js').then(m=>{population=m.POPULATION;dirty=true;try{render();}catch{}}).catch(()=>{});
-function popLine(scene,option){const row=population?.scenes[scene]?.[option];if(!row)return [];const n=document.createElement('small');n.className='pop-line';n.textContent=t('{p}% chose this in the simulation').replace('{p}',row[0]);return [n];}
+function popLine(scene,option){const row=population?.scenes[scene]?.[option];if(!row||row[0]>=100)return [];const n=document.createElement('small');n.className='pop-line';n.textContent=t('{p}% chose this in the simulation').replace('{p}',row[0]);return [n];}
 function showResult(before,after,details={}){
  const answer=details.record??after.story.seen.at(-1);
  const sceneId=answer?.pivot??answer?.id;
@@ -768,7 +770,7 @@ function showResult(before,after,details={}){
  const d=(label,a,b,unit='')=>{const x=Math.round(b-a);if(x)moved.push(label+' '+(x>0?'+':'−')+unit+Math.abs(x).toLocaleString('en'));};
  d('Wellbeing',before.wellbeing,after.wellbeing);d('Health',before.health,after.health);if(before.finance){d('Personal net worth',worth(before),worth(after),'฿');d('Household buffer',before.cash,after.cash,'฿');}else d('Household buffer',before.cash,after.cash,'฿');
  for(const a of AXES)d(a.label,before.skills[a.key],after.skills[a.key]);
- box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??storyText(seen.outcome,after.story);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';box.append(p,m);
+ box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??storyText(seen.outcome,after.story);const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';box.append(p,m,...shares);
  const scene=details.record?null:encounterById(seen?.id);
  const motif=scene?eventMotifFor(scene):null;
  if(motif&&preferences.stage!=='isometric'){
@@ -912,6 +914,10 @@ function startChapter(watch=false){
  if(watch){render();queueMicrotask(()=>nextMoment.focus({preventScroll:true}));}
  else stepJourney();
 }
+// The canvas keeps its last frame while a panel opens over it. Redraw at the new size, even when paused.
+new ResizeObserver(()=>{dirty=true;}).observe($('world').parentElement);
+// A plan is seen before it is lived: the person sets out for the place it happens in.
+function showPlan(){if(travel||mode!=='world')return;elapsed=Math.floor(elapsed/60)*60+(paused||preferences.motion||reducedWorldMotion.matches?24:13);if($('world-view').value!=='follow')$('world-view').value='follow';dirty=true;}
 $('commit').onclick=()=>startChapter();
 $('tab-priorities').onclick=()=>{tab='priorities';render()};$('tab-questions').onclick=()=>{tab='questions';render()};$('tab-profile').onclick=()=>{tab='profile';render()};$('overview').onclick=()=>{
  if(mode==='course'){mode='world';$('overview').textContent=t('Life course');dirty=true;return;}
@@ -1019,4 +1025,4 @@ let lifePlan,topConsole;
 function thaiEraYear(){const shown=travel?.to??state,by=birthYearOf(shown);return by===null?null:by+Math.floor(childView??age);}
 function syncPlan(){if(!lifePlan)return;if(state.stage==='review'&&!travel)lifePlan.draw();else lifePlan.hide();nextMoment.hidden=!travel||!!travelEvent;
  if(topConsole){topConsole.update(thaiEraYear(),(childView??age)>=15);topConsole.persona(state);}}
-queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,motorbikeMemory,careerOffer:s=>offerLink(s,'job'),guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});
+queueMicrotask(()=>{const commit=$('commit'),home=document.querySelector('.console-actions');lifePlan=initLifePlan({mount:$('editor').parentElement,getState:()=>state,apply:next=>{if(next===state)return;const ended=state.stage!=='recap'&&next.stage==='recap';state=next;if(ended){age=state.age;mode='course';tab='priorities';}save();render();if(ended)focusChapter();},commit,commitHome:home,july,onChosen:plan=>{if(plan)showPlan();},motorbikeMemory,careerOffer:s=>offerLink(s,'job'),guardian:()=>localName(familyGuardians(state)[1].name),replaySchoolReview,otherSchoolReview,canWatch:()=>!state.story?.pending&&!pendingPivots(state).length,watch:()=>startChapter(true),canRewind:age=>pointAges(store,state).includes(age),rewind:rewindTo});topConsole=initTopConsole({openWorld:()=>consoleUI?.select?.('world'),openYou:july?undefined:()=>consoleUI?.select?.('you')});render();});

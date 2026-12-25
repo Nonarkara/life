@@ -1,6 +1,6 @@
 {
- "build": "31db8905da6e",
- "when": "2026-12-21T10:13:36.194Z",
+ "build": "052ca67f7591",
+ "when": "2026-12-25T07:14:51.643Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "zh-CN",
@@ -147,9 +147,9 @@
     },
     {
      "t": "设置",
-     "w": 31,
+     "w": 30,
      "h": 36,
-     "area": 1102,
+     "area": 1080,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -162,9 +162,9 @@
     },
     {
      "t": "播放预览",
-     "w": 49,
+     "w": 48,
      "h": 28,
-     "area": 1372,
+     "area": 1344,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -182,7 +182,7 @@
      "area": 5135,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -192,12 +192,12 @@
     },
     {
      "t": "体验1997年7月 →",
-     "w": 123,
+     "w": 120,
      "h": 32,
-     "area": 3948,
+     "area": 3841,
      "dense": false,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -207,12 +207,12 @@
     },
     {
      "t": "体验如何进行",
-     "w": 92,
+     "w": 90,
      "h": 37,
-     "area": 3397,
-     "dense": false,
+     "area": 3330,
+     "dense": true,
      "siblings": 3,
-     "onOneLine": 1,
+     "onOneLine": 3,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -224,11 +224,11 @@
    "scrollers": [],
    "pageScroller": null,
    "voidBand": {
-    "from": 828,
+    "from": 816,
     "to": 840
    },
    "overlap": [],
-   "hero": 0.643,
+   "hero": 0.694,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -982,7 +982,7 @@
      "t": "体验1997年7月 →",
      "w": 120,
      "h": 44,
-     "area": 5280,
+     "area": 5281,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -997,7 +997,7 @@
      "t": "选择初始条件",
      "w": 283,
      "h": 44,
-     "area": 12454,
+     "area": 12461,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -1012,7 +1012,7 @@
      "t": "",
      "w": 138,
      "h": 44,
-     "area": 6089,
+     "area": 6088,
      "dense": false,
      "siblings": 14,
      "onOneLine": 1,
@@ -1027,7 +1027,7 @@
      "t": "",
      "w": 283,
      "h": 43,
-     "area": 12171,
+     "area": 12178,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -1042,7 +1042,7 @@
      "t": "",
      "w": 283,
      "h": 43,
-     "area": 12171,
+     "area": 12178,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -1057,7 +1057,7 @@
      "t": "",
      "w": 283,
      "h": 43,
-     "area": 12171,
+     "area": 12178,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -1072,7 +1072,7 @@
      "t": "",
      "w": 283,
      "h": 43,
-     "area": 12171,
+     "area": 12178,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -1132,7 +1132,7 @@
      "t": "现今位置图 · Natural Earth",
      "w": 152,
      "h": 24,
-     "area": 3645,
+     "area": 3644,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1252,7 +1252,7 @@
      "t": "",
      "w": 221,
      "h": 24,
-     "area": 5302,
+     "area": 5303,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1282,7 +1282,7 @@
      "t": "",
      "w": 161,
      "h": 24,
-     "area": 3862,
+     "area": 3863,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4155,14 +4155,15 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 36,
     "fat": []
    },
    "caps": {
-    "fonts": 7,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
      18,
@@ -4470,6 +4471,36 @@
      "primary": false
     },
     {
+     "t": "让最弱的能力提高三点 · 共情",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "给身边的人至少四点",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
      "t": "活到20岁 →",
      "w": 99,
      "h": 44,
@@ -4486,9 +4517,9 @@
     },
     {
      "t": "调整计划",
-     "w": 78,
+     "w": 60,
      "h": 44,
-     "area": 3432,
+     "area": 2640,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -4728,30 +4759,23 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 312,
+     "client": 351,
      "scroll": 634,
-     "share": 0.37,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 312,
-     "scroll": 337,
-     "share": 0.37,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 312,
+     "client": 351,
      "scroll": 866,
-     "share": 0.37,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.507,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4798,7 +4822,7 @@
     ]
    },
    "boxes": {
-    "count": 41,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5113,13 +5137,13 @@
      "primary": false
     },
     {
-     "t": "考试 IQ 5 · 进取心 3",
-     "w": 96,
-     "h": 51,
-     "area": 4880,
-     "dense": true,
+     "t": "考试 IQ 5 · 进取心 3 补习班、奖学金与很少的休",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5128,13 +5152,13 @@
      "primary": false
     },
     {
-     "t": "运动 体能 5 · 进取心 3",
-     "w": 108,
-     "h": 51,
-     "area": 5466,
-     "dense": true,
+     "t": "运动 体能 5 · 进取心 3 汗水、自律与团队",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5143,18 +5167,48 @@
      "primary": false
     },
     {
-     "t": "参加乐队 创造力 5 · EQ 3",
-     "w": 100,
-     "h": 51,
-     "area": 5059,
-     "dense": true,
+     "t": "参加乐队 创造力 5 · EQ 3 选择排练室，而不是稳",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "让最弱的能力提高三点 · 共情",
+     "w": 188,
+     "h": 44,
+     "area": 8284,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "给身边的人至少四点",
+     "w": 126,
+     "h": 44,
+     "area": 5544,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5219,9 +5273,9 @@
     },
     {
      "t": "留有余地的生活 成为运动员 以艺术为生 建立经济保障 爱",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5234,9 +5288,9 @@
     },
     {
      "t": "暂不设定重点 安全与稳定 变化与探索 获得认可 爱与联结",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5309,9 +5363,9 @@
     },
     {
      "t": "家庭储备历史",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5339,9 +5393,9 @@
     },
     {
      "t": "身体、心智与人格",
-     "w": 880,
+     "w": 379,
      "h": 38,
-     "area": 33083,
+     "area": 14248,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5354,9 +5408,9 @@
     },
     {
      "t": "规则、来源与尚未实现的内容",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -5372,9 +5426,9 @@
      "w": 48,
      "h": 17,
      "area": 816,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5387,9 +5441,9 @@
      "w": 96,
      "h": 17,
      "area": 1632,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5402,9 +5456,9 @@
      "w": 156,
      "h": 17,
      "area": 2652,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5413,33 +5467,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 218,
-     "scroll": 606,
-     "share": 0.28,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 218,
-     "scroll": 576,
-     "share": 0.28,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 218,
-     "scroll": 719,
-     "share": 0.28,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.629,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5486,12 +5518,13 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 4,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -5768,13 +5801,13 @@
      "primary": false
     },
     {
-     "t": "考试 IQ 5 · 进取心 3",
-     "w": 96,
-     "h": 51,
-     "area": 4880,
-     "dense": true,
+     "t": "考试 IQ 5 · 进取心 3 补习班、奖学金与很少的休",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5783,13 +5816,13 @@
      "primary": false
     },
     {
-     "t": "运动 体能 5 · 进取心 3",
-     "w": 108,
-     "h": 51,
-     "area": 5466,
-     "dense": true,
+     "t": "运动 体能 5 · 进取心 3 汗水、自律与团队",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5798,18 +5831,48 @@
      "primary": false
     },
     {
-     "t": "参加乐队 创造力 5 · EQ 3",
-     "w": 100,
-     "h": 51,
-     "area": 5059,
-     "dense": true,
+     "t": "参加乐队 创造力 5 · EQ 3 选择排练室，而不是稳",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "让最弱的能力提高三点 · 共情",
+     "w": 188,
+     "h": 44,
+     "area": 8284,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "给身边的人至少四点",
+     "w": 126,
+     "h": 44,
+     "area": 5544,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5862,7 +5925,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.675,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5899,7 +5962,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -5912,7 +5975,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6047,10 +6110,10 @@
      "primary": false
     },
     {
-     "t": "边工作边读非全日制 样样同时来，样样使不上全力。 模拟中",
+     "t": "边工作边读非全日制 样样同时来，样样使不上全力。",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6062,10 +6125,10 @@
      "primary": false
     },
     {
-     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。 ",
+     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6079,8 +6142,8 @@
     {
      "t": "参加省里的奖学金考试 每个傍晚都花在试卷和辅导低年级学生",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6099,7 +6162,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.503,
+   "hero": 0.446,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6136,7 +6199,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6149,7 +6212,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6329,10 +6392,10 @@
      "primary": false
     },
     {
-     "t": "边工作边读非全日制 样样同时来，样样使不上全力。 模拟中",
+     "t": "边工作边读非全日制 样样同时来，样样使不上全力。",
      "w": 515,
-     "h": 58,
-     "area": 29895,
+     "h": 41,
+     "area": 21133,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6344,10 +6407,10 @@
      "primary": false
     },
     {
-     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。 ",
+     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6361,8 +6424,8 @@
     {
      "t": "参加省里的奖学金考试 每个傍晚都花在试卷和辅导低年级学生",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6378,7 +6441,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.626,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6415,7 +6478,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6428,7 +6491,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6608,10 +6671,10 @@
      "primary": false
     },
     {
-     "t": "边工作边读非全日制 样样同时来，样样使不上全力。 模拟中",
+     "t": "边工作边读非全日制 样样同时来，样样使不上全力。",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6623,10 +6686,10 @@
      "primary": false
     },
     {
-     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。 ",
+     "t": "先工作，自己攒学费 人生最初的那些年，交给了一份工资。",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6640,8 +6703,8 @@
     {
      "t": "参加省里的奖学金考试 每个傍晚都花在试卷和辅导低年级学生",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6694,7 +6757,7 @@
     ]
    },
    "boxes": {
-    "count": 7,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6842,10 +6905,10 @@
      "primary": false
     },
     {
-     "t": "求学校再宽限一个月 模拟中有52%选择了这个选项",
+     "t": "求学校再宽限一个月",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6857,10 +6920,10 @@
      "primary": false
     },
     {
-     "t": "去借按日收钱的高利贷 模拟中有15%选择了这个选项",
+     "t": "去借按日收钱的高利贷",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6872,10 +6935,10 @@
      "primary": false
     },
     {
-     "t": "把项链拿去当掉 模拟中有33%选择了这个选项",
+     "t": "把项链拿去当掉",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6894,7 +6957,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.404,
+   "hero": 0.44,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6931,7 +6994,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6955,7 +7018,7 @@
      }
     ],
     "titleSize": 21,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7124,10 +7187,10 @@
      "primary": false
     },
     {
-     "t": "求学校再宽限一个月 模拟中有52%选择了这个选项",
+     "t": "求学校再宽限一个月",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7139,10 +7202,10 @@
      "primary": false
     },
     {
-     "t": "去借按日收钱的高利贷 模拟中有15%选择了这个选项",
+     "t": "去借按日收钱的高利贷",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7154,10 +7217,10 @@
      "primary": false
     },
     {
-     "t": "把项链拿去当掉 模拟中有33%选择了这个选项",
+     "t": "把项链拿去当掉",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7210,7 +7273,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -7234,7 +7297,7 @@
      }
     ],
     "titleSize": 24,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7403,10 +7466,10 @@
      "primary": false
     },
     {
-     "t": "求学校再宽限一个月 模拟中有52%选择了这个选项",
+     "t": "求学校再宽限一个月",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7418,10 +7481,10 @@
      "primary": false
     },
     {
-     "t": "去借按日收钱的高利贷 模拟中有15%选择了这个选项",
+     "t": "去借按日收钱的高利贷",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7433,10 +7496,10 @@
      "primary": false
     },
     {
-     "t": "把项链拿去当掉 模拟中有33%选择了这个选项",
+     "t": "把项链拿去当掉",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7499,16 +7562,18 @@
     ]
    },
    "boxes": {
-    "count": 39,
+    "count": 37,
     "fat": []
    },
    "caps": {
-    "fonts": 6,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
+     17,
      18,
      24
     ],
@@ -7519,7 +7584,7 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 24,
+      "size": 17,
       "text": "接下来的五年"
      },
      {
@@ -7558,7 +7623,7 @@
       "text": "你的生活，与你没有选择的人生"
      }
     ],
-    "titleSize": 24,
+    "titleSize": 18,
     "bodySize": 12
    },
    "taps": [
@@ -7788,6 +7853,21 @@
      "primary": false
     },
     {
+     "t": "尝试独立工作 从事受薪工作",
+     "w": 114,
+     "h": 44,
+     "area": 5016,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": false,
+     "tag": "select",
+     "sel": "chapter-pathway",
+     "primary": false
+    },
+    {
      "t": "家人 EQ 5 · 进取心 3",
      "w": 354,
      "h": 44,
@@ -7833,18 +7913,33 @@
      "primary": false
     },
     {
-     "t": "尝试独立工作 从事受薪工作",
-     "w": 114,
+     "t": "在路上看一个新地方",
+     "w": 171,
      "h": 44,
-     "area": 5016,
+     "area": 7524,
      "dense": false,
-     "siblings": 1,
+     "siblings": 2,
      "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
+     "actionable": true,
+     "primaryCandidate": true,
      "inline": false,
-     "tag": "select",
-     "sel": "chapter-pathway",
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "让自己的资产增加四分之一",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -7864,9 +7959,9 @@
     },
     {
      "t": "途中停留",
-     "w": 78,
+     "w": 60,
      "h": 44,
-     "area": 3432,
+     "area": 2640,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -7879,9 +7974,9 @@
     },
     {
      "t": "调整计划",
-     "w": 78,
+     "w": 60,
      "h": 44,
-     "area": 3432,
+     "area": 2640,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -8226,30 +8321,30 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 345,
+     "client": 351,
      "scroll": 634,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-world",
-     "client": 345,
+     "client": 351,
      "scroll": 465,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 345,
+     "client": 351,
      "scroll": 1188,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.468,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -8296,7 +8391,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 40,
     "fat": []
    },
    "caps": {
@@ -8630,13 +8725,13 @@
      "primary": false
     },
     {
-     "t": "家人 EQ 5 · 进取心 3",
-     "w": 100,
-     "h": 51,
-     "area": 5059,
-     "dense": true,
+     "t": "家人 EQ 5 · 进取心 3 把家人放在自己前面",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8645,13 +8740,13 @@
      "primary": false
     },
     {
-     "t": "事业 进取心 5 · IQ 3",
-     "w": 96,
-     "h": 51,
-     "area": 4880,
-     "dense": true,
+     "t": "事业 进取心 5 · IQ 3 爬得更快，代价是漫长的工",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8660,13 +8755,13 @@
      "primary": false
     },
     {
-     "t": "平衡 体能 5 · EQ 3",
-     "w": 88,
-     "h": 51,
-     "area": 4452,
-     "dense": true,
+     "t": "平衡 体能 5 · EQ 3 守住身体与安静的傍晚",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8702,6 +8797,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "在路上看一个新地方",
+     "w": 126,
+     "h": 44,
+     "area": 5544,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "让自己的资产增加四分之一",
+     "w": 168,
+     "h": 44,
+     "area": 7392,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -8766,9 +8891,9 @@
     },
     {
      "t": "留有余地的生活 成为运动员 以艺术为生 建立经济保障 爱",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8781,9 +8906,9 @@
     },
     {
      "t": "暂不设定重点 安全与稳定 变化与探索 获得认可 爱与联结",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8856,9 +8981,9 @@
     },
     {
      "t": "家庭储备历史",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -8991,9 +9116,9 @@
     },
     {
      "t": "身体、心智与人格",
-     "w": 880,
+     "w": 379,
      "h": 38,
-     "area": 33083,
+     "area": 14248,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9006,9 +9131,9 @@
     },
     {
      "t": "规则、来源与尚未实现的内容",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9024,9 +9149,9 @@
      "w": 48,
      "h": 17,
      "area": 816,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9039,9 +9164,9 @@
      "w": 96,
      "h": 17,
      "area": 1632,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9054,9 +9179,9 @@
      "w": 156,
      "h": 17,
      "area": 2652,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9065,33 +9190,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 266,
-     "scroll": 606,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 266,
-     "scroll": 704,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 266,
-     "scroll": 1129,
-     "share": 0.35,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.566,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9138,12 +9241,13 @@
     ]
    },
    "boxes": {
-    "count": 8,
+    "count": 6,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -9435,13 +9539,13 @@
      "primary": false
     },
     {
-     "t": "家人 EQ 5 · 进取心 3",
-     "w": 100,
-     "h": 51,
-     "area": 5059,
-     "dense": true,
+     "t": "家人 EQ 5 · 进取心 3 把家人放在自己前面",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9450,13 +9554,13 @@
      "primary": false
     },
     {
-     "t": "事业 进取心 5 · IQ 3",
-     "w": 96,
-     "h": 51,
-     "area": 4880,
-     "dense": true,
+     "t": "事业 进取心 5 · IQ 3 爬得更快，代价是漫长的工",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9465,13 +9569,13 @@
      "primary": false
     },
     {
-     "t": "平衡 体能 5 · EQ 3",
-     "w": 88,
-     "h": 51,
-     "area": 4452,
-     "dense": true,
+     "t": "平衡 体能 5 · EQ 3 守住身体与安静的傍晚",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9507,6 +9611,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "在路上看一个新地方",
+     "w": 126,
+     "h": 44,
+     "area": 5544,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "让自己的资产增加四分之一",
+     "w": 168,
+     "h": 44,
+     "area": 7392,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -9559,7 +9693,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.621,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9748,11 +9882,11 @@
     {
      "t": "人生轨迹",
      "w": 48,
-     "h": 32,
-     "area": 1536,
-     "dense": true,
+     "h": 44,
+     "area": 2112,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9767,7 +9901,7 @@
      "area": 5928,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9857,11 +9991,11 @@
     {
      "t": "人生轨迹",
      "w": 48,
-     "h": 32,
-     "area": 1536,
-     "dense": true,
+     "h": 44,
+     "area": 2112,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9876,7 +10010,7 @@
      "area": 5928,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,

@@ -7,7 +7,7 @@ import {REGIONS,regionIdFor,childhoodAway,homeRegion,pondDx} from './regions.js'
 export const HOME={mother:[5,6.25],father:[6.4,6.25],player:[5.7,5.8]};
 export const HOME_FACING={mother:Math.PI/2,father:-Math.PI/2,player:0};
 const EXIT=[[6.75,6.8],[6.75,7.2],[8.5,7.2]];
-const destinations={
+export const destinations={
  care:{path:[HOME.mother,[5,5.75],[5.95,5.75],[5.95,5.9]],action:'Caring for you',pose:'care'},
  floorCare:{path:[HOME.mother,[4.75,6.15]],action:'Playing with you on the rug',pose:'floor'},
  stall:{path:[HOME.mother,[5,6.8],...EXIT,[8.5,9.8],[7.1,9.8]],action:'Tending the stall',pose:'trade'},
@@ -22,8 +22,14 @@ const destinations={
  fall:{path:[HOME.player,[5.2,5.7]],action:'Learning to fall and get back up',pose:'fall'},
  art:{path:[HOME.player,[6,5.7],[6.8,5.5]],action:'Making art',pose:'draw'},
  garden:{path:[HOME.player,[6.5,5.8],...EXIT,[8.5,13.8],[4.7,13.8]],action:'In the garden',pose:'garden'},
- home:{path:[HOME.player,[5.2,5.7]],action:'Playing at home',pose:'play'}
+ home:{path:[HOME.player,[5.2,5.7]],action:'Playing at home',pose:'play'},
+ pier:{path:[HOME.player,[6.5,5.8],[6.75,6.8],[6.75,7.2],[4.3,7.2],[4.3,8.7]],action:'At the pier',pose:'rest'},
+ market:{path:[HOME.player,[6.5,5.8],...EXIT,[8.5,9.8],[7.1,9.8]],action:'Helping at the stall',pose:'trade'},
+ lane:{path:[HOME.player,[6.5,5.8],...EXIT,[8.5,13.2]],action:'Leaving and seeing',pose:'rest'}
 };
+// Where each chapter plan is lived. Choosing one sends the person there, so a plan is seen first.
+const PLAN_PLACE={school:'school',exams:'school',study:'school',friends:'play',play:'play',sport:'sport',band:'art',career:'work',money:'work',earn:'work',love:'pier',adventure:'lane',travel:'lane',family:'home',children:'home',grandchildren:'home',balance:'garden',health:'sport',community:'market',help:'market',merit:'garden',legacy:'garden'};
+export const planPlace=s=>s?.stage==='review'&&s.chapterChoiceAge===s.age?PLAN_PLACE[s.profile?.priority]??null:null;
 function pathLength(path){return path.slice(1).reduce((n,p,i)=>n+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0);}
 export function samplePath(path,fraction){const traveled=pathLength(path)*Math.max(0,Math.min(1,fraction));let distance=traveled;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);if(distance<=length)return{x:a[0]+(b[0]-a[0])*distance/length,y:a[1]+(b[1]-a[1])*distance/length,dx:b[0]-a[0],dy:b[1]-a[1],distance:traveled,progress:Math.max(0,Math.min(1,fraction))};distance-=length;}const p=path.at(-1);return{x:p[0],y:p[1],dx:0,dy:0,distance:traveled,progress:Math.max(0,Math.min(1,fraction))};}
 export function dayPhase(time){const t=((time%60)+60)%60;return t<8?'Morning':t<20?'On the way':t<36?'Daytime':t<48?'Coming home':'Evening';}
@@ -63,6 +69,7 @@ export function routine(actor,age,time,goal='balance',context={}){
    else if(context.pathway==='vocational')key='work';
    else if(context.pathway==='independent')key='art';
   }
+  if(context.plan&&destinations[context.plan])key=context.plan;
   if(age>=20&&context.recovering)key='home';
  }
  let route=destinations[key];
@@ -71,6 +78,7 @@ export function routine(actor,age,time,goal='balance',context={}){
  if(actor==='player'&&key==='work'&&context.pathway==='vocational')route={...route,pose:'craft',action:'Learning a trade'};
  if(actor==='player'&&key==='art'&&context.pathway==='independent')route={...route,action:'Working independently'};
  if(actor==='player'&&key==='school'&&age>=20&&context.pathway==='college')route={...route,action:'At college'};
+ if(key==='home'&&context.plan)route={...route,action:'With the family',pose:'floor'};
  if(actor==='player'&&context.recovering&&age>=20)route={...route,pose:'recover',action:'Recovering at home'};
  // The adult player starts from their own place in the home, not the father's.
  if(actor==='player'&&key==='work')route={...route,path:[HOME.player,[6.5,5.8],...EXIT,[10.3,7.2],[10.3,5.8],[11.3,5.8]]};
@@ -96,7 +104,7 @@ export function routineContext(state,age=state.age){
  const region=childhoodAway(state.birth,age)?state.birth.childhood.region:homeRegion(state.birth,age);
  const style=REGIONS[region]?.style;
  const householdWork=style==='market'?'stall':style==='village'?'fieldWork':'familyWork',pond=pondDx(region);
- const completed=state.history?.filter(row=>row.age<=age).at(-1),activity=state.history?.filter(row=>(row.from??row.age)<=age).at(-1);const recoveryChoice=age>=20&&recordedRecovery(state,age);return {pondDx:pond,...locationContext(state,age),householdWork,commute:recordedCommute(state,age,activity?.pathway??(age===state.age?state.pathway:undefined)),pathway:activity?.pathway??(age===state.age?state.pathway:undefined),recoveryChoice, recovering:recoveryChoice||(completed?.health??100)<60&&/health setback/.test(completed?.event??'')};}
+ const completed=state.history?.filter(row=>row.age<=age).at(-1),activity=state.history?.filter(row=>(row.from??row.age)<=age).at(-1);const recoveryChoice=age>=20&&recordedRecovery(state,age);return {plan:age===state.age?planPlace(state):null,pondDx:pond,...locationContext(state,age),householdWork,commute:recordedCommute(state,age,activity?.pathway??(age===state.age?state.pathway:undefined)),pathway:activity?.pathway??(age===state.age?state.pathway:undefined),recoveryChoice, recovering:recoveryChoice||(completed?.health??100)<60&&/health setback/.test(completed?.event??'')};}
 
 // Quick review should show the recorded activity when it already has a scene.
 // The same still frame can be recovered on reload without storing camera state.

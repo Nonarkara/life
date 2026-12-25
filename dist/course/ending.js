@@ -17,6 +17,7 @@ import {pathOf,lifeArc} from './life-verdict.js';
 import {buildCV} from './cv.js';
 import {STOPS,visitedStops} from './journey-stops.js';
 import {scoreLife} from './life-collection.js';
+import {dareTally} from './chapter-dares.js';
 import {recordAlmanac} from './almanac.js';
 import {renderAlmanacDrawer} from './almanac-view.js';
 import {recordTaste} from './taste-engine.js';
@@ -231,6 +232,7 @@ export function renderEnding(root,state,{storage}={}){
   const goalPts=r.goals.reduce((n,g)=>n+(g.met?g.pts:0),0),titlePts=r.titles.length*3;
   const breakdown=withoutZeroClauses(t('Experiences +{cards} · Road stops +{road} · Goals +{goals} · Titles +{titles} · Balance +{balance}'),[['cards',r.cards],['road',r.road],['goals',goalPts],['titles',titlePts],['balance',r.balance.bonus]]);
   if(breakdown)add('p','score-breakdown',breakdown.replace('{cards}',r.cards).replace('{road}',r.road).replace('{goals}',goalPts).replace('{titles}',titlePts).replace('{balance}',r.balance.bonus));
+  {const d=dareTally(state);if(d.taken)add('p','score-dares',t('Dares done: {k} of {n}').replace('{k}',d.kept).replace('{n}',d.taken));}
   const finalCash=state.finance?netWorth(state.finance):state.cash;
   if(finalCash>0)add('p','score-evaporate',t('Money remaining: {cash}').replace('{cash}',money(finalCash)));
   if(r.balance)add('p','score-balance',t('Decision themes: {k}/5 · Most: {max} · Least: {min}').replace('{k}',r.balance.active).replace('{max}',t(r.balance.strongest)).replace('{min}',t(r.balance.thinnest)));

@@ -1,6 +1,6 @@
 {
- "build": "31db8905da6e",
- "when": "2026-12-21T10:11:51.360Z",
+ "build": "052ca67f7591",
+ "when": "2026-12-25T07:13:12.224Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -4157,14 +4157,15 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 36,
     "fat": []
    },
    "caps": {
-    "fonts": 7,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
      18,
@@ -4472,6 +4473,36 @@
      "primary": false
     },
     {
+     "t": "เพิ่มทักษะที่อ่อนที่สุดให้ได",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "ให้คนรอบตัวอย่างน้อยสี่แต้ม",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
      "t": "ใช้ชีวิตต่อถึงอายุ 20 ปี →",
      "w": 179,
      "h": 44,
@@ -4488,9 +4519,9 @@
     },
     {
      "t": "ปรับแผน",
-     "w": 72,
+     "w": 55,
      "h": 44,
-     "area": 3167,
+     "area": 2426,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -4730,30 +4761,23 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 331,
+     "client": 351,
      "scroll": 643,
-     "share": 0.39,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 331,
-     "scroll": 343,
-     "share": 0.39,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 331,
+     "client": 351,
      "scroll": 901,
-     "share": 0.39,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.484,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4800,7 +4824,7 @@
     ]
    },
    "boxes": {
-    "count": 41,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5115,13 +5139,13 @@
      "primary": false
     },
     {
-     "t": "สอบ IQ 5 · แรงผลักดัน 3",
-     "w": 117,
-     "h": 53,
-     "area": 6215,
-     "dense": true,
+     "t": "สอบ IQ 5 · แรงผลักดัน 3 โรงเ",
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5131,12 +5155,12 @@
     },
     {
      "t": "กีฬา ร่างกาย 5 · แรงผลักดัน ",
-     "w": 143,
-     "h": 53,
-     "area": 7614,
-     "dense": true,
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5146,17 +5170,47 @@
     },
     {
      "t": "เล่นดนตรีกับวง ความคิดสร้างส",
-     "w": 159,
-     "h": 53,
-     "area": 8431,
-     "dense": true,
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "เพิ่มทักษะที่อ่อนที่สุดให้ได",
+     "w": 286,
+     "h": 44,
+     "area": 12595,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "ให้คนรอบตัวอย่างน้อยสี่แต้ม",
+     "w": 166,
+     "h": 44,
+     "area": 7282,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5221,9 +5275,9 @@
     },
     {
      "t": "ชีวิตที่มีเวลาหายใจ เป็นนักก",
-     "w": 1003,
+     "w": 379,
      "h": 30,
-     "area": 30090,
+     "area": 11370,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5236,9 +5290,9 @@
     },
     {
      "t": "ยังไม่มีจุดเน้นเฉพาะ ความมั่",
-     "w": 1003,
+     "w": 379,
      "h": 30,
-     "area": 30090,
+     "area": 11370,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5311,9 +5365,9 @@
     },
     {
      "t": "ประวัติเงินสำรองครอบครัว",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5341,9 +5395,9 @@
     },
     {
      "t": "ร่างกาย จิตใจ และบุคลิกภาพ",
-     "w": 880,
+     "w": 379,
      "h": 39,
-     "area": 34485,
+     "area": 14852,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5356,9 +5410,9 @@
     },
     {
      "t": "กติกา แหล่งข้อมูล และสิ่งที่",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -5374,9 +5428,9 @@
      "w": 42,
      "h": 18,
      "area": 748,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5386,12 +5440,12 @@
     },
     {
      "t": "",
-     "w": 123,
-     "h": 18,
-     "area": 2222,
-     "dense": true,
+     "w": 161,
+     "h": 38,
+     "area": 6180,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5404,9 +5458,9 @@
      "w": 118,
      "h": 18,
      "area": 2116,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5415,33 +5469,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 222,
-     "scroll": 617,
-     "share": 0.29,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 222,
-     "scroll": 582,
-     "share": 0.29,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 222,
-     "scroll": 730,
-     "share": 0.29,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.624,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5488,12 +5520,13 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 4,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -5770,13 +5803,13 @@
      "primary": false
     },
     {
-     "t": "สอบ IQ 5 · แรงผลักดัน 3",
-     "w": 117,
-     "h": 53,
-     "area": 6215,
-     "dense": true,
+     "t": "สอบ IQ 5 · แรงผลักดัน 3 โรงเ",
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5786,12 +5819,12 @@
     },
     {
      "t": "กีฬา ร่างกาย 5 · แรงผลักดัน ",
-     "w": 143,
-     "h": 53,
-     "area": 7614,
-     "dense": true,
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5801,17 +5834,47 @@
     },
     {
      "t": "เล่นดนตรีกับวง ความคิดสร้างส",
-     "w": 159,
-     "h": 53,
-     "area": 8431,
-     "dense": true,
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "เพิ่มทักษะที่อ่อนที่สุดให้ได",
+     "w": 286,
+     "h": 44,
+     "area": 12595,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "ให้คนรอบตัวอย่างน้อยสี่แต้ม",
+     "w": 166,
+     "h": 44,
+     "area": 7282,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5864,7 +5927,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.669,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5901,7 +5964,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -5914,7 +5977,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6051,8 +6114,8 @@
     {
      "t": "ทำงานไปด้วย เรียนพาร์ตไทม์ไป",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6066,8 +6129,8 @@
     {
      "t": "เริ่มทำงาน แล้วจ่ายค่าเรียนเ",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6081,8 +6144,8 @@
     {
      "t": "เข้าสอบชิงทุนการศึกษาของจังห",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6101,7 +6164,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.503,
+   "hero": 0.444,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6138,7 +6201,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6151,7 +6214,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6333,8 +6396,8 @@
     {
      "t": "ทำงานไปด้วย เรียนพาร์ตไทม์ไป",
      "w": 515,
-     "h": 58,
-     "area": 29895,
+     "h": 41,
+     "area": 21133,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6348,8 +6411,8 @@
     {
      "t": "เริ่มทำงาน แล้วจ่ายค่าเรียนเ",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6363,8 +6426,8 @@
     {
      "t": "เข้าสอบชิงทุนการศึกษาของจังห",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6380,7 +6443,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.626,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6417,7 +6480,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6430,7 +6493,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6612,8 +6675,8 @@
     {
      "t": "ทำงานไปด้วย เรียนพาร์ตไทม์ไป",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6627,8 +6690,8 @@
     {
      "t": "เริ่มทำงาน แล้วจ่ายค่าเรียนเ",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6642,8 +6705,8 @@
     {
      "t": "เข้าสอบชิงทุนการศึกษาของจังห",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6696,7 +6759,7 @@
     ]
    },
    "boxes": {
-    "count": 7,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6844,10 +6907,10 @@
      "primary": false
     },
     {
-     "t": "ขอโรงเรียนผ่อนผันอีกเดือน ผู",
+     "t": "ขอโรงเรียนผ่อนผันอีกเดือน",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6859,10 +6922,10 @@
      "primary": false
     },
     {
-     "t": "กู้เงินจากคนปล่อยกู้รายวัน ผ",
+     "t": "กู้เงินจากคนปล่อยกู้รายวัน",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6874,10 +6937,10 @@
      "primary": false
     },
     {
-     "t": "เอาสร้อยไปจำนำ ผู้เล่นจำลอง ",
+     "t": "เอาสร้อยไปจำนำ",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6896,7 +6959,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.402,
+   "hero": 0.438,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6933,7 +6996,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6957,7 +7020,7 @@
      }
     ],
     "titleSize": 21,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7126,10 +7189,10 @@
      "primary": false
     },
     {
-     "t": "ขอโรงเรียนผ่อนผันอีกเดือน ผู",
+     "t": "ขอโรงเรียนผ่อนผันอีกเดือน",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7141,10 +7204,10 @@
      "primary": false
     },
     {
-     "t": "กู้เงินจากคนปล่อยกู้รายวัน ผ",
+     "t": "กู้เงินจากคนปล่อยกู้รายวัน",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7156,10 +7219,10 @@
      "primary": false
     },
     {
-     "t": "เอาสร้อยไปจำนำ ผู้เล่นจำลอง ",
+     "t": "เอาสร้อยไปจำนำ",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7212,7 +7275,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -7236,7 +7299,7 @@
      }
     ],
     "titleSize": 24,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7405,10 +7468,10 @@
      "primary": false
     },
     {
-     "t": "ขอโรงเรียนผ่อนผันอีกเดือน ผู",
+     "t": "ขอโรงเรียนผ่อนผันอีกเดือน",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7420,10 +7483,10 @@
      "primary": false
     },
     {
-     "t": "กู้เงินจากคนปล่อยกู้รายวัน ผ",
+     "t": "กู้เงินจากคนปล่อยกู้รายวัน",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7435,10 +7498,10 @@
      "primary": false
     },
     {
-     "t": "เอาสร้อยไปจำนำ ผู้เล่นจำลอง ",
+     "t": "เอาสร้อยไปจำนำ",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7501,16 +7564,18 @@
     ]
    },
    "boxes": {
-    "count": 39,
+    "count": 37,
     "fat": []
    },
    "caps": {
-    "fonts": 6,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
+     17,
      18,
      24
     ],
@@ -7521,7 +7586,7 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 24,
+      "size": 17,
       "text": "ห้าปีต่อจากนี้"
      },
      {
@@ -7560,7 +7625,7 @@
       "text": "ชีวิตของคุณ และชีวิตที่คุณไม่ไ"
      }
     ],
-    "titleSize": 24,
+    "titleSize": 18,
     "bodySize": 12
    },
    "taps": [
@@ -7790,6 +7855,21 @@
      "primary": false
     },
     {
+     "t": "ลองทำงานอิสระ ทำงานรับเงินเด",
+     "w": 137,
+     "h": 44,
+     "area": 6028,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": false,
+     "tag": "select",
+     "sel": "chapter-pathway",
+     "primary": false
+    },
+    {
      "t": "ครอบครัว EQ 5 · แรงผลักดัน 3",
      "w": 354,
      "h": 44,
@@ -7835,18 +7915,33 @@
      "primary": false
     },
     {
-     "t": "ลองทำงานอิสระ ทำงานรับเงินเด",
-     "w": 137,
+     "t": "ออกเดินทางไปที่ใหม่สักแห่ง",
+     "w": 171,
      "h": 44,
-     "area": 6028,
+     "area": 7524,
      "dense": false,
-     "siblings": 1,
+     "siblings": 2,
      "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
+     "actionable": true,
+     "primaryCandidate": true,
      "inline": false,
-     "tag": "select",
-     "sel": "chapter-pathway",
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "เพิ่มทรัพย์สินให้ได้อีกหนึ่ง",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -7866,9 +7961,9 @@
     },
     {
      "t": "จุดแวะ",
-     "w": 58,
+     "w": 43,
      "h": 44,
-     "area": 2534,
+     "area": 1911,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -7881,9 +7976,9 @@
     },
     {
      "t": "ปรับแผน",
-     "w": 72,
+     "w": 55,
      "h": 44,
-     "area": 3167,
+     "area": 2426,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -8228,30 +8323,30 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 345,
+     "client": 351,
      "scroll": 643,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-world",
-     "client": 345,
+     "client": 351,
      "scroll": 476,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 345,
+     "client": 351,
      "scroll": 1213,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.468,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -8298,7 +8393,7 @@
     ]
    },
    "boxes": {
-    "count": 37,
+    "count": 40,
     "fat": []
    },
    "caps": {
@@ -8633,12 +8728,12 @@
     },
     {
      "t": "ครอบครัว EQ 5 · แรงผลักดัน 3",
-     "w": 121,
-     "h": 53,
-     "area": 6418,
-     "dense": true,
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8648,12 +8743,12 @@
     },
     {
      "t": "หน้าที่การงาน แรงผลักดัน 5 ·",
-     "w": 117,
-     "h": 53,
-     "area": 6215,
-     "dense": true,
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8662,13 +8757,13 @@
      "primary": false
     },
     {
-     "t": "สมดุล ร่างกาย 5 · EQ 3",
-     "w": 101,
-     "h": 53,
-     "area": 5374,
-     "dense": true,
+     "t": "สมดุล ร่างกาย 5 · EQ 3 ดูแลร",
+     "w": 360,
+     "h": 60,
+     "area": 21774,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8704,6 +8799,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "ออกเดินทางไปที่ใหม่สักแห่ง",
+     "w": 158,
+     "h": 44,
+     "area": 6970,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "เพิ่มทรัพย์สินให้ได้อีกหนึ่ง",
+     "w": 169,
+     "h": 44,
+     "area": 7440,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -8768,9 +8893,9 @@
     },
     {
      "t": "ชีวิตที่มีเวลาหายใจ เป็นนักก",
-     "w": 1003,
+     "w": 379,
      "h": 30,
-     "area": 30090,
+     "area": 11370,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8783,9 +8908,9 @@
     },
     {
      "t": "ยังไม่มีจุดเน้นเฉพาะ ความมั่",
-     "w": 1003,
+     "w": 379,
      "h": 30,
-     "area": 30090,
+     "area": 11370,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8858,9 +8983,9 @@
     },
     {
      "t": "ประวัติเงินสำรองครอบครัว",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -8993,9 +9118,9 @@
     },
     {
      "t": "ร่างกาย จิตใจ และบุคลิกภาพ",
-     "w": 880,
+     "w": 379,
      "h": 39,
-     "area": 34485,
+     "area": 14852,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9008,9 +9133,9 @@
     },
     {
      "t": "กติกา แหล่งข้อมูล และสิ่งที่",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9026,9 +9151,9 @@
      "w": 42,
      "h": 18,
      "area": 748,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9038,12 +9163,12 @@
     },
     {
      "t": "",
-     "w": 123,
-     "h": 18,
-     "area": 2222,
-     "dense": true,
+     "w": 161,
+     "h": 38,
+     "area": 6180,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9056,9 +9181,9 @@
      "w": 118,
      "h": 18,
      "area": 2116,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9067,33 +9192,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 270,
-     "scroll": 617,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 270,
-     "scroll": 715,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 270,
-     "scroll": 1144,
-     "share": 0.35,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.561,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9140,12 +9243,13 @@
     ]
    },
    "boxes": {
-    "count": 8,
+    "count": 6,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -9438,12 +9542,12 @@
     },
     {
      "t": "ครอบครัว EQ 5 · แรงผลักดัน 3",
-     "w": 121,
-     "h": 53,
-     "area": 6418,
-     "dense": true,
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9453,12 +9557,12 @@
     },
     {
      "t": "หน้าที่การงาน แรงผลักดัน 5 ·",
-     "w": 117,
-     "h": 53,
-     "area": 6215,
-     "dense": true,
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9467,13 +9571,13 @@
      "primary": false
     },
     {
-     "t": "สมดุล ร่างกาย 5 · EQ 3",
-     "w": 101,
-     "h": 53,
-     "area": 5374,
-     "dense": true,
+     "t": "สมดุล ร่างกาย 5 · EQ 3 ดูแลร",
+     "w": 454,
+     "h": 60,
+     "area": 27471,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9509,6 +9613,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "ออกเดินทางไปที่ใหม่สักแห่ง",
+     "w": 158,
+     "h": 44,
+     "area": 6970,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "เพิ่มทรัพย์สินให้ได้อีกหนึ่ง",
+     "w": 169,
+     "h": 44,
+     "area": 7440,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -9558,10 +9692,10 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "console-plan",
+   "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.599,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9750,11 +9884,11 @@
     {
      "t": "เส้นทางชีวิต",
      "w": 61,
-     "h": 32,
-     "area": 1939,
-     "dense": true,
+     "h": 44,
+     "area": 2666,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9769,7 +9903,7 @@
      "area": 6852,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9859,11 +9993,11 @@
     {
      "t": "เส้นทางชีวิต",
      "w": 61,
-     "h": 32,
-     "area": 1939,
-     "dense": true,
+     "h": 44,
+     "area": 2666,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9878,7 +10012,7 @@
      "area": 6852,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,

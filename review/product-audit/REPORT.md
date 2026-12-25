@@ -1,6 +1,6 @@
 # Product audit · the Book's ship gate
 
-Base: http://127.0.0.1:57777 · build 31db8905da6e · 2026-12-21T10:08:05.953Z
+Base: http://127.0.0.1:65020 · build 052ca67f7591 · 2026-12-25T07:10:06.167Z
 
 Verdict: **PASS** (0 high, 0 medium)
 
@@ -31,22 +31,22 @@ The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to c
 - B13 ship basics passes at 1440  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 - B1 first-screen task passes at 1024  
-  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":603}]
+  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":546}]
 - B10 logos unboxed passes at 1024
 - B13 ship basics passes at 1024  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 - B1 first-screen task passes at 390  
-  [{"label":"Play","top":12},{"label":"Answer 1 question →","top":532}]
+  [{"label":"Play","top":12},{"label":"Answer 1 question →","top":488}]
 - B10 logos unboxed passes at 390
 - B13 ship basics passes at 390  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 
 ## Advisories
 
-- **low** · performance · one view costs 24 requests and 4078 kB of code (3360 kB over the wire). Baseline 4183 kB.  
-  {"weight":{"requests":24,"decoded":4175808,"transferred":3440414},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1209,"buttons":117}}
+- **low** · performance · one view costs 26 requests and 4326 kB of code (3609 kB over the wire). Baseline 4183 kB.  
+  {"weight":{"requests":26,"decoded":4430157,"transferred":3695363},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1211,"buttons":117}}
 - **low** · performance · browser schedules about 60 animation callbacks per second (not renderer FPS)  
-  {"frames":121,"ms":2017}
+  {"frames":121,"ms":2012}
 
 ## Unverified
 

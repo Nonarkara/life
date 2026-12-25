@@ -214,12 +214,13 @@ export function resolveEncounter(state,choiceId,roll){
  const pending=state.story?.pending,encounter=byId.get(pending?.id),choice=encounterChoice(encounter?.options.find(o=>o.id===choiceId),state);
  if(!choice||!choiceAvailable(state,choice)||state.stage!=='review'||pending.age!==state.age||state.story.seen.some(e=>e.id===pending.id))return state;
  let cash=choice.cash??0;let outcome=choice.outcome;
+ if(choice.aftermath&&state.finance)cash=Math.max(cash,-(state.finance.available+state.finance.reserve));
  if(choice.uncertain){if(roll<.5){cash+=4500;outcome+=' Someone bought a piece of your work.';}else outcome+=' There were no sales this time.';}
  const cap=n=>Math.max(0,Math.min(100,n));
  const effects={cash,health:cap(state.health+(choice.health??0))-state.health,wellbeing:cap(state.wellbeing+(choice.wellbeing??0))-state.wellbeing,skills:choice.skills??{}};
  const flags={...state.story.flags};if(choice.flag)flags[choice.flag]=state.age;
  const seen=[...state.story.seen,{id:pending.id,age:state.age,choice:choice.id,outcome:storyText(outcome,storyContext(state,encounter.id)),effects}];
- const funded=state.finance?personalFlow(state,'encounter:'+state.age+':'+pending.id,Math.max(0,choice.cash??0)+(choice.uncertain&&roll<.5?4500:0),Math.max(0,-(choice.cash??0))):state;
+ const funded=state.finance?personalFlow(state,'encounter:'+state.age+':'+pending.id,Math.max(0,choice.cash??0)+(choice.uncertain&&roll<.5?4500:0),Math.max(0,-(choice.aftermath?cash:choice.cash??0))):state;
  const destination=choice.moveTo==='home'?homeRegion(state.birth,state.age):choice.moveTo;
  const finance=destination&&funded.finance?{...funded.finance,region:destination,regionSince:state.age}:funded.finance;
  const next={...state,...(choice.pathway?{pathway:choice.pathway}:{}),finance,cash:state.finance?state.cash:state.cash+cash,health:cap(state.health+effects.health),wellbeing:cap(state.wellbeing+effects.wellbeing),skills:{...state.skills},story:{...state.story,flags,seen,pending:null}};

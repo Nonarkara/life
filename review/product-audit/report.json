@@ -1,8 +1,8 @@
 {
  "summary": {
-  "base": "http://127.0.0.1:57777",
-  "build": "31db8905da6e",
-  "when": "2026-12-21T10:08:05.953Z",
+  "base": "http://127.0.0.1:65020",
+  "build": "052ca67f7591",
+  "when": "2026-12-25T07:10:06.167Z",
   "counts": {
    "high": 0,
    "medium": 0,
@@ -42,7 +42,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -172,8 +172,8 @@
     {
      "t": "Repair the house Every baht ",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -187,8 +187,8 @@
     {
      "t": "Split it: repair half, keep ",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -202,8 +202,8 @@
     {
      "t": "Keep the money and rebuild y",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -222,7 +222,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.491,
+   "hero": 0.434,
    "task": {
     "primary": [
      {
@@ -231,7 +231,7 @@
      },
      {
       "label": "Answer 1 question →",
-      "top": 532
+      "top": 488
      }
     ],
     "belowFold": 0
@@ -321,7 +321,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -496,8 +496,8 @@
     {
      "t": "Repair the house Every baht ",
      "w": 515,
-     "h": 58,
-     "area": 29895,
+     "h": 41,
+     "area": 21133,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -511,8 +511,8 @@
     {
      "t": "Split it: repair half, keep ",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -526,8 +526,8 @@
     {
      "t": "Keep the money and rebuild y",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -543,7 +543,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.605,
    "task": {
     "primary": [
      {
@@ -552,7 +552,7 @@
      },
      {
       "label": "Answer 1 question →",
-      "top": 603
+      "top": 546
      }
     ],
     "belowFold": 0
@@ -642,7 +642,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -817,8 +817,8 @@
     {
      "t": "Repair the house Every baht ",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -832,8 +832,8 @@
     {
      "t": "Split it: repair half, keep ",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -847,8 +847,8 @@
     {
      "t": "Keep the money and rebuild y",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -936,14 +936,14 @@
   {
    "area": "performance",
    "severity": "low",
-   "what": "one view costs 24 requests and 4078 kB of code (3360 kB over the wire). Baseline 4183 kB.",
-   "evidence": "{\"weight\":{\"requests\":24,\"decoded\":4175808,\"transferred\":3440414},\"baseline\":{\"build\":\"4693c957dc98\",\"when\":\"2026-12-03T17:38:45.343Z\",\"decodedBytes\":4283863,\"requests\":23,\"chrome\":{\"390\":0.134,\"1024\":0.095,\"1440\":0.086},\"note\":\"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.\"},\"dom\":{\"nodes\":1209,\"buttons\":117}}"
+   "what": "one view costs 26 requests and 4326 kB of code (3609 kB over the wire). Baseline 4183 kB.",
+   "evidence": "{\"weight\":{\"requests\":26,\"decoded\":4430157,\"transferred\":3695363},\"baseline\":{\"build\":\"4693c957dc98\",\"when\":\"2026-12-03T17:38:45.343Z\",\"decodedBytes\":4283863,\"requests\":23,\"chrome\":{\"390\":0.134,\"1024\":0.095,\"1440\":0.086},\"note\":\"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.\"},\"dom\":{\"nodes\":1211,\"buttons\":117}}"
   },
   {
    "area": "performance",
    "severity": "low",
    "what": "browser schedules about 60 animation callbacks per second (not renderer FPS)",
-   "evidence": "{\"frames\":121,\"ms\":2017}"
+   "evidence": "{\"frames\":121,\"ms\":2012}"
   }
  ],
  "checks": [
@@ -973,7 +973,7 @@
    "at": 1024,
    "pass": true,
    "what": "B1 first-screen task passes at 1024",
-   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":603}]"
+   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":546}]"
   },
   {
    "id": "B10 logos unboxed",
@@ -994,7 +994,7 @@
    "at": 390,
    "pass": true,
    "what": "B1 first-screen task passes at 390",
-   "evidence": "[{\"label\":\"Play\",\"top\":12},{\"label\":\"Answer 1 question →\",\"top\":532}]"
+   "evidence": "[{\"label\":\"Play\",\"top\":12},{\"label\":\"Answer 1 question →\",\"top\":488}]"
   },
   {
    "id": "B10 logos unboxed",

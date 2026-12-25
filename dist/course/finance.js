@@ -112,7 +112,8 @@ export function validFinance(f,age,world){
 // Where a life starts tilts early pay (family contacts, references, a first job found for you); the edge fades but never fully closes.
 export const startTilt=s=>{const t={constrained:-.15,middle:0,comfortable:.2}[backgroundBand(s)]??0;return 1+t*(1-.6*Math.min(1,Math.max(0,(s.age-20)/40)));};
 export function grossMonthlyPay(s){const e=s.effort;return s.age<20?0:s.age>=60?Math.max(3000,Math.round(grossMonthlyPay({...s,age:59})*.4)):startTilt(s)*careerFactor(s)*(12000+e.drive*2000+e.iq*1100+s.attributes.iq*500+e.craft*1000+e.physique*900+Math.min(6000,(s.skills.iq*70+s.skills.craft*60+s.skills.eq*45+s.skills.physique*50)));}
-export function choiceAvailable(state,choice){return !state.finance||Math.max(0,-(choice.cash??0))<=state.finance.available+state.finance.reserve;}
+// `aftermath` marks a bill nobody would know about before choosing. It never closes the choice.
+export function choiceAvailable(state,choice){return !state.finance||choice.aftermath||Math.max(0,-(choice.cash??0))<=state.finance.available+state.finance.reserve;}
 export function personalFlow(state,id,income,expense){
  const f=state.finance;if(!f||!integer(income)||!integer(expense)||expense>f.available+f.reserve||f.receipts.some(r=>r.id===id))return state;
  const wallet=Math.min(f.available,expense),finance={...f,available:f.available-wallet+income,reserve:f.reserve-(expense-wallet),receipts:[...f.receipts,{id,age:state.age,kind:'encounter',income,expense,change:income-expense}]};return {...state,finance};

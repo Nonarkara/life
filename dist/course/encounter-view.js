@@ -1,13 +1,13 @@
 import {regionIdFor,region,homeRegion} from './regions.js';
 import {assetsOf} from './life-persona.js';
 import {choiceAvailable} from './finance.js';
-import {choiceSymbol,choiceSymbolKey,encounterCategory,questionCategoryBadge} from './choice-symbols.js';
+import {actionSymbol,choiceSymbol,encounterCategory,questionCategoryBadge} from './choice-symbols.js';
 import {t} from './i18n.js';
 import {inWorldOrder} from './option-order.js';
 import {SOURCE_MEANING,sourceLabel} from './era-scenarios.js';
 export function encounterTerms(choice,formatMoney=n=>'\u0e3f'+n.toLocaleString('en')){
  const terms=[],amount=Math.abs(choice.cash??0),alreadyNamed=amount>0&&choice.label.includes('\u0e3f'+amount.toLocaleString('en'));
- if(!alreadyNamed&&choice.cash<0)terms.push('Cost: '+formatMoney(amount));
+ if(!alreadyNamed&&!choice.aftermath&&choice.cash<0)terms.push('Cost: '+formatMoney(amount));
  if(!alreadyNamed&&choice.cash>0)terms.push('Income: '+formatMoney(amount));
  // A scenario option names its cost on a person, which money does not say.
  if(choice.namedCost)terms.push(choice.namedCost);
@@ -19,11 +19,13 @@ export function encounterTerms(choice,formatMoney=n=>'\u0e3f'+n.toLocaleString('
 export const fillPeople=(text,state)=>{const people=state?.story?.people??{};return text.replaceAll('{friend}',people.friend??'your friend').replaceAll('{partner}',people.partner??'your partner');};
 export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],formatMoney=n=>'฿'+n.toLocaleString('en')}={}){
  root.replaceChildren();
- const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(encounterCategory(scene)));if(state.finance&&scene.options.some(o=>(o.cash??0)<0)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
+ const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(encounterCategory(scene)));if(state.finance&&scene.options.some(o=>(o.cash??0)<0&&!o.aftermath)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
  root.append(badge);
+ // Symbols help only as a set: every option has its own, or none has one.
+ const marks=scene.options.map(actionSymbol),drawn=marks.every(Boolean)&&new Set(marks).size===marks.length;root.classList.toggle('no-symbols',!drawn);
  for(const choice of inWorldOrder(scene.options,state.seed,scene.id+state.age)){
   const button=document.createElement('button');button.type='button';button.className='encounter-choice';button.dataset.encounterOption=choice.id;button.disabled=!choiceAvailable(state,choice);if(button.disabled)button.title=t('Not enough cash and reserve for this choice.');
-  const label=document.createElement('span');label.textContent=fillPeople(choice.label,state);button.append(choiceSymbol(button.disabled?'unavailable':choiceSymbolKey(choice)),label);
+  const label=document.createElement('span');label.textContent=fillPeople(choice.label,state);if(drawn)button.append(choiceSymbol(button.disabled?'unavailable':actionSymbol(choice)));button.append(label);
   const terms=encounterTerms(choice,formatMoney);
   if(choice.moveTo)terms.unshift(t(region(choice.moveTo==='home'?homeRegion(state.birth,state.age):choice.moveTo).place));
   if(terms.length){const cost=document.createElement('small');for(const term of terms){const part=document.createElement('span');part.textContent=term;cost.append(part);}button.append(cost);}

@@ -45,9 +45,11 @@ const BUILD={
   b.box(X+W+.1,Z-.1,0,.07,D+.15,m(1.8),'#e6e0d0');if(p.year>=1960){const c=p.palette.accent;b.box(X+1.6,Z+D-.45,.1,1.5,.42,.22,c);b.box(X+1.9,Z+D-.42,.32,.8,.36,.2,'#55686e');for(const a of [1.75,2.8])for(const e of [-.45,-.03])b.box(X+a,Z+D+e,0,.22,.02,.22,'#23282a');}goods(b,X,Z,R);}
 };
 // In a village or a fishing town the middle rungs stand on posts like everyone else's house.
-export function buildOpenHouses(batch,plan,roomFor,raised=()=>batch){
+// `open(rung)` hands over a parent of its own for each house: `ground` for what stands on the earth,
+// `at(lift)` for the rooms above it. A whole house can then be left off a small block of town.
+export function buildOpenHouses(open,plan,roomFor){
  if(plan.abroad)return;
- for(const {rung,lot} of othersOf(plan.rung)){const lift=lotLift(plan,rung);if(lift){if(plan.style==='slum')batch.box(lot[0]-.3,lot[1]-.3,-.02,lot[2]+.6,lot[3]+.6,.018,plan.palette.water);posts(batch,lot,lift,{jar:plan.style!=='slum'});}BUILD[RUNGS[rung].id](lift?raised(lift):batch,lot,plan,roomFor(rung));}
+ for(const {rung,lot} of othersOf(plan.rung)){const {ground:batch,at}=open(rung),lift=lotLift(plan,rung);if(lift){if(plan.style==='slum')batch.box(lot[0]-.3,lot[1]-.3,-.02,lot[2]+.6,lot[3]+.6,.018,plan.palette.water);posts(batch,lot,lift,{jar:plan.style!=='slum'});}BUILD[RUNGS[rung].id](lift?at(lift):batch,lot,plan,roomFor(rung));}
 }
 // Posts, a cross-brace and a ladder-stair under a raised floor; the shade below is lived in.
 export function posts(b,[X,Z,W,D],lift,{jar=true}={}){

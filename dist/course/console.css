@@ -618,7 +618,7 @@ body.has-plan .life-plan {
 }
 .chapter-play { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 4px; overflow-wrap: anywhere; }
 .chapter-heading { margin: 0; font-size: calc(24px * var(--reading-scale)); line-height: 1.12; }
-.chapter-cost, .chapter-receipt {
+.chapter-cost, .chapter-receipt, .chapter-stake {
  margin: 0;
  color: var(--muted);
  font-size: calc(12px * var(--reading-scale));
@@ -912,4 +912,97 @@ body:has(.decision-dialog[open] #year-event.crisis-event) .top-world{display:non
 .chapter-memory-heading:has(.motorbike-memory[open]),
 html[data-text-size=extra] .chapter-memory-heading {
  grid-template-columns:minmax(0,1fr);
+}
+
+/* One wide-screen composition. The world keeps the full height of the window and the plan stands on
+   its lower-right exit, where a decision also opens, so the model never jumps between the two. */
+@media (min-width:1280px) {
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) main{grid-template-columns:minmax(0,1fr) clamp(400px,33vw,480px);grid-template-rows:minmax(0,1fr)}
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) .stage{grid-area:1/1}
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) .player-console{grid-area:1/2;height:100%;max-height:none;width:100%;border-width:0 0 0 1px}
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) .console-reader{grid-area:1/2;position:relative;inset:auto;width:auto;height:calc(100% - 36px);max-height:none;margin-top:36px;align-self:end;border-width:0 0 0 1px}
+ body.has-plan .life-plan{grid-template-columns:minmax(0,1fr)}
+ .plan-world:not([hidden]){grid-column:1;grid-row:auto;padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}
+ .player-console>.console-nav{gap:8px;justify-content:space-between}
+}
+/* The place and the camera choice are captions on the picture, not a panel over it. */
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-bottom,
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-bottom>p:not(:empty),
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-tools :is(#world-view,#overview){background:none;color:var(--ink)}
+
+/* The plan reads down one column: what it is, what it costs, then the dare, then the years. */
+@media (min-width:1280px),(min-width:1000px) and (min-height:600px) and (orientation:landscape) {
+ .chapter-choices{display:grid;gap:0;border-top:1px solid var(--line)}
+ .chapter-choice{width:100%;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:8px 10px;border-bottom-width:1px;font-size:calc(16px * var(--reading-scale))}
+ .chapter-choice small{grid-column:2;grid-row:1}
+ .chapter-choice .chapter-cue{grid-column:1/-1;max-width:none}
+}
+.chapter-dares{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin-top:6px}
+.life-plan .chapter-dares>p{flex:1 0 100%;max-width:none;margin:0}
+.chapter-dare{min-height:44px;padding:4px 0;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font-size:calc(14px * var(--reading-scale));text-align:start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chapter-dare:hover{text-decoration-color:var(--ink)}
+.chapter-dare[aria-pressed="true"]{border-color:var(--amber);font-weight:600;text-decoration:none}
+.dare-verdict{margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid var(--muted);font-size:calc(14px * var(--reading-scale));line-height:1.45}
+.dare-verdict[data-kept="true"]{border-color:var(--amber)}
+.encounter-choice:first-of-type{border-top:0}
+.personal-console .decision-dialog .no-symbols .encounter-choice{grid-template-columns:minmax(0,1fr)}
+.personal-console .decision-dialog .no-symbols .encounter-choice>*{grid-column:1}
+.question-badges .question-category{border:0;padding:0}
+/* On a phone the plan may run on, so the way forward stays in reach at the foot of it. */
+@media (max-width:720px) {
+ body.has-plan .life-plan .plan-foot{position:sticky;bottom:-8px;z-index:2;justify-content:space-between;background:var(--paper);margin-inline:-8px;padding:4px 8px 12px;gap:0 10px}
+ .life-plan .plan-foot>button{flex:none;white-space:nowrap;padding-inline:4px;font-size:calc(13px * var(--reading-scale))}
+ .life-plan .plan-foot #commit{flex:none;padding-inline:12px;background-color:var(--paper)}
+ .life-plan .plan-foot #commit:not(:disabled){background:var(--amber)}
+ .chapter-play{gap:2px}
+ .chapter-heading{font-size:calc(20px * var(--reading-scale))}
+ .chapter-cost,.chapter-stake{line-height:1.3}
+ .chapter-dares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0}
+ .life-plan .chapter-dares>p{grid-column:1/-1}
+ .chapter-dare{max-width:none;width:100%;font-size:calc(13px * var(--reading-scale));line-height:1.25}
+}
+/* After dark the captions turn to paper; the place, the camera and the way out stay legible. */
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage.dark-sky:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-bottom,
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage.dark-sky:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-bottom>p:not(:empty),
+body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) .stage.dark-sky:not(:has(.departure-scene:not([aria-hidden="true"]))) .world-tools :is(#world-view,#overview){color:var(--paper)}
+#world-view option{color:var(--ink);background:var(--paper)}
+/* A small landscape screen gets the same two columns: a strip across the top would leave the model a third of its width. */
+@media (min-width:1000px) and (max-width:1279px) and (min-height:600px) and (orientation:landscape) {
+ html[data-text-size] .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) main{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr)}
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) .stage{grid-area:1/1}
+ .console-mode:not(.birth-stage):not(.recap-stage):not(.decision-open) .rpg-dock{grid-area:1/2;height:100%;max-height:none;border-width:0 0 0 1px}
+ body.has-plan .life-plan{grid-template-columns:minmax(0,1fr)}
+ .console-mode .rpg-dock .console-nav{gap:0;padding-inline:6px;justify-content:space-between}
+}
+/* A phone keeps the way forward at the foot; everything else about the plan is one row above the record. */
+.chapter-more{display:flex;flex-wrap:wrap;gap:0 16px}
+.chapter-more>button{min-height:44px;padding-inline:0;font-size:calc(14px * var(--reading-scale))}
+.chapter-more .chapter-stop{flex-basis:100%}
+@media (min-width:721px) and (max-width:999px) {
+ body.has-plan .latest-event:is(details){margin-inline-start:8px!important}
+}
+@media (min-width:1000px) and (max-width:1279px) and (orientation:landscape) and (min-height:600px) {
+ body.has-plan .latest-event:is(details){margin-inline-start:10px!important}
+}
+@media (max-width:480px) and (orientation:portrait) {
+ /* What to do for a living stands beside the heading, so the plans and both dares clear the foot. */
+ .chapter-play:has(>.chapter-heading+.chapter-selects){grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px}
+ .chapter-play>*{grid-column:1/-1}
+ .chapter-play>.chapter-heading:has(+.chapter-selects){grid-column:1;font-size:min(20px,calc(17px * var(--reading-scale)))}
+ .chapter-play>.chapter-heading+.chapter-selects{grid-column:2;justify-self:end;min-width:0;max-width:100%}
+ .chapter-play>.chapter-heading+.chapter-selects :is(.chapter-pathway,select){min-width:0;max-width:100%;text-overflow:ellipsis}
+ .chapter-play>.chapter-heading+.chapter-selects label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:360px) {
+ .chapter-play .chapter-era{display:none}
+ /* The year and the figures take a line of their own; every key below keeps its 44px. */
+ body .top-main{display:flex;flex-wrap:wrap;align-items:center;gap:0!important}
+ body .top-main>.top-who>#location{display:none}
+ body .top-main #age{margin-inline-end:10px}
+ body .top-main>.top-who{display:contents!important}
+ body .top-main :is(#age,#age-metrics){flex:0 0 auto;font-size:13px;letter-spacing:0;white-space:nowrap}
+ body .top-main::after{content:"";flex:0 0 100%}
+ body .top-main .top-slots{order:1}
+ body .top-main .transport{order:2;margin-inline-start:auto;gap:0}
+ body .top-main .top-more{order:3}
 }

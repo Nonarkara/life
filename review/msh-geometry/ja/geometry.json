@@ -1,6 +1,6 @@
 {
- "build": "31db8905da6e",
- "when": "2026-12-21T10:15:53.787Z",
+ "build": "052ca67f7591",
+ "when": "2026-12-25T07:16:30.203Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -194,7 +194,7 @@
      "t": "1997年7月をプレイ →",
      "w": 150,
      "h": 32,
-     "area": 4800,
+     "area": 4801,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -3100,7 +3100,7 @@
      "t": "← 前年",
      "w": 53,
      "h": 32,
-     "area": 1687,
+     "area": 1686,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -4161,14 +4161,15 @@
     ]
    },
    "boxes": {
-    "count": 38,
+    "count": 36,
     "fat": []
    },
    "caps": {
-    "fonts": 7,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
      18,
@@ -4476,6 +4477,36 @@
      "primary": false
     },
     {
+     "t": "いちばん弱い力を三つ伸ばす · 共感力",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "人との関わりに四点以上を使う",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
      "t": "20歳まで進む →",
      "w": 127,
      "h": 44,
@@ -4492,9 +4523,9 @@
     },
     {
      "t": "計画を調整する",
-     "w": 126,
+     "w": 99,
      "h": 44,
-     "area": 5544,
+     "area": 4356,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -4734,30 +4765,23 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 331,
+     "client": 351,
      "scroll": 634,
-     "share": 0.39,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 331,
-     "scroll": 337,
-     "share": 0.39,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 331,
+     "client": 351,
      "scroll": 866,
-     "share": 0.39,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.484,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -4804,7 +4828,7 @@
     ]
    },
    "boxes": {
-    "count": 41,
+    "count": 38,
     "fat": []
    },
    "caps": {
@@ -5119,13 +5143,13 @@
      "primary": false
     },
     {
-     "t": "試験 IQ 5 · 意欲 3",
-     "w": 79,
-     "h": 51,
-     "area": 4007,
-     "dense": true,
+     "t": "試験 IQ 5 · 意欲 3 塾と奨学金、わずかな休息",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5134,13 +5158,13 @@
      "primary": false
     },
     {
-     "t": "スポーツ 身体能力 5 · 意欲 3",
-     "w": 115,
-     "h": 51,
-     "area": 5806,
-     "dense": true,
+     "t": "スポーツ 身体能力 5 · 意欲 3 汗と規律、そしてチ",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5149,18 +5173,48 @@
      "primary": false
     },
     {
-     "t": "バンド活動 創造力 5 · EQ 3",
-     "w": 95,
-     "h": 51,
-     "area": 4793,
-     "dense": true,
+     "t": "バンド活動 創造力 5 · EQ 3 安全な道より練習室",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "いちばん弱い力を三つ伸ばす · 共感力",
+     "w": 238,
+     "h": 44,
+     "area": 10477,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "人との関わりに四点以上を使う",
+     "w": 196,
+     "h": 44,
+     "area": 8619,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5225,9 +5279,9 @@
     },
     {
      "t": "ゆとりのある暮らし スポーツ選手になる 芸術と生きる 経",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5240,9 +5294,9 @@
     },
     {
      "t": "特に決めない 安心と安定 変化と発見 認められること 愛",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5315,9 +5369,9 @@
     },
     {
      "t": "家計の備えの記録",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5345,9 +5399,9 @@
     },
     {
      "t": "体、心、性格",
-     "w": 880,
+     "w": 379,
      "h": 38,
-     "area": 33083,
+     "area": 14248,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -5360,9 +5414,9 @@
     },
     {
      "t": "ルール、資料、未実装のこと",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -5378,9 +5432,9 @@
      "w": 60,
      "h": 17,
      "area": 1020,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5393,9 +5447,9 @@
      "w": 88,
      "h": 17,
      "area": 1499,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5408,9 +5462,9 @@
      "w": 107,
      "h": 17,
      "area": 1819,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -5419,33 +5473,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 218,
-     "scroll": 606,
-     "share": 0.28,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 218,
-     "scroll": 576,
-     "share": 0.28,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 218,
-     "scroll": 737,
-     "share": 0.28,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.629,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5492,12 +5524,13 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 4,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -5774,13 +5807,13 @@
      "primary": false
     },
     {
-     "t": "試験 IQ 5 · 意欲 3",
-     "w": 79,
-     "h": 51,
-     "area": 4007,
-     "dense": true,
+     "t": "試験 IQ 5 · 意欲 3 塾と奨学金、わずかな休息",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5789,13 +5822,13 @@
      "primary": false
     },
     {
-     "t": "スポーツ 身体能力 5 · 意欲 3",
-     "w": 115,
-     "h": 51,
-     "area": 5806,
-     "dense": true,
+     "t": "スポーツ 身体能力 5 · 意欲 3 汗と規律、そしてチ",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -5804,18 +5837,48 @@
      "primary": false
     },
     {
-     "t": "バンド活動 創造力 5 · EQ 3",
-     "w": 95,
-     "h": 51,
-     "area": 4793,
-     "dense": true,
+     "t": "バンド活動 創造力 5 · EQ 3 安全な道より練習室",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "button",
      "sel": "chapter-choice",
+     "primary": false
+    },
+    {
+     "t": "いちばん弱い力を三つ伸ばす · 共感力",
+     "w": 238,
+     "h": 44,
+     "area": 10477,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "人との関わりに四点以上を使う",
+     "w": 196,
+     "h": 44,
+     "area": 8619,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -5868,7 +5931,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.675,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -5905,7 +5968,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -5918,7 +5981,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6053,10 +6116,10 @@
      "primary": false
     },
     {
-     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。 シ",
+     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6070,8 +6133,8 @@
     {
      "t": "働き始め、自分で費用を払う 人生の最初の数年は、賃金に捧",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6085,8 +6148,8 @@
     {
      "t": "県の奨学金試験を受ける 毎晩を過去問と後輩への指導に費や",
      "w": 362,
-     "h": 59,
-     "area": 21358,
+     "h": 44,
+     "area": 15928,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6105,7 +6168,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.481,
+   "hero": 0.424,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6142,7 +6205,7 @@
     ]
    },
    "boxes": {
-    "count": 4,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6155,7 +6218,7 @@
      21
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6335,10 +6398,10 @@
      "primary": false
     },
     {
-     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。 シ",
+     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。",
      "w": 515,
-     "h": 58,
-     "area": 29895,
+     "h": 41,
+     "area": 21133,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6352,8 +6415,8 @@
     {
      "t": "働き始め、自分で費用を払う 人生の最初の数年は、賃金に捧",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6367,8 +6430,8 @@
     {
      "t": "県の奨学金試験を受ける 毎晩を過去問と後輩への指導に費や",
      "w": 515,
-     "h": 59,
-     "area": 30411,
+     "h": 42,
+     "area": 21648,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6384,7 +6447,7 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.68,
+   "hero": 0.626,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6421,7 +6484,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6434,7 +6497,7 @@
      24
     ],
     "shadows": 0,
-    "radii": 0,
+    "radii": 1,
     "pills": 0,
     "gradients": 0,
     "headings": [
@@ -6614,10 +6677,10 @@
      "primary": false
     },
     {
-     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。 シ",
+     "t": "働きながら学ぶ すべてを一度に、どれも全力ではなく。",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6631,8 +6694,8 @@
     {
      "t": "働き始め、自分で費用を払う 人生の最初の数年は、賃金に捧",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6646,8 +6709,8 @@
     {
      "t": "県の奨学金試験を受ける 毎晩を過去問と後輩への指導に費や",
      "w": 428,
-     "h": 59,
-     "area": 25252,
+     "h": 42,
+     "area": 17976,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6700,7 +6763,7 @@
     ]
    },
    "boxes": {
-    "count": 7,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6848,10 +6911,10 @@
      "primary": false
     },
     {
-     "t": "学校にもうひと月待ってもらう シミュレーションでは52%",
+     "t": "学校にもうひと月待ってもらう",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6863,10 +6926,10 @@
      "primary": false
     },
     {
-     "t": "日掛けで貸す男から借りる シミュレーションでは15%がこ",
+     "t": "日掛けで貸す男から借りる",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6878,10 +6941,10 @@
      "primary": false
     },
     {
-     "t": "首飾りを質に入れる シミュレーションでは33%がこの選択",
+     "t": "首飾りを質に入れる",
      "w": 364,
-     "h": 52,
-     "area": 18792,
+     "h": 44,
+     "area": 16016,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -6900,7 +6963,7 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.404,
+   "hero": 0.44,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -6937,7 +7000,7 @@
     ]
    },
    "boxes": {
-    "count": 5,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -6961,7 +7024,7 @@
      }
     ],
     "titleSize": 21,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7130,10 +7193,10 @@
      "primary": false
     },
     {
-     "t": "学校にもうひと月待ってもらう シミュレーションでは52%",
+     "t": "学校にもうひと月待ってもらう",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7145,10 +7208,10 @@
      "primary": false
     },
     {
-     "t": "日掛けで貸す男から借りる シミュレーションでは15%がこ",
+     "t": "日掛けで貸す男から借りる",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7160,10 +7223,10 @@
      "primary": false
     },
     {
-     "t": "首飾りを質に入れる シミュレーションでは33%がこの選択",
+     "t": "首飾りを質に入れる",
      "w": 516,
-     "h": 55,
-     "area": 28657,
+     "h": 44,
+     "area": 22725,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7216,7 +7279,7 @@
     ]
    },
    "boxes": {
-    "count": 6,
+    "count": 3,
     "fat": []
    },
    "caps": {
@@ -7240,7 +7303,7 @@
      }
     ],
     "titleSize": 24,
-    "bodySize": 12
+    "bodySize": 14
    },
    "taps": [
     {
@@ -7409,10 +7472,10 @@
      "primary": false
     },
     {
-     "t": "学校にもうひと月待ってもらう シミュレーションでは52%",
+     "t": "学校にもうひと月待ってもらう",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7424,10 +7487,10 @@
      "primary": false
     },
     {
-     "t": "日掛けで貸す男から借りる シミュレーションでは15%がこ",
+     "t": "日掛けで貸す男から借りる",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7439,10 +7502,10 @@
      "primary": false
     },
     {
-     "t": "首飾りを質に入れる シミュレーションでは33%がこの選択",
+     "t": "首飾りを質に入れる",
      "w": 430,
-     "h": 61,
-     "area": 26438,
+     "h": 44,
+     "area": 18920,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -7505,16 +7568,18 @@
     ]
    },
    "boxes": {
-    "count": 39,
+    "count": 37,
     "fat": []
    },
    "caps": {
-    "fonts": 6,
+    "fonts": 8,
     "sizes": [
      11,
      12,
+     13,
      14,
      16,
+     17,
      18,
      24
     ],
@@ -7525,7 +7590,7 @@
     "headings": [
      {
       "tag": "H2",
-      "size": 24,
+      "size": 17,
       "text": "これからの5年間"
      },
      {
@@ -7564,7 +7629,7 @@
       "text": "あなたの人生と、選ばなかった人生"
      }
     ],
-    "titleSize": 24,
+    "titleSize": 18,
     "bodySize": 12
    },
    "taps": [
@@ -7794,6 +7859,21 @@
      "primary": false
     },
     {
+     "t": "自分の仕事に挑む 給与のある仕事に就く",
+     "w": 170,
+     "h": 44,
+     "area": 7480,
+     "dense": false,
+     "siblings": 1,
+     "onOneLine": 0,
+     "actionable": false,
+     "primaryCandidate": false,
+     "inline": false,
+     "tag": "select",
+     "sel": "chapter-pathway",
+     "primary": false
+    },
+    {
      "t": "家族 EQ 5 · 意欲 3",
      "w": 354,
      "h": 44,
@@ -7839,18 +7919,33 @@
      "primary": false
     },
     {
-     "t": "自分の仕事に挑む 給与のある仕事に就く",
-     "w": 170,
+     "t": "旅先で新しい場所を一つ見る",
+     "w": 171,
      "h": 44,
-     "area": 7480,
+     "area": 7524,
      "dense": false,
-     "siblings": 1,
+     "siblings": 2,
      "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
+     "actionable": true,
+     "primaryCandidate": true,
      "inline": false,
-     "tag": "select",
-     "sel": "chapter-pathway",
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "持っているものを四分の一増やす",
+     "w": 171,
+     "h": 44,
+     "area": 7524,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -7870,9 +7965,9 @@
     },
     {
      "t": "寄り道",
-     "w": 62,
+     "w": 47,
      "h": 44,
-     "area": 2728,
+     "area": 2068,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -7885,9 +7980,9 @@
     },
     {
      "t": "計画を調整する",
-     "w": 126,
+     "w": 99,
      "h": 44,
-     "area": 5544,
+     "area": 4356,
      "dense": true,
      "siblings": 3,
      "onOneLine": 3,
@@ -8232,30 +8327,30 @@
    "scrollers": [
     {
      "e": "console-you",
-     "client": 345,
+     "client": 351,
      "scroll": 634,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-world",
-     "client": 345,
+     "client": 351,
      "scroll": 465,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     },
     {
      "e": "console-history",
-     "client": 345,
+     "client": 351,
      "scroll": 1093,
-     "share": 0.41,
+     "share": 0.42,
      "inner": true
     }
    ],
    "pageScroller": "console-plan",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.468,
+   "hero": 0.46,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -8302,7 +8397,7 @@
     ]
    },
    "boxes": {
-    "count": 39,
+    "count": 40,
     "fat": []
    },
    "caps": {
@@ -8636,13 +8731,13 @@
      "primary": false
     },
     {
-     "t": "家族 EQ 5 · 意欲 3",
-     "w": 83,
-     "h": 51,
-     "area": 4186,
-     "dense": true,
+     "t": "家族 EQ 5 · 意欲 3 家族を自分より先に置く",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8651,13 +8746,13 @@
      "primary": false
     },
     {
-     "t": "仕事 意欲 5 · IQ 3",
-     "w": 79,
-     "h": 51,
-     "area": 4007,
-     "dense": true,
+     "t": "仕事 意欲 5 · IQ 3 早く登る代わりに長い時間働",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8666,13 +8761,13 @@
      "primary": false
     },
     {
-     "t": "バランス 身体能力 5 · EQ 3",
-     "w": 107,
-     "h": 51,
-     "area": 5400,
-     "dense": true,
+     "t": "バランス 身体能力 5 · EQ 3 体と静かな夕方を守",
+     "w": 360,
+     "h": 59,
+     "area": 21201,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -8708,6 +8803,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "旅先で新しい場所を一つ見る",
+     "w": 182,
+     "h": 44,
+     "area": 8008,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "持っているものを四分の一増やす",
+     "w": 209,
+     "h": 44,
+     "area": 9210,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -8772,9 +8897,9 @@
     },
     {
      "t": "ゆとりのある暮らし スポーツ選手になる 芸術と生きる 経",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8787,9 +8912,9 @@
     },
     {
      "t": "特に決めない 安心と安定 変化と発見 認められること 愛",
-     "w": 1003,
+     "w": 379,
      "h": 29,
-     "area": 29087,
+     "area": 10991,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -8862,9 +8987,9 @@
     },
     {
      "t": "家計の備えの記録",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -8997,9 +9122,9 @@
     },
     {
      "t": "体、心、性格",
-     "w": 880,
+     "w": 379,
      "h": 38,
-     "area": 33083,
+     "area": 14248,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -9012,9 +9137,9 @@
     },
     {
      "t": "ルール、資料、未実装のこと",
-     "w": 1003,
+     "w": 379,
      "h": 32,
-     "area": 32096,
+     "area": 12128,
      "dense": false,
      "siblings": 4,
      "onOneLine": 1,
@@ -9030,9 +9155,9 @@
      "w": 60,
      "h": 17,
      "area": 1020,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9045,9 +9170,9 @@
      "w": 88,
      "h": 17,
      "area": 1499,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9060,9 +9185,9 @@
      "w": 107,
      "h": 17,
      "area": 1819,
-     "dense": true,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": false,
      "primaryCandidate": false,
      "inline": true,
@@ -9071,33 +9196,11 @@
      "primary": false
     }
    ],
-   "scrollers": [
-    {
-     "e": "console-you",
-     "client": 266,
-     "scroll": 606,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-world",
-     "client": 266,
-     "scroll": 704,
-     "share": 0.35,
-     "inner": true
-    },
-    {
-     "e": "console-history",
-     "client": 266,
-     "scroll": 1109,
-     "share": 0.35,
-     "inner": true
-    }
-   ],
-   "pageScroller": "console-plan",
+   "scrollers": [],
+   "pageScroller": "console-history",
    "voidBand": null,
    "overlap": [],
-   "hero": 0.566,
+   "hero": 0.58,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9144,12 +9247,13 @@
     ]
    },
    "boxes": {
-    "count": 8,
+    "count": 6,
     "fat": []
    },
    "caps": {
-    "fonts": 4,
+    "fonts": 5,
     "sizes": [
+     11,
      12,
      14,
      16,
@@ -9441,13 +9545,13 @@
      "primary": false
     },
     {
-     "t": "家族 EQ 5 · 意欲 3",
-     "w": 83,
-     "h": 51,
-     "area": 4186,
-     "dense": true,
+     "t": "家族 EQ 5 · 意欲 3 家族を自分より先に置く",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9456,13 +9560,13 @@
      "primary": false
     },
     {
-     "t": "仕事 意欲 5 · IQ 3",
-     "w": 79,
-     "h": 51,
-     "area": 4007,
-     "dense": true,
+     "t": "仕事 意欲 5 · IQ 3 早く登る代わりに長い時間働",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9471,13 +9575,13 @@
      "primary": false
     },
     {
-     "t": "バランス 身体能力 5 · EQ 3",
-     "w": 107,
-     "h": 51,
-     "area": 5400,
-     "dense": true,
+     "t": "バランス 身体能力 5 · EQ 3 体と静かな夕方を守",
+     "w": 454,
+     "h": 59,
+     "area": 26747,
+     "dense": false,
      "siblings": 3,
-     "onOneLine": 3,
+     "onOneLine": 1,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9513,6 +9617,36 @@
      "inline": false,
      "tag": "select",
      "sel": "chapter-stop",
+     "primary": false
+    },
+    {
+     "t": "旅先で新しい場所を一つ見る",
+     "w": 182,
+     "h": 44,
+     "area": 8008,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
+     "primary": false
+    },
+    {
+     "t": "持っているものを四分の一増やす",
+     "w": 209,
+     "h": 44,
+     "area": 9210,
+     "dense": false,
+     "siblings": 2,
+     "onOneLine": 0,
+     "actionable": true,
+     "primaryCandidate": true,
+     "inline": false,
+     "tag": "button",
+     "sel": "chapter-dare",
      "primary": false
     },
     {
@@ -9562,10 +9696,10 @@
     }
    ],
    "scrollers": [],
-   "pageScroller": "console-plan",
+   "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.599,
+   "hero": 0.642,
    "errs": [],
    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false
@@ -9754,11 +9888,11 @@
     {
      "t": "人生の道のり",
      "w": 72,
-     "h": 32,
-     "area": 2304,
-     "dense": true,
+     "h": 44,
+     "area": 3168,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9773,7 +9907,7 @@
      "area": 5928,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9863,11 +9997,11 @@
     {
      "t": "人生の道のり",
      "w": 72,
-     "h": 32,
-     "area": 2304,
-     "dense": true,
+     "h": 44,
+     "area": 3168,
+     "dense": false,
      "siblings": 4,
-     "onOneLine": 3,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
@@ -9882,7 +10016,7 @@
      "area": 5928,
      "dense": false,
      "siblings": 4,
-     "onOneLine": 1,
+     "onOneLine": 2,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,

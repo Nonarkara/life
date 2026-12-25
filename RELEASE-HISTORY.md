@@ -19,6 +19,35 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
+# Wave 3 — 25 December 2026 · Whole model, dares, fewer boxes (not committed, not deployed)
+
+Build `052ca67f7591`, made on the Studio on branch `studio/wave3-play-and-frame`
+from `a744e55`. The live site still served `25bb3d1773f1` when this was written.
+
+- **The world:** the town is cut as a whole block and the camera fits all of it.
+  Buildings, goals and furniture on the edge are kept whole or left out with
+  whatever rests on them. The block holds home and school from age 5.
+- **Play:** each chapter offers two optional dares (kept +4 wellbeing, broken −2),
+  settled in the chapter story and counted in the recap. The person goes to the
+  place the chosen plan names. Simulated percentages appear only after choosing.
+- **Interface:** one column beside the world from 1000 px; on phones the plans come
+  first and the main action stays at the foot.
+
+**Verified on this build:** 798 unit tests, 29 of 29 browser probes, product audit
+and five-language geometry audit with no high or medium findings, slop gate with no
+S0 or S1. An independent agent reviewed renders in five passes and gave PASS on the
+fifth; the foot-bar spacing, the 768 link margin and the phone height cap changed
+after that pass and were checked by the builder and the gate only.
+
+**Not verified:** motion and touch on real devices, native reading of the new Thai,
+Chinese, Japanese and Korean copy, and whether a first-time player enjoys it.
+
+**Known and left:** upright windows through a sloping Chiang Mai roof, a lamp post
+through one office awning, the job menu shortened in English at 320 px, and the
+flood repair text saying "everything you have" while the cost is ฿30,000.
+
+---
+
 # Current state — 25 December 2026 · Orchestrated Wave 1 & Wave 2 release ready for Studio handoff
 
 Build `25bb3d1773f1` (`f96f248`), live at `https://life.nonarkara.org/`. This

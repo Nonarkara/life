@@ -31,6 +31,19 @@ export const STATION_SYMBOLS={
  'treatment':['care','money','people'],'house-travel':['travel','home'],'empty-house':['money','home','people'],
  'take-in':['home','care','shield'],'legacy':['money','home','tools'],'remembered':['money','book','home']
 };
+// What the option's own words do. A symbol never hints at the reward, and an action nobody has
+// drawn gets no symbol at all.
+const ACTIONS=[
+ ['travel',/^(go|leave|move|walk|drive|take the (bus|train|truck|back road)|turn the key|get in|book the tour|follow|run)\b/i],
+ ['agreement',/^(sign|accept|agree|take the (job|offer|post|scholarship|transfer)|marry|say yes|register|enrol)\b/i],
+ ['money',/^(pay|buy|sell|borrow|lend|spend|save|put (in|down)|send (them |her |him |the )?money|clear the debt)\b/i],
+ ['clock',/^(wait|stay|keep|hold|sleep|rest|give it)\b/i],
+ ['shield',/^(refuse|say no|decline|turn (it|them|him|her) down|do not|walk away|report|stop)\b/i],
+ ['people',/^(ask|tell|call|ring|talk|visit|invite|sit with|help|apologi[sz]e|write to)\b/i],
+ ['tools',/^(mend|fix|repair|build|dig|rebuild|make|work)\b/i],
+ ['book',/^(study|read|learn|teach)\b/i]
+];
+export const actionSymbol=option=>Object.hasOwn(SYMBOL_PATHS,option.symbol??'')?option.symbol:ACTIONS.find(([,words])=>words.test(option.label))?.[0]??null;
 export function choiceSymbolKey(option,{pivot}={}){
  if(Object.hasOwn(SYMBOL_PATHS,option.symbol))return option.symbol;
  if(pivot){const index=pivot.options.findIndex(o=>o.id===option.id);if(STATION_SYMBOLS[pivot.id]?.[index])return STATION_SYMBOLS[pivot.id][index];}
