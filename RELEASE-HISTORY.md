@@ -19,6 +19,41 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
+# Current state — 25 December 2026 · Orchestrated Wave 1 & Wave 2 release ready for Studio handoff
+
+Build `25bb3d1773f1` (`f96f248`), live at `https://life.nonarkara.org/`. This
+orchestration pass synchronized local `main` to `origin/main` after confirming
+that every older branch (`codex/*`, `cursor/*`, `wip/*-2026-12-21`,
+`studio-backup/2026-12-17`) is superseded and 38–312 commits behind `f96f248`,
+and that `/Users/nonarkara/Projects/life/hindsight` (`5eab260`) is already
+merged.
+
+**Integrated through `f96f248` (Dec 18–22):**
+- Open-ending world view on recap (`13140ad`, `5eab260`)
+- Studio Wave 1 (`558a0fd`): Thai grounding, sheltered workplace, crisp cel-3D
+  polish, anime encounter plates, ending CTA, and Actions-light CI
+- Studio ops & narrow-screen readability (`6d1052d`, `f059bbd`, `ec98b6d`)
+- Studio Wave 2 (`f96f248`): Thai cultural cues, pivot anime plates, era arc,
+  and recap balance fix
+
+**Verified on build `25bb3d1773f1`:**
+- `npm run build` → `out/build.json` = `25bb3d1773f1` (matches live host)
+- `npm test` → `776/776` passing (`0` fail)
+- `npm run slop:selftest` → `3/3` passing (`0` fail)
+- `node scripts/i18n-guard.mjs` → `614` translation calls checked, `0` unserved
+- `npm run name` → `246` shipped files scanned, `3` routes checked, `0` failures
+- `npm run check:slop` → `OK` (`P0 0 · P1 0 · P2 1`; `69` pre-existing backlog on evidence/source art)
+- `LIFE_PROBE_JOBS=2 node scripts/probes.mjs` → `29/29` browser probes passing (`423.1s`)
+- Stored hardware MSH/product-audit JSONs on disk remain from Wave 1 (`31db8905da6e`); run `studio-ops/studio-verify.sh` on the Mac Studio after pull to refresh hardware MSH and product-audit receipts for `25bb3d1773f1` (GitHub Actions `verify.yml` also runs the full gate on push).
+- Live Playwright check across `/?lang=th`, `/course/`, `/course/?lang=th`, `/course/?chapter=motorbike`, and `/course/july-1997.html?lang=th` → `0` page/console/WebGL errors, `0` failed requests, `0` broken images, `0` horizontal overflow
+- `review/deploy-receipt.json` refreshed to `state: "current"` (`local == remote == 25bb3d1773f1`)
+
+**Studio pickup:** pull `origin/main` in `/Volumes/Data/Projects/life/prototype`
+and run `studio-ops/studio-verify.sh` before starting generative-AI content
+experiments (new question sets, ad hoc models, backgrounds, and context scenes).
+
+---
+
 # Current state — 18 December 2026 · A finished life opens on the world it was lived in
 
 Build `acfc222d9ce7`. The owner's direction for this pass is the game as a
