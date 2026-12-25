@@ -19,10 +19,11 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Wave 3 — 25 December 2026 · Whole model, dares, fewer boxes (not committed, not deployed)
+# Wave 3 — 25–26 December 2026 · Whole model, dares, fewer boxes (live)
 
 Build `052ca67f7591`, made on the Studio on branch `studio/wave3-play-and-frame`
-from `a744e55`. The live site still served `25bb3d1773f1` when this was written.
+(`c4fa384`) from `a744e55`, promoted to `main`, re-verified (`798/798` unit tests,
+`29/29` browser probes), and deployed live to `https://life.nonarkara.org/`.
 
 - **The world:** the town is cut as a whole block and the camera fits all of it.
   Buildings, goals and furniture on the edge are kept whole or left out with
