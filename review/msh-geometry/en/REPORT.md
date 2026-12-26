@@ -1,6 +1,6 @@
 # MSH audit — en
 
-Build 29851efdf3ae · 2026-12-26T15:03:48.356Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+Build 29851efdf3ae · 2026-12-26T18:02:02.933Z · renderer ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
 
 The budgets and the measurement are shared with `scripts/audit-product.mjs` (`scripts/lib/`).
 

@@ -85,10 +85,10 @@ The MSH sweep read **en, th, zh-CN, ja, ko**.
 
 ## The deployed site
 
-The deploy receipt is **STALE**: it was taken against build `25bb3d1773f1` (2026-12-25T05:33:36.337Z) and the tree on disk is now `29851efdf3ae`. Nothing here says what is deployed. Run `node scripts/deploy-receipt.mjs`.
+The host serves build `f74f75573b3f`; the tree on disk is `29851efdf3ae`. They are not the same bytes (checked 2026-12-26T17:57:53.697Z).
 
 Live audit: last measured 2026-11-21T03:27:56.762Z — that capture carries no build id.
-The gates above measure the tree on disk. Compare it to a current deploy receipt before promoting.
+The gates above and the latest host receipt describe different builds.
 
 ## Release records
 

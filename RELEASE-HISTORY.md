@@ -19,7 +19,7 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# 2524 — 26 December 2026 · Every life begins in 1981, and the pick makes the story (not committed, not deployed)
+# 2524 — 26 December 2026 · Every life begins in 1981, and the pick makes the story (live · build `f74f75573b3f`)
 
 The owner played the reading-order build and said it was boring. Measured over simulated lives, the
 five-year pick changed the next question in 7% of chapters. The owner then renamed the game.
@@ -36,11 +36,10 @@ five-year pick changed the next question in 7% of chapters. The owner then renam
   test asks for the same 90 scenes through thirty-five instead of through twenty.
 - **Childhood.** Fourteen scenes of 1991 and 1996 for ages ten and fifteen; a sample of lives now meets 12 different scenes
   at ten and about 32 at fifteen. A separate reviewer read them and its findings are fixed.
-- **Thai years.** The Thai game counts every year in พ.ศ.; dates inside English source credits and version stamps stay as written.
+- **Thai years (after that build; not yet deployed).** The Thai game counts every year in พ.ศ.; dates inside English source credits and version stamps stay as written.
 - **Almanac.** It lists the two sourced lives born in 1981 and only what this player has found; its blank rows are gone.
   The other fourteen sourced lives still open from their links and saves.
-- **Thai and Korean.** The Thai play header, plan and year panel count in B.E. The background reference text still uses
-  C.E. Korean particles after a character's name follow the name's last sound.
+- **Thai and Korean.** The Thai play header, plan and year panel count in B.E. Korean particles after a character's name follow the name's last sound.
 - **Review.** An independent review blocked the first build (the setup page could not start a life), then asked for
   revisions. Its findings were fixed afterwards; the reviewer has not seen those last fixes.
 
@@ -76,10 +75,11 @@ screens a player sees.
   Closed shophouses have one roof. Nobody on the street wears the violet stage costume. The hospital painting shows its cot only in the scene about a baby.
 - **Before school, last picture, record, setup, cover.** Each declares one entry point and what follows it.
 
-# Wave 3 — 25 December 2026 · Whole model, dares, fewer boxes (committed to `studio/wave3-play-and-frame`, not deployed)
+# Wave 3 — 25–26 December 2026 · Whole model, dares, fewer boxes (live)
 
 Build `052ca67f7591`, made on the Studio on branch `studio/wave3-play-and-frame`
-from `a744e55`. The live site still served `25bb3d1773f1` when this was written.
+(`c4fa384`) from `a744e55`, promoted to `main`, re-verified (`798/798` unit tests,
+`29/29` browser probes), and deployed live to `https://life.nonarkara.org/`.
 
 - **The world:** the town is cut as a whole block and the camera fits all of it.
   Buildings, goals and furniture on the edge are kept whole or left out with

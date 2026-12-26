@@ -1,6 +1,6 @@
 {
  "build": "29851efdf3ae",
- "when": "2026-12-26T15:04:53.546Z",
+ "when": "2026-12-26T18:03:22.584Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "ja",
@@ -191,9 +191,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 150,
+     "w": 159,
      "h": 32,
-     "area": 4801,
+     "area": 5097,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -382,9 +382,9 @@
     },
     {
      "t": "4つのステップ",
-     "w": 98,
+     "w": 99,
      "h": 38,
-     "area": 3737,
+     "area": 3763,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -487,9 +487,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 150,
+     "w": 159,
      "h": 32,
-     "area": 4801,
+     "area": 5097,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -517,9 +517,9 @@
     },
     {
      "t": "English",
-     "w": 51,
+     "w": 53,
      "h": 38,
-     "area": 1936,
+     "area": 2010,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -754,9 +754,9 @@
     },
     {
      "t": "4つのステップ",
-     "w": 98,
+     "w": 99,
      "h": 38,
-     "area": 3737,
+     "area": 3763,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -859,9 +859,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 150,
+     "w": 159,
      "h": 32,
-     "area": 4801,
+     "area": 5097,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -889,9 +889,9 @@
     },
     {
      "t": "English",
-     "w": 51,
+     "w": 53,
      "h": 38,
-     "area": 1936,
+     "area": 2010,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -1186,9 +1186,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 150,
+     "w": 159,
      "h": 44,
-     "area": 6601,
+     "area": 7008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -1216,9 +1216,9 @@
     },
     {
      "t": "",
-     "w": 153,
+     "w": 155,
      "h": 44,
-     "area": 6748,
+     "area": 6820,
      "dense": false,
      "siblings": 13,
      "onOneLine": 1,
@@ -1232,8 +1232,8 @@
     {
      "t": "",
      "w": 358,
-     "h": 43,
-     "area": 15394,
+     "h": 35,
+     "area": 12530,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1247,8 +1247,8 @@
     {
      "t": "",
      "w": 358,
-     "h": 43,
-     "area": 15394,
+     "h": 35,
+     "area": 12530,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1262,8 +1262,8 @@
     {
      "t": "",
      "w": 358,
-     "h": 43,
-     "area": 15394,
+     "h": 35,
+     "area": 12530,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1321,9 +1321,9 @@
     },
     {
      "t": "現在の位置図 · Natural Earth",
-     "w": 159,
+     "w": 162,
      "h": 24,
-     "area": 3806,
+     "area": 3886,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1382,7 +1382,10 @@
    ],
    "scrollers": [],
    "pageScroller": null,
-   "voidBand": null,
+   "voidBand": {
+    "from": 828,
+    "to": 840
+   },
    "overlap": [],
    "hero": 0,
    "errs": [],
@@ -1588,7 +1591,7 @@
      "t": "ケアと同意",
      "w": 75,
      "h": 36,
-     "area": 2689,
+     "area": 2700,
      "dense": true,
      "siblings": 4,
      "onOneLine": 4,
@@ -1661,9 +1664,9 @@
     },
     {
      "t": "1997年7月をプレイ →",
-     "w": 150,
+     "w": 159,
      "h": 44,
-     "area": 6601,
+     "area": 7008,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -1691,9 +1694,9 @@
     },
     {
      "t": "",
-     "w": 153,
+     "w": 155,
      "h": 44,
-     "area": 6748,
+     "area": 6820,
      "dense": false,
      "siblings": 13,
      "onOneLine": 1,
@@ -1707,8 +1710,8 @@
     {
      "t": "",
      "w": 520,
-     "h": 43,
-     "area": 22360,
+     "h": 35,
+     "area": 18200,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1722,8 +1725,8 @@
     {
      "t": "",
      "w": 520,
-     "h": 43,
-     "area": 22360,
+     "h": 35,
+     "area": 18200,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1737,8 +1740,8 @@
     {
      "t": "",
      "w": 520,
-     "h": 43,
-     "area": 22360,
+     "h": 35,
+     "area": 18200,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1796,9 +1799,9 @@
     },
     {
      "t": "現在の位置図 · Natural Earth",
-     "w": 159,
+     "w": 162,
      "h": 24,
-     "area": 3806,
+     "area": 3886,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1858,7 +1861,7 @@
    "scrollers": [],
    "pageScroller": null,
    "voidBand": {
-    "from": 696,
+    "from": 684,
     "to": 756
    },
    "overlap": [],
@@ -2068,7 +2071,7 @@
      "t": "ケアと同意",
      "w": 75,
      "h": 36,
-     "area": 2689,
+     "area": 2700,
      "dense": true,
      "siblings": 4,
      "onOneLine": 4,
@@ -12982,12 +12985,12 @@
      "22": "h2#chapter-heading.chapter-heading これからの5年間"
     },
     "void": {
-     "area": 90,
-     "x": 210,
-     "y": 610,
-     "w": 180,
-     "h": 50,
-     "share": 0.027
+     "area": 234,
+     "x": 0,
+     "y": 60,
+     "w": 390,
+     "h": 60,
+     "share": 0.071
     },
     "faint": []
    }
@@ -13979,12 +13982,12 @@
      "28": "h2#chapter-heading.chapter-heading これからの5年間"
     },
     "void": {
-     "area": 189,
-     "x": 930,
-     "y": 520,
-     "w": 90,
-     "h": 210,
-     "share": 0.024
+     "area": 682,
+     "x": 0,
+     "y": 40,
+     "w": 620,
+     "h": 110,
+     "share": 0.087
     },
     "faint": []
    }
