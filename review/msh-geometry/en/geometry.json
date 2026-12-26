@@ -1,6 +1,6 @@
 {
- "build": "f74f75573b3f",
- "when": "2026-12-26T03:09:50.549Z",
+ "build": "29851efdf3ae",
+ "when": "2026-12-26T15:03:48.208Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
@@ -600,7 +600,7 @@
    "overlap": [],
    "hero": 0.452,
    "errs": [],
-   "renderer": "unknown",
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false,
    "boarding": {
     "ranked": [
@@ -972,7 +972,7 @@
    "overlap": [],
    "hero": 0.468,
    "errs": [],
-   "renderer": "unknown",
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
    "software": false,
    "boarding": {
     "ranked": [

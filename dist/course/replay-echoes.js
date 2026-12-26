@@ -1,3 +1,4 @@
+import {yearText} from './i18n.js';
 // Replay memory & echoes (inspired by Ken Grimwood's Replay):
 // 1. Earned foreknowledge: when replaying a birth, remember major shocks you already lived through in this chapter.
 // 2. Branch tradeoffs ("what this branch left behind"): milestones that existed in the prior run of this birth but not here.
@@ -57,7 +58,7 @@ export function formatForeknowledge(cue,t=s=>s){
  const parts=cue.items.map(item=>{
   if(item.kind==='downturn'){
    return item.year
-    ?t('A downturn hit at age {a} ({y})').replace('{a}',item.age).replace('{y}',item.year)
+    ?t('A downturn hit at age {a} ({y})').replace('{a}',item.age).replace('{y}',yearText(item.year))
     :t('A downturn hit at age {a}').replace('{a}',item.age);
   }
   return item.kind==='event'?t('{event} at age {a}').replace('{event}',t(item.label)).replace('{a}',item.age):t(item.label);
