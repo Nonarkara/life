@@ -1,3 +1,4 @@
+import {yearText} from './i18n.js';
 // Historical Thai eras, cohorts, milestones and archival artwork (1949–2026+).
 //
 // Cohorts anchor a life's birth year so players can watch Thailand transform across
@@ -350,6 +351,6 @@ export function renderEraArtworkSVG(era,year){
   for(const x of [228,248,270])svg.append(svgNode('rect',{x,y:40,width:12,height:14,fill:sky,'fill-opacity':.5,stroke:ink,'stroke-width':.8}));
  }
 
- svg.append(svgNode('text',{x:10,y:84,fill:ink,'font-size':11,'font-weight':600},`${year} · ${era.eraSpan}`));
+ svg.append(svgNode('text',{x:10,y:84,fill:ink,'font-size':11,'font-weight':600},`${yearText(year)} · ${era.eraSpan.replace(/\d{4}/g,yearText)}`));
  return svg;
 }

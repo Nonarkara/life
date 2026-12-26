@@ -5,7 +5,7 @@ import {climateLines} from './world-voice.js';
 import {GDP_OBSERVATIONS} from './economy-data.js';
 import {economyFor,economyYears,periodEconomy,recordAt} from './economy.js';
 import {thaiEraForState,THAI_ERAS,renderEraArtworkSVG} from './thai-history.js';
-import {t} from './i18n.js';
+import {t,yearText} from './i18n.js';
 export const ECONOMY_COPY=[
  'Shared economy','Sampled GDP growth · % per year','Scenario years {from}–{to}',
  'The economy unfolds as you live. Future years are hidden.',
@@ -97,7 +97,7 @@ export function renderEconomy(root,s){
  section.append(el('p',{real:'Thailand’s real record: GDP growth and the SET index, after prices. The bond fund is a game rule.',after:'There is no record after 2025. From here the years are sampled from the past, as a game rule.',scenario:'Historical GDP · game fund returns'}[recordAt(world,s.age)],'console-note'));
  const details=el('details');details.append(el('summary',world.version===3?'Annual record':'Annual scenario record'));const list=el('ol',undefined,'economy-years');
  for(const r of rows.slice().reverse()){
-  const item=el('li'),head=el('strong','Age '+r.age),facts=el('dl');head.append(el('small',r.real?String(r.year):'Historical sample'+': '+r.sourceYear));item.append(head);
+  const item=el('li'),head=el('strong','Age '+r.age),facts=el('dl');head.append(el('small',r.real?yearText(r.year):'Historical sample'+': '+yearText(r.sourceYear)));item.append(head);
   for(const[key,value]of [['GDP growth',r.growth],['Bond fund return',r.bond*100],['Equity fund return',r.equity*100]])facts.append(el('dt',key),el('dd',(value>=0?'+':'')+value.toFixed(1)+'%'));
   item.append(facts);list.append(item);
  }details.append(list);section.append(details);

@@ -1,6 +1,6 @@
 {
- "build": "f74f75573b3f",
- "when": "2026-12-26T03:10:10.356Z",
+ "build": "29851efdf3ae",
+ "when": "2026-12-26T18:02:29.023Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
@@ -56,9 +56,9 @@
    "taps": [
     {
      "t": "2524 เกิดปี พ.ศ. 2524 · ประเ",
-     "w": 212,
+     "w": 210,
      "h": 24,
-     "area": 5087,
+     "area": 5031,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -176,9 +176,9 @@
     },
     {
      "t": "เริ่มชีวิตใหม่ →",
-     "w": 150,
+     "w": 148,
      "h": 44,
-     "area": 6581,
+     "area": 6524,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -726,9 +726,9 @@
    "taps": [
     {
      "t": "2524 เกิดปี พ.ศ. 2524 · ประเ",
-     "w": 216,
+     "w": 221,
      "h": 24,
-     "area": 5187,
+     "area": 5303,
      "dense": false,
      "siblings": 7,
      "onOneLine": 1,
@@ -846,9 +846,9 @@
     },
     {
      "t": "เริ่มชีวิตใหม่ →",
-     "w": 168,
+     "w": 169,
      "h": 48,
-     "area": 8057,
+     "area": 8126,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -861,9 +861,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 175,
+     "w": 181,
      "h": 32,
-     "area": 5596,
+     "area": 5781,
      "dense": false,
      "siblings": 3,
      "onOneLine": 2,
@@ -891,9 +891,9 @@
     },
     {
      "t": "English",
-     "w": 49,
+     "w": 51,
      "h": 40,
-     "area": 1944,
+     "area": 2013,
      "dense": true,
      "siblings": 5,
      "onOneLine": 5,
@@ -1128,9 +1128,9 @@
    "taps": [
     {
      "t": "2524",
-     "w": 40,
+     "w": 42,
      "h": 24,
-     "area": 961,
+     "area": 1017,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -1158,9 +1158,9 @@
     },
     {
      "t": "สุ่มชีวิต →",
-     "w": 116,
+     "w": 117,
      "h": 48,
-     "area": 5577,
+     "area": 5639,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1188,9 +1188,9 @@
     },
     {
      "t": "เล่นเดือนกรกฎาคม 2540 →",
-     "w": 173,
+     "w": 179,
      "h": 44,
-     "area": 7628,
+     "area": 7881,
      "dense": false,
      "siblings": 2,
      "onOneLine": 0,
@@ -1203,9 +1203,9 @@
     },
     {
      "t": "เลือกเงื่อนไขเริ่มต้น",
-     "w": 284,
+     "w": 298,
      "h": 44,
-     "area": 12480,
+     "area": 13118,
      "dense": false,
      "siblings": 13,
      "onOneLine": 1,
@@ -1218,9 +1218,9 @@
     },
     {
      "t": "",
-     "w": 180,
+     "w": 182,
      "h": 44,
-     "area": 7928,
+     "area": 7989,
      "dense": false,
      "siblings": 13,
      "onOneLine": 1,
@@ -1233,9 +1233,9 @@
     },
     {
      "t": "",
-     "w": 284,
-     "h": 37,
-     "area": 10494,
+     "w": 298,
+     "h": 43,
+     "area": 12819,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1248,9 +1248,9 @@
     },
     {
      "t": "",
-     "w": 284,
-     "h": 37,
-     "area": 10494,
+     "w": 298,
+     "h": 43,
+     "area": 12819,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1263,9 +1263,9 @@
     },
     {
      "t": "",
-     "w": 284,
-     "h": 37,
-     "area": 10494,
+     "w": 298,
+     "h": 43,
+     "area": 12819,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -1308,9 +1308,9 @@
     },
     {
      "t": "",
-     "w": 112,
+     "w": 113,
      "h": 38,
-     "area": 4247,
+     "area": 4287,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1323,9 +1323,9 @@
     },
     {
      "t": "แผนที่ระบุตำแหน่งปัจจุบัน · ",
-     "w": 206,
+     "w": 211,
      "h": 24,
-     "area": 4940,
+     "area": 5059,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1422,11 +1422,6 @@
       "text": "จุดเริ่มต้นของคุณ"
      },
      {
-      "sel": "h2",
-      "size": 18,
-      "text": "จุดเริ่มต้นของคุณ"
-     },
-     {
       "sel": "button",
       "size": 15,
       "text": "การตั้งค่า"
@@ -1440,6 +1435,11 @@
       "sel": "a#daily-life",
       "size": 15,
       "text": "ชีวิตวันนี้"
+     },
+     {
+      "sel": "a.july-link",
+      "size": 15,
+      "text": "เล่นเดือนกรกฎาคม 2540 →"
      }
     ],
     "codes": [],
@@ -1546,9 +1546,9 @@
    "taps": [
     {
      "t": "2524",
-     "w": 40,
+     "w": 42,
      "h": 24,
-     "area": 961,
+     "area": 1017,
      "dense": false,
      "siblings": 6,
      "onOneLine": 1,
@@ -1636,9 +1636,9 @@
     },
     {
      "t": "สุ่มชีวิต →",
-     "w": 145,
+     "w": 147,
      "h": 58,
-     "area": 8473,
+     "area": 8566,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -1786,9 +1786,9 @@
     },
     {
      "t": "",
-     "w": 112,
+     "w": 113,
      "h": 38,
-     "area": 4247,
+     "area": 4287,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,

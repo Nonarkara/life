@@ -337,6 +337,7 @@
       "reads": "the source tree",
       "rule": "Versioned entry points. A library the build calls."
     },
+    { "file": "thai-years.mjs", "role": "tool", "reads": "the Thai translation rows", "rule": "Counts years in พ.ศ. A library split-translations calls." },
     {
       "file": "fuzz-lives.mjs",
       "role": "tool",

@@ -1,8 +1,8 @@
 {
  "base": "https://life.nonarkara.org",
- "when": "2026-12-26T15:18:37.716Z",
- "local": "f74f75573b3f",
+ "when": "2026-12-26T17:57:53.697Z",
+ "local": "29851efdf3ae",
  "remote": "f74f75573b3f",
- "state": "current",
+ "state": "behind",
  "note": "Derived by `node scripts/deploy-receipt.mjs`. The build id is baked into the artefact by scripts/build.mjs, so this compares identity, not a guess."
 }
