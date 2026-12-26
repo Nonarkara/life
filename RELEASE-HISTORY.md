@@ -35,8 +35,8 @@ five-year pick changed the next question in 7% of chapters. The owner then renam
 - **What this costs.** Fewer different scenes before twenty than when births came from eight eras. The variety
   test asks for the same 90 scenes through thirty-five instead of through twenty.
 - **Childhood.** Fourteen scenes of 1991 and 1996 for ages ten and fifteen; a sample of lives now meets 12 different scenes
-- **Thai years.** The Thai game counts every year in พ.ศ.; dates inside English source credits and version stamps stay as written.
   at ten and about 32 at fifteen. A separate reviewer read them and its findings are fixed.
+- **Thai years.** The Thai game counts every year in พ.ศ.; dates inside English source credits and version stamps stay as written.
 - **Almanac.** It lists the two sourced lives born in 1981 and only what this player has found; its blank rows are gone.
   The other fourteen sourced lives still open from their links and saves.
 - **Thai and Korean.** The Thai play header, plan and year panel count in B.E. The background reference text still uses
