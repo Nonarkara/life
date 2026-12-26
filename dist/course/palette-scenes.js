@@ -18,6 +18,7 @@ assign('class_family_business class_debt class_ambition class_overtime class_con
 assign('class_family_pressure class_support_pressure class_housing_pressure class_family_time class_posting_pressure class_name_pressure class_heirloom class_photo class_water_offering class_lantern class_record class_name_plaque',{sad:true});
 assign('th_spirit_offering th_stray_cat th_midnight_cart th_mitr_cameo th_vhs_modem th_midlife_frugality th_alms_round th_lantern_night th_neighborhood_song',{joy:true});
 assign('w1_nanny w1_inheritance w1_envelope w1_driver w1_grandma_raised w1_boat_engine w1_gold w1_tickets w1_daughter w1_chanting w1_ward_chair w1_loan',{sad:true});
+assign('y10_tape y10_march y10_coins y10_album y10_case y10_comic y10_bands y10_dark y15_pager y15_medal y15_booth y15_film y15_radio y15_uniform');
 assign('w2_uniform w2_one_place w2_bullied w2_night_shift w2_checkup w2_soi_sold w2_grandchild_left w2_fall w2_teeth w2_single_old',{sad:true});
 assign('w2_temple_boy w2_tutor w2_car_block w2_letter w2_cows w2_ponies w2_lake_rice w2_siam_tutor w2_stall_shift w2_entrance w2_civil_exam w2_commute w2_sinsod w2_mother_in_law w2_alms w2_will w2_glasses w2_reunion');
 assign('north_silver north_longan isan_loom isan_bus east_shift east_durian west_palm west_rattan south_rubber south_kopi central_noodles central_salt north_kiln north_ward isan_elephant isan_khene east_clothes east_samet west_mill west_sampan south_harbour south_port central_pottery central_dolls');

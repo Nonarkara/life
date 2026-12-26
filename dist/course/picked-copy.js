@@ -240,4 +240,116 @@ There is work in another city, but not for you|มีงานที่เมื
 Six rooms by a river are for sale|หกห้องริมแม่น้ำประกาศขาย|河边六间房要卖|川べりの六部屋が売りに出ている|강가의 방 여섯 개가 매물로 나왔다
 Your ticket home runs out tonight|ตั๋วกลับบ้านหมดอายุคืนนี้|回家的机票今晚到期|帰りの航空券は今夜で切れる|집에 가는 표가 오늘 밤 끝난다
 You are invited to somebody else’s wedding|คุณได้รับเชิญไปงานแต่งของคนอื่น|你收到了别人婚礼的邀请|ほかの人の結婚式に招かれた|다른 사람의 결혼식에 초대받았다
+Side B|หน้าบี|B面|B面|B면
+You borrowed a tape from {friend} and the player at home has eaten half of it. The brown ribbon is all over the floor. {friend} wants it back tomorrow.|คุณยืมเทปของ {friend} มา แล้วเครื่องเล่นที่บ้านกินไปครึ่งม้วน แถบสีน้ำตาลเกลื่อนพื้น {friend} จะเอาคืนพรุ่งนี้|你借了{friend}的磁带，家里的录音机把它绞掉了一半。棕色的带子拖了一地。{friend}明天就要拿回去。|{friend}に借りたテープを、家のラジカセが半分食べてしまった。茶色いテープが床じゅうに広がっている。{friend}は明日返してほしいと言っている。|{friend}에게 빌린 테이프를 집의 카세트가 반쯤 씹어 먹었다. 갈색 테이프가 온 바닥에 널려 있다. {friend}은 내일 돌려 달라고 한다.
+Wind it back with a pencil|ใช้ดินสอหมุนกลับเข้าไป|用铅笔卷回去|鉛筆で巻き戻す|연필로 다시 감는다
+It played, with one bend in the second song. {friend} still sings that line the bent way.|เล่นได้ แต่เพลงที่สองยับอยู่ช่วงหนึ่ง {friend} ยังร้องท่อนนั้นแบบยับ ๆ จนทุกวันนี้|放得出来，只是第二首歌有个折痕。{friend}到现在唱那一句还是走样的。|再生はできたが、二曲目に一か所よれが残った。{friend}は今もそこをよれたまま歌う。|재생은 됐지만 두 번째 노래에 한 군데 구김이 남았다. {friend}은 지금도 그 대목을 구겨진 대로 부른다.
+Take it back as it is and say what happened|เอาไปคืนอย่างนั้นแล้วบอกว่าเกิดอะไรขึ้น|原样还回去，说清楚出了什么事|そのまま返して、何があったか話す|그대로 돌려주고 무슨 일인지 말한다
+{friend} looked at the ribbon for a long time, then said the second song was the bad one anyway.|{friend} มองเทปอยู่นาน แล้วบอกว่าเพลงที่สองมันก็ไม่เพราะอยู่แล้ว|{friend}盯着带子看了很久，然后说反正第二首也不好听。|{friend}はテープを長いこと見て、どうせ二曲目はいまいちだったと言った。|{friend}은 테이프를 한참 보더니, 어차피 두 번째 노래는 별로였다고 말했다.
+Spend your own money on a new one|ควักเงินตัวเองซื้อม้วนใหม่|用自己的钱买一盒新的|自分の小遣いで新しいのを買う|내 돈으로 새것을 산다
+The new one had a different picture on the cover. {friend} noticed, and said nothing.|ม้วนใหม่ปกเป็นคนละรูป {friend} สังเกตเห็น แต่ไม่พูดอะไร|新的那盒封面图片不一样。{friend}看出来了，什么也没说。|新しいほうはジャケットの絵が違った。{friend}は気づいたが、何も言わなかった。|새 테이프는 표지 그림이 달랐다. {friend}은 알아챘지만 아무 말도 하지 않았다.
+No cartoons this Saturday|เสาร์นี้ไม่มีการ์ตูน|这个星期六没有动画片|アニメのない土曜日|만화 없는 토요일
+Every channel is showing the same picture and the radio plays marching songs. The cartoon should be on. The grown-ups have stopped talking.|ทุกช่องฉายภาพเดียวกัน วิทยุเปิดแต่เพลงมาร์ช ตอนนี้ควรเป็นการ์ตูน ผู้ใหญ่หยุดคุยกันแล้ว|每个频道都是同一个画面，收音机里放着进行曲。这时候本该放动画片。大人们都不说话了。|どのチャンネルも同じ画面で、ラジオは行進曲を流している。アニメの時間のはずだ。大人たちは話すのをやめた。|모든 채널이 같은 화면이고 라디오에서는 행진곡이 나온다. 만화가 할 시간이다. 어른들은 말을 멈췄다.
+Ask what has happened|ถามว่าเกิดอะไรขึ้น|问出了什么事|何があったのか聞く|무슨 일인지 묻는다
+You were told it was nothing for children. You listened from behind the door and learned the word for it.|เขาบอกว่าไม่ใช่เรื่องของเด็ก คุณแอบฟังอยู่หลังประตู และได้รู้คำที่ใช้เรียกมัน|大人说这不是小孩子的事。你躲在门后听，学会了那个词。|子どもには関係ないと言われた。ドアの陰で聞いていて、それを何と呼ぶのか覚えた。|애들이 알 일이 아니라고 했다. 문 뒤에서 엿듣다가 그것을 부르는 말을 배웠다.
+Go out and play|ออกไปเล่นข้างนอก|出去玩|外へ遊びに行く|밖에 나가 논다
+The lane looked the same as always. At dusk a neighbour made everyone go in early.|ซอยก็ดูเหมือนทุกวัน พอค่ำ เพื่อนบ้านคนหนึ่งไล่ให้ทุกคนเข้าบ้านเร็ว|巷子看起来和平常一样。天一擦黑，一位邻居就把大家都赶回了家。|路地はいつもと変わらなかった。日が暮れると、近所の人がみんなを早く家に入らせた。|골목은 평소와 똑같아 보였다. 해 질 무렵 한 이웃이 모두를 일찍 들여보냈다.
+Sit in front of the set until it comes back|นั่งเฝ้าหน้าจอจนกว่าจะกลับมา|守在电视机前等它回来|戻るまでテレビの前に座る|다시 나올 때까지 텔레비전 앞에 앉아 있는다
+The cartoon did not come back until the next week. You can still hum the march.|กว่าการ์ตูนจะกลับมาก็อาทิตย์ถัดไป คุณยังฮัมเพลงมาร์ชนั้นได้|动画片到下个星期才回来。那首进行曲你现在还会哼。|アニメが戻ったのは次の週だった。あの行進曲は今でも口ずさめる。|만화는 다음 주에야 돌아왔다. 그 행진곡은 지금도 흥얼거릴 수 있다.
+Three one-baht coins|เหรียญบาทสามเหรียญ|三枚一铢硬币|一バーツ硬貨三枚|1바트 동전 세 개
+Someone you love is working far away and has given you the number of a dormitory. The telephone by the shop takes coins, and a man at the other end says to wait.|คนที่คุณรักไปทำงานไกล และให้เบอร์หอพักไว้ ตู้โทรศัพท์ข้างร้านชำต้องหยอดเหรียญ ปลายสายเป็นผู้ชาย บอกให้รอ|你爱的一个人在很远的地方做工，给过你宿舍的电话号码。店旁的电话要投硬币，那头一个男人叫你等一下。|大好きな人が遠くで働いていて、寮の番号を教えてくれた。店のそばの電話は硬貨式で、向こうの男の人は待てと言う。|사랑하는 사람이 먼 곳에서 일하며 기숙사 번호를 알려 주었다. 가게 옆 전화는 동전을 넣어야 하고, 저쪽의 남자는 기다리라고 한다.
+Feed it your last coin and wait|หยอดเหรียญสุดท้ายแล้วรอ|投进最后一枚硬币，等着|最後の硬貨を入れて待つ|마지막 동전을 넣고 기다린다
+You heard running on a concrete stair. There was time to say your school marks and one other thing.|คุณได้ยินเสียงวิ่งลงบันไดปูน มีเวลาพอจะบอกคะแนนสอบ กับอีกเรื่องหนึ่ง|你听见有人在水泥楼梯上跑。时间刚够说一下考试分数，再说一件别的事。|コンクリートの階段を走る音が聞こえた。学校の点数と、もう一つだけ話す時間があった。|콘크리트 계단을 뛰어 내려오는 소리가 들렸다. 학교 점수와 다른 이야기 하나를 할 시간이 있었다.
+Hang up and write a letter|วางสายแล้วเขียนจดหมายแทน|挂掉电话，改写信|電話を切って手紙を書く|전화를 끊고 편지를 쓴다
+You drew the house at the bottom. The answer came back with a banknote folded inside.|คุณวาดบ้านไว้ท้ายจดหมาย คำตอบกลับมาพร้อมธนบัตรพับอยู่ข้างใน|你在信末画了家里的房子。回信里夹着一张折好的钞票。|手紙の下に家の絵を描いた。返事には折ったお札が入っていた。|편지 아래에 집을 그렸다. 답장 속에는 접은 지폐가 들어 있었다.
+Keep the coins for a snack|เก็บเหรียญไว้ซื้อขนม|硬币留着买零食|硬貨はおやつにとっておく|동전은 간식값으로 남긴다
+The fried bananas were good. You did not say you had not called.|กล้วยทอดอร่อยดี คุณไม่ได้บอกใครว่ายังไม่ได้โทร|炸香蕉很好吃。你没说自己没打那个电话。|揚げバナナはおいしかった。電話しなかったことは言わなかった。|튀긴 바나나는 맛있었다. 전화를 안 했다는 말은 하지 않았다.
+The last sticker|สติกเกอร์ใบสุดท้าย|最后一张贴纸|最後のシール|마지막 스티커
+Your album needs one sticker, number forty-seven. A bigger child has two of them and wants your whole spare pile for one.|สมุดสะสมของคุณขาดอยู่ใบเดียว เบอร์สี่สิบเจ็ด เด็กตัวโตกว่ามีสองใบ และจะเอาใบซ้ำของคุณทั้งกองแลกกับใบเดียว|你的贴纸册只差一张，四十七号。一个大孩子有两张，要你用整沓重复的来换一张。|シール帳に足りないのは四十七番だけ。年上の子が二枚持っていて、あなたの余り全部と一枚を換えろと言う。|스티커북에 47번 하나가 빠졌다. 더 큰 아이가 두 장 가지고 있는데, 네 중복분 전부와 한 장을 바꾸자고 한다.
+Give the whole pile|ยกให้ทั้งกอง|整沓都给他|全部渡す|전부 준다
+The album was full for one afternoon. Then somebody brought out a new album.|สมุดเต็มอยู่หนึ่งบ่าย แล้วก็มีคนเอาสมุดชุดใหม่มา|册子满了一个下午。然后有人带来了新的一套。|帳面がそろっていたのは半日だけ。そのあと誰かが新しいシール帳を持ってきた。|스티커북은 하루 오후 동안 꽉 차 있었다. 그러고는 누군가 새 시리즈를 가져왔다.
+Offer half and walk away|ต่อเหลือครึ่งกองแล้วเดินหนี|出一半，转身走开|半分で持ちかけて立ち去る|절반만 제안하고 돌아선다
+You were at the gate when your name was called.|เดินถึงประตูรั้วก็มีเสียงเรียกชื่อ|走到校门口，有人喊你的名字。|校門まで来たところで名前を呼ばれた。|교문에 다다랐을 때 네 이름을 부르는 소리가 났다.
+Draw number forty-seven yourself|วาดเบอร์สี่สิบเจ็ดเอง|自己画一张四十七号|四十七番を自分で描く|47번을 직접 그린다
+It fooled nobody. Three children asked you to draw theirs.|หลอกใครไม่ได้เลย แต่มีเด็กสามคนมาขอให้วาดของเขาด้วย|谁也没骗过。倒有三个孩子来求你帮他们画。|誰もだまされなかった。三人の子が自分のも描いてと言ってきた。|아무도 속지 않았다. 아이 셋이 자기 것도 그려 달라고 했다.
+The pencil case with buttons|กล่องดินสอแบบมีปุ่มกด|带按钮的铅笔盒|ボタンつきの筆箱|버튼 달린 필통
+A new pencil case is going round the class. It opens on both sides and a sharpener jumps out when you press a button. Yours is a plastic bag with a knot.|ในห้องมีกล่องดินสอแบบใหม่เวียนกันดู เปิดได้สองด้าน กดปุ่มแล้วกบเหลาเด้งออกมา ของคุณเป็นถุงพลาสติกมัดปม|班上传看着一种新铅笔盒。两面都能开，一按按钮就弹出卷笔刀。你的是个打了结的塑料袋。|新しい筆箱がクラスを回っている。両面が開き、ボタンを押すと鉛筆削りが飛び出す。あなたのは口を結んだビニール袋だ。|새 필통이 반에서 돌고 있다. 양쪽으로 열리고 버튼을 누르면 연필깎이가 튀어나온다. 네 것은 매듭지은 비닐봉지다.
+Ask at home for one|ขอให้ที่บ้านซื้อให้|跟家里要一个|家でねだる|집에 사 달라고 한다
+It arrived before the exams, on one side only. The button stuck by the second week.|ได้มาก่อนสอบ แบบเปิดด้านเดียว พออาทิตย์ที่สองปุ่มก็ค้าง|考试前买来了，只有单面的。第二个星期按钮就卡住了。|試験の前に届いた。片面だけのやつだった。二週目にはボタンが戻らなくなった。|시험 전에 생겼는데 한쪽만 열리는 것이었다. 두 번째 주에 버튼이 걸렸다.
+Ask to press the buttons|ขอกดปุ่มของเพื่อน|请人家让你按一按按钮|ボタンを押させてもらう|버튼을 눌러 보게 해 달라고 한다
+You were allowed two presses. After that you were the one who looked after it at break.|เขาให้กดสองที หลังจากนั้นคุณเป็นคนเฝ้ากล่องให้ตอนพัก|准你按两下。从那以后，课间由你替人家看着它。|二回だけ押させてもらえた。それからは休み時間の筆箱番になった。|두 번 누르게 해 주었다. 그 뒤로 쉬는 시간에는 네가 그 필통을 맡았다.
+Keep your bag and say you like it|ใช้ถุงเดิมแล้วบอกว่าชอบ|继续用袋子，说自己喜欢|袋のままで、気に入っていると言う|봉지를 그대로 쓰고 마음에 든다고 한다
+By the end of term you nearly did.|พอปิดเทอม คุณเกือบจะชอบมันจริง ๆ|到学期末，你几乎真的喜欢上它了。|学期の終わりには、ほとんど本当に気に入っていた。|학기가 끝날 무렵에는 거의 정말 마음에 들었다.
+Two baht a day|วันละสองบาท|一天两铢|一日二バーツ|하루 2바트
+You have rented a comic from the shop by the school. Rain got into your bag. The last ten pages have dried into one piece.|คุณเช่าการ์ตูนจากร้านข้างโรงเรียน ฝนซึมเข้ากระเป๋า สิบหน้าสุดท้ายแห้งติดกันเป็นแผ่นเดียว|你从学校旁的店里租了一本漫画。雨水渗进了书包，最后十页干成了一整块。|学校のそばの店で漫画を借りた。かばんに雨が入り、最後の十ページが一枚に固まってしまった。|학교 옆 가게에서 만화를 빌렸다. 가방에 비가 새어 마지막 열 쪽이 한 덩어리로 말라붙었다.
+Show the woman at the shop|เอาไปให้ป้าเจ้าของร้านดู|拿给店里的阿姨看|店のおばさんに見せる|가게 아주머니에게 보여 준다
+She took the money and gave you the wrecked copy. You read the ending with a razor blade.|ป้ารับเงินแล้วยกเล่มพังให้คุณ คุณใช้ใบมีดโกนค่อย ๆ กรีดอ่านตอนจบ|阿姨收了钱，把弄坏的那本给了你。你用刀片划开，读到了结局。|おばさんは金を受け取り、傷んだ本をくれた。かみそりの刃で剝がしながら結末を読んだ。|아주머니는 돈을 받고 망가진 책을 주었다. 너는 면도날로 떼어 가며 결말을 읽었다.
+Iron it flat and slip it back on the shelf|รีดให้เรียบแล้วเนียนใส่คืนชั้น|熨平了悄悄放回架上|アイロンで伸ばして、そっと棚に戻す|다림질해서 몰래 책장에 꽂아 둔다
+It passed. You walked the long way past the shop for a month all the same.|ไม่มีใครจับได้ แต่คุณเดินอ้อมหน้าร้านนั้นไปอีกเป็นเดือน|混过去了。可是之后一个月你都绕路走，不敢经过那家店。|通ってしまった。それでも一か月は店を避けて遠回りした。|들키지 않았다. 그래도 한 달 동안 그 가게를 피해 돌아다녔다.
+Tell the next reader how it ends|เล่าตอนจบให้คนเช่าต่อฟัง|把结局讲给下一个租的人听|次に借りる子に結末を話す|다음에 빌릴 아이에게 결말을 말해 준다
+You made up the last ten pages. They argued when they finally read them.|สิบหน้านั้นคุณแต่งเอง พอเขาได้อ่านจริงก็มาเถียง|最后十页是你编的。后来他们真读到了，跑来跟你争。|最後の十ページは作り話だった。本物を読んだ相手は文句を言ってきた。|마지막 열 쪽은 네가 지어냈다. 나중에 직접 읽은 아이가 따지러 왔다.
+The rope of rubber bands|เชือกหนังยาง|橡皮筋跳绳|輪ゴムの縄|고무줄 줄넘기
+The rope is at chest height and the whole class is watching. It is made of a thousand bands, and some of them are yours.|เชือกขึงสูงระดับอก ทั้งห้องดูอยู่ มันร้อยจากหนังยางเป็นพันเส้น บางเส้นเป็นของคุณ|绳子拉到胸口那么高，全班都在看。它是一千根橡皮筋接起来的，其中有几根是你的。|縄は胸の高さ。クラス全員が見ている。千本の輪ゴムをつないだもので、何本かはあなたのだ。|줄은 가슴 높이이고 반 전체가 보고 있다. 고무줄 천 개를 이은 것인데 그중 몇 개는 네 것이다.
+Cartwheel over it|ตีลังกาข้าม|翻个侧手翻过去|側転で跳び越える|옆돌기로 넘는다
+Your foot cleared it and your elbow did not clear the ground. They raised the rope for you the next day.|เท้าพ้นเชือก แต่ศอกไม่พ้นพื้น วันรุ่งขึ้นเพื่อน ๆ ขึงเชือกสูงขึ้นเพื่อคุณ|脚过去了，手肘却没躲过地面。第二天大家为你把绳子又拉高了。|足は越えたが、ひじは地面をよけられなかった。翌日みんなはあなたのために縄を高くした。|발은 넘었지만 팔꿈치는 땅을 피하지 못했다. 다음 날 아이들은 너를 위해 줄을 더 높였다.
+Hold the end for the others|ถือปลายเชือกให้เพื่อน|替大家牵绳头|みんなのために縄の端を持つ|친구들을 위해 줄 끝을 잡는다
+You learned who counted honestly and who did not.|คุณได้รู้ว่าใครนับตรง ใครนับโกง|你知道了谁数得老实，谁数得不老实。|誰が正直に数え、誰がそうでないかがわかった。|누가 정직하게 세고 누가 아닌지 알게 되었다.
+Sell them your spare bands|ขายหนังยางส่วนที่เหลือให้เพื่อน|把多余的橡皮筋卖给他们|余った輪ゴムを売る|남는 고무줄을 판다
+By Friday you had twelve baht and no friends at break.|ถึงวันศุกร์คุณมีเงินสิบสองบาท และไม่มีใครเล่นด้วยตอนพัก|到星期五你有了十二铢，课间却没人跟你玩了。|金曜には十二バーツたまり、休み時間の友だちはいなくなった。|금요일에는 12바트가 생겼고 쉬는 시간에 놀 친구가 없어졌다.
+A power cut on the lane|ไฟดับทั้งซอย|停电了|停電|정전
+The whole lane is dark. Somebody has lit a candle, and your homework is due in the morning.|ทั้งซอยมืดสนิท มีคนจุดเทียน การบ้านต้องส่งพรุ่งนี้เช้า|整条巷子一片漆黑。有人点起了蜡烛，而你的作业明早要交。|路地じゅうが真っ暗だ。誰かがろうそくをともした。宿題は明日の朝までだ。|골목 전체가 캄캄하다. 누군가 촛불을 켰고, 숙제는 내일 아침까지다.
+Finish it by the candle|ทำการบ้านใต้แสงเทียน|就着烛光把它写完|ろうそくの明かりで仕上げる|촛불 아래에서 끝낸다
+There is a drop of wax on page six. The teacher scraped it off with a fingernail and gave you the mark.|หน้าหกมีน้ำตาเทียนหยดหนึ่ง ครูใช้เล็บขูดออกแล้วให้คะแนน|第六页滴了一滴蜡。老师用指甲刮掉，给了你分数。|六ページ目にろうが一滴落ちた。先生は爪ではがして点をくれた。|여섯째 쪽에 촛농 한 방울이 떨어졌다. 선생님은 손톱으로 긁어 내고 점수를 주었다.
+Make shadow animals on the wall|เล่นเงามือบนฝาบ้าน|在墙上做手影|壁に影絵を作る|벽에 그림자놀이를 한다
+Someone old showed you a deer that needs both hands. You had not known they could do anything like it.|ผู้ใหญ่คนหนึ่งสอนทำกวางที่ต้องใช้สองมือ คุณไม่เคยรู้เลยว่าเขาทำอะไรแบบนี้เป็น|一位长辈教你做要用两只手的鹿。你从不知道大人还会这个。|年上の人が両手で作る鹿を見せてくれた。そんなことができるとは知らなかった。|어른 한 분이 두 손으로 만드는 사슴을 보여 주었다. 그런 걸 할 줄 아는지 몰랐다.
+Sit on the step with the neighbours|ออกไปนั่งบันไดกับเพื่อนบ้าน|跟邻居一起坐在台阶上|近所の人と上がり段に座る|이웃들과 계단에 앉는다
+They told a ghost story and then nobody would walk home.|เขาเล่าเรื่องผีกัน แล้วก็ไม่มีใครกล้าเดินกลับบ้าน|大家讲起鬼故事，讲完谁也不敢走回家了。|怪談が始まり、誰も歩いて帰れなくなった。|귀신 이야기가 나왔고, 그 뒤로 아무도 집에 걸어가지 못했다.
+Please call back|ช่วยโทรกลับด้วย|请回电|至急れんらく乞う|연락 바람
+{friend} has lent you a pager for one night. It buzzes. An operator has typed the message word for word, very politely: “I am at the bus stop and I am not going home.”|{friend} ให้คุณยืมเพจเจอร์หนึ่งคืน มันสั่น พนักงานพิมพ์ข้อความมาตรงทุกคำ สุภาพมาก “ฉันอยู่ที่ป้ายรถเมล์ และจะไม่กลับบ้าน”|{friend}把传呼机借给你一晚。它响了。接线员把留言一字不差、客客气气地打了过来：“我在公车站，我不回家了。”|{friend}がポケベルを一晩貸してくれた。それが震えた。オペレーターが一言一句ていねいに打ってくれている。「バス停にいます。家には帰りません」|{friend}이 삐삐를 하룻밤 빌려주었다. 삐삐가 울렸다. 교환원이 한 글자도 빼지 않고 공손하게 쳐 보냈다. “버스 정류장에 있어. 집에 안 갈 거야.”
+Go to the bus stop|ไปหาที่ป้ายรถเมล์|去公车站|バス停へ行く|버스 정류장으로 간다
+You sat together until the last bus. {friend} went home after you did.|คุณนั่งด้วยกันจนรถเที่ยวสุดท้าย {friend} กลับบ้านหลังคุณกลับแล้ว|你们一直坐到末班车。{friend}是在你走了以后才回家的。|終バスまで並んで座った。{friend}はあなたが帰ったあとで家に帰った。|막차 시간까지 함께 앉아 있었다. {friend}은 네가 간 뒤에 집에 갔다.
+Ring the shop beside the bus stop|โทรไปร้านข้างป้ายรถเมล์|打到车站旁的小店|バス停の横の店に電話する|버스 정류장 옆 가게에 전화한다
+You shouted it to a noodle seller, who passed it on. You chose very short words.|คุณต้องตะโกนฝากแม่ค้าก๋วยเตี๋ยวไปบอก คุณเลือกใช้คำสั้นมาก|你得大声请卖面的人转告。你挑了很短的话。|麺屋の人に大声で言づてを頼んだ。ごく短い言葉を選んだ。|국수 장수에게 큰 소리로 전해 달라고 했다. 너는 아주 짧은 말을 골랐다.
+Tell an adult|บอกผู้ใหญ่|告诉大人|大人に話す|어른에게 알린다
+{friend} got home safely and did not lend you anything again for a year.|{friend} ถึงบ้านปลอดภัย และไม่ให้คุณยืมอะไรอีกเลยเป็นปี|{friend}平安回了家，之后一年什么也没再借给你。|{friend}は無事に帰った。それから一年、何も貸してくれなかった。|{friend}은 무사히 집에 갔고, 그 뒤 일 년 동안 너에게 아무것도 빌려주지 않았다.
+The first gold|เหรียญทองเหรียญแรก|第一枚金牌|初めての金メダル|첫 금메달
+A Thai boxer is in the final in Atlanta. Somebody’s television has been carried out to the lane. Your mock exam is at eight.|นักชกไทยเข้าชิงเหรียญทองที่แอตแลนตา มีคนยกโทรทัศน์ออกมาตั้งกลางซอย แปดโมงเช้าคุณมีสอบจำลอง|一位泰国拳手在亚特兰大打决赛。有人把电视搬到了巷子里。你八点要模拟考。|タイのボクサーがアトランタで決勝に出る。誰かが路地にテレビを出した。模擬試験は八時からだ。|태국 복서가 애틀랜타에서 결승에 올랐다. 누군가 텔레비전을 골목에 내놓았다. 모의고사는 여덟 시다.
+Watch every round|ดูให้ครบทุกยก|每一回合都看|全ラウンド見る|모든 라운드를 본다
+Strangers lifted you off your feet. You answered question one with your ears still ringing.|คนที่ไม่รู้จักกันยกคุณลอยขึ้น คุณตอบข้อหนึ่งทั้งที่หูยังอื้อ|不认识的人把你抛了起来。答第一题时你耳朵还在嗡嗡响。|知らない人があなたを抱え上げた。第一問を解くときもまだ耳が鳴っていた。|낯선 사람들이 너를 번쩍 들어 올렸다. 1번 문제를 풀 때도 귀가 울렸다.
+Shut the window and study|ปิดหน้าต่างอ่านหนังสือ|关上窗温书|窓を閉めて勉強する|창문을 닫고 공부한다
+You knew the result from the noise. You have been asked many times where you were.|ฟังเสียงก็รู้ผล มีคนถามคุณอีกหลายครั้งว่าตอนนั้นอยู่ที่ไหน|听声音你就知道了结果。后来很多次有人问你那时在哪儿。|騒ぎで結果はわかった。あのときどこにいたかと、何度も聞かれることになる。|함성만 듣고 결과를 알았다. 그때 어디 있었느냐는 질문을 여러 번 받게 되었다.
+Take your book out to the lane|หอบหนังสือออกไปอ่านกลางซอย|抱着书到巷子里看|本を持って路地に出る|책을 들고 골목으로 나간다
+You read the same page for three rounds. It did not come up.|คุณอ่านหน้าเดิมอยู่สามยก ข้อสอบไม่ออกหน้านั้น|三个回合你都在看同一页。那一页没考。|三ラウンドのあいだ同じページを読んでいた。そこは出なかった。|세 라운드 내내 같은 쪽을 읽었다. 거기서는 문제가 안 나왔다.
+Sixteen tiny stickers|สติกเกอร์จิ๋วสิบหกดวง|十六张小贴纸|十六枚の小さなシール|작은 스티커 열여섯 장
+A new booth at the mall prints your face sixteen times on stickers. {friend} wants you both in it, and paying would take your bus fare too.|ตู้ใหม่ในห้างพิมพ์หน้าคุณเป็นสติกเกอร์สิบหกดวง {friend} อยากให้ถ่ายด้วยกัน แต่ถ้าจ่าย ก็จะไม่เหลือค่ารถกลับบ้าน|商场里新来了一台机器，能把你的脸印成十六张贴纸。{friend}想两个人一起拍，可要是付了钱，回家的车钱也没了。|モールの新しい機械は顔を十六枚のシールにする。{friend}は二人で撮りたがっているが、払えば帰りのバス代もなくなる。|쇼핑몰의 새 기계는 얼굴을 스티커 열여섯 장으로 뽑아 준다. {friend}은 둘이 찍고 싶어 하는데, 돈을 내면 집에 갈 버스비까지 없어진다.
+Get in the booth and walk home|เข้าตู้ แล้วเดินกลับบ้าน|进去拍，走路回家|撮って、歩いて帰る|사진을 찍고 걸어서 집에 간다
+One sticker is still on the inside of a drawer. The colours have gone orange.|ยังมีดวงหนึ่งติดอยู่ข้างในลิ้นชัก สีกลายเป็นส้มไปแล้ว|有一张还贴在某个抽屉里面。颜色已经发橙了。|一枚は今も引き出しの内側に貼ってある。色はオレンジに変わった。|한 장은 아직도 서랍 안쪽에 붙어 있다. 색은 주황빛이 되었다.
+Keep the bus fare|เก็บค่ารถไว้|车钱留着|バス代は残す|버스비를 남긴다
+{friend} did it alone and gave you one anyway.|{friend} ถ่ายคนเดียว แล้วก็ยังแบ่งให้คุณดวงหนึ่ง|{friend}一个人拍了，还是给了你一张。|{friend}は一人で撮って、それでも一枚くれた。|{friend}은 혼자 찍고도 너에게 한 장을 주었다.
+Borrow from the woman at the noodle stall|ยืมเงินป้าร้านก๋วยเตี๋ยว|跟卖面的阿姨借钱|麺屋のおばさんに借りる|국숫집 아주머니에게 빌린다
+You paid it back in two weeks. The second half was in coins.|สองอาทิตย์ก็ใช้คืนหมด ครึ่งหลังเป็นเหรียญ|两个星期还清了。后一半还的是硬币。|二週間で返した。後の半分は硬貨だった。|2주 만에 갚았다. 나머지 절반은 동전이었다.
+Thirty-six pictures|สามสิบหกรูป|三十六张|三十六枚|서른여섯 장
+On the school trip you have a borrowed camera and one roll of film. There is one frame left, and both the sea and {friend} asleep on the bus are in front of you.|ไปทัศนศึกษา คุณมีกล้องที่ยืมมากับฟิล์มหนึ่งม้วน เหลือรูปเดียว ตรงหน้ามีทั้งทะเล และ {friend} ที่หลับอยู่บนรถ|学校旅行，你有一台借来的相机和一卷胶卷。只剩一张了，眼前既有大海，也有在车上睡着的{friend}。|遠足に、借りたカメラとフィルム一本。残りは一枚。目の前には海と、バスで眠る{friend}がいる。|수학여행에 빌린 카메라와 필름 한 통을 가져왔다. 남은 건 한 장, 눈앞에는 바다도 있고 버스에서 잠든 {friend}도 있다.
+Take {friend} asleep|ถ่าย {friend} ตอนหลับ|拍睡着的{friend}|寝ている{friend}を撮る|잠든 {friend}을 찍는다
+The prints came back a week later. {friend} took that one and has never said where it is.|อาทิตย์หนึ่งรูปก็ออกมา {friend} หยิบใบนั้นไป และไม่เคยบอกว่าเก็บไว้ที่ไหน|一个星期后照片洗出来了。{friend}拿走了那一张，从没说过放在哪儿。|一週間後に写真ができた。{friend}はその一枚を持っていき、どこにあるか一度も言わない。|일주일 뒤 사진이 나왔다. {friend}은 그 한 장을 가져갔고, 어디 있는지 한 번도 말하지 않았다.
+Take the sea|ถ่ายทะเล|拍大海|海を撮る|바다를 찍는다
+It came back grey with a thin line across it. You remember it as blue.|ได้รูปสีเทามีเส้นบาง ๆ พาดกลาง ในความจำของคุณมันเป็นสีฟ้า|洗出来灰蒙蒙的，中间一道细线。在你记忆里它是蓝的。|灰色で、細い線が一本入っていた。記憶の中では青い。|회색에 가는 줄이 하나 그어져 나왔다. 네 기억 속에서는 파랗다.
+Save the last one|เก็บรูปสุดท้ายไว้|最后一张留着|最後の一枚は残しておく|마지막 한 장은 남겨 둔다
+The roll stayed in the camera until the owner developed it. There is a picture of their cat.|ฟิล์มค้างอยู่ในกล้องจนเจ้าของเอาไปล้าง มีรูปแมวของเขาอยู่ด้วย|胶卷一直留在相机里，直到主人拿去冲洗。里面还有一张他家的猫。|フィルムは持ち主が現像するまでカメラに残った。その人の猫の写真も入っている。|필름은 주인이 현상할 때까지 카메라에 남아 있었다. 그 집 고양이 사진도 들어 있다.
+The request show|รายการขอเพลง|点歌节目|リクエスト番組|신청곡 방송
+The radio plays requests until midnight. You have a blank tape in, your finger on the button, and the song {friend} likes has not come on.|วิทยุเปิดเพลงตามคำขอถึงเที่ยงคืน คุณใส่เทปเปล่าไว้แล้ว นิ้ววางอยู่บนปุ่ม เพลงที่ {friend} ชอบยังไม่มา|电台点歌节目播到午夜。空白磁带放好了，手指搭在按键上，{friend}喜欢的那首歌还没来。|ラジオのリクエストは夜中の十二時まで。空のテープを入れ、指はボタンの上。{friend}の好きな曲はまだかからない。|라디오 신청곡은 자정까지다. 빈 테이프를 넣고 손가락을 버튼에 올려놓았는데, {friend}이 좋아하는 노래는 아직 안 나온다.
+Ring the station and ask for it|โทรไปขอเพลง|打电话去点|局に電話してリクエストする|방송국에 전화해 신청한다
+The host said your name wrong on air. It is on the tape.|ดีเจอ่านชื่อคุณผิดออกอากาศ และมันติดอยู่ในเทป|主持人在节目里把你的名字念错了。这也录进了磁带。|司会者は放送であなたの名前を読み違えた。それもテープに入っている。|진행자가 방송에서 네 이름을 틀리게 읽었다. 그것도 테이프에 담겼다.
+Stay up until it comes|อดตาหลับขับตานอนรอ|熬夜等到它出来|かかるまで起きている|나올 때까지 안 자고 기다린다
+It came at five to twelve, with the host talking over the start.|เพลงมาตอนห้าทุ่มห้าสิบห้า ดีเจพูดทับต้นเพลง|十一点五十五分它来了，开头还压着主持人的话。|曲は十二時五分前にかかった。出だしには司会者の声がかぶっていた。|노래는 열두 시 5분 전에 나왔다. 앞부분에는 진행자 말소리가 겹쳤다.
+Record the next good one instead|อัดเพลงเพราะเพลงต่อไปแทน|改录下一首好听的|次のいい曲を代わりに録る|다음에 나오는 좋은 노래를 대신 녹음한다
+{friend} said it was the wrong song and played it until the tape wore thin.|{friend} บอกว่าผิดเพลง แล้วก็เปิดฟังจนเทปยาน|{friend}说录错歌了，然后一直听到带子都松了。|{friend}は曲が違うと言い、テープが伸びるまで聴いた。|{friend}은 그 노래가 아니라고 하더니 테이프가 늘어질 때까지 들었다.
+The hem|ทรงกระโปรง ทรงกางเกง|裤脚和裙边|丈|바짓단과 치맛단
+The fashion this term is a skirt or trousers cut the way the teachers hate. A tailor by the market will do it for your lunch money. Inspection is on Monday.|เทอมนี้ฮิตตัดกระโปรงหรือกางเกงทรงที่ครูเกลียด ช่างข้างตลาดรับทำในราคาค่าข้าวกลางวันของคุณ วันจันทร์ตรวจระเบียบ|这学期流行把裙子或裤子改成老师最讨厌的样式。市场边的裁缝肯做，价钱是你的午饭钱。星期一查仪容。|今学期のはやりは、先生がいちばん嫌う形のスカートやズボンだ。市場の仕立て屋が昼食代でやってくれる。月曜は服装検査だ。|이번 학기 유행은 선생님들이 싫어하는 모양의 치마나 바지다. 시장 옆 수선집이 점심값에 해 준다. 월요일은 복장 검사다.
+Have it cut|ไปตัด|拿去改|仕立て直してもらう|수선을 맡긴다
+The teacher unpicked one side in front of the line. You wore it like that all day, on purpose.|ครูเลาะออกข้างหนึ่งต่อหน้าแถว คุณใส่ไปทั้งอย่างนั้นทั้งวันโดยตั้งใจ|老师当着队列拆开了一边。你故意就那样穿了一整天。|先生は列の前で片側をほどいた。わざとそのまま一日じゅう着ていた。|선생님이 줄 앞에서 한쪽을 뜯었다. 너는 일부러 하루 종일 그대로 입었다.
+Roll it up after the gate|พ้นประตูโรงเรียนค่อยพับขึ้น|出了校门再卷起来|校門を出てから折り上げる|교문을 나선 뒤 걷어 올린다
+You could do it walking. So could half the school.|คุณทำได้ทั้งที่ยังเดิน เด็กครึ่งโรงเรียนก็ทำได้|你边走边卷就能卷好。半个学校的人也都会。|歩きながらできるようになった。学校の半分もそうだった。|걸으면서도 할 수 있게 되었다. 학교의 절반이 그랬다.
+Leave it as it is|ใส่อย่างเดิม|就原样穿着|そのままにしておく|그대로 입는다
+Nobody noticed you, which was the idea, mostly.|ไม่มีใครมองคุณ ซึ่งก็ตั้งใจให้เป็นอย่างนั้น เป็นส่วนใหญ่|没人注意你，这本来就是你的打算，大体上是。|誰の目にも留まらなかった。だいたいは狙いどおりだった。|아무도 너를 눈여겨보지 않았다. 대체로 바라던 대로였다.
 `.trim().split('\n').map(line=>line.split('|'));

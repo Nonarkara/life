@@ -6,7 +6,8 @@ import {clearOfRoutes,PROPS} from '../../dist/course/region3d.js';
 import {routeFixtures} from '../../dist/course/routines.js';
 import {newLife,configureLife,begin} from '../../dist/course/sim.js';
 
-const life=(seed,cls,region,birthYear,age)=>({...begin(configureLife(newLife(seed),{class:cls,region,birthYear})),age});
+// A life moved to an age by hand has answered nothing: the question the start of it asks is put away.
+const life=(seed,cls,region,birthYear,age)=>{const s=begin(configureLife(newLife(seed),{class:cls,region,birthYear}));return {...s,age,story:{...s.story,pending:null}};};
 
 test('a marker never appears before its object existed in that place',()=>{
  const m=(r,y)=>eraMarks(r,y,1);

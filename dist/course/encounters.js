@@ -22,7 +22,8 @@ import {ERA_ENCOUNTERS} from './era-scenarios.js';
 import {DIRECTOR_ENCOUNTERS,SAD_ENCOUNTERS,RECKONING} from './life-tragedies.js';
 import {ROUTE_ENCOUNTERS,BLOG_ENCOUNTERS} from './life-routes.js';
 import {HARD_ENCOUNTERS} from './life-hard.js';
-import {PICKED_ENCOUNTERS,livesAbroad} from './picked-scenes.js';
+import {PICKED_ENCOUNTERS,THEN_ENCOUNTERS,livesAbroad} from './picked-scenes.js';
+import {leftSchool} from './pivots.js';
 import {useCategories} from './life-collection.js';
 // Authored narrative rules. These effects and eligibility windows are game design,
 // not clinical, demographic or financial forecasts.
@@ -146,7 +147,7 @@ ENCOUNTERS.push(...WAVE1_ENCOUNTERS,...WAVE2_ENCOUNTERS,...REGION_ENCOUNTERS,...
 // Reigns, Many Lives, Mom and Letters from Thailand, each tagged with the
 // source it was written from. They are offered only in the years they
 // belong to, so a 1940s scene cannot happen to someone born in 1981.
-ENCOUNTERS.push(...ERA_ENCOUNTERS,...DIRECTOR_ENCOUNTERS,...SAD_ENCOUNTERS,RECKONING,...ROUTE_ENCOUNTERS,...BLOG_ENCOUNTERS,...HARD_ENCOUNTERS,...PICKED_ENCOUNTERS);
+ENCOUNTERS.push(...ERA_ENCOUNTERS,...DIRECTOR_ENCOUNTERS,...SAD_ENCOUNTERS,RECKONING,...ROUTE_ENCOUNTERS,...BLOG_ENCOUNTERS,...HARD_ENCOUNTERS,...PICKED_ENCOUNTERS,...THEN_ENCOUNTERS);
 const remembrance=ENCOUNTERS.find(e=>e.id==='remember');remembrance.max=55;
 ENCOUNTERS.push({...remembrance,id:'remember_mother',min:70,max:70});
 useCategories(id=>byIdLate(id)?.category);
@@ -169,7 +170,8 @@ export function offerEncounter(state,roll,keep=()=>true){
  // Offer-time gates. They are not eligibility rules, so a save that already met the scene stays valid.
  // The labourer's road opens at twenty, after the answers at fifteen that lead to it; a classroom bully is not met by someone who has left school.
  const grandmotherToCome=s=>raisedByGrandmother(s)&&!s.story.seen.some(e=>e.id==='m_grandmother');
- const OFFER={pick_leaving:s=>!livesAbroad(s),pick_ticket:livesAbroad,
+ const atSchool=s=>!leftSchool(s);
+ const OFFER={y15_uniform:atSchool,y15_film:atSchool,y15_medal:atSchool,y10_album:atSchool,y10_case:atSchool,y10_comic:atSchool,y10_bands:atSchool,pick_leaving:s=>!livesAbroad(s),pick_ticket:livesAbroad,
   // {friend} is one person: somebody who shared your office is not met again as a surprise behind a counter,
   // and a desk beside the toilet is behind you once you have had the one by the window.
   ...Object.fromEntries(['back_pen','back_kerb','back_wall'].map(id=>[id,s=>!s.story.seen.some(e=>e.id==='pick_list'||e.id==='pick_rows')])),m_grandparent:s=>!raisedByGrandmother(s),l_funeral:s=>!grandmotherToCome(s),b_left_behind:s=>siblingList(s).length>0,b_south_market:s=>s.age>=40,b_street_clear:s=>s.age>=35,g_rolex:s=>s.age>=40,b_divorce_papers:s=>together(s),parenthood:s=>together(s),commitment:s=>!proposesFirst(s),proposal_first:s=>!s.story.seen.some(e=>e.id==='commitment'),r_border_pm_1:s=>s.age>=20,bully:s=>s.age<20||['school','college'].includes(s.history?.at(-1)?.pathway)};
@@ -185,7 +187,8 @@ export function offerEncounter(state,roll,keep=()=>true){
  let priority=Math.min(...eligible.map(e=>e.priority??2));let pool=eligible.filter(e=>(e.priority??2)===priority);
  if(priority===2&&pool.some(e=>e.urgent&&!state.story.seen.some(s=>s.id===e.id)&&state.age>=e.max-10))pool=pool.filter(e=>e.urgent&&!state.story.seen.some(s=>s.id===e.id));
  // A first-in-line encounter with time left is sometimes held back a station, so lives do not all open the same way.
- if(priority===1&&pool.every(e=>e.max>state.age)&&(roll*997)%1<.35){const rest=eligible.filter(e=>(e.priority??2)>1);if(rest.length){priority=Math.min(...rest.map(e=>e.priority??2));pool=rest.filter(e=>(e.priority??2)===priority);}}
+ // At fifteen the year's own things share the station with the story beat instead of waiting behind it.
+ if(priority===1&&(pool.every(e=>e.max>state.age)&&(roll*997)%1<.35||state.age===15&&pool.every(e=>e.id==='teen_boundaries')&&eligible.some(e=>e.born1981)&&(roll*997)%1<.65)){const rest=eligible.filter(e=>(e.priority??2)>1);if(rest.length){priority=Math.min(...rest.map(e=>e.priority??2));pool=rest.filter(e=>(e.priority??2)===priority);}}
  // The databank draws its own lot: a life meets ordinary things as well as the famous ones. Story beats (priority 1), recovery and class urgency are never displaced.
  if(priority===2&&pool.some(e=>e.director)){
   const directed=pool.filter(e=>e.director),anchor=directed.filter(e=>e.arcBeat);
@@ -197,7 +200,8 @@ export function offerEncounter(state,roll,keep=()=>true){
   if(!pool.length)pool=directed;
  }
  const bank=eligible.filter(e=>e.bank),open=priority===2||priority===0&&pool.every(e=>e.year&&!e.bank);
- if(bank.length&&open&&!pool.some(e=>e.urgent||e.director)){
+ // A childhood in 1991 is drawn evenly: the bank does not take three turns in four from the year's own things.
+ if(bank.length&&open&&!pool.some(e=>e.urgent||e.director||e.born1981)){
   if((roll*7919)%1<(priority===2?BANK_SHARE.quiet:BANK_SHARE.history)){const macro=bank.filter(e=>e.macro);pool=macro.length&&(roll*104729)%1<BANK_SHARE.macro?macro:bank;}
   else{const rest=pool.filter(e=>!e.bank);if(rest.length)pool=rest;}
  }

@@ -136,6 +136,67 @@ export const PICKED_ENCOUNTERS=[
   O('close','Close the shop and keep the list',{wellbeing:-4},'You have never lost an umbrella since.'),
   O('open','Open the door in the mornings',{wellbeing:15,skills:{eq:3,craft:2}},'The tenth came in the rains with a child and a birdcage. You moved your bed over. You gave her the chair.')])
 ];
+// Ten and fifteen. Everyone is that age in 1991 and 1996, so these are the things of those two years;
+// which of them a life meets is drawn by lot among everything else that station can hold.
+const then=(age,id,category,title,prompt,options,extra={})=>({id,category,min:age,max:age,born1981:true,...(age<15?{child:true}:{}),...extra,eligible:s=>!!s.intake?.class&&birthYearOf(s)===BIRTH_YEAR,title,prompt,options});
+export const THEN_ENCOUNTERS=[
+ then(10,'y10_tape','connection','Side B','You borrowed a tape from {friend} and the player at home has eaten half of it. The brown ribbon is all over the floor. {friend} wants it back tomorrow.',[
+  O('wind','Wind it back with a pencil',{skills:{craft:2}},'It played, with one bend in the second song. {friend} still sings that line the bent way.'),
+  O('tell','Take it back as it is and say what happened',{wellbeing:-2,skills:{eq:2}},'{friend} looked at the ribbon for a long time, then said the second song was the bad one anyway.'),
+  O('buy','Spend your own money on a new one',{cash:-35,wellbeing:2,skills:{drive:1}},'The new one had a different picture on the cover. {friend} noticed, and said nothing.')]),
+ then(10,'y10_march','family','No cartoons this Saturday','Every channel is showing the same picture and the radio plays marching songs. The cartoon should be on. The grown-ups have stopped talking.',[
+  O('ask','Ask what has happened',{skills:{iq:2},wellbeing:-1},'You were told it was nothing for children. You listened from behind the door and learned the word for it.'),
+  O('out','Go out and play',{wellbeing:3,skills:{physique:1}},'The lane looked the same as always. At dusk a neighbour made everyone go in early.'),
+  O('wait','Sit in front of the set until it comes back',{skills:{drive:1}},'The cartoon did not come back until the next week. You can still hum the march.')]),
+ then(10,'y10_coins','family','Three one-baht coins','Someone you love is working far away and has given you the number of a dormitory. The telephone by the shop takes coins, and a man at the other end says to wait.',[
+  O('wait','Feed it your last coin and wait',{cash:-3,wellbeing:4},'You heard running on a concrete stair. There was time to say your school marks and one other thing.'),
+  O('write','Hang up and write a letter',{cash:-2,skills:{iq:1,eq:1}},'You drew the house at the bottom. The answer came back with a banknote folded inside.'),
+  O('home','Keep the coins for a snack',{wellbeing:-3},'The fried bananas were good. You did not say you had not called.')]),
+ then(10,'y10_album','school','The last sticker','Your album needs one sticker, number forty-seven. A bigger child has two of them and wants your whole spare pile for one.',[
+  O('trade','Give the whole pile',{wellbeing:4,flag:'album_full'},'The album was full for one afternoon. Then somebody brought out a new album.'),
+  O('half','Offer half and walk away',{skills:{eq:2}},'You were at the gate when your name was called.'),
+  O('draw','Draw number forty-seven yourself',{skills:{craft:3}},'It fooled nobody. Three children asked you to draw theirs.')]),
+ then(10,'y10_case','school','The pencil case with buttons','A new pencil case is going round the class. It opens on both sides and a sharpener jumps out when you press a button. Yours is a plastic bag with a knot.',[
+  O('ask','Ask at home for one',{cash:-90,wellbeing:2},'It arrived before the exams, on one side only. The button stuck by the second week.'),
+  O('press','Ask to press the buttons',{wellbeing:1,skills:{eq:2}},'You were allowed two presses. After that you were the one who looked after it at break.'),
+  O('bag','Keep your bag and say you like it',{skills:{drive:2},wellbeing:-1},'By the end of term you nearly did.')]),
+ then(10,'y10_comic','study','Two baht a day','You have rented a comic from the shop by the school. Rain got into your bag. The last ten pages have dried into one piece.',[
+  O('show','Show the woman at the shop',{cash:-20,skills:{eq:1}},'She took the money and gave you the wrecked copy. You read the ending with a razor blade.'),
+  O('press','Iron it flat and slip it back on the shelf',{skills:{craft:2},wellbeing:-2},'It passed. You walked the long way past the shop for a month all the same.'),
+  O('tell','Tell the next reader how it ends',{wellbeing:1,skills:{iq:1}},'You made up the last ten pages. They argued when they finally read them.')]),
+ then(10,'y10_bands','health','The rope of rubber bands','The rope is at chest height and the whole class is watching. It is made of a thousand bands, and some of them are yours.',[
+  O('jump','Cartwheel over it',{health:-2,wellbeing:8,skills:{physique:3}},'Your foot cleared it and your elbow did not clear the ground. They raised the rope for you the next day.'),
+  O('hold','Hold the end for the others',{wellbeing:2,skills:{eq:2}},'You learned who counted honestly and who did not.'),
+  O('sell','Sell them your spare bands',{cash:12,wellbeing:-3,skills:{drive:2}},'By Friday you had twelve baht and no friends at break.')]),
+ then(10,'y10_dark','family','A power cut on the lane','The whole lane is dark. Somebody has lit a candle, and your homework is due in the morning.',[
+  O('candle','Finish it by the candle',{skills:{iq:2,drive:1}},'There is a drop of wax on page six. The teacher scraped it off with a fingernail and gave you the mark.'),
+  O('shadow','Make shadow animals on the wall',{wellbeing:6,skills:{craft:2}},'Someone old showed you a deer that needs both hands. You had not known they could do anything like it.'),
+  O('step','Sit on the step with the neighbours',{wellbeing:3,skills:{eq:2}},'They told a ghost story and then nobody would walk home.')]),
+ then(15,'y15_pager','connection','Please call back','{friend} has lent you a pager for one night. It buzzes. An operator has typed the message word for word, very politely: “I am at the bus stop and I am not going home.”',[
+  O('go','Go to the bus stop',{wellbeing:-2,skills:{eq:3}},'You sat together until the last bus. {friend} went home after you did.'),
+  O('call','Ring the shop beside the bus stop',{cash:-3,skills:{eq:1}},'You shouted it to a noodle seller, who passed it on. You chose very short words.'),
+  O('tell','Tell an adult',{wellbeing:-4,skills:{iq:1}},'{friend} got home safely and did not lend you anything again for a year.')]),
+ then(15,'y15_medal','health','The first gold','A Thai boxer is in the final in Atlanta. Somebody’s television has been carried out to the lane. Your mock exam is at eight.',[
+  O('watch','Watch every round',{wellbeing:10,health:-2},'Strangers lifted you off your feet. You answered question one with your ears still ringing.'),
+  O('study','Shut the window and study',{wellbeing:-5,skills:{iq:3,drive:1}},'You knew the result from the noise. You have been asked many times where you were.'),
+  O('both','Take your book out to the lane',{wellbeing:4,skills:{eq:1,iq:1}},'You read the same page for three rounds. It did not come up.')]),
+ then(15,'y15_booth','connection','Sixteen tiny stickers','A new booth at the mall prints your face sixteen times on stickers. {friend} wants you both in it, and paying would take your bus fare too.',[
+  O('booth','Get in the booth and walk home',{cash:-40,wellbeing:8},'One sticker is still on the inside of a drawer. The colours have gone orange.'),
+  O('bus','Keep the bus fare',{wellbeing:-4,skills:{drive:1}},'{friend} did it alone and gave you one anyway.'),
+  O('ask','Borrow from the woman at the noodle stall',{cash:-40,wellbeing:3,skills:{eq:2}},'You paid it back in two weeks. The second half was in coins.')]),
+ then(15,'y15_film','school','Thirty-six pictures','On the school trip you have a borrowed camera and one roll of film. There is one frame left, and both the sea and {friend} asleep on the bus are in front of you.',[
+  O('friend','Take {friend} asleep',{wellbeing:4,skills:{eq:2}},'The prints came back a week later. {friend} took that one and has never said where it is.'),
+  O('sea','Take the sea',{skills:{craft:3}},'It came back grey with a thin line across it. You remember it as blue.'),
+  O('keep','Save the last one',{skills:{drive:1}},'The roll stayed in the camera until the owner developed it. There is a picture of their cat.')]),
+ then(15,'y15_radio','work','The request show','The radio plays requests until midnight. You have a blank tape in, your finger on the button, and the song {friend} likes has not come on.',[
+  O('phone','Ring the station and ask for it',{cash:-10,skills:{craft:1,drive:2}},'The host said your name wrong on air. It is on the tape.'),
+  O('wait','Stay up until it comes',{health:-3,wellbeing:6},'It came at five to twelve, with the host talking over the start.'),
+  O('other','Record the next good one instead',{skills:{eq:1},wellbeing:2},'{friend} said it was the wrong song and played it until the tape wore thin.')]),
+ then(15,'y15_uniform','school','The hem','The fashion this term is a skirt or trousers cut the way the teachers hate. A tailor by the market will do it for your lunch money. Inspection is on Monday.',[
+  O('cut','Have it cut',{cash:-60,wellbeing:7},'The teacher unpicked one side in front of the line. You wore it like that all day, on purpose.'),
+  O('roll','Roll it up after the gate',{wellbeing:3,skills:{craft:2}},'You could do it walking. So could half the school.'),
+  O('leave','Leave it as it is',{skills:{drive:2},wellbeing:-2},'Nobody noticed you, which was the idea, mostly.')])
+];
 // The five years ahead, in things: everyone in 2524 crosses from paper to screens at the same ages.
 const YEARS={
  1991:'Cassettes, pagers, and tanks at the crossroads',
