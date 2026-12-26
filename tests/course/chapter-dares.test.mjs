@@ -8,7 +8,7 @@ import {chapterPlans} from '../../dist/course/chapter-play.js';
 import {DARES,DARE_BROKEN,DARE_KEPT,dareAt,dareOnPlan,dareTally,dealtDares,takeDare} from '../../dist/course/chapter-dares.js';
 import {destinations,planPlace,routine,routineContext} from '../../dist/course/routines.js';
 import {actionSymbol} from '../../dist/course/choice-symbols.js';
-import {placeNamed,plateForEncounter} from '../../dist/course/encounter-plate.js';
+import {plateForEncounter} from '../../dist/course/encounter-plate.js';
 import {rand} from '../../dist/course/rand.js';
 
 function play(seed,visit,take=true){
@@ -74,8 +74,9 @@ test('a bill nobody could foresee is not printed on the choice, and never closes
  const [e,o]=hidden[0],after=resolveEncounter({...poor,story:{...poor.story,pending:{id:e.id,age:poor.age}}},o.id,.2);
  assert.ok(after.story.seen.some(x=>x.id===e.id&&x.choice===o.id));assert.ok(after.finance.available>=0);
 });
-test('a painting shows only a place the scene itself names',()=>{
- assert.equal(placeNamed({title:'Ten years on',prompt:'Your friend wants to talk about money.'}),null);
+test('a painting stands only beside a scene it was paired with',()=>{
+ assert.equal(plateForEncounter({age:30},encounterById('w1_gold')),null,'a gold necklace is not a bicycle workshop');
+ assert.equal(plateForEncounter({age:10},{id:'village-buffalo'}),null,'a buffalo is not a hospital ward');
  assert.equal(plateForEncounter({age:30},{id:'x_work',category:'work',title:'A letter',prompt:'Your friend wants to talk about money.'}),null);
  assert.equal(plateForEncounter({age:30},encounterById('b_drunk_keys')),'street-night');
 });

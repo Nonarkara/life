@@ -4,7 +4,7 @@ export function resultShare(state,{score=null,translate=x=>x,origin,now=new Date
  const base=birthURL(state,origin,now);if(!base)return null;const url=themCode?base+'&them='+encodeURIComponent(themCode(state)):base;
  const day=dailyDateFor(state,now),key=day?'Daily life {day} (UTC): reached age {age}. Ikigai {score}/100 (game). Same birth, your choices:':'Reached age {age}. Ikigai {score}/100 (game). Same birth, your choices:';
  const text=translate(key).replace('{day}',day??'').replace('{age}',String(state.age)).replace('{score}',Number.isFinite(score)?String(score):'—');
- return {title:'Life2.0',text,url};
+ return {title:'2524',text,url};
 }
 // Cancelling a native share never silently copies or downloads something instead.
 function deadline(promise,ms){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>{const error=new Error('Share operation timed out');error.name='ShareTimeout';reject(error);},ms);})]).finally(()=>clearTimeout(timer));}

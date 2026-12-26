@@ -391,8 +391,7 @@
 .almanac-body h3{font-size:calc(12px * var(--reading-scale));font-weight:600;margin:8px 0 4px;color:var(--muted,#55645c)}
 .almanac-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:3px 10px}
 .almanac-grid li{font-size:calc(12px * var(--reading-scale));line-height:1.35}
-.almanac-grid li.is-locked{color:var(--muted,#55645c);opacity:.65}
-.almanac-canonical{margin:0;padding-left:18px;display:grid;gap:3px}
+.almanac-canonical{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .almanac-canonical li{font-size:calc(12px * var(--reading-scale));line-height:1.35}
 .almanac-canonical a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
@@ -600,3 +599,6 @@ body.school-outcome-view:not(.decision-open) .world-bottom .world-tools{grid-col
   height:auto;
  }
 }
+
+/* The name is four figures, so it stands apart from the age and the year. */
+@media(min-width:721px){body.has-top-console .top-console>a,body>header>a{margin-right:8px;padding-right:12px;border-right:1px solid var(--line,#c9c4b6)}}

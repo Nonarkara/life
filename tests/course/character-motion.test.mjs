@@ -71,14 +71,14 @@ test('anime art resolves from course and bundled study routes to the same shippe
 
 test('one failed model does not suppress the other figures; all-failed loads can retry',async()=>{
  const originalFetch=globalThis.fetch,parse=GLTFLoader.prototype.parseAsync,warn=console.warn,warnings=[];let failAll=true,requests=[];
- console.warn=(...args)=>warnings.push(args);globalThis.fetch=async url=>{const id=/visitor-([abc])/.exec(String(url))[1];requests.push(id);return {ok:!failAll&&id!=='b',status:503,arrayBuffer:async()=>id};};
+ console.warn=(...args)=>warnings.push(args);globalThis.fetch=async url=>{const id=/visitor-([abc])/.exec(String(url))[1];requests.push(id);return {ok:!failAll&&id!=='a',status:503,arrayBuffer:async()=>id};};
  GLTFLoader.prototype.parseAsync=async id=>{const {json,visual}=sourceRig(id);return {scene:visual,parser:{json}};};
  try{
   assert.equal(await loadAnimeCast(),null);failAll=false;
-  const cast=await loadAnimeCast();assert.deepEqual(Object.keys(cast),['a','c']);assert.equal(requests.length,6);assert.equal(warnings.length,4);
-  const actor=createCharacter({sex:'female'});assert.equal(attachAnime(actor),true);actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,false);
-  actor.setLook({sex:'intersex'});actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,true,'missing matching model retains the procedural body');
-  actor.setLook({sex:'male',build:1.2});actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,false);
+  const cast=await loadAnimeCast();assert.deepEqual(Object.keys(cast),['c']);assert.equal(requests.length,4);assert.equal(warnings.length,3);
+  const actor=createCharacter({sex:'male'});assert.equal(attachAnime(actor),true);actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,false);
+  actor.setLook({sex:'female'});actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,true,'missing matching model retains the procedural body');
+  actor.setLook({sex:'intersex',build:1.2});actor.update(activity,25,2);assert.equal(actor.rig.bodyParts[0].visible,false);
   actor.anime.detach();assert.equal(actor.rig.bodyParts[0].visible,true);assert.equal(actor.anime,null);
  }finally{globalThis.fetch=originalFetch;GLTFLoader.prototype.parseAsync=parse;console.warn=warn;}
 });

@@ -1,3 +1,4 @@
+import {chapterPlans} from '../../dist/course/chapter-play.js';
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {newLife,begin,live,rand} from '../../dist/course/sim.js';
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
@@ -261,7 +262,7 @@ test('the same school-day clock takes different families to their recorded kind 
  assert.deepEqual(actions,['Tending the stall','In the garden','At work']);
 });
 
-test('fresh births expose different playable openings through age twenty',async()=>{
+test('fresh births expose different playable lives through age thirty-five',async()=>{
  const {drawBirth}=await import('../../dist/course/birth-draw.js');
  const {pendingChildChoice,chooseChild,nextChildAge}=await import('../../dist/course/childhood-choices.js');
  const openings=new Set(),scenes=new Set(),ordinaryBesideDirected=new Set();let contested=0,ordinaryWins=0;
@@ -277,24 +278,29 @@ test('fresh births expose different playable openings through age twenty',async(
    s=chooseChild(s,question.age,question.options[0].id);
   }
   s=begin(s);
-  while(s.age<=20&&s.stage==='review'){
-   for(const q of pendingPivots(s)){path.push(q.id);s=applyPivot(s,q,openOptions(q,s)[0].id);}
+  while(s.age<=60&&s.stage==='review'){
+   for(const q of pendingPivots(s)){if(s.age<=35)path.push(q.id);s=applyPivot(s,q,openOptions(q,s)[0].id);}
    const pending=s.story.pending;
    if(pending){
-    const scene=encounterById(pending.id),candidates=pending.candidates.map(encounterById);
-    path.push(scene.id);scenes.add(scene.id);
+    const scene=encounterById(pending.id),candidates=pending.candidates.map(encounterById),answers=scene.options.filter(o=>choiceAvailable(s,o));
+    if(s.age<=35){path.push(scene.id);scenes.add(scene.id);}
     if(candidates.some(e=>e.director)&&candidates.every(e=>(e.priority??2)===2)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}
-    s=resolveEncounter(s,scene.options[0].id,.5);
+    s=resolveEncounter(s,answers[Math.floor(rand(seed,s.age,'opening-answer')*answers.length)].id,.5);
    }
-   const next=live(s);assert.notEqual(next,s,'the opening can advance');s=next;
+   // Since 2524 the pick decides the scene, so the walk picks, as a player does.
+   const plans=chapterPlans(s),plan=plans[Math.floor(rand(seed,s.age,'opening-pick')*plans.length)];
+   const next=live(plan?{...s,effort:plan.effort,profile:plan.profile}:s);assert.notEqual(next,s,'the opening can advance');s=next;
   }
   openings.add(path.join('|'));
  }
  assert.ok(openings.size>=395,openings.size+' distinct openings');
+ // 2026-12-26: measured to twenty while births came from eight eras. Everyone now starts in 1981 and the scene at
+ // twenty follows the pick, so the same 90 is asked of the years through thirty-five.
  assert.ok(scenes.size>=90,scenes.size+' offered incidents, up from 86');
  // Measured as a share: callings chosen by answers now take more stations, so fewer stations are contested at all.
  // 2026-11-12: 13 of 25 before answers chose callings and all eight eras were drawn, 6 of 18 after (small sample).
  // The guard is that the pool is never locked: ordinary scenes keep winning a real share.
+ // The same walk goes on to sixty for this one: from twenty to forty a life now belongs to its picks.
  assert.ok(contested>=10&&ordinaryWins/contested>=.25,'ordinary scenes won '+ordinaryWins+' of '+contested+' stations beside a directed one');
  assert.ok(ordinaryBesideDirected.size>=5,'distinct ordinary winners '+ordinaryBesideDirected.size);
 });

@@ -69,3 +69,32 @@ export function outline(axes){
  const dirs=Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return axes.r.map((v,k)=>v*c+axes.u[k]*s);}),best=dirs.map(()=>-Infinity),kept=dirs.map(()=>null);
  return {add(x,y,z){for(let i=0;i<16;i++){const q=dirs[i],v=q[0]*x+q[1]*y+q[2]*z;if(v>best[i]){best[i]=v;kept[i]=[x,y,z];}}},points:()=>kept.filter(Boolean)};
 }
+
+// Where a point of the model lands on the picture once the camera stands at `fit`.
+export function project(points,{n,r,u},fit,{width,height}){
+ return points.map(p=>{const q=[p[0]-fit.target[0],p[1]-fit.target[1],p[2]-fit.target[2]],k=fit.dist/Math.max(1,fit.dist-dot(q,n))/fit.unit;return [width/2+dot(q,r)*k,height/2-dot(q,u)*k];});
+}
+const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+export function hull(points){
+ const p=[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),half=list=>{const h=[];for(const q of list){while(h.length>1&&cross(h.at(-2),h.at(-1),q)<=0)h.pop();h.push(q);}h.pop();return h;};
+ return p.length<3?p:[...half(p),...half(p.reverse())];
+}
+// Separating axes: a convex outline and an upright rectangle are apart when one edge of either divides them.
+export function touches(outline,box){
+ const b=[[box.x0,box.y0],[box.x1,box.y0],[box.x1,box.y1],[box.x0,box.y1]],axes=[[1,0],[0,1],...outline.map((p,i)=>{const q=outline[(i+1)%outline.length];return [q[1]-p[1],p[0]-q[0]];})];
+ const span=(pts,a)=>{const d=pts.map(p=>p[0]*a[0]+p[1]*a[1]);return [Math.min(...d),Math.max(...d)];};
+ return axes.every(a=>{const [l,h]=span(outline,a),[m,k]=span(b,a);return l<k&&m<h;});
+}
+// The model is a diamond, so the corners of the picture are empty anyway. A card that fits one of them
+// takes nothing from the model: the camera moves aside only as far as the outline needs to clear it.
+// Beside a standing column (the plan, an open record) it takes the middle of what is left, so it neither leans on
+// the column nor moves when the column grows by a line.
+export function fitBeside(points,axes,canvas,panels,{gap=16,centred=false,...lens}){
+ const w=canvas.right-canvas.left,h=canvas.bottom-canvas.top,whole={x0:0,y0:0,x1:w,y1:h},clear=clearArea(canvas,panels);
+ const boxes=panels.map(p=>({x0:p.left-canvas.left-gap,x1:p.right-canvas.left+gap,y0:p.top-canvas.top-gap,y1:p.bottom-canvas.top+gap})).filter(b=>b.x1>0&&b.x0<w&&b.y1>0&&b.y0<h);
+ for(let i=centred&&boxes.length?16:0;i<=16;i++){
+  const area=Object.fromEntries(Object.keys(whole).map(k=>[k,whole[k]+(clear[k]-whole[k])*i/16])),fit=fitCamera(points,axes,area,lens);
+  if(i===16||!boxes.length)return fit;
+  const shape=hull(project(points,axes,fit,lens));if(!boxes.some(b=>touches(shape,b)))return fit;
+ }
+}

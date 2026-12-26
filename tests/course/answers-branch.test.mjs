@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newLife,begin,live,configureLife,replay,COHORT_YEARS} from '../../dist/course/sim.js';
+import {newLife,begin,live,configureLife,replay} from '../../dist/course/sim.js';
 import {drawBirth} from '../../dist/course/birth-draw.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
 import {encounterById,resolveEncounter} from '../../dist/course/encounters.js';
@@ -27,10 +27,10 @@ test('an answer at fifteen opens a calling the birth lottery did not give',()=>{
   if(routeOf(at15)==='cadet')opened++;}
  assert.ok(opened>=50,'the officer academy opened for '+opened+' of 60');
 });
-test('a random life can be born in every historical era',()=>{
+test('every random life is born in 2524',()=>{
  let r=5;const R=()=>(r=(r*16807)%2147483647)/2147483647;const years=new Set();
  for(let i=0;i<200;i++)years.add(drawBirth({},{varied:true,random:R}).intake.birthYear);
- assert.deepEqual([...years].sort(),COHORT_YEARS.filter(y=>y<2026));
+ assert.deepEqual([...years],[1981]);
 });
 
 test('one childhood answer changes the education and cost of a replayed ordinary life',()=>{

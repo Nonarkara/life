@@ -82,8 +82,16 @@ try{
     assert.ok(Math.abs(metrics.advanceCenter-metrics.adjustCenter)<=(width===390?64:2),geometry);
     assert.ok(metrics.world>height*(width===390?(size==='extra'?.45:.43):.52),JSON.stringify(metrics));
     assert.ok(metrics.choices.every(h=>h>=44),JSON.stringify(metrics));
-    if(width===1440)assert.match(await page.locator('.year-head').textContent(),/1996/);
+    if(width===1440)/* Thai counts in B.E. */assert.match(await page.locator('.year-head').textContent(),/^2539 /);
     if(process.env.LIFE_DOCK_SHOTS)await page.screenshot({path:`${process.env.LIFE_DOCK_SHOTS}/dated-review-${width}-${size}.png`});
+    if(width>=1000){
+     // Answers are as tall as their words, and the panel ends where its words end: spare room is the world's.
+     assert.ok(metrics.choices.every(h=>h<=(size==='extra'?110:84)),'stretched answers '+geometry);
+     const spare=await page.evaluate(()=>{const plan=document.querySelector('#console-plan'),box=plan.getBoundingClientRect();
+      const bottoms=[...plan.querySelectorAll('*')].filter(el=>!el.children.length&&el.getClientRects().length&&el.textContent.trim()).map(el=>el.getBoundingClientRect().bottom);
+      return box.bottom-Math.max(...bottoms);});
+     assert.ok(spare<=40,'blank paper under the plan '+spare+' '+geometry);
+    }
     if(width===390){
      assert.ok(Math.max(...metrics.metrics)-Math.min(...metrics.metrics)<2,JSON.stringify(metrics));
      assert.ok(metrics.choices.reduce((sum,h)=>sum+h,0)<=180,geometry);
@@ -167,11 +175,11 @@ try{
     const almanac=intake.locator('#almanac-shelf details');
     await almanac.locator('summary').click();
     const lives=almanac.locator('.almanac-canonical a');
-    assert.equal(await lives.count(),16);
+    assert.equal(await lives.count(),2);
     await lives.first().click();
     await intake.locator('#birth-card[open]').waitFor();
     assert.equal(new URL(intake.url()).searchParams.get('lang'),'th');
-    const biography=translate(CANONICAL_LIVES[0].summary,'th');
+    const biography=translate(CANONICAL_LIVES.find(life=>life.birthYear===1981).summary,'th');
     await intake.waitForFunction(expected=>document.documentElement.lang==='th'&&
      document.querySelector('#birth-canonical')?.textContent.includes(expected),biography);
    }finally{await intake.close();}

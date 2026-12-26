@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Thailand era table for Life2.0. Observations carry the year they were observed in; a year without an observation is null.",
+    "description": "Thailand era table for 2524. Observations carry the year they were observed in; a year without an observation is null.",
     "sourceRule": "We do not write history from memory. Every dated fact carries the source it came from. This file is derived by scripts/derive-era-table.mjs from research/thailand-cohort-data.json (World Bank API), research/era-premodern.json and dist/course/thai-history.js. Nothing is interpolated.",
     "derivedBy": "scripts/derive-era-table.mjs",
     "tiers": {

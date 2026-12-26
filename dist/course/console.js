@@ -1,5 +1,6 @@
 import {initBucketView} from './bucket-view.js';
 import {renderPersona} from './persona-view.js';
+import {ratesFigure,yearFacts} from './year-panel.js';
 import {placeDeckAction} from './deck-action.js';
 import {renderInvestments} from './investment-view.js';
 import {t} from './i18n.js';
@@ -119,6 +120,8 @@ export function initConsole({july=false,getState,change,offerLink,isMoving=()=>f
     p.querySelector('[data-money-view='+key+']')?.focus({preventScroll:true});
    };views.append(b);}p.append(views);
   if(isMoving())p.append(element('p','Money controls reopen at your next review.','console-note'));
+  // What your own loans and savings came to after prices: it is about your money, so it stands here.
+  if(moneyView==='budget'){const facts=yearFacts(s);if(facts&&(facts.loans.length||facts.savings.length)){const fig=ratesFigure(facts,t);fig.classList.add('in-record');p.append(fig);}}
   if(moneyView==='invest'){
    const offer=!locked&&offerLink?.(s,'market');
    if(offer)views.append(offer);

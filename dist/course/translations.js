@@ -5,6 +5,7 @@ import {THAI_PHRASES} from './thai-copy.js';
 import {WAVE1_PHRASES} from './wave1-copy.js';
 import {WAVE2_PHRASES} from './wave2-copy.js';
 import {WAVE3_PHRASES} from './wave3-copy.js';
+import {PICKED_PHRASES} from './picked-copy.js';
 import {REGION_PHRASES} from './region-copy.js';
 import {THAI_PLACES_PHRASES} from './thai-places-copy.js';
 import {ENDING_PHRASES} from './ending-copy.js';
@@ -719,7 +720,7 @@ These are fictional starting conditions and authored game rules, not demographic
 Select an attribute on the diagram. ± moves a point to or from your largest other attribute. Ten points are a game constraint, not a biological law.|เลือกคุณลักษณะบนแผนภาพ ± จะย้ายแต้มไปหรือมาจากคุณลักษณะที่มากที่สุดของคุณ สิบแต้มเป็นกติกาของเกม ไม่ใช่กฎทางชีววิทยา|在图上选择一项属性。± 会从你最大的其他属性移入或移出一点。十点是游戏限制，不是生物规律。|図で属性を選ぶ。± で一番大きな他の属性と1ポイントをやりとりする。10ポイントはゲームの制約で、生物学の法則ではない。|도표에서 속성을 고르세요. ±는 가장 큰 다른 속성과 1점을 주고받습니다. 10점은 게임의 제약이지 생물학 법칙이 아닙니다.
 Continue your last life →|เล่นชีวิตล่าสุดต่อ →|继续上一次的人生 →|前回の人生を続ける →|지난 삶 이어 가기 →
 Your record stays in this browser|บันทึกของคุณอยู่ในเบราว์เซอร์นี้|你的记录保存在此浏览器中|記録はこのブラウザに保存される|기록은 이 브라우저에 남습니다
-Life2.0|Life2.0|Life2.0|Life2.0|Life2.0
+2524|2524|2524|2524|2524
 Chair session service · Screen edition 2026|บริการเซสชันเก้าอี้ · ฉบับหน้าจอ 2026|座椅体验服务 · 屏幕版 2026|チェアセッション・サービス · スクリーン版 2026|체어 세션 서비스 · 스크린판 2026
 Overview|ภาพรวม|概览|概要|개요
 How it works|ขั้นตอน|流程|ご利用の流れ|이용 방법
@@ -1313,7 +1314,7 @@ Playing on the rug|เล่นบนพรม|在地毯上玩|ラグの上で�
 You|ตัวคุณ|你|あなた|나
 Scene study|ศึกษาฉาก|场景研究|シーン比較|장면 연구
 Scene study controls|ตัวควบคุมการศึกษาฉาก|场景研究控制|シーン比較の操作|장면 연구 조작
-Play Life2.0|เล่น Life2.0|游玩 Life2.0|Life2.0 をプレイ|Life2.0 플레이
+Play 2524|เล่น 2524|游玩 2524|2524 をプレイ|2524 플레이
 Age|อายุ|年龄|年齢|나이
 Branch|เส้นทาง|分支|分岐|분기
 Moment|ช่วงเวลา|时刻|場面|순간
@@ -1348,12 +1349,12 @@ Shaded interval: fastest cash growth.|ช่วงแรเงา: เงิน�
 Hide growing world|ซ่อนโลกที่เติบโต|隐藏成长世界|成長する世界を閉じる|성장하는 세계 숨기기
 Hide detailed comparisons|ซ่อนการเปรียบเทียบโดยละเอียด|隐藏详细比较|詳しい比較を閉じる|자세한 비교 숨기기
 What if you could live your life all over again?|ถ้าคุณได้ใช้ชีวิตใหม่อีกครั้งล่ะ?|如果你能重新过一遍人生呢？|もし、もう一度人生をやり直せるなら？|인생을 처음부터 다시 살 수 있다면?
-Life2.0 — What if you could live your life all over again?|Life2.0 — ถ้าคุณได้ใช้ชีวิตใหม่อีกครั้งล่ะ?|Life2.0 — 如果你能重新过一遍人生呢？|Life2.0 — もし、もう一度人生をやり直せるなら？|Life2.0 — 인생을 처음부터 다시 살 수 있다면?
-Life2.0 — Session setup|Life2.0 — ตั้งค่าชีวิต|Life2.0 — 人生设置|Life2.0 — セッション設定|Life2.0 — 세션 설정
-Life2.0 — Immersion instructions|Life2.0 — คู่มือเข้าสู่ชีวิตจำลอง|Life2.0 — 沉浸体验指南|Life2.0 — 没入体験の手引き|Life2.0 — 몰입 체험 안내
-Life2.0 · 2026 · Screen edition.|Life2.0 · 2026 · รุ่นหน้าจอ|Life2.0 · 2026 · 屏幕版|Life2.0 · 2026 · スクリーン版|Life2.0 · 2026 · 화면 버전
-Continue Life2.0 →|เล่น Life2.0 ต่อ →|继续 Life2.0 →|Life2.0 を続ける →|Life2.0 계속하기 →
-Opening Life2.0…|กำลังเปิด Life2.0…|正在打开 Life2.0…|Life2.0 を開いています…|Life2.0 여는 중…
+2524 — What if you could live your life all over again?|2524 — ถ้าคุณได้ใช้ชีวิตใหม่อีกครั้งล่ะ?|2524 — 如果你能重新过一遍人生呢？|2524 — もし、もう一度人生をやり直せるなら？|2524 — 인생을 처음부터 다시 살 수 있다면?
+2524 — Session setup|2524 — ตั้งค่าชีวิต|2524 — 人生设置|2524 — セッション設定|2524 — 세션 설정
+2524 — Immersion instructions|2524 — คู่มือเข้าสู่ชีวิตจำลอง|2524 — 沉浸体验指南|2524 — 没入体験の手引き|2524 — 몰입 체험 안내
+2524 · 2026 · Screen edition.|2524 · 2026 · รุ่นหน้าจอ|2524 · 2026 · 屏幕版|2524 · 2026 · スクリーン版|2524 · 2026 · 화면 버전
+Continue 2524 →|เล่น 2524 ต่อ →|继续 2524 →|2524 を続ける →|2524 계속하기 →
+Opening 2524…|กำลังเปิด 2524…|正在打开 2524…|2524 を開いています…|2524 여는 중…
 Life console|คอนโซลชีวิต|人生控制台|人生コンソール|인생 콘솔
 Life sections|ส่วนต่าง ๆ ของชีวิต|人生栏目|人生の項目|인생 항목
 Plan|แผน|计划|計画|계획
@@ -2660,7 +2661,7 @@ Birth text and link|ข้อความและลิงก์การเก
 `.trim().split('\n').map(line=>line.split('|')));
 phrases.push(['Try again','ลองอีกครั้ง','重试','もう一度試す','다시 시도']);
 phrases.push(['No recorded history','ยังไม่มีประวัติที่บันทึกไว้','尚无历史记录','記録された履歴はありません','기록된 이력이 없습니다']);
-phrases.push(['In Life2.0, I was born in {place}, into {home}. About 1 in {n} game births begin like this.','ใน Life2.0 ชีวิตนี้เกิดที่ {place} ใน {home} การเกิดในเกมประมาณ 1 ใน {n} ครั้งเริ่มต้นแบบนี้','在 Life2.0 中，我出生于{place}，来自{home}。游戏中约每 {n} 次出生有一次这样开始。','Life2.0で、{place}の{home}に生まれました。ゲームでは約{n}回に1回の始まりです。','Life2.0에서 {place}의 {home}에 태어났습니다. 게임에서 약 {n}번 중 한 번은 이렇게 시작합니다.']);
+phrases.push(['In 2524, I was born in {place}, into {home}. About 1 in {n} game births begin like this.','ใน 2524 ชีวิตนี้เกิดที่ {place} ใน {home} การเกิดในเกมประมาณ 1 ใน {n} ครั้งเริ่มต้นแบบนี้','在 2524 中，我出生于{place}，来自{home}。游戏中约每 {n} 次出生有一次这样开始。','2524で、{place}の{home}に生まれました。ゲームでは約{n}回に1回の始まりです。','2524에서 {place}의 {home}에 태어났습니다. 게임에서 약 {n}번 중 한 번은 이렇게 시작합니다.']);
 // Reviewed scope: authored background choices and intake qualifications.
 phrases.push(...String.raw`
 The family wants a rescue|ครอบครัวขอความช่วยเหลือ|家里需要援助|家族からの援助の頼み|가족이 도움을 청한다
@@ -2855,7 +2856,7 @@ Born the year Saigon and Vientiane fell, with the 1976 Thammasat massacre a year
 1997 · Born into the Crisis|1997 · เกิดในวิกฤต|1997 · 生于危机之年|1997年・危機の年に生まれて|1997년 · 위기 속에서 태어나
 Born 1997|เกิด ค.ศ. 1997|生于1997年|1997年生まれ|1997년생
 Born the year the baht floated and the IMF came; your parents plan around that, and you reach 29 in 2026.|เกิดในปีที่บาทลอยตัวและไอเอ็มเอฟเข้ามา พ่อแม่วางแผนอนาคตโดยมีเรื่องนี้อยู่ในใจ และคุณจะอายุ 29 ในปี 2026|生于泰铢浮动、国际货币基金组织介入的那一年；父母的规划都绕着这件事，到2026年你29岁。|バーツが変動相場制に移り、IMFが入った年に生まれる。両親はそれを前提に将来を考え、2026年には29歳になる。|바트가 변동환율제로 바뀌고 IMF가 들어온 해에 태어난다. 부모는 그것을 전제로 계획을 세우고, 2026년에 당신은 29세가 된다.
-1981 · Pre-Skytrain Bangkok (Gen Y)|1981 · กรุงเทพฯ ก่อนยุครถไฟฟ้า (เจนวาย)|1981 · 轻轨开通前的曼谷（Y世代）|1981年・BTS開通前のバンコク（Y世代）|1981년 · 지상철 개통 이전의 방콕(Gen Y)
+1981 · Before the Skytrain (Gen Y)|1981 · ก่อนยุครถไฟฟ้า (เจนวาย)|1981 · 轻轨开通之前（Y世代）|1981年・BTS開通前（Y世代）|1981 · BTS 개통 전 (Y세대)
 Born 1981|เกิด ค.ศ. 1981|生于1981年|1981年生まれ|1981년생
 Grow up with potholed soi lanes, afternoon TVB dramas, black-market VHS tapes, one household landline and a US Robotics dial-up modem; turn 16 during the 1997 crisis and reach 45 in 2026.|เติบโตมากับถนนซอยขรุขระ ละครทีวีบียามบ่าย ม้วนวิดีโอซูม โทรศัพท์บ้านสายเดียว และโมเด็มต่อเน็ต อายุครบ 16 ปีในปีวิกฤต 1997 และก้าวสู่วัย 45 ปีในปี 2026|伴着坑洼巷弄、午后港剧、盗版录像带、家里唯一一条固定电话线与拨号调制解调器长大；1997年危机时年满16岁，并在2026年步入45岁。|舗装の荒れた路地、午後の香港ドラマ、海賊版ビデオ、家に一本の固定電話とダイヤルアップモデムとともに育ち、1997年危機の年に16歳、2026年に45歳を迎えます。|울퉁불퉁한 골목길, 오후의 홍콩 드라마, 해적판 비디오테이프, 집 전화 한 회선과 전화접속 모뎀과 함께 자라며 1997년 위기 때 16세, 2026년에 45세가 됩니다.
 1990 · Analog-to-Digital Transition|1990 · ยุคเปลี่ยนผ่านอนาล็อกสู่ดิจิทัล|1990 · 模拟向数字过渡年代|1990年・アナログからデジタルへの移行期|1990년 · 아날로그에서 디지털로의 전환기
@@ -2864,8 +2865,8 @@ Childhood during the 1997 crisis and the 1999 BTS Skytrain opening; enter adulth
 2026 · Present-Day Scenario|2026 · ยุคปัจจุบัน|2026 · 当代背景|2026年・現代シナリオ|2026년 · 현대 시나리오
 Born 2026|เกิด ค.ศ. 2026|生于2026年|2026年生まれ|2026년생
 Begin in contemporary Thailand with electric rail lines, cashless QR stalls and an aging society.|เริ่มต้นชีวิตในประเทศไทยยุคปัจจุบัน ท่ามกลางรถไฟฟ้าหลายสาย ร้านค้ารับจ่ายคิวอาร์โค้ด และสังคมสูงวัย|在多条轨道交通、扫码支付街摊与老龄化社会并存的当代泰国开启一生。|都市鉄道網、QR決済の屋台、高齢化社会が進む現代のタイから人生を始めます。|전철 노선망과 QR 결제 노점, 고령화 사회가 일상이 된 현대 태국에서 삶을 시작합니다.
-Age {n} · {year}|อายุ {n} ปี · ค.ศ. {year}|{n}岁 · {year}年|{n}歳・{year}年|{n}세 · {year}년
-Year {year} · age {age} · {badge}|ปี ค.ศ. {year} · อายุ {age} ปี · {badge}|{year}年 · {age}岁 · {badge}|{year}年・{age}歳・{badge}|{year}년 · {age}세 · {badge}
+Age {n} · {year}|อายุ {n} ปี · พ.ศ. {year}|{n}岁 · {year}年|{n}歳・{year}年|{n}세 · {year}년
+Year {year} · age {age} · {badge}|ปี พ.ศ. {year} · อายุ {age} ปี · {badge}|{year}年 · {age}岁 · {badge}|{year}年・{age}歳・{badge}|{year}년 · {age}세 · {badge}
 Thailand over time · 1949–2026|ประเทศไทยตามกาลเวลา · 1949–2026|岁月中的泰国 · 1949–2026|時代とともに変わるタイ・1949–2026|시간에 따른 태국의 변화 · 1949–2026
 Historical streetscape, transport and media across seven decades of modern Thailand.|ภาพถนน การเดินทาง และสื่อในชีวิตประจำวันตลอดเจ็ดทศวรรษของไทยยุคใหม่|现代泰国七十年间的街景、交通与日常媒介变迁。|現代タイの70年にわたる街並み、交通、メディアの変遷。|현대 태국 70년의 거리 풍경, 교통, 미디어의 변화상입니다.
 Seven eras of Thailand (1949–2026)|เจ็ดยุคสมัยของไทย (1949–2026)|泰国七个时代（1949–2026）|タイの7つの時代（1949–2026）|태국의 일곱 시대 (1949–2026)
@@ -2933,7 +2934,7 @@ Street vendors take instant QR payments and new electric rail lines reach the ou
 `.trim().split('\n').map(row=>row.split('|')));
 phrases.push(...DECISION_PHRASES);
 phrases.push(...THAI_PHRASES);
-phrases.push(...WAVE1_PHRASES,...WAVE2_PHRASES,...WAVE3_PHRASES,...REGION_PHRASES,...THAI_PLACES_PHRASES,...ENDING_PHRASES,...HISTORY_PHRASES,...ROADS_PHRASES,...PLAN_PHRASES,...TRAGEDY_PHRASES,...MORE_PHRASES,...MARKET_PHRASES,...LEAGUE_PHRASES,...JOB_PHRASES,...BANK_PHRASES);
+phrases.push(...WAVE1_PHRASES,...WAVE2_PHRASES,...WAVE3_PHRASES,...PICKED_PHRASES,...REGION_PHRASES,...THAI_PLACES_PHRASES,...ENDING_PHRASES,...HISTORY_PHRASES,...ROADS_PHRASES,...PLAN_PHRASES,...TRAGEDY_PHRASES,...MORE_PHRASES,...MARKET_PHRASES,...LEAGUE_PHRASES,...JOB_PHRASES,...BANK_PHRASES);
 phrases.push(['The object that belonged to someone','สิ่งของที่เป็นของใครบางคน','某人的物品','誰かの持ち物','누군가의 소유물']);
 phrases.push(['A small jade amulet turns up among your grandparents’ things. It has no market value, but it belonged to the person who started the family business. Keep it, or sell it for something you need?','เครื่องรางหยกเล็ก ๆ ปรากฏในของของคุณย่า คุณตา ไม่มีมูลค่าทางตลาด แต่มันเป็นของผู้เริ่มต้นธุรกิจครอบครัว เก็บไว้ หรือขายเพื่อสิ่งที่คุณต้องการ','一块小玉护身符出现在你祖辈的物品中。它没有市场价值，但它属于创办家族生意的人。保留它，还是卖掉换点你需要的东西？','小さな玉のお守りが祖父母の品の中に見つかります。市場価値はありませんが、家族のビジネスを始めた人のものでした。それを取っておくか、必要なもののために売るかです。','작은 옥 부적이 조부모님의 소지품에서 발견됩니다. 시장 가치는 없지만 가족 사업을 시작한 분의 것입니다. 간직할까요, 필요한 것을 위해 팔까요?']);
 phrases.push(['Keep it with your own things','เก็บไว้กับสิ่งของของคุณ','把它和你自己的东西放在一起','自分のものと一緒に保管する','자신의 물건과 함께 보관하세요']);
@@ -3356,13 +3357,13 @@ phrases.push(["Unrealized: {v}","ยังไม่รับรู้: {v}","未
 phrases.push(["Age {n}: a close view of the family around a baby in a cradle.","อายุ {n}: ภาพใกล้ของครอบครัวรอบทารกในเปล","{n} 岁：襁褓中婴儿与家人的近景。","{n}歳：ゆりかごの赤ちゃんと家族の近景。","{n}세: 요람의 아기와 가족의 근접 장면."]);
 phrases.push(["Age {n}: the view expands to home, neighbors and school.","อายุ {n}: ภาพขยายไปถึงบ้าน เพื่อนบ้าน และโรงเรียน","{n} 岁：视野扩展到家、邻居和学校。","{n}歳：视野は家、隣人、学校へと広がる。","{n}세: 시야가 집과 이웃, 학교로 넓어진다."]);
 phrases.push(["Buy needs {v}; sell returns {v}","การซื้อต้องมี {v}; การขายได้คืน {v}","买入需要 {v}；卖出返回 {v}","買いには {v} が必要、売りは {v} を返す","매수에는 {v}이 필요하고 매도는 {v}을 돌려준다"]);
-phrases.push(["Life2.0 could not open. Please reload to try again.","Life2.0 เปิดไม่ได้ กรุณาโหลดหน้าใหม่เพื่อลองอีกครั้ง","Life2.0 无法打开。请重新加载页面再试一次。","Life2.0 を開けませんでした。ページを再読み込みして、もう一度お試しください。","Life2.0을 열 수 없습니다. 페이지를 새로 고쳐 다시 시도해 주세요."]);
-phrases.push(["Reload Life2.0","โหลด Life2.0 ใหม่","重新加载 Life2.0","Life2.0 を再読み込み","Life2.0 다시 불러오기"]);
+phrases.push(["2524 could not open. Please reload to try again.","2524 เปิดไม่ได้ กรุณาโหลดหน้าใหม่เพื่อลองอีกครั้ง","2524 无法打开。请重新加载页面再试一次。","2524 を開けませんでした。ページを再読み込みして、もう一度お試しください。","2524을 열 수 없습니다. 페이지를 새로 고쳐 다시 시도해 주세요."]);
+phrases.push(["Reload 2524","โหลด 2524 ใหม่","重新加载 2524","2524 を再読み込み","2524 다시 불러오기"]);
 phrases.push(["A cash reserve can meet a near-term expense. Investments can lose value, and fees reduce what you keep.","เงินสำรองรับมือระยะสั้นได้ การลงทุนอาจมีมูลค่าลดลง และค่าธรรมเนียมกินส่วนที่ได้","现金储备可以应付眼前支出。投资可能贬值，费用会减少你实际拿到的部分。","現金の予備は近い期の支出に対応できる。投資は価値が落ち、手数料は残りを減らす。","현금 예비는 가까운 시기의 지출을 감당한다. 투자는 가치가 떨어질 수 있고 수수료는 남는 몫을 줄인다."]);
 phrases.push(["Ages {a}–{b}","อายุ {a}–{b} ปี","{a}–{b} 岁","{a}〜{b}歳","{a}–{b}세"]);
 phrases.push(["Recorded:","บันทึกไว้:","已记录：","記録：","기록:"]);
 phrases.push(["Use Invest to hold a bond or equity fund; its value can fall.","ใช้แท็บลงทุนเพื่อถือกองทุนพันธบัตรหรือหุ้น มูลค่าของมันอาจลดลงได้","用“投资”持有债券基金或股票基金。它的价值可能下跌。","「投資」で債券ファンドや株式ファンドを保有します。価値は下がることもあります。","‘투자’로 채권 펀드나 주식 펀드를 보유하세요. 그 가치는 떨어질 수 있습니다."]);
-phrases.push(["Life2.0 could not open. ","Life2.0 เปิดไม่ได้ ","Life2.0 无法打开。","Life2.0 を開けませんでした。","Life2.0을 열 수 없습니다. "]);
+phrases.push(["2524 could not open. ","2524 เปิดไม่ได้ ","2524 无法打开。","2524 を開けませんでした。","2524을 열 수 없습니다. "]);
 phrases.push(["father","พ่อ","父亲","父","아버지"]);
 phrases.push(["mother","แม่","母亲","母","어머니"]);
 phrases.push(["grandmother","คุณยาย","祖母","祖母","할머니"]);
@@ -3436,7 +3437,7 @@ phrases.push(["Thailand · 1949–2026","ประเทศไทย · 1949–2
 phrases.push(["Step into a Thai life.","ก้าวเข้าสู่ชีวิตหนึ่งใต้มุมเมืองไทย","走进一段泰国人生。","ひとつのタイの人生へ踏み出す。","한 태국인의 삶으로 들어가 보세요."]);
 phrases.push(["A birth year, a household, and a lifetime unfold around you.","ปีเกิด ครอบครัว และหนึ่งชีวิตจะค่อย ๆ คลี่ออกตรงหน้าคุณ","出生年份、家庭与一整段人生将在你眼前展开。","生まれた年、家族、そしてひとつの人生が目の前に広がります。","태어난 해, 가족, 그리고 한 평생이 눈앞에 펼쳐집니다."]);
 phrases.push(["Birth record","ทะเบียนการเกิด","出生记录","出生記録","출생 기록"]);
-phrases.push(["Life2.0 · Thailand","Life2.0 · ประเทศไทย","Life2.0 · 泰国","Life2.0 · タイ","Life2.0 · 태국"]);
+phrases.push(["2524 · Thailand","2524 · ประเทศไทย","2524 · 泰国","2524 · タイ","2524 · 태국"]);
 phrases.push(["Thailand · open calendar","ประเทศไทย · ปฏิทินเปิด","泰国 · 开放年代","タイ · 自由な時代","태국 · 열린 달력"]);
 phrases.push(["Read your life record →","อ่านบันทึกชีวิตของคุณ →","阅读你的人生记录 →","人生の記録を読む →","인생 기록 읽기 →"]);
 phrases.push(["Books first while childhood passes","เรียนมาก่อนในวันที่วัยเด็กยังผ่านไป","童年时光里，先把书本放在首位","子ども時代が過ぎる間、まず本を優先する","어린 시절이 지나가는 동안 책을 먼저."]);

@@ -8,8 +8,10 @@ import {makeVisitorMaterial} from './cast-wardrobe.js';
 // endorsement implied; see anime/cast/CREDITS.txt). They only ever replace how the
 // procedural figure *looks*: the figure still decides where it stands and which
 // pose it holds, and this file copies those joint angles onto the model's bones.
-const FILES={a:{glb:'visitor-a.glb',map:'a-original.webp',png:'a-original.png',turn:Math.PI},b:{glb:'visitor-b.glb',map:'b-original.webp',png:'b-original.png',turn:0},c:{glb:'visitor-c.glb',map:'c-original.webp',png:'c-original.png',turn:Math.PI}};
-export const MODEL_FOR={female:'a',male:'c',intersex:'b'};
+const FILES={a:{glb:'visitor-a.glb',map:'a-original.webp',png:'a-original.png',turn:Math.PI},c:{glb:'visitor-c.glb',map:'c-original.webp',png:'c-original.png',turn:Math.PI}};
+// Model B is a stage costume with violet hair: nobody on a Thai street in 1995. An intersex person
+// wears the same everyday figure as the neighbours, with the build character3d gives them.
+export const MODEL_FOR={female:'a',male:'c',intersex:'c'};
 const HEIGHT=1.8,HANG=1.38;
 export const animeAssetBase=moduleURL=>new URL('../course/anime/cast/',moduleURL);
 const base=animeAssetBase(import.meta.url);

@@ -1,17 +1,30 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "052ca67f7591",
- "when": "2026-12-25T07:13:12.225Z",
+ "build": "f74f75573b3f",
+ "when": "2026-12-26T03:10:10.358Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "th",
  "counts": {
   "high": 0,
   "medium": 0,
-  "low": 0
+  "low": 2
  },
  "navRetries": 0,
  "verdict": "PASS",
- "findings": [],
+ "findings": [
+  {
+   "severity": "low",
+   "rule": "B7 hierarchy",
+   "what": "childhood-390: 390px: the title is 22px and the body is 16px — a 1.38× step (advisory: the world is the hero at 64% of the screen)",
+   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":22,\"text\":\"การตัดสินใจเล็กๆ ครั้งแรก\"}],\"hero\":0.641}"
+  },
+  {
+   "severity": "low",
+   "rule": "B7 hierarchy",
+   "what": "encounter-390: 390px: the title is 22px and the body is 16px — a 1.38× step (advisory: the world is the hero at 58% of the screen)",
+   "evidence": "{\"headings\":[{\"tag\":\"H1\",\"size\":22,\"text\":\"ทองหนึ่งบาท\"}],\"hero\":0.578}"
+  }
+ ],
  "waived": []
 }

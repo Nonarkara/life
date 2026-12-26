@@ -85,3 +85,6 @@ window.addEventListener('life-preferences',()=>render());
 window.addEventListener('life-language-ready',()=>render());
 await selectedLanguageReady().catch(()=>{});
 render();
+
+// A wide page has room for the history beside the stories; a phone keeps it folded.
+if(matchMedia('(min-width:1000px)').matches)document.querySelector('.july-timeline details').open=true;

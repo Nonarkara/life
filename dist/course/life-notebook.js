@@ -8,9 +8,9 @@ import {birthProvince} from './birth-opening.js';
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=t(text);if(cls)el.className=cls;return el;};
 const appendParts=(el,parts)=>parts.forEach((part,i)=>{if(i)el.append(document.createTextNode(' · '));el.append(node('span',part));});
 export function matchingTurn(entry,turns){return turns.find(point=>point.state.age<=entry.age&&encodeBirth(point.state)===entry.code)??null;}
-function locator(birth){
+export function locator(birth,{whole=false}={}){
  const figure=node('figure',undefined,'notebook-locator'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),province=birth?birthProvince(birth):null;
- const frame=province?(()=>{const[x,y,r,b]=province[2];return[x-12,y-12,r-x+24,b-y+24].join(' ');})():'-10 -9 224 310';svg.setAttribute('viewBox',frame);svg.setAttribute('fill-rule','evenodd');svg.setAttribute('role','img');svg.setAttribute('aria-label',t(birth?'Birthplace':'Thailand'));
+ const frame=province&&!whole?(()=>{const[x,y,r,b]=province[2];return[x-12,y-12,r-x+24,b-y+24].join(' ');})():'-10 -9 224 310';svg.setAttribute('viewBox',frame);svg.setAttribute('fill-rule','evenodd');svg.setAttribute('role','img');svg.setAttribute('aria-label',t(birth?'Birthplace':'Thailand'));
  for(const row of THAI_PROVINCES){const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',row[1]);path.setAttribute('class',row===province?'birth-province':'province');const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=row[0];path.append(title);svg.append(path);}
  const credit=node('a',birth?'Present-day · Natural Earth':'Present-day locator · Natural Earth');credit.href='https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/';const caption=node('figcaption');caption.append(credit);figure.append(svg,caption);return figure;
 }

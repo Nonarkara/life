@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { CHROME_BANDS, DENSE, BOX_FIT, VIEWPORTS, LANGUAGES, readBaseline, loadWaivers, PRIMARY_ACTION } from './lib/gate-budgets.mjs';
 import { measureSource } from './lib/page-measure.mjs';
 import { classify } from './lib/gate-rules.mjs';
+import { rankSource, pixelSource, classifyBoarding } from './lib/boarding-pass.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MEASURE_OPTS = { bands: CHROME_BANDS, dense: DENSE, maxBoxWidth: BOX_FIT.maxWidth, maxBoxHeight: BOX_FIT.maxHeight, primarySource: PRIMARY_ACTION.source };
@@ -36,6 +37,7 @@ if (process.argv[2] === '--check') {
       // that re-applies the budgets with a different key is not a check of
       // that run — it is a weaker instrument that happens to share a file.
       const { findings, waived } = classify(m, m.vw, baseline, waivers, key);
+      findings.push(...classifyBoarding(m.boarding, m.vw));
       for (const f of findings) all.push(`${key}: ${f.severity} · ${f.rule} — ${f.what}${f.evidence ? '  ' + f.evidence : ''}`);
       for (const f of waived) all.push(`${key}: waived · ${f.rule} — ${f.what}`);
     }
@@ -92,6 +94,8 @@ if (!BASE) {
 const build = async (page, stage) => page.evaluate(async stage => {
   const v = new URL(document.querySelector('script[src*=boot]').src).search; const I = m => import('/course/' + m + '.js' + v);
   const [{ newLife, begin, live }, { encounterById, resolveEncounter }, { choiceAvailable }, { pendingPivots, applyPivot, openOptions }] = await Promise.all(['sim', 'encounters', 'finance', 'pivots'].map(I));
+  if (stage.startsWith('real')) { const { configureLife } = await I('sim'), age = +stage.slice(4); let s = begin(configureLife(newLife(77), { class: 'working_class', region: 'samut-prakan', birthYear: 1975, moves: null }));
+    for (let i = 0; i < 160 && s.stage === 'review'; i++) { const p = pendingPivots(s)[0]; if (p) { const o = openOptions(p, s)[0]; if (o) { s = applyPivot(s, p, o.id); continue; } } const e = encounterById(s.story.pending?.id); if (e) { s = resolveEncounter(s, e.options.find(o => choiceAvailable(s, o)).id, .2); continue; } if (s.age === age) return s; s = live(s); } return s; }
   const seed = 11 * 7919; let s = newLife(seed);
   if (stage === 'childhood') return { ...s, progressAge: 6.05, childhood: { origin: { cash: s.cash, health: s.health, wellbeing: s.wellbeing }, choices: [], startsAt: 6 } };
   if (stage === 'birth') return { ...s, progressAge: 2.5 };
@@ -107,7 +111,9 @@ const build = async (page, stage) => page.evaluate(async stage => {
 // ---------------------------------------------------------------- -- the run
 const GPU_ARGS = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-features=Vulkan,Metal'];
 const SOFT_ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
-const stages = ['landing', 'intake', 'birth', 'childhood', 'review15', 'question', 'encounter', 'review40', 'recap'];
+// 'real10' and 'real45' are lives with a birth year, a place and a class: what a player actually sees.
+// The older fixtures have none, and for a month this sweep passed plan screens no player ever meets.
+const stages = ['landing', 'intake', 'birth', 'childhood', 'review15', 'question', 'encounter', 'review40', 'real10', 'real45', 'recap', 'record'];
 // THE LANGUAGES THIS PRODUCT SHIPS.
 //
 // A sweep that reads one language and calls the result a verdict is a verdict
@@ -172,9 +178,11 @@ try {
    const langOut = join(out, lang);
    fs.mkdirSync(langOut, { recursive: true });
    const res = {};
-   for (const stage of stages) {
-    if (only && !only.split(',').includes(stage)) continue;
-    for (const [w, h] of SIZES) {
+   // Three screens at a time: more would starve the 3D view of the time it needs to settle.
+   const queue = stages.filter(stage => !only || only.split(',').includes(stage)), wanted = [...queue];
+   await Promise.all(Array.from({ length: 3 }, async () => { for (let stage; (stage = queue.shift());) {
+    // The widths do not depend on each other, so they are read side by side.
+    await Promise.all(SIZES.map(async ([w, h]) => {
       const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
       await attachFontCache(ctx);
       const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
@@ -184,23 +192,32 @@ try {
       else {
         await go(page, BASE + '/course/'); await page.waitForTimeout(600);
         let st;
-        if (stage === 'recap') st = await page.evaluate(async () => { const v = new URL(document.querySelector('script[src*=boot]').src).search; const I = m => import('/course/' + m + '.js' + v); const [{ newLife, begin, live }, { encounterById, resolveEncounter }, { choiceAvailable }, { pendingPivots, applyPivot, openOptions }] = await Promise.all(['sim', 'encounters', 'finance', 'pivots'].map(I)); let s = begin(newLife(3 * 7919)); while (s.stage === 'review' && s.age < 80) { s = live(s); if (s.stage !== 'review') break; for (const p of pendingPivots(s)) { const os = openOptions(p, s); const o = os[3 % os.length]; if (o) s = applyPivot(s, p, o.id); } const ps = s.story?.pending; if (ps) { const os = encounterById(ps.id).options.filter(o => choiceAvailable(s, o)); s = resolveEncounter(s, os[3 % os.length].id, .2); } } return s; });
+        if (stage === 'recap' || stage === 'record') st = await page.evaluate(async () => { const v = new URL(document.querySelector('script[src*=boot]').src).search; const I = m => import('/course/' + m + '.js' + v); const [{ newLife, begin, live }, { encounterById, resolveEncounter }, { choiceAvailable }, { pendingPivots, applyPivot, openOptions }] = await Promise.all(['sim', 'encounters', 'finance', 'pivots'].map(I)); let s = begin(newLife(3 * 7919)); while (s.stage === 'review' && s.age < 80) { s = live(s); if (s.stage !== 'review') break; for (const p of pendingPivots(s)) { const os = openOptions(p, s); const o = os[3 % os.length]; if (o) s = applyPivot(s, p, o.id); } const ps = s.story?.pending; if (ps) { const os = encounterById(ps.id).options.filter(o => choiceAvailable(s, o)); s = resolveEncounter(s, os[3 % os.length].id, .2); } } return s; });
         else st = await build(page, stage);
         await page.evaluate(s => localStorage.setItem('life-course-v2', JSON.stringify(s)), st);
         await go(page, BASE + '/course/'); await page.waitForTimeout(stage === 'birth' || stage === 'childhood' ? 2500 : 2000);
       }
+      if (stage === 'record') await page.click('#ending-world-close').catch(() => {});
       await page.waitForTimeout(800);
+      // The falsifier: put a known defect back and the sweep must go red.
+      if (process.env.MSH_INJECT) await page.addStyleTag({ content: process.env.MSH_INJECT });
+      // Wait for something to measure; a page still blank after this fails below.
+      // The landing page is laid out but hidden until its language arrives, so ask about visibility too.
+      await page.waitForFunction(() => [...document.querySelectorAll('a,button')].some(e => e.checkVisibility({ visibilityProperty: true })), null, { timeout: 20000 }).catch(() => {});
       const m = await page.evaluate(measureSource(MEASURE_OPTS));
       m.errs = errs;
       // An instrument that measured nothing must not pass: a blank page is a
       // failure of the run, not a clean screen.
-      if (!m || !m.chrome || (!m.taps.length && !m.boxes.count)) throw new Error('the page rendered nothing at ' + stage + ' ' + w + 'px');
+      if (!m || !m.chrome || (!m.taps.length && !m.boxes.count)) throw new Error('the page rendered nothing at ' + stage + ' ' + w + 'px · ' + JSON.stringify(await page.evaluate(() => ({ url: location.href, ready: document.readyState, html: document.body.innerHTML.length, buttons: document.querySelectorAll('a,button').length, sheets: document.styleSheets.length, body: document.body.getBoundingClientRect().toJSON(), visibility: getComputedStyle(document.body).visibility }))) + ' chrome ' + JSON.stringify(m?.chrome) + ' ' + errs.join(' | '));
       if (renderer === 'unknown') { const r = await rendererOf(page); if (r && r !== 'no canvas') { renderer = r; software = /swiftshader|llvmpipe|software/i.test(renderer); } }
       m.renderer = renderer; m.software = software;
-      await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
+      const ranks = await page.evaluate(rankSource());
+      const shot = await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
+      m.boarding = { ...ranks, ...await page.evaluate(pixelSource(shot.toString('base64'))) };
       res[stage + '-' + w] = m; await ctx.close();
-    }
-  }
+    }));
+   } }));
+   for (const stage of wanted) for (const [w] of SIZES) { const k = stage + '-' + w, m = res[k]; delete res[k]; res[k] = m; }
    if (!Object.keys(res).length) throw new Error('nothing was measured in ' + lang + ' — refusing to report a clean capture');
 
    // ------------------------------------------------------------- classify
@@ -216,6 +233,7 @@ try {
      // the review stage are different screens, and one screen's chrome says
      // nothing about the other's.
      const { findings: f, waived: w } = classify(m, m.vw, baseline, waivers, key);
+     f.push(...classifyBoarding(m.boarding, m.vw));
      for (const x of f) findings.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
      for (const x of w) waived.push({ ...x, what: key + ': ' + x.what, evidence: x.evidence });
    }

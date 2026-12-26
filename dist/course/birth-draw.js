@@ -4,17 +4,14 @@ import {birthFits} from './housing-ladder.js';
 import {CLASS_REGIONS} from './regions.js';
 
 import {routeOf} from './life-routes.js';
-import {COHORT_YEARS} from './thai-history.js';
-// Every historical cohort the game has built, not only the first three: a random life can be born in 1955 or 1997.
-const DRAW_YEARS=COHORT_YEARS.filter(y=>y<2026);
+import {BIRTH_YEAR,COHORT_YEARS} from './thai-history.js';
 
 export function drawBirth(options={}, {previous=null, varied=false, random=Math.random}={}){
  const previousRoute=varied&&previous?routeOf(previous):null;
- const eras=DRAW_YEARS.filter(year=>year!==previous?.intake?.birthYear);
- const randomEra=options.birthYear==='historical'||(varied&&options.birthYear===undefined);
  for(let attempt=0;attempt<4000;attempt++){
   const seed=Math.floor(random()*2147483646)+1;
-  const birthYear=randomEra?eras[Math.floor(rand(seed,0,'fresh-era')*eras.length)]:options.birthYear;
+  // Every life starts in 2524. Only a link or an episode that names another year keeps it.
+  const birthYear=COHORT_YEARS.includes(Number(options.birthYear))?Number(options.birthYear):BIRTH_YEAR;
   // A fresh birth may land in any birthplace its class has, not only the ones older codes know.
   let life=configureLife(newLife(seed),{...options,birthYear});
   const places=CLASS_REGIONS[life.intake?.class];

@@ -35,16 +35,12 @@ const outcomeAccent={fight:true,sign:true,sell:true};
 
 // Map important life events (callings, turning points, shocks, historical beats)
 // to a grounded Thai ink-rig backdrop so the player's own character projects the moment.
+// Only a scene whose author chose a drawing gets one. Choosing by category put a canal house beside every
+// family outcome, a flat over a Bangkok shop included.
 export function eventMotifFor(scene){
- if(!scene?.id)return null;
- if(scene.art&&Object.hasOwn(art,scene.art))return scene.art;
- const id=scene.id;
- const important=id.startsWith('r_')||id.startsWith('b_')||id.startsWith('s_')||id.startsWith('d_')||id.startsWith('h_')||id.startsWith('family_exam')||['commitment','parenthood','mentor'].includes(id);
- if(!important)return null;
- if(id==='b_venice_east'||scene.category==='family'||['commitment','parenthood'].includes(id))return 'canal';
- if(id.startsWith('r_novice_')||id.startsWith('d_')||id.startsWith('s_')||scene.category==='health')return 'temple';
- if(scene.category==='work'||scene.category==='money')return 'street';
- return 'walk';
+ if(scene?.id==='b_venice_east')return 'canal';
+ if(scene?.id?.startsWith('r_novice_'))return 'temple';
+ return scene?.art&&Object.hasOwn(art,scene.art)?scene.art:null;
 }
 
 // The illustration is a projection of the saved answer. Reloading or replaying

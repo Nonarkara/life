@@ -1,6 +1,7 @@
 import {INTERIORS,inInterior,wallEdges} from './interior-layout.js';
 import {drawRouteMap} from './routemap.js';
-import {showPaintedCanvas} from './scene-registry.js';
+import {scenes,showPaintedCanvas} from './scene-registry.js';
+import {waitingStage,liftDrawing,SHOW_AFTER,STAY} from './waiting-drawing.js';
 import {createRendererLoader} from './renderer-loader.js';
 const renderer=createRendererLoader(()=>import('./scene3d.js'),()=>window.dispatchEvent(new Event('life-stage-art')));
 import {preferences,t} from './i18n.js';
@@ -16,7 +17,8 @@ const C={land:'#7d9764',grass:'#9caf73',sand:'#c7b582',water:'#507e82',waterLigh
 const canvasBuffer=document.createElement('canvas');canvasBuffer.width=560;canvasBuffer.height=340;
 // The first time the world is on screen, by any route (painted, 3D or the flat canvas),
 // the loading placeholder may go. Holding a surface while art decodes does not count.
-let firstPaint=false;
+let firstPaint=false,since=null,shownAt=null,arrived=false;
+const redrawIn=ms=>setTimeout(()=>window.dispatchEvent(new Event('life-stage-art')),ms);
 export function drawWorld(canvas,state,age,time,mode='world',view={}){
  const result=paintWorld(canvas,state,age,time,mode,view);
  if(!firstPaint&&!result?.held){firstPaint=true;window.dispatchEvent(new Event('life-first-frame'));}
@@ -25,12 +27,30 @@ export function drawWorld(canvas,state,age,time,mode='world',view={}){
 function paintWorld(canvas,state,age,time,mode='world',view={}){
  if(mode==='course'){showPaintedCanvas(canvas);drawRouteMap(canvas,state);return;}
  const scene3d=renderer.request();
- if(renderer.pending)return {held:true};
- if(scene3d&&scene3d.drawScene3D(canvas,state,age,time,mode,view))return;
+ if(document.body.classList.contains('july-demo')){if(renderer.pending)return {held:true};}
+ else if(!arrived){
+  const now=performance.now();if(since===null){since=now;redrawIn(SHOW_AFTER+10);}
+  const stage=waitingStage({since,shownAt,now,awaiting:renderer.awaiting});
+  if(stage==='nothing')return {held:true};
+  document.body.classList.toggle('drawing-town',stage==='drawing');
+  if(stage==='drawing'){
+   if(shownAt===null){shownAt=now;redrawIn(STAY+10);}
+   drawFlat(canvas,state,age,time,mode,view,false);
+   return {caption:'Drawing your town…'};
+  }
+ }
+ const moving=!preferences.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches,release=scene3d&&!arrived&&shownAt!==null&&moving?liftDrawing(canvas):null;
+ arrived=true;
+ if(scene3d&&scene3d.drawScene3D(canvas,state,age,time,mode,view)){const town=scenes.get(canvas)?.canvas;if(town)release?.(town);return;}
+ drawFlat(canvas,state,age,time,mode,view,true);
+}
+// The first world, drawn flat: the waiting screen, and the whole game where 3D cannot run.
+function drawFlat(canvas,state,age,time,mode,view,named){
  showPaintedCanvas(canvas);
 const context=routineContext(state,age),revealed=revealedPlaces(state,age);
 const labels=[];
-Object.assign(C,canvasWorld()??MOOD_CHORDS[lifeMoodAt(state,age)]);const portrait=state.stage==='birth'&&canvas.clientWidth<721;const bw=portrait?240:560,bh=portrait?Math.round(240*canvas.clientHeight/canvas.clientWidth):mode==='world'&&document.body.classList.contains('console-mode')?Math.max(180,Math.round(560*canvas.clientHeight/Math.max(1,canvas.clientWidth))):340;if(canvasBuffer.width!==bw||canvasBuffer.height!==bh){canvasBuffer.width=bw;canvasBuffer.height=bh;}const c=canvasBuffer.getContext('2d');c.imageSmoothingEnabled=false;c.fillStyle='#243f38';c.fillRect(0,0,bw,bh);
+Object.assign(C,canvasWorld()??MOOD_CHORDS[lifeMoodAt(state,age)]);const portrait=state.stage==='birth'&&canvas.clientWidth<721;const bw=portrait?240:560,bh=portrait?Math.round(240*canvas.clientHeight/canvas.clientWidth):mode==='world'&&document.body.classList.contains('console-mode')?Math.max(180,Math.round(560*canvas.clientHeight/Math.max(1,canvas.clientWidth))):340;if(canvasBuffer.width!==bw||canvasBuffer.height!==bh){canvasBuffer.width=bw;canvasBuffer.height=bh;}const c=canvasBuffer.getContext('2d');c.imageSmoothingEnabled=false;// While it waits for the town the drawing lies on the town's own sand: no coast to be cut by the frame.
+const sea=named?C.water:'#c3baad',wave=named?C.waterLight:sea;c.fillStyle=named?'#243f38':sea;c.fillRect(0,0,bw,bh);
 if(mode==='course'){drawRouteMap(canvas,state);return;}
 const baseZoom=(view.camera==='district'?Math.min(1,bw/440,bh/280):view.camera==='home'?3:age<10?6-age*.42:age<20?1.8-(age-10)*.01:Math.max(1.25,1.7-(age-20)*.011))*(portrait?.7:1);
 const focus=routine('player',age,time,state.profiles.at(-1)?.profile.aim??'balance',context),follow=age<6?0:.7;
@@ -45,11 +65,11 @@ function poly(v,col){c.beginPath();v.forEach((a,i)=>i?c.lineTo(...p(...a)):c.mov
 function box(x,y,z,w,d,h,top=C.paper,side=C.shade,front=C.wall){poly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]],side);poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],front);poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top);}
 function line(a,b,col,w=.4){c.beginPath();c.moveTo(...p(...a));c.lineTo(...p(...b));c.strokeStyle=col;c.lineWidth=w;c.stroke();}
 // Place names are drawn on the final canvas at a fixed screen size, above everything.
-function label(x,y,text){const m=c.getTransform().transformPoint(new DOMPoint(...p(x,y,.1)));labels.push([m.x,m.y,t(text)]);}
+function label(x,y,text){if(!named)return;const m=c.getTransform().transformPoint(new DOMPoint(...p(x,y,.1)));labels.push([m.x,m.y,t(text)]);}
 function tree(x,y){box(x,y,0,.15,.15,1.2,C.wood,C.wood,C.wood);box(x-.45,y-.45,1,1,1,.65,C.lightleaf,C.leaf,C.leaf);box(x-.25,y-.25,1.65,.6,.6,.35,C.lightleaf,C.leaf,C.leaf);}
 function building(x,y,w,d,h,name){box(x,y,0,w,d,h);poly([[x-.15,y-.15,h],[x+w+.15,y-.15,h],[x+w+.15,y+d/2,h+.5],[x-.15,y+d/2,h+.5]],C.roofLight);poly([[x-.15,y+d/2,h+.5],[x+w+.15,y+d/2,h+.5],[x+w+.15,y+d+.15,h],[x-.15,y+d+.15,h]],C.roof);poly([[x+w+.01,y,h],[x+w+.01,y+d/2,h+.5],[x+w+.01,y+d,h]],C.wall);for(let a=x+.3;a<x+w-.3;a+=.6){poly([[a,y+d+.01,.5],[a+.3,y+d+.01,.5],[a+.3,y+d+.01,1],[a,y+d+.01,1]],'#526b61');}box(x+w*.45,y+d,.02,.5,.12,.9,C.wood,C.wood,C.wood);if(age>=10)label(x+w/2,y+d+.6,name);}
 // Persistent land, coast and water exist before the camera can see them.
-poly([[-16,-6,0],[40,-6,0],[40,24,0],[-16,24,0]],C.water);for(let x=-8;x<22;x+=1.1)for(let y=-5;y<20;y+=1.8)line([x,y,.01],[x+.35,y,.01],C.waterLight,.22);
+poly([[-16,-6,0],[40,-6,0],[40,24,0],[-16,24,0]],sea);for(let x=-8;x<22;x+=1.1)for(let y=-5;y<20;y+=1.8)line([x,y,.01],[x+.35,y,.01],wave,.22);
 poly([[-3,-3,.01],[15,-3,.01],[17,1,.01],[16,15,.01],[3,17,.01],[-4,10,.01]],C.sand);
 poly([[-2.5,-2.5,.02],[14.5,-2.5,.02],[16.5,1,.02],[15.5,14.5,.02],[3,16.5,.02],[-3.5,9.5,.02]],C.land);
 for(let x=-2;x<16;x+=.6)for(let y=-2;y<15;y+=.8){if((Math.round(x*10)+Math.round(y*10))%3===0)line([x,y,.03],[x+.13,y+.06,.03],C.grass,.22);}

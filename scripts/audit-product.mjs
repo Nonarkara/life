@@ -319,13 +319,17 @@ try {
   phase('year');
   // The year is an explicit World record. Plan intentionally gives its space
   // back to the stage; measuring an unselected record is not a product failure.
+  // An open question holds the plan's column. A player sets it aside before
+  // reading a record, so the audit does too; clicking behind it proves nothing.
+  await client.evaluate(`(()=>{document.querySelector('.decision-dialog[open] .decision-set-aside')?.click();return true;})()`);
+  await new Promise(r => setTimeout(r, 600));
   await client.evaluate(`(()=>{document.querySelector('.console-nav button[aria-controls="console-world"]')?.click();return true;})()`);
   await new Promise(r => setTimeout(r, 1200));
   const year = await client.evaluate(`(()=>{const n=document.querySelector('.world-now');
     if(!n)return null;const r=n.getBoundingClientRect();
-    return {w:Math.round(r.width),h:Math.round(r.height),visible:r.width>0&&r.height>0,chart:!!n.querySelector('svg'),meters:n.querySelectorAll('.world-meter').length};})()`);
+    return {w:Math.round(r.width),h:Math.round(r.height),visible:r.width>0&&r.height>0,chart:!!n.querySelector('svg'),figures:n.querySelectorAll('.year-figures span').length};})()`);
   if (!year || !year.visible) record('console', 'high', 'the selected World record is not visible', JSON.stringify(year));
-  else if (!year.chart || year.meters < 3) record('console', 'medium', 'the year band is missing its chart or meters', JSON.stringify(year));
+  else if (!year.chart || year.figures < 2) record('console', 'medium', 'the World record is missing its drawing or its line of figures', JSON.stringify(year));
 
   await client.evaluate(`(()=>{document.querySelector('.reader-close')?.click();return true;})()`);
   const released = await client.evaluate(`({plan:document.body.dataset.consoleView==='plan',hidden:document.querySelector('.console-reader')?.hidden})`);

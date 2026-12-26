@@ -86,13 +86,13 @@
 .pamphlet .hub .wide{margin-left:auto}
 /* Shorter laptop screens: same composition, tighter rhythm. */
 @media (max-height:820px) and (min-width:721px){.pamphlet .panel,.pamphlet .detail-head,.pamphlet .grid{padding-top:20px;padding-bottom:14px}.pamphlet .spec dt,.pamphlet .spec dd{padding:5px 0}.pamphlet .route-mini{max-height:110px}.pamphlet .grid dd{padding-bottom:8px}}
-@media (max-width:1180px) and (min-width:721px){.pamphlet .brand span{display:none}.pamphlet .menu{gap:12px}.pamphlet .overview{grid-template-columns:1.15fr 1fr}.pamphlet .overview .measures{display:none}}
+@media (max-width:1180px) and (min-width:721px){.pamphlet .menu{gap:12px}.pamphlet .overview{grid-template-columns:1.15fr 1fr}.pamphlet .overview .measures{display:none}}
 /* Phone: the same pamphlet, one panel per sheet. The menu becomes a strip you swipe;
    Overview keeps only its first panel because the others have sheets of their own. */
 @media (max-width:720px){
  .pamphlet{--display:32px;--body:15px}
  .pamphlet .bar{flex-wrap:wrap;gap:0 12px;padding:8px 16px 0}
- .pamphlet .brand span{display:none}
+ .pamphlet:not(.intake-page) .bar .brand span{display:inline;font:12px/1.4 var(--sans);letter-spacing:0;text-transform:none}
  .pamphlet .bar-actions{margin-left:auto}
  .pamphlet .bar-actions .begin{display:none}
  .pamphlet .menu{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;gap:12px;padding-top:4px;font-size:14px}
@@ -266,3 +266,10 @@ body:has(.menu button[data-sheet=overview][aria-pressed=true]) .bar-actions .beg
     there. Hide the block, as the intent was. */
  .pamphlet .langs{display:none}
 }
+
+/* The boarding-pass law: the question, then the way in. The preview's age and the product name are neither. */
+.pamphlet .brand b{font-size:18px}
+.pamphlet .cover .say .actions>.begin{font-size:20px;padding:12px 22px}
+.pamphlet .cover .reel .age{font-size:18px}
+.pamphlet .cover .say .motto{font-size:clamp(32px,4vw,58px)}
+@media (max-width:720px){.pamphlet .cover .say .motto{font-size:28px}.pamphlet .cover .say .actions>.begin{font-size:18px;padding:10px 18px}}

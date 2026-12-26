@@ -161,6 +161,8 @@ export const measureSource = (opts = {}) => `(() => {
   // ---------------------------------------------------------------- chrome
   const bands = bandEls.map(({ sel, el }) => {
     if (!shown(el)) return null;
+    // A block that holds the screen's own headline is what the reader came for, not a bar around it.
+    if (el.querySelector('[data-rank="1"]')) return null;
     const r = el.getBoundingClientRect();
     const b = info.get(el);
     const cb = contentBox(b);
@@ -251,6 +253,8 @@ export const measureSource = (opts = {}) => `(() => {
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) continue;
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > docTopLimit) continue;
+    // The other record tabs wait beside this one, cut off by its panel. They are other screens.
+    if (r.left >= innerWidth || r.right <= 0) continue;
     fontSizes.push(Math.round(parseFloat(cs.fontSize)));
   }
   const sizes = [...new Set(fontSizes)].sort((a, b) => a - b);
@@ -338,9 +342,11 @@ export const measureSource = (opts = {}) => `(() => {
     .reduce((a, b) => Math.max(a, b), 0);
 
   // ---------------------------------------------------------------- scroll
+  // The tabs lie side by side in a strip: one that is off to the side is not on this screen.
+  const beside = e => { const r = e.getBoundingClientRect(); return r.right > 1 && r.left < innerWidth - 1; };
   const scrollables = [...document.querySelectorAll('body *')].filter(e => {
     const c = getComputedStyle(e);
-    return /(auto|scroll)/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 2 && laid(e);
+    return /(auto|scroll)/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 2 && laid(e) && beside(e);
   });
   const docScrolls = document.scrollingElement && document.scrollingElement.scrollHeight > document.scrollingElement.clientHeight + 2;
   let pageScroller = null;

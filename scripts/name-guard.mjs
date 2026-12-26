@@ -1,7 +1,8 @@
 // The name guard. One product, one name.
 //
-// The owner's ruling of 4 December 2026 gave this product one name, and the
-// motto is that name: "Life2.0 — What if you could live your life all over
+// The owner's ruling of 26 December 2026 names the game 2524: the Thai year, 1981, in which every
+// life begins. It retires Life2.0. The ruling of 4 December 2026 gave it one name, and the
+// motto is that name: "2524 — What if you could live your life all over
 // again?". Three older names were retired by that ruling. A retired name is
 // not deleted from the repository when it is retired; it survives in whatever
 // tag nobody re-read — a social description, a card, a dead translation row.
@@ -21,11 +22,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 
 // The one name, and the names the ruling retired.
-export const ONE_NAME = 'Life2.0 — What if you could live your life all over again?';
+export const ONE_NAME = '2524 — What if you could live your life all over again?';
 export const RETIRED = [
+  'Life2.0',
   'A playable life',
   'A life is waiting for you',
-  'Life2.0 — Session order',
+  '2524 — Session order',
 ];
 
 // The routes that must carry the one name.

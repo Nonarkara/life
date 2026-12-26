@@ -15,7 +15,7 @@ sequence changes, old saved pin ignored, real browser scene/console/settings cha
 Combinations and digital conversions copied from local Palette/data/colors.json,
 which credits mattdesl/dictionary-of-colour-combinations and dblodorn/sanzo-wada.
 These are documented digital combinations, not exact printed colours. Mood
-assignments and material mixes are Life2.0 art direction, not claims by Sanzo Wada.
+assignments and material mixes are 2524 art direction, not claims by Sanzo Wada.
 
 # Third-party notices
 

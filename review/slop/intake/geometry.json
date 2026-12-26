@@ -1,16 +1,16 @@
 {
- "target": "http://127.0.0.1:52423",
+ "target": "http://127.0.0.1:52178",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-25T07:18:22.744Z",
+ "generatedAt": "2026-12-26T03:14:16.202Z",
  "counts": {
   "S0": 0,
   "S1": 0,
   "S2": 0,
-  "advisory": 6
+  "advisory": 5
  },
  "findings": [],
  "advisory": [
@@ -18,43 +18,11 @@
    "pattern": "SP-12",
    "selector": "article>h1:nth-child(2)",
    "evidence": {
-    "spillBottom": 5,
-    "lines": 1,
-    "clips": false
-   },
-   "viewport": 390
-  },
-  {
-   "pattern": "SP-12",
-   "selector": "section>h2:nth-child(2)",
-   "evidence": {
-    "spillBottom": 4,
-    "lines": 2,
-    "clips": false,
-    "note": "tight leading: the lines nearly touch"
-   },
-   "viewport": 390
-  },
-  {
-   "pattern": "SP-12",
-   "selector": "article>h1:nth-child(2)",
-   "evidence": {
-    "spillBottom": 8,
-    "lines": 2,
-    "clips": false,
-    "note": "tight leading: the lines nearly touch"
-   },
-   "viewport": 1024
-  },
-  {
-   "pattern": "SP-12",
-   "selector": "section>h2:nth-child(2)",
-   "evidence": {
     "spillBottom": 6,
     "lines": 1,
     "clips": false
    },
-   "viewport": 1024
+   "viewport": 390
   },
   {
    "pattern": "SP-12",
@@ -65,13 +33,34 @@
     "clips": false,
     "note": "tight leading: the lines nearly touch"
    },
+   "viewport": 1024
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "button#random-life",
+   "evidence": {
+    "spillBottom": 3,
+    "lines": 1,
+    "clips": false
+   },
+   "viewport": 1024
+  },
+  {
+   "pattern": "SP-12",
+   "selector": "article>h1:nth-child(2)",
+   "evidence": {
+    "spillBottom": 14,
+    "lines": 2,
+    "clips": false,
+    "note": "tight leading: the lines nearly touch"
+   },
    "viewport": 1440
   },
   {
    "pattern": "SP-12",
-   "selector": "section>h2:nth-child(2)",
+   "selector": "button#random-life",
    "evidence": {
-    "spillBottom": 6,
+    "spillBottom": 3,
     "lines": 1,
     "clips": false
    },

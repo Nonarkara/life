@@ -1,3 +1,7 @@
+import {GAUGES} from './top-console.js';
+import {worldAt} from './world-series.js';
+import {headlinesFor} from './world-headlines.js';
+import {climateLines} from './world-voice.js';
 import {GDP_OBSERVATIONS} from './economy-data.js';
 import {economyFor,economyYears,periodEconomy,recordAt} from './economy.js';
 import {thaiEraForState,THAI_ERAS,renderEraArtworkSVG} from './thai-history.js';
@@ -43,8 +47,18 @@ function growthChart(all){
  for(const n of [...new Set([first,Math.round((first+last)/2),last])])chart.append(svg('text',{x:x(n),y:104,'text-anchor':'middle'},n));
  chart.append(svg('text',{x:29,y:104,'text-anchor':'end'},'Age'));figure.append(caption,chart);return figure;
 }
-// The band that always shows the year around you: the chart, three full-width
-// meters measured from a centre line, and what the year did to this life.
+// The World record: a line of figures, the news as it was printed, and one drawing of growth.
+function yearRecord(year,s,last){
+ const w=year&&s.age>=15?worldAt(year):null,out=[],line=el('p',undefined,'year-figures');
+ const pct=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%';
+ if(w)for(const [k,label,unit,f] of GAUGES)if(k!=='growth'&&w[k]!=null)line.append(el('span',t(label)+' '+f(w[k]).replace('-','−')+unit));
+ if(last)line.append(el('span',t('Bond fund return')+' '+pct(last.bond)),el('span',last.noMarket?'Equity fund · no exchange yet':t('Equity fund return')+' '+pct(last.equity)));
+ if(line.children.length)out.push(line);
+ if(!year)return out;
+ const said=[...headlinesFor(year).map(x=>t(x)),...(w?climateLines(year):[])];
+ if(said.length){const list=el('ul',undefined,'year-news');for(const line of said)list.append(el('li',line));out.push(list);}
+ return out;
+}
 export function renderWorldNow(root,s){
  root.replaceChildren();
  const world=economyFor(s),rows=economyYears(world,s.age),last=rows.at(-1),eraInfo=thaiEraForState(s,s.age);
@@ -52,22 +66,9 @@ export function renderWorldNow(root,s){
  head.append(el('h2','The year around you'));
  head.append(el('p',eraInfo?`Year ${eraInfo.year} · age ${s.age} · ${eraInfo.era.badge}`:last?`Scenario year ${last.year} · age ${last.age}`:'The economy unfolds as you live. Future years are hidden.','world-now-note'));
  root.append(head);
- if(eraInfo)root.append(el('p',eraInfo.era.summary,'world-now-note'));
+ root.append(...yearRecord(eraInfo?.year,s,last));
  if(!last)return;
  if(rows.length>1)root.append(growthChart(rows));
- const metrics=[['GDP growth',last.growth],['Bond fund return',last.bond*100],[last.noMarket?'Equity fund · no exchange yet':'Equity fund return',last.equity*100]];
- const scale=Math.max(5,...metrics.map(m=>Math.abs(m[1])));
- const meters=el('div',undefined,'world-meters');
- for(const[label,value]of metrics){
-  const row=el('div',undefined,'world-meter');
-  const line=el('div',undefined,'world-meter-line');
-  line.append(el('span',label),el('b',(value>=0?'+':'−')+Math.abs(value).toFixed(1)+' %'));
-  const track=el('span',undefined,'world-meter-track'),fill=el('i',undefined,value<0?'negative':'');
-  fill.style.width=(Math.abs(value)/scale*50)+'%';
-  if(value<0)fill.style.right='50%';else fill.style.left='50%';
-  track.append(fill);row.append(line,track);meters.append(row);
- }
- root.append(meters,el('p',t('Each bar runs from the centre line; the widest bar on this scale is ±'+scale.toFixed(0)+' %.'),'world-now-note'));
  const chapter=s.history.at(-1)?.economy;
  if(chapter){const group=el('section',undefined,'economy-exposure');group.append(el('h3','Latest completed chapter'),el('p',t('Totals for ages '+chapter.from+'–'+chapter.to),'world-now-note'),el('p',t('Work income effect: '+money(chapter.incomeAdjustment))),el('p',t('Your holdings changed: '+money(chapter.marketChange))),el('p',t('Contraction years in that chapter: '+chapter.contractions.length)));root.append(group);}
 }
@@ -75,17 +76,17 @@ export function renderEconomy(root,s){
  const world=economyFor(s),rows=economyYears(world,s.age),eraInfo=thaiEraForState(s,s.age),currentEra=eraInfo?.era??THAI_ERAS.at(-1),currentYear=eraInfo?.year??(2030+s.age);
  const chronicle=el('section',undefined,'thai-chronicle');chronicle.setAttribute('aria-label','Thailand over time · 1949–2026');
  chronicle.append(el('h2','Thailand over time · 1949–2026'));
- chronicle.append(el('p',eraInfo?`${eraInfo.cohort.label}`:'Historical streetscape, transport and media across seven decades of modern Thailand.','console-note'));
+ if(!eraInfo)chronicle.append(el('p','Historical streetscape, transport and media across seven decades of modern Thailand.','console-note'));
  const fig=el('figure',undefined,'era-figure');fig.append(renderEraArtworkSVG(currentEra,currentYear),el('figcaption',`${currentEra.eraSpan} · ${currentEra.title}`));
  chronicle.append(fig,el('p',currentEra.summary,'console-note'));
  const facts=el('dl',undefined,'era-facts');
- for(const[dt,dd]of [['Streets & transport',currentEra.transport],['Media & communication',currentEra.media],['Neighbourhood & work',currentEra.urban],['Historical milestone',currentEra.milestone]]){facts.append(el('dt',dt),el('dd',dd));}
+ for(const[dt,dd]of [['Streets & transport',currentEra.transport],['Media & communication',currentEra.media],['Neighbourhood & work',currentEra.urban]]){facts.append(el('dt',dt),el('dd',dd));}
  chronicle.append(facts);
  const allEras=el('details');allEras.append(el('summary','Seven eras of Thailand (1949–2026)'));
  const eraList=el('ol',undefined,'economy-years');
  for(const e of THAI_ERAS){
   const li=el('li'),h=el('strong',`${e.eraSpan} · ${e.title}`);
-  li.append(h,el('p',e.summary,'console-note'));
+  li.append(h,el('p',e.summary,'console-note'),el('p',e.milestone,'console-note'));
   eraList.append(li);
  }
  allEras.append(eraList);chronicle.append(allEras);root.append(chronicle);
@@ -101,7 +102,7 @@ export function renderEconomy(root,s){
   item.append(facts);list.append(item);
  }details.append(list);section.append(details);
  const last=s.history.at(-1);const recent=last?.from!==undefined?periodEconomy(world,last.from,last.age).contractions:[];
- const parallel=historicalParallel(recent.length?recent:rows);if(parallel){const fact=el('details');fact.open=recent.length>0;fact.append(el('summary','A historical parallel'),el('p',parallel.text));const a=el('a',parallel.label);a.href=parallel.href;a.target='_blank';a.rel='noopener';fact.append(a);section.append(fact);}
+ const parallel=historicalParallel(recent.length?recent:rows);if(parallel){const fact=el('details');fact.open=recent.length>0&&world.version!==3;fact.append(el('summary','A historical parallel'),el('p',parallel.text));const a=el('a',parallel.label);a.href=parallel.href;a.target='_blank';a.rel='noopener';fact.append(a);section.append(fact);}
  const method=el('details');method.append(el('summary','About this economy'));const spells=GDP_OBSERVATIONS.filter((r,i)=>r.growth<0&&(i===0||GDP_OBSERVATIONS[i-1].growth>=0)).length;if(world.version!==3)method.append(el('p',t('Source: '+GDP_OBSERVATIONS.length+' annual observations; '+spells+' contraction spells. This does not establish a cycle.')));if(world.activeFrom>0)method.append(el('p',t('This saved life joins the economy at age '+world.activeFrom+'. Earlier records stay unchanged.')));for(const text of world.version===3?['Growth is the World Bank figure for each year from 1961 to 2025. The equity fund is the SET index between December closes, after that year’s price rise and before dividends. The bond fund, and how growth moves pay, are game rules. After 2025 there is no record, and the years are sampled from the past.']:[...ECONOMY_COPY.slice(19,22),ECONOMY_COPY[25],ECONOMY_COPY[4]])method.append(el('p',text));
  method.append(el('p',world.version===3?'Lesson reference funds start half in each fund and are held without fees or new contributions. They describe a price path, not your personal return.':'Lesson reference funds start half in each scenario fund and are held without fees or new contributions. They describe a price path, not your personal return.'));
  for(const[text,url]of [['World Bank · GDP growth','https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=TH'],['SEC · Asset allocation','https://www.investor.gov/introduction-investing/getting-started/asset-allocation']]){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener';method.append(a);}section.append(method);root.append(section);

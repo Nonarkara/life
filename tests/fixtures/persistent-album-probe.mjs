@@ -48,7 +48,7 @@ try{
   const metrics=await page.evaluate(()=>{const album=document.querySelector('#recent-life .life-album'),form=document.querySelector('#intake-form');return {overflow:document.documentElement.scrollWidth>innerWidth,summaryHeight:album.querySelector('summary').getBoundingClientRect().height,uncontained:album.lastElementChild.getBoundingClientRect().bottom>form.getBoundingClientRect().bottom+1};});assert.equal(metrics.overflow,false);assert.equal(metrics.uncontained,false,'expanded chronology remains inside the natural page');assert.ok(metrics.summaryHeight>=44&&metrics.summaryHeight<=64);
   if(width>=721){
    await page.locator('#starting-conditions > summary').click();
-   for(const selector of ['#birth-era','.starting-shape button[type=submit]']){
+   for(const selector of ['#body-profile','.starting-shape button[type=submit]']){
     const control=page.locator(selector);await control.scrollIntoViewIfNeeded();
     const inside=await control.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.closest('.panel').getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=p.bottom+1;});assert.ok(inside,'condition and Begin controls stay reachable while album is open');
    }

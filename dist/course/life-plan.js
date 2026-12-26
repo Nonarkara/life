@@ -6,6 +6,7 @@ import {isSchoolPreviewLife,schoolReview} from './school-preview.js';
 // card; each choice moves you to the next card, and the far right card lives the years.
 import {formatForeknowledge,foreknowledgeForChapter} from './replay-echoes.js';
 import {AXES} from './sim.js';
+import {hookFor,yearsAhead} from './picked-scenes.js';
 import {chapterPathways,chapterPlans,chapterPromiseNote,chapterReceipt,effortFrom} from './chapter-play.js';
 export {effortFrom} from './chapter-play.js';
 import {locksFor} from './pivots.js';
@@ -19,8 +20,9 @@ import {PRIORITIES,prioritiesFor} from './priorities.js';
 import {DARES,DARE_KEPT,DARE_BROKEN,dealtDares,dareAt,dareOnPlan,takeDare} from './chapter-dares.js';
 import {climateLines} from './world-voice.js';
 import {birthYearOf,thaiEraForState} from './thai-history.js';
-import {t} from './i18n.js';
+import {yearText,t} from './i18n.js';
 import {lifeWarning} from './period-ledger.js';
+import {renderLifePath} from './life-path.js';
 import {renderYearPanel,outlookLine} from './year-panel.js';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const BUDGETS=[['thrift','Save hard',{save:35,fun:5,learn:5}],['even','Keep it even',{save:20,fun:10,learn:10}],['enjoy','Enjoy it',{save:10,fun:25,learn:5}],['grow','Spend on learning',{save:15,fun:5,learn:25}]];
@@ -30,7 +32,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
  const compact=matchMedia('(max-width:540px)'),besideWorld=matchMedia('(min-width:1000px) and (max-width:1279px) and (min-height:600px) and (orientation:landscape)');
  const shortLandscape=matchMedia('(max-width:899px) and (orientation:landscape) and (max-height:500px)');
  const root=el('section','life-plan');root.id='life-plan';root.setAttribute('aria-label','The next five years');root.hidden=true;mount.prepend(root);
- const steps=el('div','plan-steps');steps.setAttribute('role','group');steps.setAttribute('aria-label',t('The next five years'));const strip=el('div','plan-strip');const foot=el('div','plan-foot');const world=el('aside','plan-world');world.setAttribute('aria-label',t('The year around you'));const quick=el('section','chapter-play'),switcher=el('button','chapter-switch'),watchButton=el('button','chapter-watch','Watch these years');
+ const steps=el('div','plan-steps');steps.setAttribute('role','group');steps.setAttribute('aria-label',t('The next five years'));const strip=el('div','plan-strip');const foot=el('div','plan-foot');const world=el('aside','plan-world');world.setAttribute('aria-label',t('The year around you'));const path=el('figure','life-path');const quick=el('section','chapter-play'),switcher=el('button','chapter-switch'),watchButton=el('button','chapter-watch','Watch these years');
  const roadToggle=el('button','chapter-watch chapter-road-toggle');
  switcher.type=watchButton.type=roadToggle.type='button';
  roadToggle.setAttribute('aria-controls','chapter-road-field');
@@ -47,7 +49,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
  memory.addEventListener('toggle',()=>{
   if(memory.open&&!tools.hidden)memory.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
  });
- root.append(quick,steps,strip,foot,tools,world);
+ root.append(quick,steps,strip,foot,tools,path,world);commit.dataset.rank='3';
  let local={},stationKey='',shown=-1;
  const go=i=>{const card=strip.children[i];if(!card)return;strip.scrollTo({left:card.offsetLeft-strip.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  const after=i=>requestAnimationFrame(()=>{if(strip.scrollWidth>strip.clientWidth+4)go(i+1);});
@@ -66,7 +68,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const s=getState(),key=s.seed+':'+s.age;
   if(july){
    const blocked=!canWatch();
-   world.hidden=tools.hidden=strip.hidden=steps.hidden=switcher.hidden=foot.hidden=true;
+   path.hidden=world.hidden=tools.hidden=strip.hidden=steps.hidden=switcher.hidden=foot.hidden=true;
    quick.classList.add('july-demo-plan');
    quick.hidden=false;
    commit.disabled=false;
@@ -97,14 +99,14 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   const pathway=routes.some(([key])=>key===s.pathway)?s.pathway:(s.age<20?'school':'work');
   const heading=el('h2','chapter-heading',t('Your next five years'));
   heading.id='chapter-heading';
-  heading.tabIndex=-1;
+  heading.tabIndex=-1;heading.dataset.rank='1';
   const eraInfo=thaiEraForState(s,s.age);
-  const eraLine=eraInfo?el('p','chapter-era',`${eraInfo.year}–${eraInfo.year+5} · ${t(eraInfo.era.title)}`):null;
+  const eraLine=eraInfo?el('p','chapter-era',`${yearText(eraInfo.year)}–${yearText(eraInfo.year+5)} · ${t(yearsAhead(birthYearOf(s),eraInfo.year)??eraInfo.era.title)}`):null;
   const held=Object.values(locksFor(s)).reduce((sum,n)=>sum+n,0);
   const promiseNote=held?chapterPromiseNote(s):null;
-  const cost=el('p','chapter-cost',held?t('Pick one. Earlier promises already use {n} of your 10 points.').replace('{n}',held):t('Spend 10 effort points. Pick one.'));
+  const cost=el('p','chapter-cost',held?t('Pick one. Earlier promises already use {n} of your 10 points.').replace('{n}',held):t('Pick one.'));
   if(promiseNote){const echo=el('span','chapter-promise',' · '+t(promiseNote));cost.append(echo);cost.title=t(promiseNote);}
-  const choices=el('div','chapter-choices');
+  const choices=el('div','chapter-choices');choices.dataset.rank='2';
   for(const plan of chapterPlans(s)){
    const active=chosen&&s.profile.priority===plan.id&&AXES.every(a=>s.effort[a.key]===plan.effort[a.key]);
    const points=AXES.filter(a=>plan.effort[a.key]).sort((a,b)=>plan.effort[b.key]-plan.effort[a.key]);
@@ -113,12 +115,18 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    option.dataset.chapterPlan=plan.id;
    option.setAttribute('aria-pressed',String(active));
    option.title=AXES.map(a=>t(axisName(a))+' '+plan.effort[a.key]).join(' · ');
-   const cueText=PRIORITIES[plan.id]?.cue;
-   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>(a.key==='iq'||a.key==='eq'?axisName(a):t(axisName(a)))+' '+plan.effort[a.key]).join(' · ')),...(cueText?[el('span','chapter-cue',t(cueText))]:[]));
+   const cueText=(birthYearOf(s)===1981?hookFor(s,plan.id):null)??PRIORITIES[plan.id]?.cue;
+   option.append(el('strong',undefined,t(plan.label)),el('small',undefined,points.slice(0,2).map(a=>a.key==='iq'||a.key==='eq'?axisName(a):t(axisName(a))).join(' · ')),...(cueText?[el('span','chapter-cue',t(cueText))]:[]));
    option.onclick=()=>{
     readEffort(plan);
     apply({...getState(),effort:plan.effort,profile:plan.profile,chapterChoiceAge:s.age});
     onChosen(plan.id);
+    // A chosen answer says its sentence: on a small phone the sentence must not land under the foot.
+    requestAnimationFrame(()=>{
+     const now=quick.querySelector('[data-chapter-plan="'+plan.id+'"]'),hidden=now&&now.getBoundingClientRect().bottom-foot.getBoundingClientRect().top;
+     if(!(hidden>0)||now.getBoundingClientRect().top>foot.getBoundingClientRect().top)return;
+     for(let box=now.parentElement;box&&box!==document.body;box=box.parentElement)if(box.scrollHeight>box.clientHeight+1&&/auto|scroll/.test(getComputedStyle(box).overflowY)){box.scrollTop+=Math.ceil(hidden)+4;break;}
+    });
    };
    choices.append(option);
   }
@@ -193,7 +201,7 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    const select=el('select');
    select.id='chapter-pathway';
    for(const [key,route] of routes){
-    const option=el('option',undefined,t(key==='vocational'?'Paid apprenticeship':route.label));
+    const option=el('option',undefined,t({vocational:'Paid apprenticeship',work:'Salaried job',independent:'Independent work'}[key]??route.label));
     option.value=key;
     select.append(option);
    }
@@ -283,8 +291,8 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
     const door=option(local.door?t('Yes. Leave everything.'):t('Leave the world for the temple'),!!local.door,()=>{if(!local.door){local.door=true;draw();return;}apply(leaveWorld(getState()));},local.door?t('You cannot come back from this.'):undefined);door.dataset.door='1';c.append(door);}cards.push(c);}
   // Home: a step up, stay, or a step down. Only the home the family lives in moves on the ladder.
   if(ladderOpen(s)){const c=card('Where you live'),i=cards.length,was=rungAt(s,s.age-.5),now=s.finance.rung??birthRung(s),income=monthlyFlow(s,s.history?.at(-1)).income;for(const[to,verb]of [[was+1,'Move up: '],[was,'Stay: '],[was-1,'Move down: ']]){if(to<0||to>TOP)continue;const can=to<=was||canAfford(to,income),b=option(t(verb)+t(RUNGS[to].label),to===now,()=>{apply(setRung(getState(),to));onChosen();after(i);},can?'฿'+RUNGS[to].rent.toLocaleString('en')+t(' a month'):t('Rent is too high for this income'));b.disabled=!can;c.append(b);}cards.push(c);}
-  renderYearPanel(world,s,t);
-  if(blocked)world.hidden=true;
+  renderYearPanel(world,s,t);renderLifePath(path,s,t);
+  if(blocked)world.hidden=path.hidden=true;
   {const warn=lifeWarning(s,t);if(warn&&cards[0])cards[0].append(el('p','plan-key plan-warning',warn));}
   const goalLine=!advanced&&!blocked&&s.age>=20&&currentGoals.length?el('p','chapter-receipt chapter-goals',t('Chasing: {goals}').replace('{goals}',currentGoals.map(id=>t(GOALS[id]?.label??id)).join(' · '))):null;
   const restoreSwitchFocus=document.activeElement===switcher;
@@ -293,9 +301,12 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   // On a phone the foot stays in reach, so it carries only what can be pressed.
   const small=globalThis.matchMedia?.('(max-width:720px)').matches&&!quick.hidden,records=[...(receipt&&!advanced&&!blocked?[receipt]:[]),...(goalLine?[goalLine]:[])];
   const tiny=small&&matchMedia('(max-width:360px)').matches;
-  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer&&!small?[offer]:[]),...(compactRoad?[roadToggle,compactRoad]:[]),
-   ...(small?tiny?[]:[switcher]:[watchButton,switcher,...records]));
-  if(small){const more=el('div','chapter-more');more.append(...(tiny?[switcher]:[]),...(offer?[offer]:[]),watchButton);quick.append(more,...(eraLine?[eraLine]:[]),...records);const pick=quick.querySelector(':scope>.chapter-selects');if(pick&&heading.parentElement===quick)heading.after(pick);}
+  // Larger words need the room more than the second-rank controls do, so those wait under the answers.
+  const size=document.documentElement.dataset.textSize,crowded=tiny&&(size==='extra'||size==='large'),road=compactRoad?[roadToggle,compactRoad]:[];
+  foot.replaceChildren(...(sideAction?[]:[commit]),...(offer&&!small?[offer]:[]),...(crowded?[]:road),
+   ...(small?tiny?[]:[switcher]:[watchButton,switcher]));
+  if(!small&&!advanced&&!blocked){const said=el('figcaption','path-said');said.append(...records);if(records.length){path.append(said);path.hidden=false;}}
+  if(small){const more=el('div','chapter-more');more.append(...(crowded?road:[]),...(tiny?[switcher]:[]),...(offer?[offer]:[]),watchButton);quick.append(more,...(eraLine?[eraLine]:[]),...records);const pick=quick.querySelector(':scope>.chapter-selects');if(pick&&heading.parentElement===quick)heading.after(pick);}
   if(advanced&&rememberedRide)foot.append(rememberedRide);
   if(stopFocused)document.getElementById('chapter-stop')?.focus({preventScroll:true});
   if(commitFocused)commit.focus({preventScroll:true});
@@ -342,7 +353,13 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
   if(body.classList.contains('decision-open'))return;
   if(root.hidden||(v&&v!=='plan')){strip.style.height='';body.style.removeProperty('--rpg-height');return;}
   const c=strip.children[i],dock=root.closest('.rpg-dock');if(!dock)return;
-  if(innerWidth>=1280||besideWorld.matches){strip.style.height=c?c.offsetHeight+'px':'';body.style.removeProperty('--rpg-height');return;}
+  if(innerWidth>=1280||besideWorld.matches){strip.style.height=c?c.offsetHeight+'px':'';body.style.removeProperty('--rpg-height');
+   // The record of the life is shown whole or it waits in History: first the year steps aside, then the lines, then the captions.
+   const column=root.closest('#console-plan'),over=()=>column&&column.scrollHeight>column.clientHeight+2;
+   root.classList.remove('no-year','no-said','no-path');for(const step of ['no-year','no-path','no-said'])if(over())root.classList.add(step);
+   // Still too tall: the panel scrolls, and the way on is held at its foot.
+   root.classList.toggle('foot-holds',!!over());return;}
+  root.classList.remove('no-year','no-said','no-path');
   const panel=!quick.hidden?quick:!strip.hidden?strip:foot;
   const top=panel.getBoundingClientRect().top-dock.getBoundingClientRect().top;
   const tail=tools.offsetHeight+(panel===foot?0:foot.offsetHeight)+(c?0:6)+20;
@@ -357,8 +374,10 @@ export function initLifePlan({mount,getState,apply,commit,commitHome,canRewind,r
    const reach=part=>part?Math.ceil(part.getBoundingClientRect().bottom-dock.getBoundingClientRect().top+scrollTop+foot.offsetHeight+4):0;
    // The choices always clear the foot. The dares may too, as long as the world keeps its share of the screen.
    const spare=Math.floor(innerHeight*.54-(document.querySelector('.stage')?.getBoundingClientRect().top??0));
-   const untilAdvance=panel===quick?Math.max(reach(quick.querySelector('.chapter-choices')),Math.min(spare,reach(quick.querySelector('.chapter-dares')))):0;
-   budget=Math.min(limit,Math.max(Math.round(innerHeight*.45),untilAdvance));
+   // A line of type is shown whole or not at all, so the panel ends after the dares or after the choices, never through one.
+   // A chapter that has just been lived has no choices to end after.
+   const choicesEnd=reach(quick.querySelector('.chapter-choices'))||Math.round(innerHeight*.45),daresEnd=reach(quick.querySelector('.chapter-dares'));
+   budget=panel===quick?(daresEnd&&daresEnd<=Math.min(limit,spare)?daresEnd:Math.min(limit,choicesEnd)):Math.min(limit,Math.round(innerHeight*.45));
   }
   const h=Math.min(budget,Math.ceil(top+content+tail));
   strip.style.height=c?Math.max(44,h-top-tail)+'px':'';

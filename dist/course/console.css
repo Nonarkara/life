@@ -76,7 +76,7 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
  .player-console>.console-nav{padding:2px 12px;background:var(--deck);color:var(--deck-text);gap:18px}
  .player-console>.console-nav button{font-size:calc(12px * var(--reading-scale));min-height:30px;color:inherit}
  .player-console>.console-nav button[aria-pressed=true]{border-color:var(--deck-accent)}
- .reader-close{position:sticky;top:0;z-index:1;display:block;margin-left:auto;background:var(--paper);min-height:32px;padding:4px 12px;font-size:14px}
+ .reader-close{position:sticky;top:0;z-index:1;display:block;width:100%;text-align:end;background:var(--paper);min-height:32px;padding:4px 12px;font-size:14px}
  .console-mode:not(.birth-stage):not(.recap-stage) .world-bottom{position:absolute;top:52px;bottom:auto;right:12px;max-width:min(560px,calc(100% - 24px));background:var(--deck);color:var(--deck-text);padding:4px 8px}
  /* The caption is one short line: a box as wide as its words, never four lines squeezed beside a menu. */
  .console-mode:not(.birth-stage):not(.recap-stage) .world-bottom #scene-caption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:none}
@@ -137,7 +137,7 @@ body.arriving.has-top-console>header>#save-status{color:var(--stage-text,#f4f0e6
 .chapter-promise{color:var(--muted);font-size:calc(11px * var(--reading-scale));display:inline}
 .verdict-era{margin:10px 0 0;font-size:calc(12px * var(--reading-scale));color:var(--muted);line-height:1.4}
 @media(max-width:720px){.chapter-cue,.chapter-promise{display:none}}
-html[data-text-size=extra] .chapter-cue,html[data-text-size=extra] .chapter-promise{display:none}
+html[data-text-size=extra] .chapter-promise{display:none}
 @media(min-width:900px){
  .world-tools .transport-key{width:32px;height:32px;min-width:32px;min-height:32px}
 }

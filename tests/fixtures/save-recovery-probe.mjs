@@ -57,7 +57,7 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  page.on('console',entry=>{if(entry.type()==='error'&&entry.text().includes('Life2.0 could not open'))errors.push(entry.text());});
+  page.on('console',entry=>{if(entry.type()==='error'&&entry.text().includes('2524 could not open'))errors.push(entry.text());});
   await page.addInitScript(fault=>{
    const deny=()=>{throw new DOMException('test denied','SecurityError');};
    if(fault==='getter')Object.defineProperty(window,'localStorage',{get:deny});

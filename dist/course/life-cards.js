@@ -26,7 +26,7 @@ function sheet(label,right){
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.textBaseline='alphabetic';
  g.fillStyle=PAPER;g.fillRect(0,0,W,H);
  g.fillStyle=DECK;g.fillRect(0,0,W,84);g.fillRect(0,H-72,W,72);
- g.fillStyle=PAPER;g.font='600 34px '+SANS;g.fillText('Life2.0',M,55);
+ g.fillStyle=PAPER;g.font='600 34px '+SANS;g.fillText('2524',M,55);
  g.font='20px '+MONO;g.textAlign='right';g.fillText(right,W-M,53);g.textAlign='left';
  g.fillStyle=PAPER;g.font='20px '+MONO;g.fillText('LIFE.NONARKARA.ORG',M,H-28);
  g.textAlign='right';g.fillText(label,W-M,H-28);g.textAlign='left';

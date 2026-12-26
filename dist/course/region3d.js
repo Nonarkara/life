@@ -72,7 +72,7 @@ function balcony(b,x,z,w,y){
  else for(let a=.2,i=0;a<w-.3;a+=.18,i++)b.box(x+a,z+.24,y+.1,.13,.012,.24,CLOTH[Math.floor(trait(x+a,y,i)*CLOTH.length)]);
 }
 // --- buildings. Every one sits with its plan corner at x,z and fronts +z.
-function woodShop(b,x,z,w,d,c,r,floors=2){b.box(x,z,0,w,d,S*floors,c);b.box(x+.05,z+d,.02,w-.1,.012,S*.82,'#4c5a58');for(let a=.13;a<w;a+=.2)b.box(x+a,z+d+.01,.02,.012,.012,S*.82,'#6d7a76');b.box(x-.03,z+d,S,w+.06,.3,.04,WOOD);for(let a=0;a<=w;a+=w/4)b.box(x+a-.012,z+d+.27,S,.024,.03,.32,WOOD);b.box(x-.03,z+d+.27,S+.32,w+.06,.03,.03,WOOD);windows(b,x,z,S-.02,w,d,S,r,{cols:Math.max(1,Math.round(w/.9)),side:false});for(let y=.16;y<S*floors;y+=.15)b.box(x+w,z,y,.006,d,.012,'#5f4a34');if(floors>1)sideWall(b,x,z,w,d,floors,c,r);b.gable(x,z,S*floors,w,d,m(1.2),ZINC,{along:'x',over:.14,gableColor:c});}
+function woodShop(b,x,z,w,d,c,r,floors=2,party=false){b.box(x,z,0,w,d,S*floors,c);b.box(x+.05,z+d,.02,w-.1,.012,S*.82,'#4c5a58');for(let a=.13;a<w;a+=.2)b.box(x+a,z+d+.01,.02,.012,.012,S*.82,'#6d7a76');b.box(x-.03,z+d,S,w+.06,.3,.04,WOOD);/* A one-storey shop has an eave there, not a balcony, and no upstairs to give windows to. */if(floors>1){for(let a=0;a<=w;a+=w/4)b.box(x+a-.012,z+d+.27,S,.024,.03,.32,WOOD);b.box(x-.03,z+d+.27,S+.32,w+.06,.03,.03,WOOD);windows(b,x,z,S-.02,w,d,S,r,{cols:Math.max(1,Math.round(w/.9)),side:false});}for(let y=.16;y<S*floors;y+=.15)b.box(x+w,z,y,.006,d,.012,'#5f4a34');if(floors>1)sideWall(b,x,z,w,d,floors,c,r);b.gable(x,z,S*floors,w,d,m(1.2),ZINC,{along:'x',over:.14,ends:party?0:.14,gableColor:c});}
 function concreteShop(b,x,z,w,d,c,r,floors,acc,marks){b.box(x,z,0,w,d,S*floors+.08,c);b.box(x+.04,z+d,.02,w-.08,.012,S*.8,'#55676a');for(let a=.09;a<w;a+=.11)b.box(x+a,z+d+.01,.02,.008,.012,S*.8,'#71808a');b.box(x-.02,z+d,S*.82,w+.04,.42,.04,acc);if(floors>1){windows(b,x,z,S,w,d,S,r,{rows:floors-1,cols:Math.max(1,Math.round(w/.85)),side:false});for(let f=1;f<floors;f++)if(trait(x,z,f+20)<.62)balcony(b,x,z+d,w,S*f+.06);sideWall(b,x,z,w,d,floors,c,r);}
  // A signboard out over the pavement, in the colours of the street. No lettering is invented for it.
  if(trait(x,z,5)<.6){const c2=['#b5553c','#d8b25a','#3f7f86','#ece7da'][Math.floor(trait(x,z,6)*4)];b.box(x+w-.1,z+d,S*1.12,.045,.34,S*.62,c2);b.box(x+w-.104,z+d+.05,S*1.12+.06,.053,.24,.07,c2==='#ece7da'?'#b5553c':'#f1ead8');b.box(x+w-.104,z+d+.05,S*1.12+.2,.053,.24,.05,c2==='#ece7da'?'#b5553c':'#f1ead8');}
@@ -98,7 +98,7 @@ function chedi(b,x,z){b.box(x,z,0,1,1,.16,'#e4decd');b.box(x+.12,z+.12,.16,.76,.
 function officeFront(b,x,z,w,d,c,r,floors,acc){b.box(x,z,0,w,d,S*floors,c);const step=S;for(let f=0;f<floors;f++){b.box(x+.12,z+d,.5+f*step,w-.24,.012,m(1.25),'#5a6e76',r()<.55?1:0);b.box(x+w,z+.12,.5+f*step,.012,d-.24,m(1.25),'#5a6e76',r()<.45?1:0);for(let a=.12+(w-.24)/4;a<w-.2;a+=(w-.24)/4)b.box(x+a,z+d+.002,.5+f*step,.03,.012,m(1.25),c);}b.box(x-.03,z+d,0,w+.06,.3,.05,acc);b.box(x-.03,z-.03,S*floors,w+.06,d+.06,.06,'#a29f94');}
 function shed(b,x,z,w,d,roof,acc,r){for(const a of [0,w-.07])for(const e of [0,d-.07])b.box(x+a,z+e,0,.07,.07,S*1.05,STEEL);b.gable(x,z,S*1.05,w,d,m(.8),roof,{over:.2,along:'x'});for(let i=0;i<3;i++){const tx=x+.2+i*(w-.4)/2.6;b.box(tx,z+.25,0,.5,d-.5,.48,'#8a7458');for(let j=0;j<3;j++)b.ball(tx+.1+j*.16,.54,z+.5+(j%2)*.2,.07,.06,.07,[acc,'#c9a14a','#6f8f5a'][j],6);}}
 function store(b,x,z,w,d,r){b.box(x,z,0,w,d,S*.95,'#eeeae0');b.box(x+.06,z+d,.04,w-.12,.012,S*.68,'#aab8ba',1);b.box(x-.03,z+d,S*.72,w+.06,.08,S*.2,'#e8e4d8');b.box(x-.03,z+d+.07,S*.72,w+.06,.012,.05,'#4f7a8a');b.box(x-.02,z-.02,S*.95,w+.04,d+.04,.05,'#a7a497');}
-function schoolHall(b,x,z,w,d,c,roof,r,modern,acc){if(modern){b.box(x,z,0,w,d,S*1.9,c);windows(b,x,z,0,w,d,S,r,{rows:2,cols:Math.round(w/.7),win:m(1)});b.box(x-.03,z+d,S-.04,w+.06,.22,.05,acc);b.box(x-.03,z-.03,S*1.9,w+.06,d+.06,.06,'#a29f94');}else{for(let a=.05;a<w;a+=.6)b.box(x+a,z+d-.08,0,.07,.07,S*.96,WOOD);b.box(x,z,S*.96,w,d,S*.9,c);windows(b,x,z,S*.9,w,d,S,r,{cols:Math.round(w/.72),win:m(1),side:false});b.gable(x,z,S*1.86,w,d,m(1.3),roof,{along:'x',over:.16,gableColor:c});}}
+function schoolHall(b,x,z,w,d,c,roof,r,modern,acc){if(modern){b.box(x,z,0,w,d,S*1.9,c);windows(b,x,z,0,w,d,S,r,{rows:2,cols:Math.round(w/.7),win:m(1)});b.box(x-.03,z+d,S-.04,w+.06,.22,.05,acc);b.box(x-.03,z-.03,S*1.9,w+.06,d+.06,.06,'#a29f94');}else{/* The rooms under the hall stand back from its posts; without them the upper floor hangs in the air. */b.box(x+.06,z,0,w-.12,d-.42,S*.96,'#b9ad93');for(let a=.05;a<w;a+=.6)b.box(x+a,z+d-.08,0,.07,.07,S*.96,WOOD);b.box(x,z,S*.96,w,d,S*.9,c);windows(b,x,z,S*.9,w,d,S,r,{cols:Math.round(w/.72),win:m(1),side:false});b.gable(x,z,S*1.86,w,d,m(1.3),roof,{along:'x',over:.16,gableColor:c});}}
 function clinic(b,x,z,w,d,c,roof,r,modern){b.box(x,z,0,w,d,S*(modern?1.9:1),c);windows(b,x,z,0,w,d,S,r,{rows:modern?2:1,cols:Math.round(w/.72),win:m(1)});door(b,x+w*.44,z+d,0,'#7a8f8f',m(1.1));if(modern)b.box(x-.03,z-.03,S*1.9,w+.06,d+.06,.06,'#a29f94');else b.gable(x,z,S,w,d,m(1.2),roof,{along:'x',over:.14,gableColor:c});}
 function viaduct(b,x0,x1,z){b.box(x0,z,S*3.1,x1-x0,.9,.16,'#c7c3b6');for(const e of [.02,.86])b.box(x0,z+e,S*3.1+.16,x1-x0,.03,.12,'#b0ac9f');for(let x=x0+1.2;x<x1;x+=4.2){b.box(x,z+.3,0,.3,.3,S*3.1,'#bdb9ac');b.box(x-.2,z+.05,S*3.1-.14,.7,.8,.14,'#bdb9ac');}}
 function mast(b,x,z){const H=S*5.5;b.box(x,z,0,.09,.09,H,STEEL);for(let y=.4;y<H;y+=.55){b.beam(x-.12,y,z+.05,x+.2,y+.45,z+.05,.018,.018,STEEL);}for(const a of [-.2,.1,.32])b.box(x+a-.04,z+.045,H-.3,.08,.04,.42,'#d7d6cc');}
@@ -289,7 +289,7 @@ export function createRegionScenery({scene,registerBuilding}){
     const udon=plan.regionId==='udon-thani',pw=plan.regionId==='pathum-wan',W=udon?.72:1;
     institutions(!early);
     const make=f=>(x,z,w,d)=>unit(b=>f(b,x,z,w,d),[x,z,w,d]);
-    const shop=(b,x,z,w,d)=>{const c=wall();if(early||r()<(year<1975?.4:.1))woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2);else concreteShop(b,x,z,w,d,c,r,cap(x,z,(pw?3:2)+Math.floor(r()*(year>=1990?3:2))),P.accent,marks);};
+    const shop=(b,x,z,w,d)=>{const c=wall();if(early||r()<(year<1975?.4:.1))woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2,true);else concreteShop(b,x,z,w,d,c,r,cap(x,z,(pw?3:2)+Math.floor(r()*(year>=1990?3:2))),P.accent,marks);};
     const rw=(x0,x1,z,d,a,b)=>row(x0,x1,z,d,a*W,b*W,make(shop));
     rw(-5.2,2.4,4.7,2.2,1.1,1.8);rw(-5.2,-2.3,-.6,2.2,1.1,1.6);rw(2.9,6.9,-.5,2.8,1.9,2.1);
     if(pw){open.box(9.2,16.2,-.014,9,2,.01,'#7f9a68');for(const [x,z] of [[9.8,16.8],[10.4,17.7],[16.3,16.8],[17.4,17.6]])if(clearOfLots(x-.3,z-.3,.6,.6))tree(open,x,z,1.9+r()*.8,P.leaf,r);
@@ -319,7 +319,7 @@ export function createRegionScenery({scene,registerBuilding}){
      for(const x of [2.2,5.2])if(clear(x,-2.2,.7,.2))unit(b=>{b.box(x,-2.2,m(.9),.62,.18,m(.6),pick(['#8a6a4c','#d9d4c6','#5a4a3c']));for(const a of [.04,.52])for(const e of [.02,.12])b.box(x+a,-2.2+e,0,.05,.05,m(.95),'#5a4a3c');b.box(x+.6,-2.18,m(1.3),.16,.14,.18,'#5a4a3c');},[x,-2.2,.62,.18]);}
     for(const [x,z,w,d] of [[-5,-.9,2.2,1.7],[-4.9,9.4,2.1,1.7],[14.4,13.3,2.2,1.7],[10,13.2,2.2,1.7]])if(r()<.85&&clear(x,z,w,d))unit(b=>stilt(b,x,z,w,d,pick(['#c9b48e','#b79a72','#a98a62']),roof(),r,marks,m(.6)),[x,z,w,d]);
     const make=f=>(x,z,w,d)=>unit(b=>f(b,x,z,w,d),[x,z,w,d]);
-    const shop=(b,x,z,w,d)=>{if(!marks.concrete||r()<.3)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
+    const shop=(b,x,z,w,d)=>{if(!marks.concrete||r()<.3)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2,true);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
     row(-5.2,2.4,4.7,2.2,1.1,1.8,make(shop));row(14.2,18.2,4.4,2.4,1.1,1.6,make(shop));row(-2.4,.9,12.2,2.6,1.2,2,make(shop));row(.9,8.4,15,2.6,1.4,2.4,make(shop));
     // Condominium towers rose along the Hua Hin shore through the 2000s; one stands for them.
     if(year>=2005)for(const [x,z] of [[-4.9,1.1]])if(clear(x,z,1.9,1.4))unit(b=>tower(b,x,z,1.9,1.4,'#e4e0d6',r,8+Math.floor(r()*4),P.accent),[x,z,1.9,1.4]);
@@ -365,7 +365,7 @@ export function createRegionScenery({scene,registerBuilding}){
     for(const x of [1.2,10.2])if(clearOfRoutes(x,-3.1,1,.7)){open.box(x,-3.4,0,1,.9,.06,WOOD);open.box(x+.1,-3.3,.06,.8,.5,m(1.6),'#ece7da');}
     institutions(!early);
     const make=f=>(x,z,w,d)=>unit(b=>f(b,x,z,w,d),[x,z,w,d]);
-    const shop=(b,x,z,w,d)=>{if(early||r()<.35)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
+    const shop=(b,x,z,w,d)=>{if(early||r()<.35)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2,true);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
     const rw=(x0,x1,z,d)=>row(x0,x1,z,d,1.1,1.7,make(shop));
     rw(-5.2,2.4,4.7,2.2);rw(2.9,6.9,-.5,2.6);
     for(const x of [-4.6,-2.4])for(let i=0;i<4;i++)open.box(x,-3.0-i*.12,-.01-i*.03,1.2,.12,.04,'#cfc8b6');open.box(-5.2,-2.7,-.012,3.2,2.2,.008,'#b9b6aa');rw(-5.2,.9,12.2,2.6);rw(.9,8.4,15,2.6);rw(14.2,18.2,4.4,2.4);
@@ -380,7 +380,7 @@ export function createRegionScenery({scene,registerBuilding}){
     if(river){water(-5.5,-2.6,1.1,9.6);water(-5.5,8.9,1.1,9.5);}
     institutions(town?!early:marks.concrete&&year>=1990,town?wall():'#d8cda8',pick(P.roofs));
     const make=f=>(x,z,w,d)=>unit(b=>f(b,x,z,w,d),[x,z,w,d]);
-    const shop=(b,x,z,w,d)=>{if(early||r()<P.wood)woodShop(b,x,z,w,d,pick(['#6d5640','#7f6243','#5f4a38']),r,2);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
+    /* Phrae grew on the teak trade, so its shop rows stay timber. */const shop=(b,x,z,w,d)=>{if(early||id==='phrae'||r()<P.wood)woodShop(b,x,z,w,d,pick(['#6d5640','#7f6243','#5f4a38']),r,2,true);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,2+Math.floor(r()*2)),P.accent,marks);};
     const rw=(x0,x1,z,d)=>row(x0,x1,z,d,1.1,1.8,make(shop));
     if(town){rw(-5.2,2.4,4.7,2.2);rw(2.9,6.9,-.5,2.8);rw(-5.2,.9,12.2,2.6);rw(.9,8.4,15,2.6);rw(9.2,18.2,14.8,2.4);
      // Lampang's ceramic works are drawn from 1990, on the safe side of the record (no start year in it).
@@ -486,7 +486,7 @@ export function createRegionScenery({scene,registerBuilding}){
     const sino=['phuket','songkhla','yaowarat'].includes(id);
     // The South's shophouses keep a covered five-foot way along their front.
     const arcade=(b,x,z,w,d)=>{if(!plan.place.south)return;for(let a=.08;a<w;a+=w/3)b.box(x+a,z+d,0,.07,.07,S*.85,'#ece6d8');b.box(x-.02,z+d,S*.85,w+.04,.45,.06,'#ece6d8');};
-    const shop=(b,x,z,w,d)=>{arcade(b,x,z,w,d-.4);if(sino)concreteShop(b,x,z,w,d-.4,pick(['#e8b8a8','#a8d0c8','#e8d890','#c8b8e0','#f0c8a0']),r,2,'#ece6d8',marks);else if(plan.place.south)concreteShop(b,x,z,w,d-.4,wall(),r,2,P.accent,marks);else if(early||r()<P.wood)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,(plan.place.east?3:2)+Math.floor(r()*2)),P.accent,marks);};
+    const shop=(b,x,z,w,d)=>{arcade(b,x,z,w,d-.4);if(sino)concreteShop(b,x,z,w,d-.4,pick(['#e8b8a8','#a8d0c8','#e8d890','#c8b8e0','#f0c8a0']),r,2,'#ece6d8',marks);else if(plan.place.south)concreteShop(b,x,z,w,d-.4,wall(),r,2,P.accent,marks);else if(early||r()<P.wood)woodShop(b,x,z,w,d,pick(['#8f6f4c','#7f6243','#9a7c5a']),r,2,true);else concreteShop(b,x,z,w,d,wall(),r,cap(x,z,(plan.place.east?3:2)+Math.floor(r()*2)),P.accent,marks);};
     // Each region builds its street to its own plot: narrow southern shophouses, broad eastern ones.
     const [w0,w1]=sino?[.9,1.3]:plan.place.south?[1,1.5]:plan.place.east?[1.5,2.3]:plan.place.west?[1.3,2]:[1.1,1.7];
     const rw=(x0,x1,z,d)=>row(x0+r()*.6,x1,z,d-r()*.5,w0,w1,make(shop));
@@ -572,7 +572,7 @@ export function createRegionScenery({scene,registerBuilding}){
     if(marks.store)unit(b=>store(b,13.6,9.2,2.6,1.6,r),[13.6,9.2,2.6,1.6]);
     if(marks.viaduct)viaduct(open,-5.5,18.5,-1.9);
     if(marks.mast)mast(open,-5,-1.1);
-    for(const x of [-4,0,10.8,15])lamp(x,6.94);
+    for(const x of [-4,0,9.95,15])lamp(x,6.94);
     scatterTrees(7,[[-5,8.9,6,.3],[13.4,12.4,4,.5],[.8,10.4,1.5,.5]],[1.2,1.8]);},
    coast(){
     open.box(-5.5,-5.5,-.018,4,24,.006,'#d8c79e');
@@ -590,12 +590,12 @@ export function createRegionScenery({scene,registerBuilding}){
     if(marks.viaduct)viaduct(open,-5.5,18.5,-1.9);
     if(marks.store)unit(b=>store(b,13.5,9.1,2.5,1.6,r),[13.5,9.1,2.5,1.6]);
     if(marks.mast)mast(open,-5.2,-2);
-    for(const x of [-4,1,10.8,15.5])lamp(x,6.94);},
+    for(const x of [-4,1,9.95,15.5])lamp(x,6.94);},
    tower(){institutions(true,'#e8e2d4',roof());
     const block=(x,z,w,d,f)=>{if(clearOfRoutes(x,z,w,d))unit(b=>hdb(b,x,z,w,d,wall(),r,f,pick(P.accents)),[x,z,w,d]);};
     block(-5.2,3.3,7.2,1.6,9+Math.floor(r()*4));block(14.2,-3.6,3.9,4.3,5);block(-5.2,-4.9,8,1.5,11);block(-5.2,10,5.6,1.6,4);block(9.3,13.4,8.8,1.7,2);block(3.2,15.2,5,1.6,3);block(14.2,2.3,3.9,1.5,3);
     unit(b=>{for(const a of [0,3.4])for(const e of [0,1.3])b.box(14.2+a,9.3+e,0,.1,.1,S*1.1,CONCRETE);b.gable(14.2,9.3,S*1.1,3.5,1.4,m(1),'#b4876a',{along:'x',over:.2});},[14.2,9.3,3.5,1.4]);
-    scatterTrees(9,[[-5,6.2,7,.5],[-5,8.9,6,1],[9,12.4,9,.8],[14,5.2,4,1.5]],[1.8,2.8]);for(const x of [-4,2,10.8,15])lamp(x,6.94);},
+    scatterTrees(9,[[-5,6.2,7,.5],[-5,8.9,6,1],[9,12.4,9,.8],[14,5.2,4,1.5]],[1.8,2.8]);for(const x of [-4,2,9.95,15])lamp(x,6.94);},
    tokyo(){institutions(true,'#ddd8cc',roof());
     const house=(x,z,w,d)=>unit(b=>tokyoHouse(b,x,z,w,d,wall(),roof(),r),[x,z,w,d]);
     row(-5.2,2.3,5,1.9,1.1,1.5,house);row(-5.2,2.3,3,1.8,1.1,1.5,house);row(-5.2,-2.1,-1,1.8,1.1,1.4,house);row(-5.2,.9,9.2,1.7,1.1,1.5,house);row(-5.2,.9,11.2,1.7,1.1,1.5,house);row(9.2,18.2,12.7,1.7,1.1,1.6,house);row(9.2,18.2,14.7,1.7,1.1,1.6,house);row(14.2,18.2,4.8,1.9,1.1,1.5,house);row(14.2,18.2,1.8,1.9,1.1,1.5,house);row(14.2,18.2,-1.2,1.9,1.1,1.5,house);row(.9,8.2,15.2,1.8,1.1,1.5,house);row(.9,8.2,-4.2,1.8,1.1,1.5,house);

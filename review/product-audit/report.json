@@ -1,8 +1,8 @@
 {
  "summary": {
-  "base": "http://127.0.0.1:65020",
-  "build": "052ca67f7591",
-  "when": "2026-12-25T07:10:06.167Z",
+  "base": "http://127.0.0.1:49770",
+  "build": "f74f75573b3f",
+  "when": "2026-12-26T03:13:55.309Z",
   "counts": {
    "high": 0,
    "medium": 0,
@@ -14,56 +14,41 @@
    "vw": 390,
    "vh": 844,
    "chrome": {
-    "px": 113,
-    "share": 0.134,
+    "px": 78,
+    "share": 0.093,
     "bands": [
      {
       "sel": "header",
-      "h": 69
+      "h": 53
      },
      {
       "sel": ".world-bottom",
-      "h": 44
+      "h": 25
      }
     ],
     "bandFit": [
      {
       "sel": "header",
-      "height": 69.390625,
-      "contentHeight": 63,
-      "ratio": 1.1
+      "height": 53,
+      "contentHeight": 44,
+      "ratio": 1.2
      },
      {
       "sel": ".world-bottom",
-      "height": 44,
-      "contentHeight": 44,
-      "ratio": 1
+      "height": 25.390625,
+      "contentHeight": 18,
+      "ratio": 1.41
      }
     ]
    },
    "boxes": {
-    "count": 3,
+    "count": 2,
     "fat": []
    },
    "caps": {
     "logoBoxes": 0
    },
    "taps": [
-    {
-     "t": "Your card",
-     "w": 62,
-     "h": 44,
-     "area": 2728,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "top-slots",
-     "primary": false
-    },
     {
      "t": "Play",
      "w": 44,
@@ -115,7 +100,7 @@
      "h": 44,
      "area": 1936,
      "dense": true,
-     "siblings": 5,
+     "siblings": 4,
      "onOneLine": 4,
      "actionable": true,
      "primaryCandidate": true,
@@ -125,40 +110,10 @@
      "primary": false
     },
     {
-     "t": "Follow life Home view Distri",
-     "w": 129,
-     "h": 44,
-     "area": 5676,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": false,
-     "tag": "select",
-     "sel": "world-view",
-     "primary": false
-    },
-    {
-     "t": "Life course",
-     "w": 75,
-     "h": 44,
-     "area": 3320,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "overview",
-     "primary": false
-    },
-    {
      "t": "Return to life",
-     "w": 59,
+     "w": 65,
      "h": 44,
-     "area": 2607,
+     "area": 2844,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -170,10 +125,10 @@
      "primary": false
     },
     {
-     "t": "Repair the house Every baht ",
+     "t": "Repair the house Thirty thou",
      "w": 362,
-     "h": 44,
-     "area": 15928,
+     "h": 59,
+     "area": 21358,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -187,8 +142,8 @@
     {
      "t": "Split it: repair half, keep ",
      "w": 362,
-     "h": 44,
-     "area": 15928,
+     "h": 59,
+     "area": 21358,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -222,16 +177,16 @@
     "to": 840
    },
    "overlap": [],
-   "hero": 0.434,
+   "hero": 0.46,
    "task": {
     "primary": [
      {
       "label": "Play",
-      "top": 12
+      "top": 4
      },
      {
       "label": "Answer 1 question →",
-      "top": 488
+      "top": 493
      }
     ],
     "belowFold": 0
@@ -280,7 +235,7 @@
      "visible": false
     }
    ],
-   "controls": 141,
+   "controls": 140,
    "basics": {
     "noAlt": 0,
     "unlabelled": 0,
@@ -293,8 +248,8 @@
    "vw": 1024,
    "vh": 768,
    "chrome": {
-    "px": 73,
-    "share": 0.095,
+    "px": 58,
+    "share": 0.076,
     "bands": [
      {
       "sel": "header",
@@ -302,7 +257,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 36
+      "h": 21
      }
     ],
     "bandFit": [
@@ -314,14 +269,14 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 36,
-      "contentHeight": 32,
-      "ratio": 1.13
+      "height": 21.390625,
+      "contentHeight": 18,
+      "ratio": 1.19
      }
     ]
    },
    "boxes": {
-    "count": 3,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -329,33 +284,18 @@
    },
    "taps": [
     {
-     "t": "Life2.0",
-     "w": 48,
+     "t": "2524",
+     "w": 50,
      "h": 24,
-     "area": 1145,
+     "area": 1190,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 7,
+     "onOneLine": 7,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "a",
      "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "Your card",
-     "w": 68,
-     "h": 24,
-     "area": 1632,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "top-slots",
      "primary": false
     },
     {
@@ -449,40 +389,10 @@
      "primary": false
     },
     {
-     "t": "Follow life Home view Distri",
-     "w": 129,
-     "h": 32,
-     "area": 4128,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": false,
-     "tag": "select",
-     "sel": "world-view",
-     "primary": false
-    },
-    {
-     "t": "Life course",
-     "w": 55,
-     "h": 32,
-     "area": 1775,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "overview",
-     "primary": false
-    },
-    {
      "t": "Return to life",
-     "w": 59,
+     "w": 65,
      "h": 24,
-     "area": 1422,
+     "area": 1551,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -494,10 +404,10 @@
      "primary": false
     },
     {
-     "t": "Repair the house Every baht ",
-     "w": 515,
-     "h": 41,
-     "area": 21133,
+     "t": "Repair the house Thirty thou",
+     "w": 344,
+     "h": 61,
+     "area": 20812,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -510,9 +420,9 @@
     },
     {
      "t": "Split it: repair half, keep ",
-     "w": 515,
-     "h": 42,
-     "area": 21648,
+     "w": 344,
+     "h": 62,
+     "area": 21156,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -525,9 +435,9 @@
     },
     {
      "t": "Keep the money and rebuild y",
-     "w": 515,
-     "h": 42,
-     "area": 21648,
+     "w": 344,
+     "h": 57,
+     "area": 19549,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -543,16 +453,12 @@
    "pageScroller": null,
    "voidBand": null,
    "overlap": [],
-   "hero": 0.605,
+   "hero": 0.952,
    "task": {
     "primary": [
      {
       "label": "Play",
       "top": 4
-     },
-     {
-      "label": "Answer 1 question →",
-      "top": 546
      }
     ],
     "belowFold": 0
@@ -580,13 +486,13 @@
      "key": "console",
      "what": "the console navigation",
      "present": true,
-     "visible": true
+     "visible": false
     },
     {
      "key": "reader",
      "what": "the reading panel",
      "present": true,
-     "visible": true
+     "visible": false
     },
     {
      "key": "age",
@@ -601,7 +507,7 @@
      "visible": false
     }
    ],
-   "controls": 141,
+   "controls": 140,
    "basics": {
     "noAlt": 0,
     "unlabelled": 0,
@@ -614,8 +520,8 @@
    "vw": 1440,
    "vh": 900,
    "chrome": {
-    "px": 77,
-    "share": 0.086,
+    "px": 58,
+    "share": 0.065,
     "bands": [
      {
       "sel": "header",
@@ -623,7 +529,7 @@
      },
      {
       "sel": ".world-bottom",
-      "h": 40
+      "h": 21
      }
     ],
     "bandFit": [
@@ -635,14 +541,14 @@
      },
      {
       "sel": ".world-bottom",
-      "height": 40,
-      "contentHeight": 32,
-      "ratio": 1.25
+      "height": 21.390625,
+      "contentHeight": 18,
+      "ratio": 1.19
      }
     ]
    },
    "boxes": {
-    "count": 3,
+    "count": 1,
     "fat": []
    },
    "caps": {
@@ -650,33 +556,18 @@
    },
    "taps": [
     {
-     "t": "Life2.0",
-     "w": 48,
+     "t": "2524",
+     "w": 50,
      "h": 24,
-     "area": 1145,
+     "area": 1190,
      "dense": true,
-     "siblings": 8,
-     "onOneLine": 8,
+     "siblings": 7,
+     "onOneLine": 7,
      "actionable": true,
      "primaryCandidate": true,
      "inline": false,
      "tag": "a",
      "sel": "A",
-     "primary": false
-    },
-    {
-     "t": "Your card",
-     "w": 68,
-     "h": 24,
-     "area": 1632,
-     "dense": false,
-     "siblings": 1,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "top-slots",
      "primary": false
     },
     {
@@ -770,40 +661,10 @@
      "primary": false
     },
     {
-     "t": "Follow life Home view Distri",
-     "w": 129,
-     "h": 32,
-     "area": 4128,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": false,
-     "primaryCandidate": false,
-     "inline": false,
-     "tag": "select",
-     "sel": "world-view",
-     "primary": false
-    },
-    {
-     "t": "Life course",
-     "w": 55,
-     "h": 32,
-     "area": 1775,
-     "dense": false,
-     "siblings": 2,
-     "onOneLine": 0,
-     "actionable": true,
-     "primaryCandidate": true,
-     "inline": false,
-     "tag": "button",
-     "sel": "overview",
-     "primary": false
-    },
-    {
      "t": "Return to life",
-     "w": 59,
+     "w": 65,
      "h": 24,
-     "area": 1422,
+     "area": 1551,
      "dense": false,
      "siblings": 1,
      "onOneLine": 0,
@@ -815,10 +676,10 @@
      "primary": false
     },
     {
-     "t": "Repair the house Every baht ",
-     "w": 428,
-     "h": 42,
-     "area": 17976,
+     "t": "Repair the house Thirty thou",
+     "w": 424,
+     "h": 67,
+     "area": 28236,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -831,9 +692,9 @@
     },
     {
      "t": "Split it: repair half, keep ",
-     "w": 428,
-     "h": 42,
-     "area": 17976,
+     "w": 424,
+     "h": 67,
+     "area": 28236,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -846,9 +707,9 @@
     },
     {
      "t": "Keep the money and rebuild y",
-     "w": 428,
-     "h": 42,
-     "area": 17976,
+     "w": 424,
+     "h": 67,
+     "area": 28236,
      "dense": false,
      "siblings": 3,
      "onOneLine": 1,
@@ -870,10 +731,6 @@
      {
       "label": "Play",
       "top": 4
-     },
-     {
-      "label": "Answer 1 question →",
-      "top": 799
      }
     ],
     "belowFold": 0
@@ -901,7 +758,7 @@
      "key": "console",
      "what": "the console navigation",
      "present": true,
-     "visible": true
+     "visible": false
     },
     {
      "key": "reader",
@@ -922,7 +779,7 @@
      "visible": false
     }
    ],
-   "controls": 143,
+   "controls": 142,
    "basics": {
     "noAlt": 0,
     "unlabelled": 0,
@@ -936,14 +793,14 @@
   {
    "area": "performance",
    "severity": "low",
-   "what": "one view costs 26 requests and 4326 kB of code (3609 kB over the wire). Baseline 4183 kB.",
-   "evidence": "{\"weight\":{\"requests\":26,\"decoded\":4430157,\"transferred\":3695363},\"baseline\":{\"build\":\"4693c957dc98\",\"when\":\"2026-12-03T17:38:45.343Z\",\"decodedBytes\":4283863,\"requests\":23,\"chrome\":{\"390\":0.134,\"1024\":0.095,\"1440\":0.086},\"note\":\"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.\"},\"dom\":{\"nodes\":1211,\"buttons\":117}}"
+   "what": "one view costs 21 requests and 3666 kB of code (3199 kB over the wire). Baseline 4183 kB.",
+   "evidence": "{\"weight\":{\"requests\":21,\"decoded\":3754228,\"transferred\":3275410},\"baseline\":{\"build\":\"4693c957dc98\",\"when\":\"2026-12-03T17:38:45.343Z\",\"decodedBytes\":4283863,\"requests\":23,\"chrome\":{\"390\":0.134,\"1024\":0.095,\"1440\":0.086},\"note\":\"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view.\"},\"dom\":{\"nodes\":1186,\"buttons\":116}}"
   },
   {
    "area": "performance",
    "severity": "low",
    "what": "browser schedules about 60 animation callbacks per second (not renderer FPS)",
-   "evidence": "{\"frames\":121,\"ms\":2012}"
+   "evidence": "{\"frames\":121,\"ms\":2007}"
   }
  ],
  "checks": [
@@ -952,7 +809,7 @@
    "at": 1440,
    "pass": true,
    "what": "B1 first-screen task passes at 1440",
-   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":799}]"
+   "evidence": "[{\"label\":\"Play\",\"top\":4}]"
   },
   {
    "id": "B10 logos unboxed",
@@ -973,7 +830,7 @@
    "at": 1024,
    "pass": true,
    "what": "B1 first-screen task passes at 1024",
-   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":546}]"
+   "evidence": "[{\"label\":\"Play\",\"top\":4}]"
   },
   {
    "id": "B10 logos unboxed",
@@ -994,7 +851,7 @@
    "at": 390,
    "pass": true,
    "what": "B1 first-screen task passes at 390",
-   "evidence": "[{\"label\":\"Play\",\"top\":12},{\"label\":\"Answer 1 question →\",\"top\":488}]"
+   "evidence": "[{\"label\":\"Play\",\"top\":4},{\"label\":\"Answer 1 question →\",\"top\":493}]"
   },
   {
    "id": "B10 logos unboxed",

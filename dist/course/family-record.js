@@ -4,6 +4,7 @@ import {siblingList} from './birth-order.js';
 import {rand} from './rand.js';
 import {t,preferences} from './i18n.js';
 import {household} from './regions.js';
+import {birthRung} from './housing-ladder.js';
 
 const FATHER_NAMES=['Somchai','Prasert','Wichai','Somsak','Narong','Boonmee','Anan','Kittisak','Thaworn','Preecha'];
 const MOTHER_NAMES=['Malee','Suda','Wilai','Ratana','Nonglak','Chanthira','Yupin','Sunee','Kanya','Somporn'];
@@ -42,6 +43,8 @@ export function familyGuardians(life){
   let job=pick(jobs.filter(job=>!usedJobs.has(job)),'fam-'+slot+'-job');
   usedNames.add(name);usedJobs.add(job);
   if(job==='seamstress'&&person.sex==='male')job='tailor';
+  // A family with no house has no field either.
+  if(job==='rice farmer'&&birthRung(life)===0)job=usedJobs.has('day labourer')?'market porter':'day labourer';
   return {name,job,role:person.role,elder:!!person.elder};
  });
 }

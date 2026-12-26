@@ -261,7 +261,7 @@ for(const [width,language] of widths){
   assert.match(label,language==='th'?/^อายุ \d+: .+ \S+$/:/^Age \d+: .+ \S+$/,`${width}: a chart point is unnamed — ${label}`);
  }
  assert.ok(ending.ticks.includes(language==='th'?'อายุ':'Age'),`${width}: the chart has no age axis`);
- assert.ok(/^\d+$/.test(ending.total),`${width}: the score total is not a number — ${ending.total}`);
+ assert.ok(/^\D+ ?\d+$/.test(ending.total),`${width}: the score total does not carry its word — ${ending.total}`);
  for(const goal of ending.goals)assert.match(goal,/^[✓✗] /,`${width}: a goal is not marked — ${goal}`);
  await checkEndingWorld(page,width,language);
  if(width===1024){

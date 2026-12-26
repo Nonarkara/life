@@ -72,7 +72,7 @@ test('step and watch share the same chronological event order across reload',()=
 
 test('the new first choices and navigation carry all four translated packs',()=>{
  for(const lang of ['th','zh-CN','ja','ko']){
-  for(const phrase of ['How will you spend the next five years?','Spend 10 effort points. Pick one.','Live to age 15 →','Next moment →','Return to the decision →']){
+  for(const phrase of ['How will you spend the next five years?','Pick one.','Live to age 15 →','Next moment →','Return to the decision →']){
    assert.notEqual(translate(phrase,lang),phrase);
   }
  }
