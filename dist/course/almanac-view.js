@@ -1,4 +1,4 @@
-// Interactive Almanac & 16 Sourced Historical Lives compendium.
+// The almanac: two sourced lives born in 1981, and what this player has found.
 // Closed <details> by default so first-screen MSH chrome cost stays zero.
 import {almanacSummary} from './almanac.js';
 import {ROUTE_DATA} from './route-data.js';
@@ -18,49 +18,19 @@ export function renderAlmanacDrawer(storage,{onIntake=false,className='almanac-d
     .replace('{r}',alm.routes.length).replace('{tr}',alm.totalRoutes)
     .replace('{s}',alm.stops.length).replace('{ts}',alm.totalStops)
     .replace('{n}',alm.notes.length)
-  :t('Almanac & 16 historical Thai lives');
+  :t('Almanac & two lives from the record');
  details.append(summary);
 
  const wrap=document.createElement('div');
  wrap.className='almanac-body';
 
- // 1. Callings (26)
- const hRoutes=document.createElement('h3');
- hRoutes.textContent=t('Callings discovered ({a}/{b})').replace('{a}',alm.routes.length).replace('{b}',alm.totalRoutes);
- const ulRoutes=document.createElement('ul');
- ulRoutes.className='almanac-grid';
- for(const r of ROUTE_DATA){
-  const li=document.createElement('li');
-  const open=unlockedRoutes.has(r.route);
-  li.className=open?'is-unlocked':'is-locked';
-  const title=r.scenes?.[0]?.title;
-  li.textContent=open&&title?'✓ '+t(title):'· · ·';
-  if(!open)li.setAttribute('aria-label',t('Undiscovered'));
-  ulRoutes.append(li);
- }
- wrap.append(hRoutes,ulRoutes);
-
- // 2. Road stops
- const hStops=document.createElement('h3');
- hStops.textContent=t('Road stops visited ({a}/{b})').replace('{a}',alm.stops.length).replace('{b}',alm.totalStops);
- const ulStops=document.createElement('ul');
- ulStops.className='almanac-grid';
- for(const [id,stop] of Object.entries(STOPS)){
-  const li=document.createElement('li');
-  const open=unlockedStops.has(id);
-  li.className=open?'is-unlocked':'is-locked';
-  li.textContent=open?'✓ '+t(stop.label):'· · ·';
-  if(!open)li.setAttribute('aria-label',t('Undiscovered'));
-  ulStops.append(li);
- }
- wrap.append(hStops,ulStops);
-
- // 3. 16 Sourced Historical Thai Lives
+ // The lives come first: they are the only thing here to do.
  const hCanon=document.createElement('h3');
- hCanon.textContent=t('16 sourced Thai lives (1949–2000)');
- const olCanon=document.createElement('ol');
+ hCanon.textContent=t('Two lives from the record, born in 1981');
+ const olCanon=document.createElement('ul');
  olCanon.className='almanac-canonical';
- for(const c of CANONICAL_LIVES){
+ // The other fourteen were born in other years. Their links and saves still open; they are not offered here.
+ for(const c of CANONICAL_LIVES.filter(c=>c.birthYear===1981)){
   const li=document.createElement('li');
   const a=document.createElement('a');
   const query=new URLSearchParams({player:String(c.slot),lang:preferences.language});
@@ -70,6 +40,19 @@ export function renderAlmanacDrawer(storage,{onIntake=false,className='almanac-d
   olCanon.append(li);
  }
  wrap.append(hCanon,olCanon);
+
+ // Then what this player has found. The count says how much is left; no row stands for a blank.
+ const found=(heading,labels)=>{
+  const h=document.createElement('h3');h.textContent=heading;wrap.append(h);
+  if(!labels.length)return;
+  const ul=document.createElement('ul');ul.className='almanac-grid';
+  for(const label of labels){const li=document.createElement('li');li.textContent=t(label);ul.append(li);}
+  wrap.append(ul);
+ };
+ found(t('Callings discovered ({a}/{b})').replace('{a}',alm.routes.length).replace('{b}',alm.totalRoutes),
+  ROUTE_DATA.filter(r=>unlockedRoutes.has(r.route)&&r.scenes?.[0]?.title).map(r=>r.scenes[0].title));
+ found(t('Road stops visited ({a}/{b})').replace('{a}',alm.stops.length).replace('{b}',alm.totalStops),
+  Object.entries(STOPS).filter(([id])=>unlockedStops.has(id)).map(([,stop])=>stop.label));
  details.append(wrap);
  return details;
 }

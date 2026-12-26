@@ -216,19 +216,19 @@ export const PIVOTS=[
  },
  // ---- station 30: the flood year --------------------------------------------
  {
-  id:'flood-repair',station:30,heading:'Spend your savings on flood repairs?',
-  prompt:'The flood has taken the roof, the wiring and half the furniture. Repairs cost everything you have.',
+  id:'flood-repair',station:30,heading:'Spend the household’s savings on flood repairs?',
+  prompt:'The flood has taken the roof, the wiring and half the furniture. The repairs would take ฿30,000 from the household account.',
   context:'The house is your mother’s and your father’s. It is also where you sleep.',
   options:[
-   {id:'repair',label:'Repair the house',cost:'Every baht you had, into a building that is not yours alone.',
+   {id:'repair',label:'Repair the house',cost:'Thirty thousand baht of the household’s money, into a building that is not yours alone.',
     effects:{cash:-30000,wellbeing:2},locks:{eq:2},
-    note:'You spent everything you had putting the roof back.'},
+    note:'The household paid ฿30,000 to put the roof back.'},
    {id:'savings',label:'Keep the money and rebuild your own',cost:'The family finds another way to live.',
-    effects:{cash:12000,wellbeing:-4},flags:{leftTheHouse:true},
-    note:'You kept your money and let the house go.'},
-   {id:'split',label:'Split it: repair half, keep half',cost:'Half a house is still a house to live in.',
-    effects:{cash:-12000,wellbeing:-1},
-    note:'You repaired half the house and kept half the money.'}
+    effects:{wellbeing:-4},flags:{leftTheHouse:true},
+    note:'The household kept its money, and you let the house go.'},
+   {id:'split',label:'Split it: repair half, keep half',cost:'฿15,000 of the household’s money. Half a house is still a house to live in.',
+    effects:{cash:-15000,wellbeing:-1},
+    note:'The household paid ฿15,000. Half the house is repaired.'}
   ]
  },
  {

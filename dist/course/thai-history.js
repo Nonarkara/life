@@ -5,6 +5,8 @@
 // marquees, through 1980s lane floodlights, shared family landlines and VHS tapes,
 // the 1997 Tom Yum Goong crisis and 1999 Skytrain opening, to the 2011 flood, 2014
 // curfew and cashless 2020s streets.
+// Every new life begins here: B.E. 2524. Older saves, shared births and the July episode keep their own year.
+export const BIRTH_YEAR=1981;
 export const COHORT_YEARS=Object.freeze([1949,1955,1970,1975,1981,1990,1997,2000,2026]);
 export const DEFAULT_COHORT_YEARS=Object.freeze([1949,1981,2000]);
 export const HISTORICAL_COHORTS=Object.freeze({
@@ -32,7 +34,7 @@ export const HISTORICAL_COHORTS=Object.freeze({
  1981:{
   year:1981,
   code:'81',
-  label:'1981 · Pre-Skytrain Bangkok (Gen Y)',
+  label:'1981 · Before the Skytrain (Gen Y)',
   shortLabel:'Born 1981',
   note:'Grow up with potholed soi lanes, afternoon TVB dramas, black-market VHS tapes, one household landline and a US Robotics dial-up modem; turn 16 during the 1997 crisis and reach 45 in 2026.'
  },

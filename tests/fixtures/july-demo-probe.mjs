@@ -121,10 +121,11 @@ try{
    const comparison=page.locator('.july-comparison');
    assert.equal(await comparison.locator('tbody tr').count(),3);
    if(width>=1024){
-    const title=await page.getByRole('heading',{name:t('Two lives in Yaowarat')}).boundingBox();
-    const ledger=await comparison.boundingBox();
-    assert.ok(ledger.x>=title.x+title.width+12&&Math.abs(ledger.y-title.y)<16,
-     'the ledger fits beside the story on wide screens');
+    // The plan is one 340px column beside the world: two columns inside it would
+    // break every row. The whole ledger and its actions must be on screen at once.
+    const box=await comparison.evaluate(el=>{const r=el.getBoundingClientRect(),a=document.querySelector('.july-demo-actions').getBoundingClientRect(),p=el.closest('.life-plan').getBoundingClientRect();return {left:r.left-p.left,right:p.right-r.right,top:r.top,actions:a.bottom,cut:el.scrollWidth-el.clientWidth};});
+    assert.ok(box.left>=-1&&box.right>=-1&&box.cut<=1&&box.top>=0&&box.actions<=page.viewportSize().height,
+     'the ledger and its actions are whole and on screen: '+JSON.stringify(box));
    }
    for(const phrase of ['Previous run','New job','Old job','2 effort points']){
     assert.ok((await comparison.innerText()).includes(t(phrase)));

@@ -7,12 +7,12 @@ try {
 } catch (error) {
   const {t,selectedLanguageReady} = await import('../course/i18n.js').catch(()=>({t:text=>text,selectedLanguageReady:()=>Promise.resolve()}));
   await selectedLanguageReady().catch(()=>{});
-  console.error('Life2.0 intake could not open', error);
+  console.error('2524 intake could not open', error);
   const status = document.getElementById('intake-error');
-  status.textContent = t('Life2.0 could not open. ');
+  status.textContent = t('2524 could not open. ');
   const retry = document.createElement('button');
   retry.type = 'button';
-  retry.textContent = t('Reload Life2.0');
+  retry.textContent = t('Reload 2524');
   retry.onclick = () => location.reload();
   status.append(retry);
 }

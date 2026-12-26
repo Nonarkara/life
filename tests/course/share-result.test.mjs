@@ -22,7 +22,7 @@ test('daily and ordinary results include real age, game-score qualifier and immu
  }
 });
 test('native cancellation never copies; failures fall back once and failures remain copyable',async()=>{
- const payload={title:'Life2.0',text:'A life',url:'https://life.nonarkara.org/intake/?birth=x'},writes=[];
+ const payload={title:'2524',text:'A life',url:'https://life.nonarkara.org/intake/?birth=x'},writes=[];
  assert.equal(await deliverShare(payload,{share:async()=>{},clipboard:{writeText:async v=>writes.push(v)}}),'shared');assert.equal(writes.length,0);
  assert.equal(await deliverShare(payload,{share:async()=>{throw {name:'AbortError'};},clipboard:{writeText:async v=>writes.push(v)}}),'cancelled');assert.equal(writes.length,0);
  assert.equal(await deliverShare(payload,{share:async()=>{throw Error('denied');},clipboard:{writeText:async v=>writes.push(v)}}),'copied');assert.deepEqual(writes,['A life '+payload.url]);

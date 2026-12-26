@@ -48,13 +48,13 @@ function translateUncached(input,language='en'){
     for(const option of options){let score=0;for(const piece of option)if(known(map,piece))score++;if(score>bestScore){bestScore=score;best=option;}}
     if(bestScore<best.length)continue;
     let result=value,clean=true;
-    best.forEach((piece,i)=>{const one=cachedTranslation(piece,language);if(!one.clean)clean=false;result=result.replaceAll('{'+names[i]+'}',one.text);});
+    best.forEach((piece,i)=>{const one=cachedTranslation(piece,language);if(!one.clean)clean=false;result=fill(result,names[i],one.text,language);});
     return {text:clean?result:source,clean};
   }
   // Generated recap/captions join individually authored phrases and numbers.
   let result=source,carried=[];
   // Named story sentences also occur inside longer life-record paragraphs.
-  for(const[key,value]of map){if(!/\{(?:friend|partner)\}/.test(key))continue;const names=[];const pattern=key.split(/(\{(?:friend|partner)\})/).map(part=>/^\{/.test(part)?(names.push(part.slice(1,-1)),'([A-Za-z]+)'):part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');result=result.replace(new RegExp(pattern,'g'),(...match)=>{let out=value;names.forEach((name,i)=>{out=out.replaceAll('{'+name+'}',translate(match[i+1],language));});carried.push(out);return out;});}
+  for(const[key,value]of map){if(!/\{(?:friend|partner)\}/.test(key))continue;const names=[];const pattern=key.split(/(\{(?:friend|partner)\})/).map(part=>/^\{/.test(part)?(names.push(part.slice(1,-1)),'([A-Za-z]+)'):part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');result=result.replace(new RegExp(pattern,'g'),(...match)=>{let out=value;names.forEach((name,i)=>{out=fill(out,name,translate(match[i+1],language),language);});carried.push(out);return out;});}
   // Phrase replacement respects word boundaries, so a key never rewrites part
   // of a longer word ("Car" inside "Caretaker", "10 / 10 points" inside
   // "210 / 10 points"). The boundary class is the word characters words()
@@ -64,6 +64,20 @@ function translateUncached(input,language='en'){
   const clean=!englishLeft(result,source,carried);
   return {text:clean?result:source,clean};
 }
+// Korean particles follow the sound a name ends in, so the pair is chosen when the name is known, not in the copy.
+const PAIRS=[['이','가'],['은','는'],['을','를'],['과','와']];
+function fill(line,name,text,language){
+  let out=line;
+  if(language==='ko'&&(name==='friend'||name==='partner')&&/[가-힣]$/.test(text)){
+    const open=(text.charCodeAt(text.length-1)-0xAC00)%28===0;
+    for(const pair of PAIRS)out=out.replace(new RegExp(`\\{${name}\\}(?:${pair.join('|')})(?=[\\s,.!?”’]|$)`,'g'),`{${name}}`+pair[open?1:0]);
+  }
+  // A Thai line that says พ.ศ. counts in the Buddhist era.
+  if(language==='th'&&/^\d{4}$/.test(text))out=out.replaceAll(`พ.ศ. {${name}}`,'พ.ศ. '+(Number(text)+543));
+  return out.replaceAll('{'+name+'}',text);
+}
+// A year as the reader's own calendar writes it, for lines put together from pieces.
+export const yearText=year=>preferences.language==='th'&&packs.has('th')?String(Number(year)+543):String(year);
 // A template's literal text and the names of its placeholders.
 function templateParts(key){
   const parts=[],names=[];let last=0;

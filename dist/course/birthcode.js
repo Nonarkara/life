@@ -39,7 +39,8 @@ export function dailySeed(day){
  let h=2166136261;for(const c of 'life2-daily-'+day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
  return h%2147483646+1;
 }
-export const dailyLife=(day=dayOf())=>configureLife(newLife(dailySeed(day)),{});
+// From 27 December 2026 the day's birth is in 2524 like every other. Earlier days keep the birth they had.
+export const dailyLife=(day=dayOf())=>configureLife(newLife(dailySeed(day)),day>='2026-12-27'?{birthYear:1981}:{});
 // Which recent day a seed was the daily birth for, or null: lets an ending say "today's life".
 export function dailyLabel(seed,now=new Date()){
  for(let back=0;back<400;back++){const day=dayOf(new Date(now.getTime()-back*86400000));if(dailySeed(day)===seed)return day;}

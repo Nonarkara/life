@@ -1,15 +1,23 @@
-import {cpSync,mkdirSync,readdirSync,readFileSync,writeFileSync,mkdtempSync,existsSync,renameSync,rmSync,statSync} from 'node:fs';
+import {constants,copyFileSync,mkdirSync,readdirSync,readFileSync,writeFileSync,mkdtempSync,existsSync,renameSync,rmSync,statSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {offlineWorkerSource,writeOfflineKit} from './offline-kit.mjs';
 import {versionReferences} from './asset-versions.mjs';
 import {buildCharacters} from './spritecast-build.mjs';
+// On APFS a copy can be a clone: no bytes are written, and elsewhere it falls back to a real copy.
+// Node's own recursive cpSync ignores the clone flag, so the walk is written out.
+const cpSync=(from,to)=>{
+ if(!statSync(from).isDirectory()){mkdirSync(dirname(to),{recursive:true});copyFileSync(from,to,constants.COPYFILE_FICLONE);return;}
+ mkdirSync(to,{recursive:true});for(const name of readdirSync(from))cpSync(from+'/'+name,to+'/'+name);
+};
 const output=mkdtempSync('.life-build-');
 try {
 const compare=(from,to)=>{
  for(const entry of readdirSync(from,{withFileTypes:true})){
   const source=from+'/'+entry.name,target=to+'/'+entry.name;
-  if(entry.isDirectory()){cpSync(source,target,{recursive:true});compare(source,target);continue;}
+  // Each file is copied once. Copying the folder first and then walking it wrote every file again per level.
+  if(entry.isDirectory()){mkdirSync(target,{recursive:true});compare(source,target);continue;}
   cpSync(source,target);assert.deepEqual(readFileSync(target),readFileSync(source));
  }
 };
@@ -38,7 +46,7 @@ for(const path of ['index.html','start/index.html','intake/index.html']){
 #entry-opening{display:none}
 html[data-entry-language-pending] body>:not(#entry-opening){visibility:hidden}
 html[data-entry-language-pending] #entry-opening{display:block;position:absolute;inset-block-start:12px;inset-inline-start:16px;margin:0}
-</style><script>${entryLanguage}</script></head>`).replace(/<body[^>]*>/,body=>body+'<p id="entry-opening" role="status">Life2.0</p>'));
+</style><script>${entryLanguage}</script></head>`).replace(/<body[^>]*>/,body=>body+'<p id="entry-opening" role="status">2524</p>'));
 }
 
 mkdirSync(output+'/study',{recursive:true});cpSync('dist/study',output+'/study',{recursive:true});
@@ -79,7 +87,7 @@ await bundle({entryPoints:['dist/study/deck-edge.js','dist/course/scene-study.js
 await bundle({entryPoints:['dist/course/game.js'],bundle:true,minify:true,format:'esm',splitting:true,entryNames:'game.bundle',chunkNames:'chunk-[hash]',outdir:output+'/course'});
 writeBenchFixture();
 function writeBenchFixture(){
- const html=readFileSync('dist/course/index.html','utf8').replace(/(href|src)="(course|settings|console|personal-console|economy)\.css"/g,'$1="../course/$2.css"').replace('src="boot.js"','src="control-bench.bundle.js"').replace('src="fonts.js"','src="../course/fonts.js"');
+ const html=readFileSync('dist/course/index.html','utf8').replace(/(href|src)="(course|settings|console|personal-console|economy|rank)\.css"/g,'$1="../course/$2.css"').replace('src="boot.js"','src="control-bench.bundle.js"').replace('src="fonts.js"','src="../course/fonts.js"');
  writeFileSync(output+'/study/control-bench.html',html);
  writeFileSync(output+'/study/thai-life.html',html.replace('src="control-bench.bundle.js"','src="thai-life.bundle.js"'));
 }

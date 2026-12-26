@@ -58,7 +58,6 @@
  .intake-page .overview.intake{display:flex;flex-direction:column;gap:20px}
  .intake-page .entry-intro{width:100%}
  .intake-page .entry-intro h1,.intake-page .has-history .entry-intro h1{font-size:24px;margin:0 0 8px;max-width:none}
- .intake-page .entry-context{display:none}
  .intake-page .entry-intro .lede{max-width:34ch;margin-bottom:12px}
  .intake-page .entry-alternatives{margin-top:4px;gap:24px}
  .intake-page .recent-life{width:100%}
@@ -102,6 +101,54 @@
 .almanac-drawer .almanac-body h3{font-size:12px;font-weight:600;margin:8px 0 4px;color:var(--muted)}
 .almanac-drawer .almanac-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:3px 10px}
 .almanac-drawer .almanac-grid li{font-size:12px;line-height:1.35}
-.almanac-drawer .almanac-grid li.is-locked{color:var(--muted);opacity:0.65}
-.almanac-drawer .almanac-canonical{margin:0;padding-left:18px;display:grid;gap:3px}
+.almanac-drawer .almanac-canonical{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .almanac-drawer .almanac-canonical li{font-size:12px;line-height:1.35}
+
+/* The boarding-pass law: the question, the button, then the map. The first life has no records to show,
+   so the two halves stand together at the size of the screen instead of floating at its top. */
+.intake-page .bar{width:100%;box-sizing:border-box;justify-content:flex-start}
+.intake-page .bar .brand b{font-size:18px}
+.intake-page .bar .bar-actions{margin-inline-start:auto}
+.intake-page .unlived-notebook{grid-template-columns:auto;gap:4px;justify-items:start}
+.intake-page .unlived-notebook .notebook-locator{grid-row:auto;width:auto}
+.intake-page .unlived-notebook h2{font:600 calc(18px * var(--reading-scale))/1.3 var(--head);margin-top:8px}
+@media (min-width:721px){
+ .intake-page:not(:has(#recent-life .remembered-identity)) .overview.intake:has(.unlived-notebook):not(:has(#starting-conditions[open])){grid-template-columns:minmax(0,520px) auto;justify-content:space-between;align-items:center;gap:24px 64px}
+ .intake-page .overview.intake:has(.unlived-notebook) .entry-intro h1{font-size:clamp(40px,5vw,68px)}
+ .intake-page .overview.intake:has(.unlived-notebook) .entry-intro .lede{font-size:calc(20px * var(--reading-scale))}
+ .intake-page .overview.intake:has(.unlived-notebook) #random-life{font-size:calc(22px * var(--reading-scale));padding:16px 26px}
+ .intake-page .unlived-notebook .notebook-locator svg{width:auto;height:clamp(300px,calc(100dvh - 330px),660px)}
+ .intake-page:has(.unlived-notebook) main.folio{padding-block:16px 24px}
+}
+@media (max-width:720px){
+ .intake-page .overview.intake:has(.unlived-notebook) .entry-intro h1{font-size:34px;line-height:1.1}
+ .intake-page .overview.intake:has(.unlived-notebook) .unlived-notebook{grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:end}
+ .intake-page .unlived-notebook .notebook-locator{grid-row:1/3}
+ .intake-page .unlived-notebook .notebook-locator svg{width:auto;height:clamp(240px,34dvh,320px)}
+ .intake-page .unlived-notebook h2{align-self:end}
+}
+/* The menu, the question and the map share one left and one right edge. */
+@media (min-width:721px){.intake-page .overview.intake:has(.unlived-notebook){max-width:none;width:100%;box-sizing:border-box}.intake-page:has(.unlived-notebook) main.folio{align-items:center;place-items:center stretch}.intake-page .overview.intake:has(.unlived-notebook) .panel:first-child{padding-inline:0}}
+
+/* The birth card: where and when, then the record, then the way in. */
+#birth-card h2{font-size:calc(20px * var(--reading-scale,1));margin:0}
+#birth-lead{margin:2px 0 14px;font:600 var(--display)/1.15 var(--head);color:var(--ink)}
+#birth-lead:lang(th),#birth-lead:lang(zh-CN),#birth-lead:lang(ja),#birth-lead:lang(ko){line-height:1.35}
+#birth-card .spec dd{white-space:pre-line}
+#birth-map{display:none}
+@media (min-width:900px){
+ #birth-card[open]{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:32px;max-width:820px}
+ #birth-card>*{grid-column:1}
+ #birth-card>#birth-map{display:block;grid-column:2;grid-row:1/span 12}
+ #birth-map .notebook-locator{width:230px;margin:0}
+ #birth-map .notebook-locator svg{width:230px;height:auto}
+}
+#birth-lead{display:flex;flex-wrap:wrap;gap:0 .4em}
+#birth-lead span+span{font-weight:400}
+@media (max-width:720px){#birth-card>#birth-begin{margin-bottom:14px}}
+@media (max-width:400px){#birth-lead{font-size:28px}}
+@media (max-width:360px){#birth-card .spec{grid-template-columns:minmax(0,1fr)}#birth-card .spec dt{border-bottom:0;padding-bottom:0}#birth-card .spec dd{padding-top:0}}
+
+/* An opened shelf grows downward; the question beside it stays where it was. */
+@media(min-width:721px){.intake-page:has(.almanac-drawer[open]) .entry-rail{align-self:start}}
+.intake-page .almanac-drawer .almanac-canonical a{grid-column:1;min-height:44px;display:inline-flex;align-items:center}

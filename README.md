@@ -1,8 +1,8 @@
-# Life2.0
+# 2524
 
 **What if you could live your life all over again?**
 
-Life2.0 is a free browser game about one Thai life, from the womb to old age. You don't choose where you are born. You do choose, every five years, where your time goes. When the life ends you see what it became, and then you can live it again in the same world, under the same storms, floods and lucky breaks, and find out which differences were yours.
+2524 is a free browser game about one Thai life, from the womb to old age. Every life begins in 2524, which is 1981: twenty when the internet shops open, thirty in the great flood, forty in the pandemic. You don't choose the family or the place. You do choose, every five years, where your time goes. When the life ends you see what it became, and then you can live it again in the same world, under the same storms, floods and lucky breaks, and find out which differences were yours.
 
 - Play: **https://life.nonarkara.org**
 - Manual: `/start` · Session setup: `/intake` · The game: `/course`
@@ -13,7 +13,7 @@ Life2.0 is a free browser game about one Thai life, from the womb to old age. Yo
 
 ## The premise
 
-The game is set inside a piece of fiction. In the author's novel, a person lies back in a wide-armed white chair, and a whole lifetime is lived and remembered in the time it takes to rest. Life2.0, 2026 Screen Edition, is the earlier software for that chair: the manual you read before you settle in. The chair and its technology are fiction. Nothing here claims to be a medical device or a real immersion product. You can pause or leave whenever you like.
+The game is set inside a piece of fiction. In the author's novel, a person lies back in a wide-armed white chair, and a whole lifetime is lived and remembered in the time it takes to rest. 2524, 2026 Screen Edition, is the earlier software for that chair: the manual you read before you settle in. The chair and its technology are fiction. Nothing here claims to be a medical device or a real immersion product. You can pause or leave whenever you like.
 
 The fiction gives the game its one question. Your first life happened to you. Given a second, what would you keep the same?
 
@@ -83,7 +83,7 @@ No AI-generated artwork, no copied game assets, no paid API and no backend.
 ## Inspirations and credits
 
 - **The Sims** for the daily routine of a household made visible.
-- **[1in8b.life](https://1in8b.life/en/about/)** for the birth lottery, annual focus and a life recorded as it passes. Life2.0 is unaffiliated and uses none of its code or art.
+- **[1in8b.life](https://1in8b.life/en/about/)** for the birth lottery, annual focus and a life recorded as it passes. 2524 is unaffiliated and uses none of its code or art.
 - **EarthBound** for small places you can read at a glance.
 - **Massimo Vignelli, Dieter Rams and the Bauhaus** for grouping and proportion. **Sanzo Wada's colour chords** (plates 121 and 122) for the improving and difficult moods.
 - Reading: Steven Pinker's *The Blank Slate* (as a concept, not a verdict); Polderman et al. 2015 and Deary 2021 on genetic variation; the World Bank Thailand growth series, kept for the economic-crisis work still to come.

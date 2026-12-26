@@ -1,17 +1,36 @@
 {
  "instrument": "scripts/msh-audit.mjs",
- "build": "052ca67f7591",
- "when": "2026-12-25T07:11:34.317Z",
+ "build": "fcde7dd64e62",
+ "when": "2026-12-25T19:34:50.975Z",
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
  "software": false,
  "lang": "en",
  "counts": {
   "high": 0,
   "medium": 0,
-  "low": 0
+  "low": 3
  },
  "navRetries": 0,
  "verdict": "PASS",
- "findings": [],
+ "findings": [
+  {
+   "severity": "low",
+   "rule": "B7 hierarchy",
+   "what": "landing-390: 390px: the title is 28px and the body is 28px — a 1× step (advisory: the world is the hero at 62% of the screen)",
+   "evidence": "{\"headings\":[{\"tag\":\"H1\",\"size\":28,\"text\":\"What if you could live your li\"}],\"hero\":0.616}"
+  },
+  {
+   "severity": "low",
+   "rule": "B7 hierarchy",
+   "what": "childhood-390: 390px: the title is 22px and the body is 16px — a 1.38× step (advisory: the world is the hero at 62% of the screen)",
+   "evidence": "{\"headings\":[{\"tag\":\"H2\",\"size\":22,\"text\":\"Your first small choices\"}],\"hero\":0.617}"
+  },
+  {
+   "severity": "low",
+   "rule": "B7 hierarchy",
+   "what": "encounter-390: 390px: the title is 22px and the body is 16px — a 1.38× step (advisory: the world is the hero at 56% of the screen)",
+   "evidence": "{\"headings\":[{\"tag\":\"H1\",\"size\":22,\"text\":\"One baht of gold\"}],\"hero\":0.556}"
+  }
+ ],
  "waived": []
 }

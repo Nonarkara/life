@@ -15,6 +15,7 @@ class Node{
  showModal(){this.open=true;}
  close(){this.open=false;}
  focus(){document.activeElement=this;}
+ querySelectorAll(){return [];}
  querySelector(){return walk(this).find(n=>n.tagName==='button'&&!n.disabled);}
 }
 const walk=n=>n.children.flatMap(c=>[c,...walk(c)]);

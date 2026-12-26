@@ -42,8 +42,8 @@ export function createBatch(){
   quad(at(A,-1,-1),at(A,-1,1),at(B,-1,1),at(B,-1,-1),[-n.x,-n.y,-n.z],c);
  }
  // A pitched roof over the rectangle; the ridge runs along the longer side unless told.
- function gable(x,z,y,w,d,rise,color,{over=.1,along=w>=d?'x':'z',gableColor}={}){
-  const c=rgb(color),e=rgb(gableColor??color),X0=x-over,X1=x+w+over,Z0=z-over,Z1=z+d+over,top=y+rise;
+ function gable(x,z,y,w,d,rise,color,{over=.1,along=w>=d?'x':'z',ends=over,gableColor}={}){
+  const c=rgb(color),e=rgb(gableColor??color),X0=x-(along==='x'?ends:over),X1=x+w+(along==='x'?ends:over),Z0=z-(along==='x'?over:ends),Z1=z+d+(along==='x'?over:ends),top=y+rise;
   if(along==='x'){
    const mid=z+d/2,slope=Math.hypot(rise,d/2+over),ny=(d/2+over)/slope,nz=rise/slope;
    quad([X0,top,mid],[X0,y,Z1],[X1,y,Z1],[X1,top,mid],[0,ny,nz],c);

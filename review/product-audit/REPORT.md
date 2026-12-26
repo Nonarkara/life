@@ -1,6 +1,6 @@
 # Product audit · the Book's ship gate
 
-Base: http://127.0.0.1:65020 · build 052ca67f7591 · 2026-12-25T07:10:06.167Z
+Base: http://127.0.0.1:55842 · build fcde7dd64e62 · 2026-12-25T19:37:38.897Z
 
 Verdict: **PASS** (0 high, 0 medium)
 
@@ -13,9 +13,9 @@ The budgets and the geometry measurement are shared with `scripts/msh-audit.mjs`
 
 | Viewport | Chrome cost (share / content-site reference) | Task visibility | Geometry | Hierarchy | Preservation |
 | --- | --- | --- | --- | --- | --- |
-| 1440 | 9% / 12% | 0 below the fold | no void | no title on screen | 7 kept, 2 on screen |
-| 1024 | 10% / 12% | 0 below the fold | no void | no title on screen | 7 kept, 3 on screen |
-| 390 | 13% / 18% | 0 below the fold | void 0px | no title on screen | 7 kept, 3 on screen |
+| 1440 | 7% / 12% | 0 below the fold | no void | no title on screen | 7 kept, 1 on screen |
+| 1024 | 8% / 12% | 0 below the fold | no void | no title on screen | 7 kept, 1 on screen |
+| 390 | 9% / 18% | 0 below the fold | void 0px | no title on screen | 7 kept, 3 on screen |
 
 The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to content sites). It is reported, not gated; the gate is the Book's fit rule, the 56px phone nav, the ceiling and the ratchet.
 
@@ -26,27 +26,27 @@ The chrome reference is the guide §7 content-site figure (PROPOSED, scoped to c
 ## Checks that passed
 
 - B1 first-screen task passes at 1440  
-  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":799}]
+  [{"label":"Play","top":4}]
 - B10 logos unboxed passes at 1440
 - B13 ship basics passes at 1440  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 - B1 first-screen task passes at 1024  
-  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":546}]
+  [{"label":"Play","top":4}]
 - B10 logos unboxed passes at 1024
 - B13 ship basics passes at 1024  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 - B1 first-screen task passes at 390  
-  [{"label":"Play","top":12},{"label":"Answer 1 question →","top":488}]
+  [{"label":"Play","top":4},{"label":"Answer 1 question →","top":493}]
 - B10 logos unboxed passes at 390
 - B13 ship basics passes at 390  
   {"noAlt":0,"unlabelled":0,"lang":"en","viewport":"width=device-width,initial-scale=1","title":"Life choices"}
 
 ## Advisories
 
-- **low** · performance · one view costs 26 requests and 4326 kB of code (3609 kB over the wire). Baseline 4183 kB.  
-  {"weight":{"requests":26,"decoded":4430157,"transferred":3695363},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1211,"buttons":117}}
+- **low** · performance · one view costs 23 requests and 3742 kB of code (3023 kB over the wire). Baseline 4183 kB.  
+  {"weight":{"requests":23,"decoded":3831671,"transferred":3095977},"baseline":{"build":"4693c957dc98","when":"2026-12-03T17:38:45.343Z","decodedBytes":4283863,"requests":23,"chrome":{"390":0.134,"1024":0.095,"1440":0.086},"note":"Recorded from review/product-audit/report.json by `node scripts/audit-product.mjs --write-baseline`. The chrome figures are the band union at each width; the weight is the decoded size of one view."},"dom":{"nodes":1186,"buttons":116}}
 - **low** · performance · browser schedules about 60 animation callbacks per second (not renderer FPS)  
-  {"frames":121,"ms":2012}
+  {"frames":121,"ms":2007}
 
 ## Unverified
 

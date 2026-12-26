@@ -106,6 +106,9 @@ export function homeKindFor(style,where,rung){
  if(rung!==undefined){if(rung===0)return 'pavement';if(rung===4)return 'bungalow';if(rung===5)return 'villa';if(rung===1&&style==='market')return 'shack';if(rung===2)return style==='village'||style==='fringe'?'stilt':style==='coast'?'plank':'row';if(rung===3)return style==='beach'?'bungalow':style==='coast'?'plank':style==='village'||style==='fringe'?'stilt':'shophouse';}
  return {slum:'shack',village:'stilt',fringe:'stilt',coast:'plank',beach:'bungalow',market:'shophouse',condo:'flat',villa:'villa',tower:'hdb',tokyo:'tatami',newengland:'triple',brick:'terrace'}[style]??'shophouse';
 }
+const RUNG_KIND=['pavement','shack','row','shophouse','bungalow','villa'];
+// The birth card may name a rung's house only when that is the house the world will build.
+export const buildsRung=(style,year,rung)=>homeKindFor(townStyle(style,year,{}),{},rung)===RUNG_KIND[rung];
 // Things a room holds at this year and this income. Income shifts the year a thing arrives.
 export function roomHas(year,tier,marks,abroad,r){
  const by=(rich,mid,poor)=>year>=[poor,mid,mid,rich][tier];

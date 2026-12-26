@@ -46,8 +46,8 @@ test('world exposure shows whole-chapter money and styles negative returns witho
    const root=new Node('div'),s={...newLife(17),age,history:[{age,economy:{from:age-5,to:age,incomeAdjustment:53749,marketChange:37942,contractions:[]}}]};
    renderWorldNow(root,s);const nodes=all(root),text=nodes.map(n=>n.textContent??'').join(' ');
    assert.ok(text.includes('Totals for ages '+(age-5)+'–'+age));assert.ok(text.includes('+฿53,749'));assert.ok(!text.includes('/ month'));assert.ok(!nodes.some(n=>n.textContent==='negative'));
-   negatives+=nodes.filter(n=>n.tag==='i'&&n.className==='negative').length;
+   negatives+=nodes.filter(n=>n.tag==='circle'&&n.attrs.fill==='#a32750').length;
   }
-  assert.ok(negatives>0,'negative actual scenario observations must be styled');
+  assert.ok(negatives>0,'contraction years must be marked on the drawing');
  }finally{globalThis.document=before;}
 });

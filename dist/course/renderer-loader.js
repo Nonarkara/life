@@ -4,6 +4,8 @@ export function createRendererLoader(load,changed,warn=error=>console.warn('Life
  let status='idle',module=null;
  return {
   get pending(){return status==='loading';},
+  // Slow is late, not lost: the renderer may still arrive.
+  get awaiting(){return status==='loading'||status==='slow';},
   request(){
    if(status==='idle'){
     status='loading';

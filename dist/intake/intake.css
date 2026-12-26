@@ -29,7 +29,7 @@ body.intake-page main.folio{flex:1 0 auto}
 .intake-page #intake-error{color:#a32750;font-weight:600;margin-top:10px}
 .intake-page .panel .actions{margin-top:8px}
 .intake-page .starting-shape .actions{margin-top:8px}
-@media (max-width:1180px) and (min-width:721px){.intake-page .overview.intake{grid-template-columns:1fr 1fr}.intake-page .overview.intake .panel:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule)}.intake-page .overview.intake .panel:first-child .spec{display:none}}
+@media (max-width:1180px) and (min-width:721px){.intake-page .overview.intake{grid-template-columns:1fr 1fr}.intake-page .overview.intake .panel:first-child{grid-column:1/-1}.intake-page .overview.intake .panel:first-child .spec{display:none}}
 /* Phone: one column you read top to bottom; the chance option first, the form below. */
 @media (max-width:720px){
  .intake-page .menu{display:none}
@@ -99,3 +99,4 @@ body.intake-page main.folio{flex:1 0 auto}
 .intake-page .july-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
 .intake-page #turning-list a{display:flex;align-items:center;min-height:44px}
 .intake-page #turning-points summary{min-height:44px}
+.intake-page :is(p,h1,h2,h3){text-wrap:balance}

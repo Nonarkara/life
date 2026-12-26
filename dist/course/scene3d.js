@@ -12,7 +12,7 @@ import {furniture,townGrowth,taskDesks} from './layout.js';
 import {lifeMoodAt,MOOD_CHORDS} from './events.js';
 import {createDistricts,floorAt} from './district3d.js';
 import {findPieces,goneFrom} from './whole-pieces.js';
-import {blockFor,clearArea,fitCamera,outline,viewAxes,WHOLE} from './model-frame.js';
+import {blockFor,fitBeside,fitCamera,outline,viewAxes,WHOLE} from './model-frame.js';
 import {createRegionScenery} from './region3d.js';
 import {createStudio} from './studio3d.js';
 import {regionAt,region,regionIdFor,household,appearance,childhoodAway,homeRegion} from './regions.js';
@@ -159,7 +159,7 @@ function createScene(original){
  }
  // What lies over the world right now: the decision, an open record, the tools at its edge.
  function panelsOver(){
-  const found=[];for(const el of document.querySelectorAll('.decision-dialog[open],.console-reader'+(innerWidth<=720?',.stage .world-bottom':''))){const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&!el.hidden&&getComputedStyle(el).visibility!=='hidden')found.push(r);}
+  const found=[];for(const el of document.querySelectorAll('.decision-dialog[open],.rpg-dock,.player-console,.console-reader,.show-ending-world .stage .world-bottom'+(innerWidth<=720?',.stage .world-bottom':''))){const r=el.getBoundingClientRect();if(r.width>1&&r.height>1&&!el.hidden&&getComputedStyle(el).visibility!=='hidden')found.push(r);}
   return found;
  }
  // --- the world, rebuilt only when the plan's key changes
@@ -228,7 +228,7 @@ function createScene(original){
   b.box(9.62,1.18,m(.8)-.025,1.86,.05,.03,'#7d6951');
   const [deskX,deskZ,deskW]=room.furniture[1];
   table(deskX,deskZ,deskW,classroom);chair(deskX+.32,deskZ-.35,0,0,classroom);
-  chair(...SCHOOL_SEAT,0,0,classroom);chair(11.3,5.8,0,0,office);if(!plan.farm)chair(12.4,5.8,0,0,root);batchOf(office).box(11.06,6.2,tableTop+.04,.3,.2,.02,'#536760');batchOf(office).box(11.06,6.37,tableTop+.05,.3,.02,.2,'#526a66');batchOf(manual).box(11.08,6.24,tableTop+.04,.3,.18,.08,'#bea37a');
+  chair(...SCHOOL_SEAT,0,0,classroom);chair(11.3,5.8,0,0,office);if(!plan.farm)chair(12.4,5.8,0,0,root);{const o=batchOf(office);/* A laptop from the mid-1990s; before that a typewriter with a sheet in it. */if(plan.year>=1995){o.box(11.06,6.2,tableTop+.04,.3,.2,.02,'#536760');o.box(11.06,6.37,tableTop+.05,.3,.02,.2,'#526a66');}else{o.box(11.06,6.18,tableTop+.04,.3,.2,.07,'#4a5753');o.box(11.09,6.2,tableTop+.11,.24,.08,.015,'#d9d2c0');o.box(11.03,6.33,tableTop+.1,.36,.05,.05,'#2f3836');o.box(11.1,6.35,tableTop+.12,.22,.012,.16,'#f1ecdd');}}batchOf(manual).box(11.08,6.24,tableTop+.04,.3,.18,.08,'#bea37a');
   for(const[x,z]of [[10.3,2]])batchOf(root).box(x,z,tableTop+.04,.3,.2,.012,'#ece5d5');
   // Stall: the mother's post on the south side of the lane.
   const stall=group(),st=batchOf(stall),acc=plan.palette.accent;st.box(6.4,9,0,1.5,.55,.5,'#9d8965');st.box(6.38,8.98,.5,1.54,.59,.03,'#8a7458');for(const x of [6.42,7.82])st.box(x,9.02,.53,.04,.04,.82,'#6b5236');st.gable(6.3,8.85,1.35,1.7,.85,.14,acc,{over:.04,along:'x'});for(let i=0;i<5;i++)st.ball(6.62+i*.26,.57,9.28,.08,.07,.08,['#c9a14a','#b5553c','#7f8f5a'][i%3],6);
@@ -433,7 +433,7 @@ function createScene(original){
   const [homeX,homeZ]=context.residence.origin;
   const stop=pick||cameraView==='district'?{kind:'town',x:6.4,z:6.6}
     :cameraView==='home'?{kind:'home',x:homeX,z:homeZ,rung:P.rung}
-    :(tour||cameraView==='tour')&&age>=5&&!P.abroad?tourStop(P.rung,time):null;if(stop){const line=stop.kind==='town'?tr('Everyone lives in the same town'):stop.kind==='home'?tr(RUNGS[stop.rung].label)+' · '+tr('You live here'):(c=>tr(c.doing)+' · '+tr(c.home))(lotCaption(stop.rung,age,P.year,time));if(tourLine.textContent!==line)tourLine.textContent=line;}if(!stop&&P.abroad){const line=tr(P.place.place);if(tourLine.textContent!==line)tourLine.textContent=line;}const hideTour=(!stop&&!P.abroad)||!!pick||cameraView==='home'||cameraView==='district';if(tourLine.hidden!==hideTour)tourLine.hidden=hideTour;
+    :(tour||cameraView==='tour')&&age>=5&&!P.abroad?tourStop(P.rung,time):null;if(stop){const line=stop.kind==='town'?tr('Everyone lives in the same town'):stop.kind==='home'?tr(RUNGS[stop.rung].label)+' · '+tr('You live here'):(c=>tr(c.doing)+' · '+tr(c.home))(lotCaption(stop.rung,age,P.year,time));if(tourLine.textContent!==line)tourLine.textContent=line;}const hideTour=!stop||!!pick||cameraView==='home'||cameraView==='district';if(tourLine.hidden!==hideTour)tourLine.hidden=hideTour;
   const changedView=cam.view!==cameraView;cam.view=cameraView;
   const dt=lastTime===null?1:Math.max(0,Math.min(1,time-lastTime));lastTime=time;
   // The whole town, one house on a visit, or the block this age lives in.
@@ -452,7 +452,7 @@ function createScene(original){
   const homeCut=rest.size<WHOLE.size&&!inside&&sliver(world.house,rest,.7);world.house.group.visible=!homeCut;if(homeCut&&context.residence.id==='family')world.rooms.schoolCase.visible=false;
   const wanted=[appliedKey,mirrored,world.house.group.visible,phone,Math.floor(age/5),...[rest.x,rest.z,rest.size].map(v=>Math.round(v*4))].join();
   if(wanted!==contentsKey){contentsKey=wanted;clearEdges(rest,[at3[0],at3[2]]);const shown=buildings.map(b=>b.group.visible);buildings.forEach(b=>{if(b.group.userData.sliver)b.group.visible=false;});contents=measure(rest);buildings.forEach((b,i)=>{b.group.visible=shown[i];});}
-  const bounds=canvas.getBoundingClientRect(),area=pick||bounds.width<2?{x0:0,y0:0,x1:w,y1:h}:clearArea(bounds,panelsOver()),fitted=fitCamera(contents,viewAxes(VIEW.toArray()),area,{width:w,height:h,fov:FOV});
+  const bounds=canvas.getBoundingClientRect(),axes=viewAxes(VIEW.toArray()),lens={width:w,height:h,fov:FOV},fitted=pick||bounds.width<2?fitCamera(contents,axes,{x0:0,y0:0,x1:w,y1:h},lens):fitBeside(contents,axes,bounds,panelsOver(),{...lens,centred:innerWidth>=1000&&!document.querySelector('.decision-dialog[open],.show-ending-world')});
   const shift=camReady&&(w!==cam.w||h!==cam.h)?1:ease;cam.w=w;cam.h=h;camReady=true;
   cam.dist+=(fitted.dist-cam.dist)*shift;cam.at.lerp(eye.set(...fitted.target),shift);cam.span=cam.dist*2*Math.tan(T.MathUtils.degToRad(FOV/2));
   focus3.copy(cam.at);let dist=cam.dist;

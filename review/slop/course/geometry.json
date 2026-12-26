@@ -1,16 +1,16 @@
 {
- "target": "http://127.0.0.1:52500",
+ "target": "http://127.0.0.1:57087",
  "widths": [
   390,
   1024,
   1440
  ],
- "generatedAt": "2026-12-25T07:18:29.148Z",
+ "generatedAt": "2026-12-25T19:38:05.121Z",
  "counts": {
   "S0": 0,
   "S1": 0,
   "S2": 0,
-  "advisory": 3
+  "advisory": 4
  },
  "findings": [],
  "advisory": [
@@ -23,6 +23,17 @@
     "clips": false
    },
    "viewport": 390
+  },
+  {
+   "pattern": "SP-14",
+   "viewport": 390,
+   "selector": "inner scrollers",
+   "evidence": [
+    {
+     "sel": "div#childhood-memory",
+     "screens": 3.33
+    }
+   ]
   },
   {
    "pattern": "SP-12",
@@ -59,7 +70,12 @@
     "monotonic": true,
     "stalls": 0,
     "reachedBottom": true,
-    "innerScrollers": []
+    "innerScrollers": [
+     {
+      "sel": "div#childhood-memory",
+      "screens": 3.33
+     }
+    ]
    },
    "consoleErrors": []
   },

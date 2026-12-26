@@ -19,7 +19,61 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# Wave 3 — 25 December 2026 · Whole model, dares, fewer boxes (not committed, not deployed)
+# 2524 — 26 December 2026 · Every life begins in 1981, and the pick makes the story (not committed, not deployed)
+
+The owner played the reading-order build and said it was boring. Measured over simulated lives, the
+five-year pick changed the next question in 7% of chapters. The owner then renamed the game.
+
+- **Name.** 2524 replaces Life2.0 on every route, card and language. `scripts/name-guard.mjs` now fails on the old name.
+- **One year.** New lives start in 1981; the birth-year choice left the setup page. Older saves, shared births and
+  the July 1997 episode keep their own year.
+- **Picks.** `dist/course/picked-scenes.js`: what is put first at 15, 20 and 25 always opens its own scene five years
+  later, and its answers come back ten or more years on. Measured over 250 lives: 747 of 747 picks opened their scene.
+  A calling that is due at the same age follows it instead of being lost.
+- **Why this, why now.** The line above a scene's title says which pick or which age it comes from.
+- **The years ahead.** Each chapter names its time in things: payphones, internet shops, a screen in every hand.
+- **What this costs.** Fewer different scenes before twenty than when births came from eight eras. The variety
+  test asks for the same 90 scenes through thirty-five instead of through twenty.
+- **Almanac.** It lists the two sourced lives born in 1981 and only what this player has found; its blank rows are gone.
+  The other fourteen sourced lives still open from their links and saves.
+- **Thai and Korean.** The Thai play header, plan and year panel count in B.E. The background reference text still uses
+  C.E. Korean particles after a character's name follow the name's last sound.
+- **Review.** An independent review blocked the first build (the setup page could not start a life), then asked for
+  revisions. Its findings were fixed afterwards; the reviewer has not seen those last fixes.
+
+# Reading order — 25 December 2026 · The boarding-pass law (not committed, not deployed)
+
+The owner played wave 3 and found it "still spatially hallucinated". The gates had passed because they
+measured whether boxes fit, never whether a screen had an order, whether its text could be read on the
+picture, or how much of it was empty; and the plan fixtures had no birth year, so they were not the
+screens a player sees.
+
+- **Law and check.** `docs/design/COMMUNICATION-HIERARCHY.md`; `scripts/lib/boarding-pass.mjs`, applied by
+  `npm run msh` to twelve screens, three widths and five languages.
+- **Header.** Numbers carry words. Money is rounded instead of clipped. The rates, headlines and climate
+  lines that ran past on a tape are listed in the World record.
+- **Plan.** Question, three answers, way on. Recorded health and wellbeing are drawn under them on a wide screen.
+- **Questions.** A painted question stands in the plan's column; a short one takes the corner the model leaves empty.
+- **After an independent review (REVISE).** Paintings are paired with scenes by hand, so a buffalo no longer
+  stands in a hospital ward. One-storey shops lost the upstairs windows that floated over their roofs, and the
+  old school hall has rooms under it. The plan ends where its words end and the town fills the rest. The record
+  opens on its verdict. The World and You records say each thing once. The birth card leads with place and year.
+- **After the second and third reviews.** Outcome drawings chosen by category are gone; only authored ones stay.
+  The way on is held at the panel's foot when the words outgrow the window. The 1997 episode follows the same
+  panel rule. The third review passed build `6eb06ee6d916`; three 320 px phone fixes and plainer CV lists came
+  after it and were checked by the builder and the gate only.
+- **Leftovers.** Neighbours live on every floor of the cut-open tower. All three answers clear the way on at the
+  largest text on a 320 px phone. A tapped answer says its sentence at every text size. You shows one figure per
+  skill. World leads with the year and tells a downturn once, in the news and its chart. The flood bill names
+  the sum and the household account that pays it, and half a repair costs half. Every line of that question
+  now names the household. At extra text the dares show above the way on, and a chosen answer never hides under it.
+- **The waiting screen**: on a slow load the first flat drawing of the world appears after a quarter second, says
+  "Drawing your town…", and the town comes through it in pixel blocks. A quick load never shows it; with motion off it
+  is a plain change. The office has a typewriter until 1995.
+  Closed shophouses have one roof. Nobody on the street wears the violet stage costume. The hospital painting shows its cot only in the scene about a baby.
+- **Before school, last picture, record, setup, cover.** Each declares one entry point and what follows it.
+
+# Wave 3 — 25 December 2026 · Whole model, dares, fewer boxes (committed to `studio/wave3-play-and-frame`, not deployed)
 
 Build `052ca67f7591`, made on the Studio on branch `studio/wave3-play-and-frame`
 from `a744e55`. The live site still served `25bb3d1773f1` when this was written.

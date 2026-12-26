@@ -86,7 +86,7 @@ try{
     if(width===390&&!enlarged){await page.locator('.fork-again').click();await page.locator('#pivot-title').waitFor();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('life-course-v2')).age),demoTurn.state.age);}
    }
    if(scenario==='fresh'){
-    await page.locator('#random-life').click();await page.locator('#birth-card[open]').waitFor();await page.locator('#birth-edit').click();assert.equal(await page.locator('#starting-conditions').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.activeElement.id),'birth-era');
+    await page.locator('#random-life').click();await page.locator('#birth-card[open]').waitFor();await page.locator('#birth-edit').click();assert.equal(await page.locator('#starting-conditions').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.activeElement.id),'body-profile');
    }
    if(scenario==='edge'){
     assert(edgeTurn?.state.story.pending);await page.locator('.fork-again').click();await page.locator('#pivot-title').waitFor();

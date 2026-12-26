@@ -9,7 +9,7 @@ const A='\\byour (?:own )?(?:older |elder |younger |little |big )?';
 const SIBLING=new RegExp(A+'siblings?\\b','i'),BROTHER=new RegExp(A+'brothers?\\b(?!-in-law)','i'),SISTER=new RegExp(A+'sisters?\\b(?!-in-law)','i');
 const CHILD=/\byour (?:own |older |elder |eldest |younger |youngest |little )?(?:(?:grand)?(?:sons?|daughters?|child|children)|kids?)\b(?!-in-law)/i,PARTNER=/\byour (?:partner|wife|husband|spouse|girlfriend|boyfriend)\b|\{partner\}/i;
 // These scenes are where the person comes into the story, or follow the one that did.
-const MEETS={child:new Set(['l_early_family','r_isan_daughter_2','r_isan_daughter_3','r_isan_daughter_4','r_isan_daughter_5','r_rice_debt_2','r_rice_debt_4','care_returns']),partner:new Set(['love','r_rice_debt_1','teen_boundaries','teen_parenthood','care_returns'])};
+const MEETS={child:new Set(['l_early_family','r_isan_daughter_2','r_isan_daughter_3','r_isan_daughter_4','r_isan_daughter_5','r_rice_debt_2','r_rice_debt_4','care_returns']),partner:new Set(['love','pick_love','pick_wedding','r_rice_debt_1','teen_boundaries','teen_parenthood','care_returns'])};
 // How old the child has to be for the scene to make sense.
 const CHILD_AGE={g_gift:10,g_margin:10,class_family_time:4,s_1997:4,s_alone:20};
 export function claimsOf(scene){

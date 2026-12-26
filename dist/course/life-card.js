@@ -15,7 +15,7 @@ export function cardSeries(state){
 export async function lifeCard(state,words){
  const extra=Math.max(0,routeModel(state).lanes.length-2)*24,W=1200,H=630+extra,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),font=getComputedStyle(document.body).fontFamily;
  g.fillStyle='#f4efe3';g.fillRect(0,0,W,H);g.fillStyle='#111614';g.fillRect(0,H-44,W,44);
- g.fillStyle='#273d35';g.font='600 44px '+font;g.fillText('Life2.0',48,68);
+ g.fillStyle='#273d35';g.font='600 44px '+font;g.fillText('2524',48,68);
  const score=ikigai(state)?.score,lifeScore=scoreLife(state).total;
  g.textAlign='right';g.font='600 26px '+font;
  g.fillText(t('Score {n}').replace('{n}',lifeScore)+' · Ikigai '+(score??'—')+' / 100',W-48,68);

@@ -23,7 +23,7 @@ Keep the owner-approved warm paper, dark green ink, vegetation, water and terrac
 
 **Typography proof — owner ruling, 4 December 2026.** One pipeline, one Latin voice, one Thai voice: **Jost** for Latin (display and text), **Prompt** for Thai, the region Noto faces for Chinese, Japanese and Korean. The manual used to load a second, render-blocking font stylesheet for Source Sans 3, JetBrains Mono and IBM Plex Sans Thai — a second pipeline and two more Latin voices for one product. The Latin body is now Jost as it is everywhere else, and the specification lines fall back to the system mono rather than pulling a third family over the wire. Every route loads the same non-blocking loader, `dist/course/fonts.js`; no route may add a render-blocking font link. The guide's O22 cap counts the Latin voice (display + text) and does not count script-coverage faces; this product now spends one of its two.
 
-One product name, and it is the motto: **Life2.0 — What if you could live your life all over again?** It is the document title on the manual, the setup page and the game, the name in every language's translation pack, and the social card's title. "A playable life", "A life is waiting for you" and "Session order" are not names of this product and do not appear in its metadata.
+One product name, and it is the motto: **2524 — What if you could live your life all over again?** (owner ruling, 26 December 2026; it retires Life2.0.) It is the document title on the manual, the setup page and the game, the name in every language's translation pack, and the social card's title. "A playable life", "A life is waiting for you" and "Session order" are not names of this product and do not appear in its metadata.
 
 ## Composition and time
 The growing world leads; the current decision follows; linked resource histories support reflection. At birth the family fills the view. The camera reveals school, neighbourhood and work with age. The retro course reference governs overview and recap, not a permanently distant opening scene.
@@ -116,3 +116,25 @@ The owner asked for a more artistic, more communicative picture that costs the d
 - Amber arrowhead over the head = the player, drawn through furniture and at every zoom. Nothing else in the world carries one.
 - Night is moonlight blue everywhere a lamp does not reach; lamplit rooms and windows stay warm.
 - Ink is one continuous line on the darker side of an edge. Ground is a broad soft wash; walls darken at the foot. No textures.
+
+## Reading order — 25 December 2026
+The boarding-pass law binds every screen: `docs/design/COMMUNICATION-HIERARCHY.md`. One question, its answers, the way on, then quiet; a number carries its word; spare room goes to the world or the answers.
+- Text sizes on the play screens are 12, 14, 16, 18, 20 and 28 (22 on a phone). Ranked text is 16 or more.
+- A question with a painting stands in the plan's own column, so the world never jumps. A short question takes the empty corner beside the model.
+- On a wide screen the world has the whole table. The plan lies on it, as tall as its own words, and the camera stands the model clear. Answers are never stretched.
+- An answer says what it means in a sentence, on phones too. Its skills are named without points; points belong to "Adjust the plan".
+- A painting is paired with its scene by hand in `encounter-plate.js`. No match by words, and none when unsure.
+- The record opens on its verdict. A score carries its word, and long spans are told in years.
+- The birth card leads with where and when; the map marks the place.
+- "Your life so far" beside the plan draws recorded health and wellbeing only. It is drawn only once a life has bent (four records, ten points of movement); two level lines say nothing. It uses the record page's own hand: thin ink lines and an amber dot at the present age. One drawing in the plan, never two.
+- The year's rates and the news ticker left the header. The rates, the figures and the news stand in the World record as a line of type, a list and one small drawing: no number tiles, no repeated sparklines.
+- At the largest text a wide screen keeps each answer's sentence and drops its skill names. A phone gives the town its share first: the sentence appears when an answer is tapped, before anything is lived.
+- An opened building is lived in: every cut floor holds the things of one household, standing on its floor.
+
+## 2524 — 26 December 2026
+The owner renamed the game and changed what it is about: every life begins in B.E. 2524 (1981).
+- Nobody chooses a birth year. The family, the place and the luck differ; the years are shared. Lives already saved, shared births and the July 1997 episode keep their own year.
+- The generation is the subject: people who learned to wait on paper and were then asked to answer on a screen. A scene turns on a thing of its year (a cassette, a phone card, a charger nobody sells), and never explains that it does.
+- The pick makes the story. What is put first at 15, 20 and 25 opens its own scene five years later, always. What is done there comes back ten years on or later, and the line above the title says whose doing it was.
+- An answer shows what it costs in money or place before it is chosen. What it does to a person is told afterwards, in one or two plain sentences, with no moral.
+- History is background to somebody's evening. It is never a disaster to be played through.
