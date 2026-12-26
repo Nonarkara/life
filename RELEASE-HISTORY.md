@@ -19,7 +19,7 @@ Current audit evidence: [integration review](review/integration-oct28/REVIEW.md)
 
 ---
 
-# 2524 — 26 December 2026 · Every life begins in 1981, and the pick makes the story (not committed, not deployed)
+# 2524 — 26 December 2026 · Every life begins in 1981, and the pick makes the story (live · build `f74f75573b3f`)
 
 The owner played the reading-order build and said it was boring. Measured over simulated lives, the
 five-year pick changed the next question in 7% of chapters. The owner then renamed the game.
