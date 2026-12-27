@@ -118,7 +118,7 @@ Steady|สงบ|平稳|穏やか|안정
 Bright|สดใส|明快|明るい|밝음
 Difficult|หม่น|低沉|沈んだ|어두움
 The year around you|โลกในปีนี้|这一年的世界|この年の世界|이 해의 세계
-Scenario year {year} · age {age}|ปีจำลอง {year} · อายุ {age}|模拟年份 {year} · {age}岁|シナリオ年 {year} · {age}歳|시나리오 연도 {year} · {age}세
+Scenario year {year} · age {age}|ปีจำลอง พ.ศ. {year} · อายุ {age}|模拟年份 {year} · {age}岁|シナリオ年 {year} · {age}歳|시나리오 연도 {year} · {age}세
 Each bar runs from the centre line; the widest bar on this scale is ±{n} %.|แต่ละแถบเริ่มจากเส้นกลาง ค่าสูงสุดของสเกลนี้คือ ±{n} %|各条形从中线延伸，此刻度最大为±{n}%。|各バーは中央線から伸び、この目盛りの最大幅は±{n}%です。|각 막대는 중앙선에서 시작하며 이 눈금의 최대폭은 ±{n}%입니다.
 Totals for ages {from}–{to}|ยอดรวมช่วงอายุ {from}–{to}|{from}至{to}岁的合计|{from}～{to}歳の合計|{from}–{to}세 기간 합계
 Your holdings changed: {value}|มูลค่ากองทุนของคุณเปลี่ยนไป: {value}|持仓变动：{value}|保有資産の変動：{value}|보유 자산 변동: {value}

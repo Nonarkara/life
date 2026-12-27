@@ -1,6 +1,6 @@
 import {LESSONS} from './lessons.js';
 import {ikigai} from './ikigai.js';
-import {t} from './i18n.js';
+import {t,yearText} from './i18n.js';
 import {drawRouteMap,routeModel,routeText} from './routemap.js';
 import {netWorth} from './finance.js';
 import {preferences} from './i18n.js';
@@ -161,8 +161,8 @@ export function renderEnding(root,state,{storage}={}){
  if(by!==null){
   const startEra=thaiEraForYear(by),endEra=thaiEraForYear(by+state.age);
   const eraLine=startEra&&endEra?(startEra.id===endEra.id
-   ?t('Born {a} · {era}').replace('{a}',String(by)).replace('{era}',t(startEra.title))
-   :t('Born {a}–{b} · From {from} to {to}').replace('{a}',String(by)).replace('{b}',String(by+state.age)).replace('{from}',t(startEra.title)).replace('{to}',t(endEra.title))):'';
+   ?t('Born {a} · {era}').replace('{a}',yearText(by)).replace('{era}',t(startEra.title))
+   :t('Born {a}–{b} · From {from} to {to}').replace('{a}',yearText(by)).replace('{b}',yearText(by+state.age)).replace('{from}',t(startEra.title)).replace('{to}',t(endEra.title))):'';
   if(eraLine){const eraP=document.createElement('p');eraP.className='verdict-era';eraP.textContent=eraLine;share.append(eraP);}
  }
  data.append(share);

@@ -73,7 +73,8 @@ function fill(line,name,text,language){
     for(const pair of PAIRS)out=out.replace(new RegExp(`\\{${name}\\}(?:${pair.join('|')})(?=[\\s,.!?”’]|$)`,'g'),`{${name}}`+pair[open?1:0]);
   }
   // A Thai line that says พ.ศ. counts in the Buddhist era.
-  if(language==='th'&&/^\d{4}$/.test(text))out=out.replaceAll(`พ.ศ. {${name}}`,'พ.ศ. '+(Number(text)+543));
+  // Only a Western year is counted again, so one already in พ.ศ. passes through.
+  if(language==='th'&&/^(?:19|20)\d\d$/.test(text))out=out.replace(new RegExp(`(พ\\.ศ\\. (?:\\d{4}–)?)\\{${name}\\}`,'g'),(_,lead)=>lead+(Number(text)+543));
   return out.replaceAll('{'+name+'}',text);
 }
 // A year as the reader's own calendar writes it, for lines put together from pieces.

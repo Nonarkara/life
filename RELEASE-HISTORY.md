@@ -36,10 +36,10 @@ five-year pick changed the next question in 7% of chapters. The owner then renam
   test asks for the same 90 scenes through thirty-five instead of through twenty.
 - **Childhood.** Fourteen scenes of 1991 and 1996 for ages ten and fifteen; a sample of lives now meets 12 different scenes
   at ten and about 32 at fifteen. A separate reviewer read them and its findings are fixed.
+- **Thai years (after that build; not yet deployed).** The Thai game counts every year in พ.ศ.; dates inside English source credits and version stamps stay as written.
 - **Almanac.** It lists the two sourced lives born in 1981 and only what this player has found; its blank rows are gone.
   The other fourteen sourced lives still open from their links and saves.
-- **Thai and Korean.** The Thai play header, plan and year panel count in B.E. The background reference text still uses
-  C.E. Korean particles after a character's name follow the name's last sound.
+- **Thai and Korean.** The Thai play header, plan and year panel count in B.E. Korean particles after a character's name follow the name's last sound.
 - **Review.** An independent review blocked the first build (the setup page could not start a life), then asked for
   revisions. Its findings were fixed afterwards; the reviewer has not seen those last fixes.
 

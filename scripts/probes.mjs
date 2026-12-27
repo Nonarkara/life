@@ -33,6 +33,10 @@ async function verifyStamp(){
 await verifyStamp();
 console.log('Testing build '+JSON.parse(stamp).build);
 const HEAVY=['world-first-dock-probe.mjs','july-demo-probe.mjs','school-preview-probe.mjs','crisis-chapter-probe.mjs','ordinary-play-probe.mjs','road-not-taken-probe.mjs'];
+// ordinary-play clicks through whole lives. With software rendering, as on CI,
+// it took 93s alone on the Studio (18s with its GPU) and passes 180s on a
+// shared runner. The longer limit changes nothing it checks.
+const LIMIT={'ordinary-play-probe.mjs':360000};
 const only=process.argv.slice(2),probes=(await readdir('tests/fixtures'))
  .filter(f=>f.endsWith('-probe.mjs')&&(!only.length||only.some(o=>f.includes(o))))
  .sort((a,b)=>{const ia=HEAVY.indexOf(a),ib=HEAVY.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
@@ -55,7 +59,7 @@ async function runOnce(file){
   let stdout='',stderr='';
   child.stdout?.on('data',data=>stdout+=data);
   child.stderr.on('data',data=>stderr+=data);
-  const timeout=setTimeout(()=>child.kill('SIGKILL'),180000);
+  const timeout=setTimeout(()=>child.kill('SIGKILL'),LIMIT[file]??180000);
   child.on('error',error=>{stderr+=error.stack??String(error);});
   child.on('close',(code,signal)=>{
    clearTimeout(timeout);

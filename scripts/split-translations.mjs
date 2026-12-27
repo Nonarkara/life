@@ -16,6 +16,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { thaiYears } from './thai-years.mjs';
 
 const ROOT = resolve('.');
 const TRANSLATIONS = join(ROOT, 'dist', 'course', 'translations.js');
@@ -48,7 +49,7 @@ for (const row of phrases) {
     const lang = ORDER[i];
     const translation = row[i + 1];
     if (translation && translation !== english) {
-      maps[lang].set(english, translation);
+      maps[lang].set(english, lang === 'th' ? thaiYears(translation) : translation);
     }
   }
 }
