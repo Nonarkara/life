@@ -99,10 +99,19 @@ try{
   console.log('Five-second active review paint sample',JSON.stringify(result));
  }
  await page.locator('.transport-pause:enabled').click();
- await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
- const before=await page.evaluate(()=>window.worldFrames);
- await page.evaluate(()=>new Promise(resolve=>{let count=0;const frame=()=>++count===15?resolve():requestAnimationFrame(frame);requestAnimationFrame(frame);}));
- assert.equal(await page.evaluate(()=>window.worldFrames),before,'pause leaves the world still');
+ // A painting that finishes loading redraws the still picture once, so wait for
+ // the paints to stop and stay stopped. A world that ignored pause never would.
+ await page.evaluate(()=>new Promise((resolve,reject)=>{
+  let last=window.worldFrames,still=0;
+  const deadline=performance.now()+15_000;
+  const frame=()=>{
+   if(window.worldFrames===last)still++;else{still=0;last=window.worldFrames;}
+   if(still===30)resolve();
+   else if(performance.now()>=deadline)reject(new Error('pause leaves the world still'));
+   else requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+ }));
  const had3D=await page.locator('canvas.world-renderer:visible').count();
  if(had3D){
   await page.evaluate(()=>{
