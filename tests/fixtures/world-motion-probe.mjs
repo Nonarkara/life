@@ -64,6 +64,10 @@ try{
  await page.goto(base+'/course/',{waitUntil:'domcontentloaded'});
  await page.locator('#load-state').waitFor({state:'detached'});
  await page.waitForFunction(()=>/อายุ 20/.test(document.querySelector('#age').textContent));
+ // The loading placeholder leaves when the waiting drawing first paints. That
+ // drawing stays up for a minimum beat, then the town replaces it with one
+ // redraw even if the player has already paused. Sample the town, not the wait.
+ await page.waitForFunction(()=>window.worldFrames>=3&&!document.body.classList.contains('drawing-town'));
  await page.locator('.transport-play:enabled').click();
  await page.waitForFunction(()=>window.worldFrames>=3);
  const motion=await page.evaluate(async()=>{
@@ -99,8 +103,23 @@ try{
   console.log('Five-second active review paint sample',JSON.stringify(result));
  }
  await page.locator('.transport-pause:enabled').click();
- await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
- const before=await page.evaluate(()=>window.worldFrames);
+ await page.waitForFunction(()=>document.querySelector('.transport-pause')?.getAttribute('aria-pressed')==='true');
+ // Pause may still owe one dirty redraw (the click itself, remaining wardrobe,
+ // a late plate). Wait until paints stop. A world that kept animating would
+ // keep painting at review pace and never go quiet.
+ const settled=await page.evaluate(async()=>{
+  const deadline=performance.now()+8_000;
+  let last=window.worldFrames,quiet=0;
+  while(quiet<30){
+   if(performance.now()>=deadline)return {ok:false,frames:window.worldFrames};
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   if(window.worldFrames===last)quiet++;
+   else{last=window.worldFrames;quiet=0;}
+  }
+  return {ok:true,frames:window.worldFrames};
+ });
+ assert.ok(settled.ok,'pause lets the world finish its last redraw: '+JSON.stringify(settled));
+ const before=settled.frames;
  await page.evaluate(()=>new Promise(resolve=>{let count=0;const frame=()=>++count===15?resolve():requestAnimationFrame(frame);requestAnimationFrame(frame);}));
  assert.equal(await page.evaluate(()=>window.worldFrames),before,'pause leaves the world still');
  const had3D=await page.locator('canvas.world-renderer:visible').count();
