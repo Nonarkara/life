@@ -224,6 +224,20 @@ try {
           throw new Error('the town did not arrive at ' + stage + ' ' + w + 'px · ' + JSON.stringify(state) + ' · ' + (error?.message ?? error));
         }
         await page.waitForTimeout(100);
+        // The town canvas can be in the layout before the first 3D frame lands.
+        // A screenshot of that blank clear is what the boarding pass then reads
+        // as empty space. Wait until the visible world canvas can actually be
+        // captured.
+        const paintDeadline = Date.now() + NAV_TIMEOUT;
+        let painted = false;
+        while (Date.now() < paintDeadline) {
+          try {
+            const buf = await page.locator('canvas.world-renderer:visible, canvas#world:visible').first().screenshot({ timeout: 5000 });
+            if (buf.length > 15000) { painted = true; break; }
+          } catch { /* compositor still busy */ }
+          await page.waitForTimeout(250);
+        }
+        if (!painted) throw new Error('the town canvas did not paint at ' + stage + ' ' + w + 'px');
       }
       await page.evaluate(() => document.fonts?.ready ?? Promise.resolve());
       // The falsifier: put a known defect back and the sweep must go red.

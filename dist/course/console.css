@@ -950,7 +950,7 @@ body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) 
 .question-badges .question-category{border:0;padding:0}
 /* On a phone the plan may run on, so the way forward stays in reach at the foot of it. */
 @media (max-width:720px) {
- body.has-plan .life-plan .plan-foot{position:sticky;bottom:-8px;z-index:2;justify-content:space-between;background:var(--paper);margin-inline:-8px;padding:4px 8px 12px;gap:0 10px}
+ body.has-plan .life-plan .plan-foot{position:sticky;bottom:-8px;z-index:2;justify-content:space-between;background:var(--paper);margin-inline:-8px;padding:4px 8px 12px;gap:0 6px;flex-wrap:nowrap}
  .life-plan .plan-foot>button{flex:none;white-space:nowrap;padding-inline:4px;font-size:calc(13px * var(--reading-scale))}
  .life-plan .plan-foot #commit{flex:none;padding-inline:12px;background-color:var(--paper)}
  .life-plan .plan-foot #commit:not(:disabled){background:var(--amber)}
