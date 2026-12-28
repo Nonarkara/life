@@ -199,6 +199,33 @@ try {
       }
       if (stage === 'record') await page.click('#ending-world-close').catch(() => {});
       await page.waitForTimeout(800);
+      // Course pages hold a waiting drawing, then dissolve it into the town.
+      // A fixed timeout can screenshot that placeholder or the dissolve, and
+      // the boarding pass then reads contrast and empty space off a frame the
+      // player is not being asked to judge. Wait until the town is on screen.
+      if (stage !== 'landing' && stage !== 'intake' && stage !== 'record') {
+        try {
+          await page.waitForFunction(() => {
+            if (document.querySelector('#load-state')) return false;
+            if (document.body.classList.contains('drawing-town')) return false;
+            if (document.querySelector('.waiting-drawing')) return false;
+            return [...document.querySelectorAll('canvas.world-renderer, canvas#world')]
+              .some(canvas => canvas.clientWidth > 1 && canvas.clientHeight > 1);
+          }, null, { timeout: NAV_TIMEOUT, polling: 250 });
+        } catch (error) {
+          const state = await page.evaluate(() => ({
+            load: !!document.querySelector('#load-state'),
+            drawing: document.body.classList.contains('drawing-town'),
+            overlay: !!document.querySelector('.waiting-drawing'),
+            caption: document.querySelector('#scene-caption')?.textContent,
+            canvases: [...document.querySelectorAll('canvas.world-renderer, canvas#world')]
+              .map(canvas => ({ id: canvas.id, cls: canvas.className, w: canvas.clientWidth, h: canvas.clientHeight, hidden: canvas.hidden }))
+          })).catch(() => null);
+          throw new Error('the town did not arrive at ' + stage + ' ' + w + 'px · ' + JSON.stringify(state) + ' · ' + (error?.message ?? error));
+        }
+        await page.waitForTimeout(100);
+      }
+      await page.evaluate(() => document.fonts?.ready ?? Promise.resolve());
       // The falsifier: put a known defect back and the sweep must go red.
       if (process.env.MSH_INJECT) await page.addStyleTag({ content: process.env.MSH_INJECT });
       // Wait for something to measure; a page still blank after this fails below.
@@ -212,7 +239,17 @@ try {
       if (renderer === 'unknown') { const r = await rendererOf(page); if (r && r !== 'no canvas') { renderer = r; software = /swiftshader|llvmpipe|software/i.test(renderer); } }
       m.renderer = renderer; m.software = software;
       const ranks = await page.evaluate(rankSource());
-      const shot = await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
+      // Fonts can be ready while the compositor is still busy with the town.
+      // Playwright then sits in page.screenshot until its 30s budget dies.
+      // One retry, same as a navigation timeout: a page that never paints still fails.
+      let shot;
+      try {
+        shot = await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
+      } catch (error) {
+        if (!/Timeout/i.test(String(error?.message ?? error))) throw error;
+        console.log('  screenshot timed out after 30s, retrying once: ' + stage + ' ' + w + 'px');
+        shot = await page.screenshot({ path: `${langOut}/${stage}-${w}.png` });
+      }
       m.boarding = { ...ranks, ...await page.evaluate(pixelSource(shot.toString('base64'))) };
       res[stage + '-' + w] = m; await ctx.close();
     }));
