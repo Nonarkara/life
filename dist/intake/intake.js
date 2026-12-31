@@ -5,7 +5,7 @@ import {keepDisplacedLife,readTurningPoints,turningPointURL,turningPointScene} f
 import {AXES,balanced,transfer,validate,CLASS_TIERS,CLASS_KEYS} from '../course/sim.js';
 import {CLASS_WEIGHTS} from '../course/backgrounds.js';
 import {HISTORICAL_COHORTS} from '../course/thai-history.js';
-import {initSettings,languages,preferences,t} from '../course/i18n.js';
+import {initSettings,languages,preferences,t,yearText} from '../course/i18n.js';
 import {REGIONS,BAND_REGIONS,CLASS_REGIONS,COUNTRIES,household,region,regionIdFor} from '../course/regions.js';
 import {readSave,saveSession} from '../course/save.js';
 import {RUNGS,birthRung} from '../course/housing-ladder.js';
@@ -58,7 +58,8 @@ function card(life){
  $('birth-title').textContent=featured?t('Featured life · Born in 1975'):life.playerSlot?t('Player #{n} of 100').replace('{n}',life.playerSlot):t('You are born');
  const facts=[...(life.canonical?[['Canonical life',life.canonical.title]]:[]),...(buildsRung(region(regionIdFor(b)).style,life.intake.birthYear??1975,birthRung(life))?[['Home',t(RUNGS[birthRung(life)].label)]]:[]),...(fam?[]:[['Household',t(b.home)]]),...(fam?[['Family',fam.guardians.replace(' / ','\n')],['Siblings in childhood',fam.siblingsText]]:[['Raised by',t(household(b).text)]]),['Body profile',t(sex)],...(cohort&&life.intake.birthYear!==1981?[['Historical era',t(cohort.label)]]:[]),[cls?'Birth class':'Upbringing',t(cls?.label??({constrained:'Limited household resources',middle:'Middle household resources',comfortable:'Comfortable household resources'}[life.intake.upbringing]))]];
  // Where and when come first and largest; the map shows the place. The rest is the record.
- birthLead.replaceChildren(...[t(b.place),life.intake.birthYear===1981?'2524 · 1981':life.intake.birthYear].filter(Boolean).map(v=>{const span=document.createElement('span');span.textContent=v;return span;}));
+ const born=life.intake.birthYear,bornLabel=born===1981?'2524 · 1981':born?(preferences.language==='th'?'พ.ศ. '+yearText(born):String(born)):null;
+ birthLead.replaceChildren(...[t(b.place),bornLabel].filter(Boolean).map(v=>{const span=document.createElement('span');span.textContent=v;return span;}));
  birthMap.replaceChildren(...(birthProvince(life)?[locator(life,{whole:true})]:[]));
  $('birth-facts').replaceChildren(...facts.flatMap(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t(k);dd.textContent=v;return [dt,dd];}));
  if(cls?.note){const note=document.createElement('dd');note.className='fine';note.textContent=t(cls.note);$('birth-facts').append(note);}
