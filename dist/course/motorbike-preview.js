@@ -18,8 +18,9 @@ export function chapterOpening() {
       return life;
     }
     const option = pending?.options.find(option => choiceAvailable(life, option));
-    // Use the fixture's earlier spending plan so the bill costs most of the cash buffer.
-    const chapterPlan = life.finance ? setBudget(life,{save:0,fun:65,learn:0}) : life;
+    // Variety moved the age-20 scene onto a paid safe post. Spend the surplus
+    // so the clinic bill still costs most of the cash buffer.
+    const chapterPlan = life.finance ? setBudget(life,{save:0,fun:100,learn:0}) : life;
     const next = option ? resolve(life, option.id) : live(chapterPlan);
     if (next === life) break;
     life = next;
