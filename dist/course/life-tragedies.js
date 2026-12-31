@@ -1,6 +1,6 @@
 // The Director. It never touches you, only the world around you: a few things in each life that
 // nobody can prepare for, except by having lived through them once here. Authored game rules.
-// A life's list comes from its seed and birth class, so every life gets a different bad luck.
+// A life's list comes from its seed, birth class and birth year, so two cohorts that share a seed do not share the same blows.
 import {rand} from './rand.js';
 import {birthYearOf} from './thai-history.js';
 import {region,regionAt} from './regions.js';
@@ -76,12 +76,12 @@ const STATIONS=[20,25,30,35,40,45,50,55,60,65,70];
 const CLASS_INDEX={low_class:0,working_class:1,middle_class:2,bureaucratic_class:3,high_class:4};
 // A life is built like a story: an early knock, the twist in the middle, and a last blow late on.
 const ARC=[[20,35,1],[35,55,4],[55,70,1]],HARD=new Set(['d_killed','d_loved','d_limb','d_evict','d_betray','d_partner','d_temper','d_attack','d_organ']);
-export function directorSchedule(seed,cls){
- const c=CLASS_INDEX[cls]??2,out={},used=new Set();
- ARC.forEach(([from,to,hard],n)=>{const ages=STATIONS.filter(a=>a>=from&&a<=to&&!out[a]),weight=s=>s.odds[c]*(HARD.has(s.id)?hard:1),pool=DIRECTOR_SCENES.filter(s=>!used.has(s.id)&&weight(s)>0&&ages.some(a=>a>=s.min&&a<=s.max));if(!pool.length)return;let at=rand(seed,n,'director')*pool.reduce((a,s)=>a+weight(s),0),pick=pool.at(-1);for(const s of pool)if((at-=weight(s))<0){pick=s;break;}used.add(pick.id);const fit=ages.filter(a=>a>=pick.min&&a<=pick.max);out[fit[Math.floor(rand(seed,n,'director-age')*fit.length)]]=pick.id;});
+export function directorSchedule(seed,cls,birthYear=1981){
+ const c=CLASS_INDEX[cls]??2,out={},used=new Set(),salt=birthYear===1981?'director':'director:'+birthYear,ageSalt=birthYear===1981?'director-age':'director-age:'+birthYear;
+ ARC.forEach(([from,to,hard],n)=>{const ages=STATIONS.filter(a=>a>=from&&a<=to&&!out[a]),weight=s=>s.odds[c]*(HARD.has(s.id)?hard:1),pool=DIRECTOR_SCENES.filter(s=>!used.has(s.id)&&weight(s)>0&&ages.some(a=>a>=s.min&&a<=s.max));if(!pool.length)return;let at=rand(seed,n,salt)*pool.reduce((a,s)=>a+weight(s),0),pick=pool.at(-1);for(const s of pool)if((at-=weight(s))<0){pick=s;break;}used.add(pick.id);const fit=ages.filter(a=>a>=pick.min&&a<=pick.max);out[fit[Math.floor(rand(seed,n,ageSalt)*fit.length)]]=pick.id;});
  return out;
 }
-const cast=s=>directorSchedule(s.seed,s.intake?.class??s.birth?.class);
+const cast=s=>directorSchedule(s.seed,s.intake?.class??s.birth?.class,birthYearOf(s)??1981);
 const freeFirst=l=>[...l.filter(o=>!(o.cash<0)),...l.filter(o=>o.cash<0)];
 // Priority 2 with the director flag: it takes a quiet station, never a wedding or a piece of history.
 export const DIRECTOR_ENCOUNTERS=DIRECTOR_SCENES.map(({odds,needs,options,...scene})=>({...scene,options:freeFirst(options),director:true,arcBeat:true,eligible:s=>!!s.intake?.class&&cast(s)[s.age]===scene.id&&(!needs||needs(s))}));
@@ -89,7 +89,7 @@ export const DIRECTOR_ENCOUNTERS=DIRECTOR_SCENES.map(({odds,needs,options,...sce
 // The saddest things that really happen here, each resting on a source the note names.
 // The situations are composites; the numbers are not. Rare per life, and only in their years.
 // Near the end every story comes back round: the one call you have been meaning to make.
-export const RECKONING={id:'d_reckon',category:'connection',min:70,max:75,director:true,arcBeat:true,eligible:s=>!!s.intake?.class&&s.age===(rand(s.seed,0,'reckon')<.5?70:75),title:'Who is left to ring',prompt:'You are seventy-something. Most of the numbers in your phone will not answer now. There is one you have been meaning to call since the worst year of your life.',options:[
+export const RECKONING={id:'d_reckon',category:'connection',min:70,max:75,director:true,arcBeat:true,eligible:s=>!!s.intake?.class&&s.age===(rand(s.seed,0,(birthYearOf(s)??1981)===1981?'reckon':'reckon:'+birthYearOf(s))<.5?70:75),title:'Who is left to ring',prompt:'You are seventy-something. Most of the numbers in your phone will not answer now. There is one you have been meaning to call since the worst year of your life.',options:[
  opt('ring','Ring them',{wellbeing:4,skills:{eq:2}},'They picked up on the sixth ring. Neither of you said the thing. You talked about the price of fish for an hour.'),
  opt('letter','Write it down and do not send it',{wellbeing:1},'It is in the drawer with the deed. Someone will find it.'),
  opt('leave','Leave it',{wellbeing:-3},'You left it. The number stayed in the phone.')]};

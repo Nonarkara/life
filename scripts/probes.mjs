@@ -55,7 +55,10 @@ async function runOnce(file){
   let stdout='',stderr='';
   child.stdout?.on('data',data=>stdout+=data);
   child.stderr.on('data',data=>stderr+=data);
-  const timeout=setTimeout(()=>child.kill('SIGKILL'),180000);
+  // Seed 5 now lives past the old age-65 death, and ordinary play walks that
+  // life to the ending and back through childhood. A slow runner needs the
+  // longer kill; a hang still dies on the retry.
+  const timeout=setTimeout(()=>child.kill('SIGKILL'),file==='ordinary-play-probe.mjs'?240000:180000);
   child.on('error',error=>{stderr+=error.stack??String(error);});
   child.on('close',(code,signal)=>{
    clearTimeout(timeout);
@@ -73,7 +76,7 @@ async function runProbe(file){
  const start=Date.now();
  const first=await runOnce(file);
  // Retry once on either timeout kind: Playwright's navigation timeout, or our
- // own 180s SIGKILL when CPU contention starved the probe. The kill used to
+ // own SIGKILL when CPU contention starved the probe. The kill used to
  // fail outright (signal set, so navigationTimedOut said no), which is how a
  // loaded machine turned two healthy probes red. A genuine hang still fails:
  // the retry is killed the same way and both attempts land in the failure log.

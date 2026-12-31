@@ -271,3 +271,32 @@ body.has-plan :is(.chapter-promise,.latest-event>summary),.world-now :is(.world-
 body.drawing-town .world-bottom #scene-caption{display:block;color:var(--ink)}
 body.drawing-town #world-headline{display:none}
 body.drawing-town .world-tools{visibility:hidden}
+/* Phone play: every control keeps a 44px hit area. The underline look stays. */
+@media (max-width:720px){
+ button,select,summary,
+ input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+ header a,a.brand,
+ #child-continue,#year-event-continue,#decision-continue,#chapter-story-continue,
+ .decision-set-aside,.decision-pager,.ending-rewind,.ending-tools .ending-back{
+  min-height:44px!important;
+  box-sizing:border-box;
+ }
+ button,summary,select,
+ .tabs button,.console-nav button,.personal-console .tabs button,
+ .research-chip,.bucket-tabs button,#music-toggle,header button,.top-more,.transport-key,
+ .allocation-row button,.childhood-guide-controls button{
+  min-width:44px!important;
+ }
+ .transport-key,.top-more{width:44px!important}
+ header button,header a,body>header>a,.tabs button,.console-nav button,.personal-console .tabs button,.console-panel a[href],.console-panel button{
+  min-height:44px!important;
+ }
+ .console-panel a[href]{display:inline-flex;align-items:center;justify-content:center;min-width:44px!important}
+ .tabs button,.console-nav button,.personal-console .tabs button,.research-chip,.bucket-tabs button{padding-block:10px}
+ .console-mode.is-review .rpg-dock .tabs{height:auto;min-height:44px}
+ .console-mode.is-review .rpg-dock .console-actions,
+ .console-mode.is-review .rpg-dock .console-actions #commit,
+ #recap .ending-share>button{min-height:44px!important}
+ .pivot-option,.decision-dialog .pivot-option,.decision-dialog #child-choice .pivot-option,
+ .encounter-choice,.decision-dialog .encounter-choice{min-height:44px!important}
+}

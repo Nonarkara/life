@@ -986,11 +986,11 @@ body:not(.school-outcome-view).console-mode:not(.birth-stage):not(.recap-stage) 
 }
 @media (max-width:480px) and (orientation:portrait) {
  /* What to do for a living stands beside the heading, so the plans and both dares clear the foot. */
- .chapter-play:has(>.chapter-heading+.chapter-selects){grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px}
+ .chapter-play:has(>.chapter-heading+.chapter-selects){grid-template-columns:minmax(0,1fr);align-items:stretch;column-gap:12px}
  .chapter-play>*{grid-column:1/-1}
  .chapter-play>.chapter-heading:has(+.chapter-selects){grid-column:1;font-size:min(20px,calc(17px * var(--reading-scale)))}
- .chapter-play>.chapter-heading+.chapter-selects{grid-column:2;justify-self:end;min-width:0;max-width:100%}
- .chapter-play>.chapter-heading+.chapter-selects :is(.chapter-pathway,select){min-width:0;max-width:100%;text-overflow:ellipsis}
+ .chapter-play>.chapter-heading+.chapter-selects{grid-column:1;justify-self:stretch;min-width:0;max-width:100%;width:100%}
+ .chapter-play>.chapter-heading+.chapter-selects :is(.chapter-pathway,select){min-width:0;max-width:100%;width:100%;text-overflow:clip;white-space:normal}
  .chapter-play>.chapter-heading+.chapter-selects label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (max-width:360px) {

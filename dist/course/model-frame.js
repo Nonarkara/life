@@ -74,6 +74,17 @@ export function outline(axes){
 export function project(points,{n,r,u},fit,{width,height}){
  return points.map(p=>{const q=[p[0]-fit.target[0],p[1]-fit.target[1],p[2]-fit.target[2]],k=fit.dist/Math.max(1,fit.dist-dot(q,n))/fit.unit;return [width/2+dot(q,r)*k,height/2-dot(q,u)*k];});
 }
+// A phone stage is taller than the isometric diamond. Fitting the whole diamond
+// leaves empty bands above and below. Come closer until the town fills the
+// clear height; the sides may crop, the middle of the block stays in view.
+export function fillTallArea(fit,points,axes,area,lens){
+ const shown=project(points,axes,fit,lens);if(!shown.length)return fit;
+ let top=Infinity,low=-Infinity;for(const [,y] of shown){top=Math.min(top,y);low=Math.max(low,y);}
+ const areaH=Math.max(1,area.y1-area.y0),modelH=low-top;
+ if(!(modelH>0)||modelH>=areaH*.82)return fit;
+ const scale=(areaH*.9)/modelH;
+ return {...fit,dist:fit.dist/scale,unit:fit.unit/scale};
+}
 const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
 export function hull(points){
  const p=[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),half=list=>{const h=[];for(const q of list){while(h.length>1&&cross(h.at(-2),h.at(-1),q)<=0)h.pop();h.push(q);}h.pop();return h;};

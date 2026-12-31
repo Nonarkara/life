@@ -12,7 +12,7 @@ import {furniture,townGrowth,taskDesks} from './layout.js';
 import {lifeMoodAt,MOOD_CHORDS} from './events.js';
 import {createDistricts,floorAt} from './district3d.js';
 import {findPieces,goneFrom} from './whole-pieces.js';
-import {blockFor,fitBeside,fitCamera,outline,viewAxes,WHOLE} from './model-frame.js';
+import {blockFor,clearArea,fillTallArea,fitBeside,fitCamera,outline,viewAxes,WHOLE} from './model-frame.js';
 import {createRegionScenery} from './region3d.js';
 import {createStudio} from './studio3d.js';
 import {regionAt,region,regionIdFor,household,appearance,childhoodAway,homeRegion} from './regions.js';
@@ -452,7 +452,7 @@ function createScene(original){
   const homeCut=rest.size<WHOLE.size&&!inside&&sliver(world.house,rest,.7);world.house.group.visible=!homeCut;if(homeCut&&context.residence.id==='family')world.rooms.schoolCase.visible=false;
   const wanted=[appliedKey,mirrored,world.house.group.visible,phone,Math.floor(age/5),...[rest.x,rest.z,rest.size].map(v=>Math.round(v*4))].join();
   if(wanted!==contentsKey){contentsKey=wanted;clearEdges(rest,[at3[0],at3[2]]);const shown=buildings.map(b=>b.group.visible);buildings.forEach(b=>{if(b.group.userData.sliver)b.group.visible=false;});contents=measure(rest);buildings.forEach((b,i)=>{b.group.visible=shown[i];});}
-  const bounds=canvas.getBoundingClientRect(),axes=viewAxes(VIEW.toArray()),lens={width:w,height:h,fov:FOV},fitted=pick||bounds.width<2?fitCamera(contents,axes,{x0:0,y0:0,x1:w,y1:h},lens):fitBeside(contents,axes,bounds,panelsOver(),{...lens,centred:innerWidth>=1000&&!document.querySelector('.decision-dialog[open],.show-ending-world')});
+  const bounds=canvas.getBoundingClientRect(),axes=viewAxes(VIEW.toArray()),lens={width:w,height:h,fov:FOV},panels=panelsOver(),fitted0=pick||bounds.width<2?fitCamera(contents,axes,{x0:0,y0:0,x1:w,y1:h},lens):fitBeside(contents,axes,bounds,panels,{...lens,centred:innerWidth>=1000&&!document.querySelector('.decision-dialog[open],.show-ending-world')}),fitted=phone&&!pick?fillTallArea(fitted0,contents,axes,clearArea(bounds,panels),lens):fitted0;
   const shift=camReady&&(w!==cam.w||h!==cam.h)?1:ease;cam.w=w;cam.h=h;camReady=true;
   cam.dist+=(fitted.dist-cam.dist)*shift;cam.at.lerp(eye.set(...fitted.target),shift);cam.span=cam.dist*2*Math.tan(T.MathUtils.degToRad(FOV/2));
   focus3.copy(cam.at);let dist=cam.dist;

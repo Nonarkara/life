@@ -67,7 +67,7 @@ test('the shooting claims no testimony the player never gave',()=>{
  assert.doesNotMatch(ENCOUNTERS.find(e=>e.id==='d_attack').prompt,/evidence|last year/);
 });
 test('a clerk can face the college loan without being given a teaching career',()=>{
- const run=929;
+ const run=1017;
  let state=begin(configureLife(newLife(run*7919+13),{birthYear:1970,class:'bureaucratic_class'}));
  for(let step=0;step<120&&state.stage==='review';step++){
   const pending=state.story.pending;

@@ -195,7 +195,7 @@ export function offerEncounter(state,roll,keep=()=>true){
   // Preserve scheduled beats. An incidental directed scene gets a turn
   // without making all the other eligible scenes unreachable.
   if(anchor.length)pool=anchor;
-  else if(!state.intake?.class||rand(state.seed,state.age,'scene-group')<.4)pool=directed;
+  else if(!state.intake?.class||encounterRoll(state,'scene-group')<.4)pool=directed;
   else pool=pool.filter(e=>!e.director);
   if(!pool.length)pool=directed;
  }
@@ -211,7 +211,7 @@ export function offerEncounter(state,roll,keep=()=>true){
  // A dated street scene can take an ordinary slot. Story anchors and sourced history keep their turn.
  const poster=eligible.find(e=>e.id==='th_mitr_cameo');
  const selected=poster&&!drawn.arcBeat&&!drawn.urgent&&!drawn.year&&!drawn.bank&&!drawn.director&&(drawn.priority??2)===2&&
-  rand(state.seed,state.age,'mitr-poster')<.12?poster:drawn;
+  encounterRoll(state,'mitr-poster')<.12?poster:drawn;
  return {...state,story:{...state.story,pending:{id:selected.id,age:state.age,candidates:eligible.map(e=>e.id)}}};
 }
 export function storyContext(state,id){
@@ -220,7 +220,22 @@ export function storyContext(state,id){
  const guardian=guardians.find(p=>!p.elder)??guardians[0];
  return guardian?{...state.story,people:{...state.story.people,friend:guardian.name}}:state.story;
 }
-export function storyText(text,story){return text.replaceAll('{friend}',story.people.friend).replaceAll('{partner}',story.people.partner);}
+export function storyText(text,story){if(text==null)return text;const people=story?.people??{};return String(text).replaceAll('{friend}',people.friend??'your friend').replaceAll('{partner}',people.partner??'your partner');}
+// Same seed, different cohort or different answers: the draw itself must move.
+// Birth year and the choices already made are part of the lot, so two lives that
+// share a seed do not keep the same adult spine.
+export function encounterSalt(state){
+ const year=birthYearOf(state)??0;
+ const choices=[
+  ...(state.childhood?.choices??[]).map(c=>c.age+':'+c.choice),
+  ...(state.pivots??[]).map(p=>p.station+':'+p.pivot+':'+p.choice),
+  ...(state.story?.seen??[]).map(e=>e.age+':'+e.id+':'+e.choice)
+ ].join(',');
+ return year+':'+choices;
+}
+export function encounterRoll(state,domain='encounter'){
+ return rand(state.seed,state.age,domain+':'+encounterSalt(state));
+}
 export function resolveEncounter(state,choiceId,roll){
  const pending=state.story?.pending,encounter=byId.get(pending?.id),choice=encounterChoice(encounter?.options.find(o=>o.id===choiceId),state);
  if(!choice||!choiceAvailable(state,choice)||state.stage!=='review'||pending.age!==state.age||state.story.seen.some(e=>e.id===pending.id))return state;
@@ -239,7 +254,7 @@ export function resolveEncounter(state,choiceId,roll){
  const last=state.history.at(-1);
  next.history=[...state.history.slice(0,-1),{...last,...(next.finance?{finance:{...(last.finance??{}),available:next.finance.available,reserve:next.finance.reserve,debt:next.finance.debt,...(destination?{region:destination,regionSince:state.age}:{})}}:{}),cash:next.cash,health:next.health,wellbeing:next.wellbeing,event:last.event+' '+seen.at(-1).outcome,storySkills:Object.fromEntries([...new Set([...Object.keys(last.storySkills??{}),...Object.keys(effects.skills)])].map(k=>[k,(last.storySkills?.[k]??0)+(effects.skills[k]??0)])),events:[...(last.events??[]),{type:choice.marker??(encounter.category==='health'?'recovery':encounter.category==='work'?'project':'connection'),encounter:encounter.id}]}];
  if(choice.risk&&roll<choice.risk){const y=birthYearOf(state);const age=y!==null&&encounter.year?Math.max(state.age,Math.min(state.age+4,encounter.year-y)):state.age;return {...next,stage:'recap',death:{age,cause:choice.deathCause,odds:choice.risk,chance:choice.risk,smoker:false,history:true}};}
- if(encounter.picked)return offerEncounter(next,rand(state.seed,state.age,'after-pick'),e=>(e.priority??2)<0&&!e.picked&&!e.returns);
+ if(encounter.picked)return offerEncounter(next,encounterRoll(next,'after-pick'),e=>(e.priority??2)<0&&!e.picked&&!e.returns);
  return choice.sellAll?sellAll(next):next;
 }
 // A scene is chosen when the station opens. A question answered afterwards at the same station
