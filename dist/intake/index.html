@@ -9,12 +9,12 @@
   <p class="entry-context">Born in 1981 · Thailand</p>
   <h1 data-rank="1">Who will you become?</h1>
   <p class="lede">Draw a household. You choose what happens next.</p>
-  <div class="actions"><button id="random-life" data-rank="2" disabled type="button" class="begin">Draw a life →</button></div>
-  <nav class="entry-alternatives" aria-label="Other lives"><a id="daily-life" href="?birth=daily">Today’s life</a><a class="july-link" href="/course/july-1997.html">Play July 1997 →</a></nav>
+  <div class="actions"><button id="random-life" data-rank="2" disabled type="button" class="begin" aria-label="Draw a life →">Draw a life →</button></div>
+  <nav class="entry-alternatives" aria-label="Other lives"><a id="daily-life" href="?birth=daily" aria-label="Today’s life">Today’s life</a><a class="july-link" href="/course/july-1997.html" aria-label="Play July 1997 →">Play July 1997 →</a></nav>
   <p id="intake-error" role="alert"></p>
  </article>
  <details id="starting-conditions" class="conditions-setup"><summary>Choose starting conditions</summary>
- <button id="see-town" disabled type="button" class="quiet">Choose your house in the town →</button>
+ <button id="see-town" disabled type="button" class="quiet" aria-label="Choose your house in the town →">Choose your house in the town →</button>
  <div class="condition-columns">
  <article class="panel conditions">
   <h2>Or set your conditions</h2>
@@ -35,7 +35,7 @@
   <div class="point-editor"><button id="point-minus" type="button" aria-label="Remove one point" aria-describedby="selected-axis">−</button><output id="selected-points" aria-live="polite"></output><button id="point-plus" type="button" aria-label="Add one point" aria-describedby="selected-axis">+</button><span id="selected-axis"></span></div>
   <p class="fine">Select an attribute on the diagram. ± moves a point to or from your largest other attribute. Ten points are a game constraint, not a biological law.</p>
   <p class="fine">Your starting record stays fixed. What you learn and how you live can change.</p>
-  <div class="actions"><button type="submit" class="begin" disabled>Begin this life →</button></div>
+  <div class="actions"><button type="submit" class="begin" disabled aria-label="Begin this life →">Begin this life →</button></div>
  </article>
  </div></details>
  </div>
@@ -47,7 +47,7 @@
  </div>
 </form>
 <dialog id="town-pick" aria-labelledby="town-title"><div class="pick-head"><h2 id="town-title">Choose the house you are born in</h2><button type="button" class="quiet" id="pick-close">Close</button></div><div class="pick-stage"><canvas id="pick-world"></canvas><div id="pick-pins"></div></div><p class="fine">Everyone lives in the same town. Only the kitchen is different.</p></dialog>
-<dialog id="birth-card" aria-labelledby="birth-title"><p class="eyebrow">Birth record</p><h2 id="birth-title">You are born</h2><dl class="spec" id="birth-facts"></dl><p class="odds" id="birth-odds"></p><div class="actions"><button type="button" class="begin" id="birth-begin">Begin this life →</button><button type="button" class="quiet" id="birth-again">Draw again</button><button type="button" class="quiet" id="birth-edit">Choose starting conditions</button><button type="button" class="quiet" id="birth-share">Share this birth</button></div><p class="fine" id="birth-shared" role="status"></p></dialog>
+<dialog id="birth-card" aria-labelledby="birth-title"><p class="eyebrow">Birth record</p><h2 id="birth-title">You are born</h2><dl class="spec" id="birth-facts"></dl><p class="odds" id="birth-odds"></p><div class="actions"><button type="button" class="begin" id="birth-begin" aria-label="Begin this life →">Begin this life →</button><button type="button" class="quiet" id="birth-again">Draw again</button><button type="button" class="quiet" id="birth-edit">Choose starting conditions</button><button type="button" class="quiet" id="birth-share">Share this birth</button></div><p class="fine" id="birth-shared" role="status"></p></dialog>
 </main>
 <footer class="hub"><span>2524 · Thailand</span><span>Screen edition · v2026.1</span><span class="wide">Your record stays in this browser</span><span>life.nonarkara.org</span></footer>
 </body></html>

@@ -271,3 +271,14 @@ body.has-plan :is(.chapter-promise,.latest-event>summary),.world-now :is(.world-
 body.drawing-town .world-bottom #scene-caption{display:block;color:var(--ink)}
 body.drawing-town #world-headline{display:none}
 body.drawing-town .world-tools{visibility:hidden}
+/* Phone play: primary controls and tabs keep a 44px hit area. The underline look stays. */
+@media (max-width:720px){
+ .transport-key,.top-more,header button,header a,.tabs button,.console-nav button,.personal-console .tabs button,.ending-rewind,.ending-tools .ending-back,#chapter-story-continue,#decision-continue,#commit,#childhood-decide,#skip-child-tutorial{
+  min-height:44px!important;
+ }
+ .transport-key,.top-more{min-width:44px!important;width:44px!important}
+ .tabs button,.console-nav button,.personal-console .tabs button{padding-block:10px}
+ .console-mode.is-review .rpg-dock .tabs{height:44px}
+ .console-mode.is-review .rpg-dock .console-actions,
+ .console-mode.is-review .rpg-dock .console-actions #commit{min-height:44px!important}
+}

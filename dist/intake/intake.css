@@ -79,7 +79,8 @@ body.intake-page main.folio{flex:1 0 auto}
 .intake-page .pick-stage canvas{display:block;width:100%;height:100%}
 .intake-page #pick-pins{position:absolute;inset:0;pointer-events:none}
 .intake-page .pin{position:absolute;transform:translate(-50%,-100%);min-height:32px;padding:4px 8px;font:500 13px/1.2 var(--sans);white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--ink);cursor:pointer;pointer-events:auto}
-.intake-page .pin:hover,.intake-page .pin:focus-visible{background:#f59e0b;outline:none}
+.intake-page .pin:hover,.intake-page .pin:focus-visible{background:#f59e0b}
+.intake-page .pin:focus-visible{outline:3px solid var(--accent-ink,#a35d00);outline-offset:3px}
 .intake-page .pick-list{position:static!important;display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--paper)}
 .intake-page .pick-list .pin{position:static;transform:none;text-align:left}
 .intake-page #town-pick .fine{margin:0;padding:8px 12px}

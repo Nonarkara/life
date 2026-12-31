@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BOARD,WHOLE,blockFor,clearArea,fitCamera,viewAxes} from '../../dist/course/model-frame.js';
+import {BOARD,WHOLE,blockFor,clearArea,fillTallArea,fitCamera,viewAxes} from '../../dist/course/model-frame.js';
 
 const FOV=9,VIEW=viewAxes([.62,.86,.86]);
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -44,4 +44,11 @@ test('beside the house the block holds the whole plot; away at work it follows t
 });
 test('a phone at school age holds both the home and the school',()=>{
  for(const age of [5,10,15,19])for(const [x,z] of [[4.3,5],[5,5],[7.9,4]]){const b=blockFor(age,{x,z},{phone:true}),h=b.size/2;assert.ok(b.x-h<=2.6&&b.x+h>=11.4&&b.z-h<=1.6&&b.z+h>=7.2,`${age} ${x},${z} ${JSON.stringify(b)}`);}
+});
+test('a tall phone stage brings the town closer until it fills the height',()=>{
+ const width=390,height=520,b=blockFor(6,{x:5,z:5},{phone:true}),points=model(b,4.5),size={width,height,fov:FOV},area={x0:0,y0:0,x1:width,y1:height};
+ const fit=fitCamera(points,VIEW,area,size),filled=fillTallArea(fit,points,VIEW,area,size);
+ const ys=points.map(p=>project(p,filled,size)[1]),modelH=Math.max(...ys)-Math.min(...ys);
+ assert.ok(modelH>=height*.82,'filled height '+modelH);
+ assert.ok(filled.dist<=fit.dist);
 });
