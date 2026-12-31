@@ -93,7 +93,10 @@ body.intake-page main.folio{flex:1 0 auto}
 @media (max-width:720px){
  .intake-page #body-profile+.fine,.intake-page #class-regions,.intake-page .starting-shape .fine+.fine,.intake-page .conditions .disclaimer{display:none}
  .intake-page .fine{margin-bottom:10px}
- .intake-page select{margin-bottom:4px}
+ .intake-page select{margin-bottom:4px;min-height:44px}
+ .intake-page a.brand,.intake-page header a,.intake-page a[href]{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+ .intake-page button,.intake-page summary,.intake-page .lives summary,.intake-page .begin{min-height:44px;min-width:44px}
+ .intake-page header button{min-width:44px}
  .intake-page .point-editor{margin:0 0 6px}
  .intake-page #intake-radar{max-height:200px;min-height:0}
 }
