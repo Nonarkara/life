@@ -36,13 +36,15 @@ test('background encounters require actual context, pause time and charge once t
 test('legacy later-life inheritance retains its original background amounts',()=>{
  for(const [upbringing,expected] of [['constrained',30000],['comfortable',1200000]]){
   let checked=0;
-  for(let seed=1;seed<=60&&checked<2;seed++){
+  // Seeds 4 and 6 are the first two surviving deaths whose age-55 row is the inheritance alone.
+  // Seed 5 still reaches the death, but that period now also carries a firm closure, so its setback is not the inheritance by itself.
+  for(const seed of [4,6]){
    let s=begin(configureLife(newLife(seed),{upbringing,country:'th'}));
    const settle=state=>state.story?.pending?resolveEncounter(state,encounterById(state.story.pending.id).options.find(o=>choiceAvailable(state,o)).id,.2):state;
    while(s.age<50&&s.stage==='review')s=settle(live(settle(s)));
-   if(s.age!==50||s.stage!=='review')continue;
+   assert.equal(s.age,50,upbringing+' seed '+seed);assert.equal(s.stage,'review',upbringing+' seed '+seed);
    s=settle(s);const next=live(s),row=next.history.at(-1);
-   if(!row.event.includes(' dies.')||row.setback!==-expected)continue;
+   assert.ok(row.event.includes(' dies.'),upbringing+' seed '+seed);
    assert.equal(row.setback,-expected,upbringing+' seed '+seed);assert.ok(validate(next));checked++;
   }
   assert.equal(checked,2,'two actual surviving legacy paths must reach inheritance');
