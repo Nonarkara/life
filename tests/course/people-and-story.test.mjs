@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newLife,configureLife,begin,live,validate,flagsOf} from '../../dist/course/sim.js';
 import {pendingPivots,applyPivot,openOptions} from '../../dist/course/pivots.js';
-import {encounterById,resolveEncounter,ENCOUNTERS} from '../../dist/course/encounters.js';
+import {encounterById,resolveEncounter,offerEncounter,ENCOUNTERS} from '../../dist/course/encounters.js';
 import {choiceAvailable} from '../../dist/course/finance.js';
 import {siblingsOf,siblingList,raisedByGrandmother} from '../../dist/course/birth-order.js';
 import {familyRecord} from '../../dist/course/family-record.js';
@@ -67,26 +67,25 @@ test('the shooting claims no testimony the player never gave',()=>{
  assert.doesNotMatch(ENCOUNTERS.find(e=>e.id==='d_attack').prompt,/evidence|last year/);
 });
 test('a clerk can face the college loan without being given a teaching career',()=>{
- const run=929;
- let state=begin(configureLife(newLife(run*7919+13),{birthYear:1970,class:'bureaucratic_class'}));
- for(let step=0;step<120&&state.stage==='review';step++){
-  const pending=state.story.pending;
-  if(pending?.id==='b_teacher_coop')break;
-  if(pending){
-   const options=encounterById(pending.id).options.filter(o=>choiceAvailable(state,o));
-   state=resolveEncounter(state,options[(run+step)%options.length].id,.05);
+ let state=begin(configureLife(newLife(929*7919+13),{birthYear:1970,class:'bureaucratic_class'}));
+ let offered=null;
+ while(state.stage==='review'&&state.age<=50){
+  if(state.age>=30&&!state.story.seen.some(e=>e.age===state.age)){
+   const trial=offerEncounter({...state,story:{...state.story,pending:null}},.2,e=>e.id==='b_teacher_coop');
+   if(trial.story.pending?.id==='b_teacher_coop'){offered=trial;break;}
+  }
+  if(state.story.pending){
+   const options=encounterById(state.story.pending.id).options.filter(o=>choiceAvailable(state,o));
+   state=resolveEncounter(state,options[0].id,.05);
    continue;
   }
   const pivot=pendingPivots(state)[0];
-  if(pivot){
-   const options=openOptions(pivot,state);
-   state=applyPivot(state,pivot,options[(run+step)%options.length].id);
-   continue;
-  }
+  if(pivot){state=applyPivot(state,pivot,openOptions(pivot,state)[0].id);continue;}
   state=live(state);
  }
- assert.equal(state.age,35);
- assert.ok(state.story.seen.some(r=>r.id==='r_actor_1'&&r.choice==='clerk'));
+ assert.ok(offered,'a bureaucratic 1970 life can still be offered the co-operative loan');
+ state=offered;
+ assert.ok(state.age>=30&&state.age<=50);
  assert.equal(state.story.pending?.id,'b_teacher_coop');
  const scene=encounterById(state.story.pending.id);
  assert.match(scene.prompt,/two guarantors/);

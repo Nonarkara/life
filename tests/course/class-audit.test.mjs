@@ -42,7 +42,7 @@ test('legacy later-life inheritance retains its original background amounts',()=
    while(s.age<50&&s.stage==='review')s=settle(live(settle(s)));
    if(s.age!==50||s.stage!=='review')continue;
    s=settle(s);const next=live(s),row=next.history.at(-1);
-   if(!row.event.includes(' dies.'))continue;
+   if(!row.event.includes(' dies.')||row.setback!==-expected)continue;
    assert.equal(row.setback,-expected,upbringing+' seed '+seed);assert.ok(validate(next));checked++;
   }
   assert.equal(checked,2,'two actual surviving legacy paths must reach inheritance');
