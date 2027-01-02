@@ -31,7 +31,7 @@ function playLife(seed) {
   let guard = 0;
   while (s.stage === 'review' && s.age < 80 && guard++ < 30) {
     for (const p of pendingPivots(s)) { const open = openOptions(p, s); if (open[0]) s = applyPivot(s, p, open[0].id); }
-    if (s.story?.pending) {
+    while (s.story?.pending) {
       const e = encounterById(s.story.pending.id);
       const open = e.options.filter(o => choiceAvailable(s, o));
       s = resolveEncounter(s, (open[0] ?? e.options[0]).id, .3);

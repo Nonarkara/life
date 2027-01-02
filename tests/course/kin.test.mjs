@@ -70,7 +70,7 @@ test('the same change is carried into each translation, and look-alike words are
 // The household is drawn from the seed and checked on load, so lives are played as born.
 const play=(seed,cls)=>{let s=begin(configureLife(newLife(seed),{class:cls,sex:'female',birthYear:1981}));const met=[];
  const settle=()=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),next=applyPivot(s,q,open[Math.floor(rand(seed,s.age,'k'+q.id)*open.length)].id);if(next===s)break;s=next;}
-  if(s.story?.pending){const e=encounterById(s.story.pending.id);met.push(e.id);const open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'k'+e.id)*list.length)].id,.5);}};
+  while(s.story?.pending){const e=encounterById(s.story.pending.id);met.push(e.id);const open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'k'+e.id)*list.length)].id,.5);}};
  settle();for(let g=0;g<30&&s.stage==='review'&&s.age<80;g++){const next=live(s);if(next===s)break;s=next;settle();}return {s,met};};
 test('a scene whose premise needs the missing parent is never offered to that household, and saves stay valid',()=>{
  const gated=Object.entries(KIN_SCENES).filter(([,sc])=>sc.gate);assert.ok(gated.length>=5);

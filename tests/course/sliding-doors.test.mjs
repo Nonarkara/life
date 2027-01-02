@@ -9,9 +9,9 @@ import {regionAt} from '../../dist/course/regions.js';
 function reach(start,target,answers){
  let state=start;
  for(let period=0;period<16&&state.stage==='review';period++){
-  if(state.story.pending?.id===target)return state;
-  const scene=encounterById(state.story.pending?.id);
-  if(scene){
+  while(state.story.pending){
+   if(state.story.pending.id===target)return state;
+   const scene=encounterById(state.story.pending.id);
    const choices=scene.options.filter(option=>choiceAvailable(state,option));
    const choice=answers[scene.id]??choices.at(-1)?.id;
    state=resolveEncounter(state,choice,rand(state.seed,state.age,'encounter-result'));
@@ -43,7 +43,6 @@ for(const {root,choices,paths,answers={}} of cases)test(root+' changes the later
   if(!checkpoint)continue;
   const runs=choices.map((choice,index)=>{
    const state=resolveEncounter(structuredClone(checkpoint),choice,.5);
-   if(state.story.pending)return null;
    if(choice==='politics')assert.equal(regionAt(state),'bang-na','taking office moves the life to Bangkok');
    if(choice==='coach')assert.equal(regionAt(state),regionAt(checkpoint),'coaching keeps the current base');
    const wrong=encounterById(paths[1-index]);

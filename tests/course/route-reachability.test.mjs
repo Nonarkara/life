@@ -16,12 +16,12 @@ test('all 26 routes and all 113 authored route scenes are reachable across cohor
   const sex=(i+Math.floor(i/eras.length))%2?'female':'male';
   const mode=(i+Math.floor(i/eras.length))%4; // 0: stage-1 continue then branch at stage-2, 1-2: full route, 3: early branch
   let s=begin(configureLife(newLife((i+1)*7919),{birthYear,class:cls,sex}));
-  for(let step=0;step<18&&s.stage==='review';step++){
+  for(let step=0;step<28&&s.stage==='review';step++){
    for(const p of pendingPivots(s)){
     const os=openOptions(p,s);
     s=applyPivot(s,p,os[(i*7+step*3)%os.length].id);
    }
-   if(s.story?.pending){
+   while(s.story?.pending){
     const id=s.story.pending.id;
     reached.add(id);
     const e=encounterById(id);

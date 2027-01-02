@@ -24,7 +24,7 @@ test('scenes no longer assume a motorbike, a paid-for house or a family job',()=
 
 const play=(seed,cls,birthYear)=>{let s=begin(configureLife(newLife(seed),{class:cls,sex:'male',birthYear}));const steps=[];
  const settle=()=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),next=applyPivot(s,q,open[Math.floor(rand(seed,s.age,'t'+q.id)*open.length)].id);if(next===s)break;s=next;}
-  if(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'t'+e.id)*list.length)].id,.5);}};
+  while(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'t'+e.id)*list.length)].id,.5);}};
  settle();for(let g=0;g<30&&s.stage==='review'&&s.age<80;g++){const before=s,next=live(s);if(next===s)break;steps.push([before,next]);s=next;settle();}return {s,steps};};
 const lives=[];for(const cls of CLASS_KEYS)for(const by of [1949,1970,1981,1990])for(let i=1;i<=25;i++)lives.push(play(i*7919+by+CLASS_KEYS.indexOf(cls)*104729,cls,by));
 

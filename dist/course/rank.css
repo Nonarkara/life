@@ -18,7 +18,7 @@ body.has-top-console .top-console:not(.tools-open) .top-world{display:none}
  body.has-top-console .top-main .top-who{display:flex;flex-flow:row wrap!important;align-items:baseline!important;gap:0 8px!important;overflow:visible;flex:1 1 0;min-width:0}
  body.has-top-console .top-main #age{flex:0 1 auto!important}
  body.has-top-console .top-main #age-metrics{display:contents}
- .top-who #age-metrics>span{font-size:12px;order:3}
+ .top-who #age-metrics>span{font-size:12px;order:3;white-space:nowrap}
  .top-who #age-metrics>span:last-child{order:1}
  .top-who::after{content:"";order:2;flex:0 0 100%}
  .top-who>#location{display:none}

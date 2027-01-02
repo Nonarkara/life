@@ -9,7 +9,7 @@ import {pendingPivots,applyPivot} from '../../dist/course/pivots.js';
 import {bangkokDeparture} from '../../dist/course/departure.js';
 import {routeModel} from '../../dist/course/routemap.js';
 
-const settle=s=>s.story.pending?resolveEncounter(s,encounterById(s.story.pending.id).options[0].id,.5):s;
+const settle=s=>{while(s.story?.pending)s=resolveEncounter(s,encounterById(s.story.pending.id).options[0].id,.5);return s;};
 test('choosing college can earn a scholarship and different answers move the actual world',()=>{
  const births=Array.from({length:30},(_,i)=>configureLife(newLife(i+1),{class:'middle_class',birthYear:1981,region:'bang-na'}));
  const birth=births.find(s=>!routeOf(s));
@@ -27,12 +27,14 @@ test('choosing college can earn a scholarship and different answers move the act
   assert.equal(regionAt(life,25),destination);
   assert.equal(routeModel(life).at[25],destination);
   assert.equal(townPlan(life,25).style,style);
-  const next=live(life);
+  const next=live(settle(life));
   assert.equal(next.story.pending?.id,'r_scholarship_kid_3');
   assert.equal(next.history.at(-1).pathway,'college');
  }
- let s=settle(live(free));
- while(s.age<45&&s.stage==='review'&&s.story.pending?.id!=='r_scholarship_kid_4')s=live(settle(s));
+ let s=live(free);
+ const advance=life=>{while(life.story?.pending&&life.story.pending.id!=='r_scholarship_kid_4')life=resolveEncounter(life,encounterById(life.story.pending.id).options[0].id,.5);return life;};
+ s=advance(s);
+ while(s.age<45&&s.stage==='review'&&s.story.pending?.id!=='r_scholarship_kid_4')s=advance(live(s));
  assert.equal(s.story.pending?.id,'r_scholarship_kid_4');
  const returned=resolveEncounter(s,'go',.5);
  assert.ok(validate(returned));

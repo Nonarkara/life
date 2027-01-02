@@ -35,7 +35,7 @@ test('a 1949 life meets its history, and each life meets a different one',()=>{
   while(s.stage==='review'&&s.age<80){
    s=live(s);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){q.push(p.id);const os=openOptions(p,s),o=os[seed%os.length];if(o)s=applyPivot(s,p,o.id);}
-   const ps=s.story?.pending;if(ps){q.push(ps.id);const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[seed%os.length].id,.2);}
+   while(s.story?.pending){const ps=s.story.pending;q.push(ps.id);const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[seed%os.length].id,.2);}
   }
   seqs.add(q.join('>'));for(const id of new Set(q))count[id]=(count[id]??0)+1;total+=1;history+=q.filter(id=>id.startsWith('h_')).length;
  }
@@ -52,7 +52,7 @@ test('every 1949 life can be saved and reopened after every answer',()=>{
  for(let seed=1;seed<=60;seed++){let s=begin(configureLife(newLife(seed*7919),{birthYear:1949}));
   while(s.stage==='review'&&s.age<80){s=live(s);assert.ok(ok(s),'after live '+s.age);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){const os=openOptions(p,s),o=os[seed%os.length];if(o)s=applyPivot(s,p,o.id);assert.ok(ok(s),p.id+'/'+o?.id);}
-   const ps=s.story?.pending;if(ps){const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),c=os[seed%os.length];s=resolveEncounter(s,c.id,(seed%10)/100);assert.ok(ok(s),ps.id+'/'+c.id);}
+   while(s.story?.pending){const ps=s.story.pending;const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),c=os[seed%os.length];s=resolveEncounter(s,c.id,(seed%10)/100);assert.ok(ok(s),ps.id+'/'+c.id);}
   }}
 });
 
@@ -79,7 +79,7 @@ test('emigrating never breaks the save, whatever was pending at that station',()
  let went=0;for(let by=1935;by<=1985;by+=5)for(let seed=1;seed<=40;seed++){let s=begin(configureLife(newLife(seed*7919+by),{birthYear:by}));
   while(s.stage==='review'&&s.age<45){s=live(s);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){const os=openOptions(p,s),o=p.id==='go-abroad'?os.find(x=>x.id==='go'):os.find(x=>x.pathway==='college')??os[0];s=applyPivot(s,p,o.id);if(p.id==='go-abroad'){went++;assert.ok(validate(JSON.parse(JSON.stringify(s))),'after going, born '+by+' seed '+seed);}}
-   const ps=s.story?.pending;if(ps){const e=encounterById(ps.id),o=e.options.find(o=>choiceAvailable(s,o));s=resolveEncounter(s,o.id,.2);assert.ok(validate(JSON.parse(JSON.stringify(s))),ps.id);}
+   while(s.story?.pending){const ps=s.story.pending;const e=encounterById(ps.id),o=e.options.find(o=>choiceAvailable(s,o));s=resolveEncounter(s,o.id,.2);assert.ok(validate(JSON.parse(JSON.stringify(s))),ps.id);}
   }}
  assert.ok(went>=10,'emigrated lives '+went);
 });
@@ -199,7 +199,7 @@ test('law 2: a crowd of lives never repeats, and no fixed spine runs through the
  const n=180,lives=[];
  for(let i=1;i<=n;i++){const seed=i*104729+7;let s=begin(configureLife(newLife(seed),{birthYear:[1949,1955,1970,1981,1990,2000][i%6]})),q=[];
   const pick=(l,id)=>l[Math.floor(rand(seed,s.age,id)*l.length)];
-  const ans=()=>{for(const p of pendingPivots(s)){q.push(p.id);s=applyPivot(s,p,pick(openOptions(p,s),p.id).id);}const ps=s.story?.pending;if(ps){q.push(ps.id);s=resolveEncounter(s,pick(encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),ps.id).id,.3);}};
+  const ans=()=>{for(const p of pendingPivots(s)){q.push(p.id);s=applyPivot(s,p,pick(openOptions(p,s),p.id).id);}while(s.story?.pending){const ps=s.story.pending;q.push(ps.id);s=resolveEncounter(s,pick(encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),ps.id).id,.3);}};
   ans();while(s.stage==='review'&&s.age<80){const m=live(s);if(m===s)break;s=m;ans();}lives.push(q);}
  assert.equal(new Set(lives.map(q=>q.join('>'))).size,n,'every life is its own');
  const sets=lives.map(q=>new Set(q));let t=0,c=0;for(let a=0;a<n;a++)for(let b=a+1;b<Math.min(n,a+30);b++){let k=0;for(const x of sets[a])if(sets[b].has(x))k++;t+=k/(sets[a].size+sets[b].size-k);c++;}
@@ -240,7 +240,7 @@ import {goldPrice,setGoldPct} from '../../dist/course/gold.js';
 import {PURCHASES} from '../../dist/course/finance.js';
 test('gold: priced from world gold and the baht, bought from income, and the save stays valid',()=>{
  assert.ok(goldPrice(1980)>4000&&goldPrice(1980)<9000,'1980');assert.ok(goldPrice(2020)>22000&&goldPrice(2020)<32000,'2020');assert.ok(goldPrice(1997)>goldPrice(1995)*.8);
- let s=begin(configureLife(newLife(5550),{birthYear:1981,class:'middle_class'}));const settle=()=>{for(const p of pendingPivots(s))s=applyPivot(s,p,openOptions(p,s)[0].id);const ps=s.story?.pending;if(ps){s=resolveEncounter(s,encounterById(ps.id).options.find(o=>choiceAvailable(s,o)).id,.3);}};settle();
+ let s=begin(configureLife(newLife(5550),{birthYear:1981,class:'middle_class'}));const settle=()=>{for(const p of pendingPivots(s))s=applyPivot(s,p,openOptions(p,s)[0].id);while(s.story?.pending){s=resolveEncounter(s,encounterById(s.story.pending.id).options.find(o=>choiceAvailable(s,o)).id,.3);}};settle();
  while(s.stage==='review'&&s.age<40){if(s.age>=20)s=setGoldPct(s,20);const m=live(s);if(m===s)break;s=m;settle();}
  assert.equal(validate(JSON.parse(JSON.stringify(s))),true);if(s.stage==='review')assert.ok(s.finance.goldWeight>0,'gold was bought');assert.ok(PURCHASES.house.minAge===20);
 });
@@ -280,11 +280,11 @@ test('fresh births expose different playable lives through age thirty-five',asyn
   s=begin(s);
   while(s.age<=60&&s.stage==='review'){
    for(const q of pendingPivots(s)){if(s.age<=35)path.push(q.id);s=applyPivot(s,q,openOptions(q,s)[0].id);}
-   const pending=s.story.pending;
-   if(pending){
+   while(s.story?.pending){
+    const pending=s.story.pending;
     const scene=encounterById(pending.id),candidates=pending.candidates.map(encounterById),answers=scene.options.filter(o=>choiceAvailable(s,o));
     if(s.age<=35){path.push(scene.id);scenes.add(scene.id);}
-    if(candidates.some(e=>e.director)&&candidates.every(e=>(e.priority??2)===2)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}
+    if(candidates.some(e=>e.director&&!e.arcBeat)&&candidates.every(e=>(e.priority??2)===2||e.director&&!e.arcBeat)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}
     s=resolveEncounter(s,answers[Math.floor(rand(seed,s.age,'opening-answer')*answers.length)].id,.5);
    }
    // Since 2524 the pick decides the scene, so the walk picks, as a player does.

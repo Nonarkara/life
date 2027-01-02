@@ -14,6 +14,7 @@ import {replayComparison} from './replay-compare.js';
 import {branchTradeoffs,sameBirthEchoes} from './replay-echoes.js';
 import {renderReading,themCode} from './life-reading.js';
 import {pathOf,lifeArc} from './life-verdict.js';
+import {climaxEnding} from './life-drama.js';
 import {buildCV} from './cv.js';
 import {STOPS,visitedStops} from './journey-stops.js';
 import {scoreLife} from './life-collection.js';
@@ -77,6 +78,7 @@ export function renderEnding(root,state,{storage}={}){
   {const weight=e=>Math.abs(e.effects?.wellbeing??0)+Math.abs(e.effects?.health??0)+Math.log10(1+Math.abs(e.effects?.cash??0));
    const did=(state.story?.seen??[]).filter(e=>e.outcome).sort((a,b)=>weight(b)-weight(a)).slice(0,3).sort((a,b)=>a.age-b.age);
    if(did.length){const ol=document.createElement('ol');ol.className='verdict-did';for(const e of did){const li=document.createElement("li"),enc=encounterById(e.id),o=enc?.options.find(x=>x.id===e.choice),line=say('span',null,o?.outcome&&!o.uncertain?named(o.outcome):storyText(e.outcome,state.story));if(enc?.title)line.prepend(say('span','did-what',named(enc.title)+' · '));li.append(say('b',null,String(e.age)),line);ol.append(li);}v.append(ol);}}
+  const climax=climaxEnding(state);if(climax)v.append(say('p','verdict-climax',t(climax)));
   if(state.death&&!state.death.ordained){v.append(say('p','verdict-cause',t(state.death.cause)));const sex=state.intake?.sex;v.append(say('p','verdict-death',t(sex==='female'?'“Do you still have the dream, girl?” Death asked, and picked you up.':sex==='male'?'“Do you still have the dream, boy?” Death asked, and picked you up.':'“Do you still have the dream, child?” Death asked, and picked you up.')));if(/mind/.test(state.death.cause))v.append(say('p','score-credit',t('If this is close to home, the Mental Health Hotline is 1323.')));}
   const fed=Array.from({length:state.age+1},(_,a)=>kitchenFeeds(state,a));v.append(say('p',null,t('The Thai word for family, ครอบครัว, has the kitchen, ครัว, inside it. At its fullest yours fed {a}. At the end, {b}.').replace('{a}',Math.max(...fed)).replace('{b}',fed.at(-1))));
   lead.append(v);}

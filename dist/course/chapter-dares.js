@@ -5,7 +5,7 @@
 import {rand} from './rand.js';
 import {netWorth} from './finance.js';
 import {chapterPlans} from './chapter-play.js';
-export const DARE_KEPT=4,DARE_BROKEN=-2;
+export const DARE_KEPT=8,DARE_BROKEN=-6;
 const AXIS=['physique','iq','eq','craft','drive'];
 const worth=s=>s.finance?netWorth(s.finance):s.cash??0;
 const effort=(row,k)=>row?.effort?.[k]??0;

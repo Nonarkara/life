@@ -22,7 +22,7 @@ import {worldAt} from './world-series.js';
 import {validHoldings,autoInvest} from './investments.js';
 import {FOCUSES} from './motivations.js';
 import {advanceFinance,validFinance,validFinanceLocation,grossMonthlyPay,netWorth} from './finance.js';
-import {newStory,offerEncounter,validStory,encounterById,encounterRoll} from './encounters.js';
+import {newStory,offerEncounter,validStory,encounterById,encounterRoll,eligibleEncounters} from './encounters.js';
 import {momentFor} from './moments.js';
 import {PATHWAYS,pathwayPeriod} from './pathways.js';
 export const AXES=[{key:'physique',label:'Physique'},{key:'iq',label:'IQ · reasoning'},{key:'eq',label:'EQ · connection'},{key:'craft',label:'Creativity'},{key:'drive',label:'Drive'}];
@@ -137,7 +137,7 @@ for(const b of jobsDue(s.pivotFlags,from,earnings,birthYearOf(s))){
 for(const c of due){setback-=c.cash;bodyAdj+=c.health;moodAdj+=c.wellbeing;event+=' '+c.text;}
 const spending=adult?(retired?11000:14000):0;const habits=adult?((p.smoke==='yes'?4000:0)+(p.drink==='social'?2500:0)):0;
 if(pathway.route==='college'&&field){pathway.cash-=MAJORS[field].cost;pathway.description+=fieldFit<.35?' The field did not fit you yet; study was a struggle.':fieldFit>.7?' The work came naturally.':'';if(fieldFit<.35)moodAdj-=4;}event+=(pathway.description?' '+pathway.description:'');const cash=from>=15?s.cash-(flood?18000:0):Math.round(s.cash+Math.round(earnings*pathway.incomeFactor)-spending-habits-setback+pathway.cash);const aging=from<30?1:from<50?4:from<65?7:8;const health=clamp(s.health-aging+(from>=60?e.physique*.35:0)+e.physique*.5*eraWeight('physique',from)+s.attributes.physique*.15-(adult&&p.smoke==='yes'?6:0)-(adult&&p.drink==='social'?1.5:0)-healthShock+bodyAdj);
-const match={balance:Math.min(...Object.values(e))*.7,sport:e.physique*.6,art:e.craft*.6,security:e.drive*.4+e.iq*.2,connection:e.eq*.6}[p.aim];const social=adult&&p.drink==='social'?(e.eq>0?1:-1):0;const wellbeing=clamp(s.wellbeing+match+e.eq*.35+s.attributes.eq*.1+social-1.5-(cash<0?(s.birth.sensitivity==='Sensitive to pressure'?6:4):0)-(healthShock?4:0)+moodAdj+(from>=60?(health-45)*.07-(s.wellbeing>80?3:0):0));
+const match={balance:Math.min(...Object.values(e))*.7,sport:e.physique*.6,art:e.craft*.6,security:e.drive*.4+e.iq*.2,connection:e.eq*.6}[p.aim];const social=adult&&p.drink==='social'?(e.eq>0?1:-1):0;const pull=(52-s.wellbeing)*(s.wellbeing<=20?.22:.14),wellbeing=clamp(s.wellbeing+match+e.eq*.35+s.attributes.eq*.1+social-.4+pull-(cash<0?(s.birth.sensitivity==='Sensitive to pressure'?6:4):0)-(healthShock?4:0)+moodAdj+(from>=60?(health-45)*.07-(s.wellbeing>80?3:0):0));
 const hazard=(age<25?.003:age<45?.009:age<60?.025:age<75?.07:.15)*(1.25-content/200)*(adult&&p.smoke==='yes'?1.3:1);
 // The death a life gets follows the life it led: habits, work and age, not one line for everyone.
 const shape=fortuneShape(s),deathCause=age>=75&&health>=50?'You died in your sleep, at home.':adult&&p.smoke==='yes'&&age>=45?'Smoking caught up with your lungs.':adult&&p.drink==='social'&&age>=40&&health<50?'Years of drinking wore out your liver.':shape==='labour'&&!['novice','taxi','win_motorsai'].includes(routeOf(s))&&age>=20&&age<60&&rand(s.seed,age,'work-accident')<.5?'An accident at work ended this life.':(age<40||['taxi','win_motorsai'].includes(routeOf(s))&&age<60)&&rand(s.seed,age,'road')<.6?'A road accident ended this life.':age>=50&&health<50?['A heart attack ended this life.','A stroke ended this life.','Cancer ended this life.','Diabetes wore out your kidneys.','A serious health event ended this life.'][Math.floor(rand(s.seed,age,'old-cause')*5)]:health<30?'A serious health event ended this life.':'An unexpected illness or accident ended this life.';
@@ -160,8 +160,10 @@ const passChildQuestion=s=>s?.story?.pending&&encounterById(s.story.pending.id)?
 export function live(s0){
  const s=passChildQuestion(s0);
  if(s.stage!=='review'||!validPoints(s.effort)||s.age>=80||s.story?.pending||s.finance?.receipts.length>993)return s;
- const next=advancePeriod(settleRoadPlan(s));
- if(next.age<=s.age)return s0;
+ const advanced=advancePeriod(settleRoadPlan(s));
+ if(advanced.age<=s.age)return s0;
+ const owed=advanced.intake?.class&&advanced.age>=60&&advanced.age<=70&&!(advanced.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late');
+ const next=owed&&advanced.death?{...advanced,death:null,stage:'review',story:{...advanced.story,afterClimax:advanced.death}}:advanced;
  const settled=settleDare(s,goldStep(autoInvest(next),(birthYearOf(next)??1981)+next.age));
  const row=settled.history.at(-1),chapterResult={
   gains:AXES.map(({key})=>[key,settled.skills[key]-s.skills[key]]).sort((a,b)=>row.effort[b[0]]-row.effort[a[0]]),
@@ -170,7 +172,14 @@ export function live(s0){
   worth:s.finance&&settled.finance?netWorth(settled.finance)-netWorth(s.finance):null
  };
  const result={...settled,history:[...settled.history.slice(0,-1),{...row,chapterResult}]};
- return s.episode===JULY_EPISODE?result:offerEncounter(result,encounterRoll(result,'encounter'));
+ const offered=s.episode===JULY_EPISODE?result:offerEncounter(result,encounterRoll(result,'encounter'));
+ if(offered.story?.afterClimax&&!(offered.story.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')){
+  const climax=eligibleEncounters({...offered,story:{...offered.story,pending:null}},true).find(e=>e.climax);
+  if(climax)return {...offered,story:{...offered.story,pending:{id:climax.id,age:offered.age,candidates:[climax.id]}}};
+  if(offered.age<70)return offered;
+  return {...offered,stage:'recap',death:offered.story.afterClimax,story:{...offered.story,pending:null}};
+ }
+ return offered;
 }
 // The previous timeline is a ledger. Keeping it out of its own snapshot bounds replay depth.
 export function previousLife(s,{restartedAt}={}){

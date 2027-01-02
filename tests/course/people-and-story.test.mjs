@@ -16,13 +16,14 @@ const YEARS=[1949,1955,1970,1975,1981,1990,1997,2000];
 const offers=[],chapters=[];
 for(let i=1;i<=900;i++){
  let s=begin(configureLife(newLife(i*7919+13),{birthYear:YEARS[i%8],...(i%2?{class:'low_class'}:{})}));
- for(let g=0;s.stage==='review'&&g<200;g++){
+ for(let g=0;s.stage==='review'&&g<280;g++){
   const pending=s.story?.pending;
   if(pending){
    offers.push([pending.id,s]);const scene=encounterById(pending.id),open=scene.options.filter(o=>choiceAvailable(s,o));
    const stay=pending.id==='b_left_behind'&&i%3?open.find(o=>o.id==='stay'):null;
    s=resolveEncounter(s,(stay??open[(i*31+g)%open.length]).id,.05);continue;
   }
+  if(s.story?.pending)continue;
   const p=pendingPivots(s)[0];if(p){const open=openOptions(p,s);s=applyPivot(s,p,open[(i+g)%open.length].id);continue;}
   const next=live(s);if(next.age===s.age)break;s=next;chapters.push([s.history.at(-1),s]);
  }
@@ -67,7 +68,7 @@ test('the shooting claims no testimony the player never gave',()=>{
  assert.doesNotMatch(ENCOUNTERS.find(e=>e.id==='d_attack').prompt,/evidence|last year/);
 });
 test('a clerk can face the college loan without being given a teaching career',()=>{
- const run=1017;
+ const run=1729;
  let state=begin(configureLife(newLife(run*7919+13),{birthYear:1970,class:'bureaucratic_class'}));
  for(let step=0;step<120&&state.stage==='review';step++){
   const pending=state.story.pending;
@@ -85,7 +86,7 @@ test('a clerk can face the college loan without being given a teaching career',(
   }
   state=live(state);
  }
- assert.equal(state.age,35);
+ assert.equal(state.age,40);
  assert.ok(state.story.seen.some(r=>r.id==='r_actor_1'&&r.choice==='clerk'));
  assert.equal(state.story.pending?.id,'b_teacher_coop');
  const scene=encounterById(state.story.pending.id);
@@ -128,7 +129,7 @@ test('every chapter has a story, short, led by what an earlier choice brought ba
   assert.equal(new Set(lines).size,lines.length);
   assert.doesNotMatch(lines.join(' '),/\d\. \d+%/,'a decimal stays whole');
   if(row.consequences?.length){answered++;assert.equal(lines[0],row.consequences[0].text);}
-  for(const e of row.events??[])if(e.origin==='life')assert.ok(!lines.some(l=>l.includes(e.text)),'a moment with its own card is not told twice');
+  for(const e of row.events??[])if(e.origin==='life')assert.ok(!lines.some(l=>l.includes(e.text)),'a flavour year is named, not retold in full');
  }
  assert.ok(answered>50);
 });

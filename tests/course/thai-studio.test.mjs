@@ -22,7 +22,7 @@ test('Thai choices resolve once through the real ledger and survive strict save 
    assert.equal(netWorth(after.finance)-netWorth(before.finance),o.cash??0,e.id+'/'+o.id);
    assert.equal(after.finance.debt,before.finance.debt,'family support never invents or clears personal debt');
    assert.equal(after.finance.receipts.reduce((n,r)=>n+r.change,0),netWorth(after.finance));
-   assert.ok(validate(JSON.parse(JSON.stringify(after))),e.id+'/'+o.id);assert.equal(resolveEncounter(after,o.id,.2),after);
+   assert.ok(validate(JSON.parse(JSON.stringify(after))),e.id+'/'+o.id);assert.equal(after.story.seen.filter(x=>x.id===e.id).length,1);if(!after.story.pending||after.story.pending.id===e.id)assert.equal(resolveEncounter(after,o.id,.2),after);
    assert.deepEqual(after.attributes,before.attributes);assert.deepEqual(replay(after).birth,before.birth);
   }
  }

@@ -10,7 +10,7 @@ import {routeOf} from '../../dist/course/life-routes.js';
 // Plays to `until`, steering named questions, and reports every scene met with the age it was met at.
 const play=(seed,cls,by,{want={},priority,until=25}={})=>{let s=begin(configureLife(newLife(seed),{class:cls,sex:seed%2?'male':'female',birthYear:by}));const met=[],answered=[];
  const settle=()=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),o=open.find(x=>x.id===want[q.id])??open[Math.floor(rand(seed,s.age,'t'+q.id)*open.length)],next=applyPivot(s,q,o.id);if(next===s)break;s=next;answered.push(q.id+':'+o.id+'@'+s.age);}
-  if(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;met.push([e.id,s.age,s.history.at(-1)?.pathway]);s=resolveEncounter(s,list[0].id,.5);}};
+  while(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;met.push([e.id,s.age,s.history.at(-1)?.pathway]);s=resolveEncounter(s,list[0].id,.5);}};
  settle();for(let g=0;g<30&&s.stage==='review'&&s.age<until;g++){if(s.age===15&&priority)s={...s,profile:{...s.profile,priority}};const next=live(s);if(next===s)break;s=next;settle();}return {s,met,answered};};
 const seeds=(by,k)=>Array.from({length:60},(_,i)=>(i+1)*7919+by+k*104729);
 

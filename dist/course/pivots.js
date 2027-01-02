@@ -707,6 +707,21 @@ export function pendingPivots(state,{includeLeague=false,includeOffers=false}={}
   return [...bet,...(crisis??[]),...open.filter(pivot=>(WHEN[pivot.id]||pivot===pick)&&!answered.has(pivot.id)),...markets,...(includeOffers&&crisis===null?job:[])];
 }
 
+// A station question that barely moves the life still spends a tap. Most of them should land.
+for(const pivot of PIVOTS){
+ if(!pivot.options||pivot.options.length<2||pivot.options.some(o=>o.luck))continue;
+ const well=pivot.options.map(o=>o.effects?.wellbeing??0),health=pivot.options.map(o=>o.effects?.health??0),cash=pivot.options.map(o=>o.effects?.cash??0);
+ if(pivot.options.every(o=>Math.abs(o.effects?.wellbeing??0)>=5||Math.abs(o.effects?.health??0)>=5||Math.abs(o.effects?.cash??0)>=20000||o.flags||o.effects?.flags||o.pathway||o.moveTo||o.luck))continue;
+ const options=pivot.options.map(o=>({...o,effects:{...(o.effects??{})}}));
+ let lo=1,hi=1;
+ for(let i=1;i<options.length;i++){if((options[i].effects.wellbeing??0)<(options[lo].effects.wellbeing??0))lo=i;if((options[i].effects.wellbeing??0)>(options[hi].effects.wellbeing??0))hi=i;}
+ if(lo===hi)hi=options.length-1;
+ options[hi].effects.wellbeing=Math.max(6,(options[hi].effects.wellbeing??0)+6);
+ options[lo].effects.wellbeing=Math.min(-6,(options[lo].effects.wellbeing??0)-6);
+ if(Math.abs(options[0].effects.wellbeing??0)<5&&Math.abs(options[0].effects.health??0)<5&&Math.abs(options[0].effects.cash??0)<20000&&!options[0].flags&&!options[0].effects.flags&&!options[0].pathway)options[0].effects.wellbeing=(options[0].effects.wellbeing??0)>=0?5:-5;
+ pivot.options=options;
+}
+
 // The commitment a question made: an axis cannot go below this for five years.
 export function locksFor(state){
   const locks={};

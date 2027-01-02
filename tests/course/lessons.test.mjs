@@ -5,7 +5,7 @@ import {ENCOUNTERS,encounterById,resolveEncounter} from '../../dist/course/encou
 import {newLife,configureLife,begin,live,validate} from '../../dist/course/sim.js';
 import {eventsFor} from '../../dist/course/events.js';
 // Like a player, take the first option this life can afford.
-const settle=s=>s.story?.pending?resolveEncounter(s,encounterById(s.story.pending.id).options.find(o=>choiceAvailable(s,o)).id,.2):s;
+const settle=s=>{while(s.story?.pending)s=resolveEncounter(s,encounterById(s.story.pending.id).options.find(o=>choiceAvailable(s,o)).id,.2);return s;};
 const to=(s,age)=>{while(s.age<age&&s.stage==='review')s=settle(live(settle(s)));return settle(s);};
 test('every blog lesson is a playable decision with a source, a free first option and its own id',()=>{assert.ok(LESSONS.length>=23);for(const l of LESSONS){assert.ok(ENCOUNTERS.includes(l));if(!l.id.startsWith('m_'))assert.match(l.source,/^https:\/\/nonharvard\.wordpress\.com\//);assert.ok(l.lesson.length>20);assert.ok((l.options[0].cash??0)>=0,l.id);assert.ok(l.id.startsWith('m_')?l.min>=15&&l.max<=75:l.min>=18&&l.max<=70,l.id);for(const o of l.options)for(const c of o.later)assert.ok((c.after>=5||c.at>l.max)&&c.text,l.id+'/'+o.id);}assert.equal(new Set(ENCOUNTERS.map(e=>e.id)).size,ENCOUNTERS.length);});
 test('the gravest choices stop time',()=>{for(const id of ['l_pension','l_funeral','l_early_family','l_borrow','l_bond','l_phd','l_boss','l_bottom'])assert.equal(LESSONS.find(l=>l.id===id).stop,true,id);});
@@ -28,7 +28,7 @@ test('investing early is real: funds bought every period compound, and the ledge
 });
 test('review guards: moves stay valid, retirees with funds are not in debt, selling sells, and consequences at 30 reach the ledger',async()=>{
  const {setRegion,netWorth}=await import('../../dist/course/finance.js');const {holdingsValue}=await import('../../dist/course/investments.js');
- const pick=(s,pref)=>{if(!s.story?.pending)return s;const e=encounterById(s.story.pending.id),o=e.options.find(o=>o.id===pref[e.id]&&choiceAvailable(s,o))??e.options.find(o=>choiceAvailable(s,o));return resolveEncounter(s,o.id,.2);};
+ const pick=(s,pref)=>{while(s.story?.pending){const e=encounterById(s.story.pending.id),o=e.options.find(o=>o.id===pref[e.id]&&choiceAvailable(s,o))??e.options.find(o=>choiceAvailable(s,o));s=resolveEncounter(s,o.id,.2);}return s;};
  for(const seed of [2,4,6,9,14]){const pref={m_runway:'invest',m_crash:'sell'};let s=pick(begin(configureLife(newLife(seed))),pref);
   while(s.stage==='review'&&s.age<80){s=pick(live(pick(s,pref)),pref);if(s.age===25&&s.stage==='review'&&!s.story.pending)s=setRegion(s,'samut-prakan');}
   assert.ok(validate(JSON.parse(JSON.stringify(s))),'valid after a move, seed '+seed);
