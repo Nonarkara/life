@@ -22,7 +22,7 @@ import {worldAt} from './world-series.js';
 import {validHoldings,autoInvest} from './investments.js';
 import {FOCUSES} from './motivations.js';
 import {advanceFinance,validFinance,validFinanceLocation,grossMonthlyPay,netWorth} from './finance.js';
-import {newStory,offerEncounter,validStory,encounterById,encounterRoll} from './encounters.js';
+import {newStory,offerEncounter,validStory,encounterById,encounterRoll,eligibleEncounters} from './encounters.js';
 import {momentFor} from './moments.js';
 import {PATHWAYS,pathwayPeriod} from './pathways.js';
 export const AXES=[{key:'physique',label:'Physique'},{key:'iq',label:'IQ · reasoning'},{key:'eq',label:'EQ · connection'},{key:'craft',label:'Creativity'},{key:'drive',label:'Drive'}];
@@ -163,7 +163,7 @@ export function live(s0){
  const advanced=advancePeriod(settleRoadPlan(s));
  if(advanced.age<=s.age)return s0;
  const owed=advanced.intake?.class&&advanced.age>=60&&advanced.age<=70&&!(advanced.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late');
- const next=owed&&advanced.death?{...advanced,death:null,stage:'review'}:advanced;
+ const next=owed&&advanced.death?{...advanced,death:null,stage:'review',story:{...advanced.story,afterClimax:advanced.death}}:advanced;
  const settled=settleDare(s,goldStep(autoInvest(next),(birthYearOf(next)??1981)+next.age));
  const row=settled.history.at(-1),chapterResult={
   gains:AXES.map(({key})=>[key,settled.skills[key]-s.skills[key]]).sort((a,b)=>row.effort[b[0]]-row.effort[a[0]]),
@@ -172,7 +172,14 @@ export function live(s0){
   worth:s.finance&&settled.finance?netWorth(settled.finance)-netWorth(s.finance):null
  };
  const result={...settled,history:[...settled.history.slice(0,-1),{...row,chapterResult}]};
- return s.episode===JULY_EPISODE?result:offerEncounter(result,encounterRoll(result,'encounter'));
+ const offered=s.episode===JULY_EPISODE?result:offerEncounter(result,encounterRoll(result,'encounter'));
+ if(offered.story?.afterClimax&&!(offered.story.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')){
+  const climax=eligibleEncounters({...offered,story:{...offered.story,pending:null}},true).find(e=>e.climax);
+  if(climax)return {...offered,story:{...offered.story,pending:{id:climax.id,age:offered.age,candidates:[climax.id]}}};
+  if(offered.age<70)return offered;
+  return {...offered,stage:'recap',death:offered.story.afterClimax,story:{...offered.story,pending:null}};
+ }
+ return offered;
 }
 // The previous timeline is a ledger. Keeping it out of its own snapshot bounds replay depth.
 export function previousLife(s,{restartedAt}={}){

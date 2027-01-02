@@ -15,6 +15,13 @@ const saves=[
  ['old M5 at 70','old-m5-70-d_loved.json','d_loved']
 ];
 
+test('v2 checkpoints at 45, 50 and 60 still open',()=>{
+ for(const file of ['v2-d4-45.json','v2-m3-50.json','v2-m6-60.json']){
+  const life=JSON.parse(readFileSync(new URL('../fixtures/'+file,import.meta.url)));
+  assert.equal(validate(life),true,file+' '+life.age+' '+life.story?.pending?.id);
+ }
+});
+
 test('old mid-life saves with a pending Director scene still open',()=>{
  for(const [name,file,pending] of saves){
   const life=JSON.parse(readFileSync(new URL('../fixtures/'+file,import.meta.url)));

@@ -299,7 +299,9 @@ function questions(){
   }
  }
  const pivotBanner=!marketChart?createEncounterBanner(state,pivot,t):null;
- const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,...(pivotBanner?[pivotBanner]:[]),question,context,stake,...(marketChart?[marketChart]:[]));
+ const reading=document.createElement('div');reading.className='pivot-reading';
+ if(carriedOutcome){const prior=document.createElement('p');prior.className='carried-outcome';prior.textContent=carriedOutcome;reading.append(prior);if(carriedSwing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(carriedSwing>0?'A turning point, upward':'A turning point');reading.append(mark);}carriedOutcome='';carriedSwing=0;}
+ reading.append(progress,badges,...(pivotBanner?[pivotBanner]:[]),question,context,stake,...(marketChart?[marketChart]:[]));
  const winner=rememberedLeagueWinner(state,pivot);
  if(winner){
   const memory=document.createElement('p');
@@ -591,7 +593,7 @@ function focusChapter(){
   $('title').setAttribute('tabindex','-1');$('title').focus({preventScroll:true});
  });
 }
-let decisionOutcome=null,dismissedDecision=null,childResult=childReceipt(state),travelEvent=null,carriedOutcome='';
+let decisionOutcome=null,dismissedDecision=null,childResult=childReceipt(state),travelEvent=null,carriedOutcome='',carriedSwing=0;
 if(july&&travel){
  const event=nextJourneyEvent(travel.to,travel.handled);
  if(event?.age<=age){travelEvent=event;elapsed=0;}
@@ -743,7 +745,8 @@ function renderEncounter(){
  const chapterBits=storyDue?chapterStory(state.history.at(-1),birthYearOf(state)).slice(0,2):[];
  $('narrative').style.whiteSpace='pre-line';
  $('narrative').textContent=[...chapterBits.map(line=>t(line)),carriedOutcome,t(dramaLine(state,storyText(scene.prompt,dialogText))),context].filter(Boolean).join('\n');
- carriedOutcome='';
+ if(carriedSwing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(carriedSwing>0?'A turning point, upward':'A turning point');root.prepend(mark);}
+ carriedOutcome='';carriedSwing=0;
  const sceneMemory=state.previous?.story?.seen;
  const prior=Array.isArray(sceneMemory)?sceneMemory.find(e=>e.id===scene.id&&e.age===state.age):null;
  const priorOption=scene.options.find(o=>o.id===prior?.choice);
@@ -771,12 +774,19 @@ function renderEncounter(){
 let population=null;import('./population.js').then(m=>{population=m.POPULATION;dirty=true;try{render();}catch{}}).catch(()=>{});
 function popLine(scene,option){const row=population?.scenes[scene]?.[option];if(!row||row[0]>=100)return [];const n=document.createElement('small');n.className='pop-line';n.textContent=t('{p}% chose this in the simulation').replace('{p}',row[0]);return [n];}
 function pivotStake(pivot,state){
+ const line={
+  'promotion-away':'The salary, the city, and the people who stay behind are not the same choice.',
+  'parent-ill':'Someone has to be home. The months do not pause for work.',
+  'buy-house':'The house is a debt as well as a door.',
+  'partner-choice':'This answer decides who is still in the room next year.'
+ }[pivot.id];
+ if(line)return line;
  const opts=openOptions(pivot,state);
+ if(opts.some(o=>o.luck))return (pivot.prompt||'This question')+' The odds are on the button.';
  const well=opts.map(o=>o.effects?.wellbeing??0),cash=opts.map(o=>o.effects?.cash??0);
- if(opts.some(o=>o.luck))return 'One answer can pay. The odds are on the button.';
- if(Math.max(...well)-Math.min(...well)>=5)return 'The answers do not cost the same mood.';
- if(Math.max(...cash)-Math.min(...cash)>=20000)return 'One answer spends real money. Another keeps it.';
- return 'This choice stays with the next five years.';
+ if(Math.max(...well)-Math.min(...well)>=5)return (pivot.prompt||'This question')+' The answers do not cost the same mood.';
+ if(Math.max(...cash)-Math.min(...cash)>=20000)return (pivot.prompt||'This question')+' One answer spends real money.';
+ return (pivot.prompt||'This question')+' The answer stays for five years.';
 }
 function showResult(before,after,details={}){
  const answer=details.record??after.story.seen.at(-1);
@@ -794,7 +804,7 @@ function showResult(before,after,details={}){
  const station=before.history?.at(-1),stationWell=station&&station.age===before.age?station.wellbeing:before.wellbeing,stationHealth=station&&station.age===before.age?station.health:before.health;
  const swing=Math.abs(Math.round(after.wellbeing-before.wellbeing))>=15||Math.abs(Math.round(after.health-before.health))>=15||Math.abs(Math.round(after.wellbeing-stationWell))>=15||Math.abs(Math.round(after.health-stationHealth))>=15||(before.finance&&Math.abs(worth(before))>=50000&&Math.abs(worth(after)-worth(before))>Math.abs(worth(before))*.3);
  box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??dramaLine(after,storyText(seen.outcome,after.story));const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';
- if(swing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(after.wellbeing>before.wellbeing||after.health>before.health?'A turning point, upward':'A turning point');box.append(mark);}
+ if(swing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(after.wellbeing>before.wellbeing||after.health>before.health?'A turning point, upward':'A turning point');box.append(mark);carriedSwing=after.wellbeing>before.wellbeing||after.health>before.health?1:-1;}
  else if(Math.abs(Math.round(after.wellbeing-before.wellbeing))>=5){const why=document.createElement('p');why.className='decision-stakes';why.textContent=t(after.wellbeing>before.wellbeing?'The week felt lighter for it.':'The choice stayed with you after the day was over.');box.append(why);}
  box.append(p,m,...shares);
  document.body.classList.toggle('turning-point',!!swing);
@@ -874,7 +884,8 @@ function updateYearReadout(shownAge){
  $('age').textContent=eraInfo?`Age ${year} · ${eraInfo.year}`:'Age '+year;
  const worth=state.finance?netWorth(state.finance):state.cash;
  // A number is not a sentence: each figure is printed with its word, most needed first.
- $('age-metrics').replaceChildren(...[t('Health')+' '+Math.round(state.health),t('Wellbeing')+' '+Math.round(state.wellbeing),'฿'+shortMoney(worth)].map(text=>{const part=document.createElement('span');part.textContent=text;return part;}));
+ const thaiPhone=document.documentElement.lang==='th'&&matchMedia('(max-width:720px)').matches;
+ $('age-metrics').replaceChildren(...[(thaiPhone?'สุขภาพ':'Health'),(thaiPhone?'ใจ':'Wellbeing')].map((word,i)=>{const part=document.createElement('span');part.textContent=(thaiPhone?word:t(word))+' '+Math.round(i?state.wellbeing:state.health);return part;}).concat((()=>{const part=document.createElement('span');part.textContent='฿'+shortMoney(worth);return part;})()));
  const opened=state.history.filter(r=>r.age<state.age).at(-1);
  const stationSwing=opened&&(Math.abs(Math.round(state.wellbeing-opened.wellbeing))>=15||Math.abs(Math.round(state.health-opened.health))>=15);
  document.body.classList.toggle('turning-point',!!stationSwing||document.body.classList.contains('turning-point'));

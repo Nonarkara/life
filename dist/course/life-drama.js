@@ -135,7 +135,7 @@ const turnEligible=s=>s.story?.seen?.some(e=>e.id==='d_turnaround'||e.id==='d_tu
 const rivalEligible=s=>s.story?.seen?.some(e=>e.id==='d_rival')||together(s)&&partnerNature(s)==='difficult'&&s.age>=35;
 const GAMBLE_SLOTS=[
  {ids:['g_tip','g_fair'],ages:[25,30,35]},
- {ids:['g_side','g_roof'],ages:[40,45,50]},
+ {ids:['g_side','g_roof'],ages:[30,35]},
  {ids:['g_last','g_boat'],ages:[55,60,65]}
 ];
 export function scheduledGambleId(state,slot){
@@ -159,7 +159,7 @@ export const DRAMA_ENCOUNTERS=[
  ...['d_recover','d_recover_late','d_recover_2','d_recover_2_late','d_recover_3','d_recover_3_late'].map(id=>({id,category:'connection',min:25,max:75,priority:2,recovery:true,
   stakes:'Someone from before the fall is offering a way back. Taking it changes the week.',
   title:id.includes('late')?'The chair by the door':'Someone left the light on',
-  prompt:'After {loss}, at {year}, {friend} called anyway. Not to ask if you are fine. To ask if you will eat.',
+  prompt:'{friend} called after {loss}. Eat first. The rest can wait.',
   eligible:s=>{
    if(s.story?.seen?.some(e=>e.id===id))return true;
    if(!recoveryOpen(s))return false;
@@ -175,7 +175,7 @@ export const DRAMA_ENCOUNTERS=[
  ...['d_upswing','d_upswing_late','d_upswing_2','d_upswing_2_late','d_upswing_3','d_upswing_3_late'].map(id=>({id,category:'connection',min:25,max:70,priority:2,upswing:true,
   stakes:'This lift comes from what you already lived. Taking it moves the week.',
   title:id.includes('late')?'A small door opens':'The year turns',
-  prompt:'After {loss} at {year}, {partner} or {friend} brings ordinary news that lands harder than it should.',
+  prompt:'{friend} brings ordinary news. After {loss}, it lands harder.',
   eligible:s=>{
    if(s.story?.seen?.some(e=>e.id===id))return true;
    if(!recoveryOpen(s)&&!(s.age>=25&&fellHard(s)))return false;
@@ -218,7 +218,7 @@ export const DRAMA_ENCOUNTERS=[
    opt('small','Put in a little, odds on the table',{cash:-8000,wellbeing:-1,luck:{chance:.55,success:{cash:28000,wellbeing:12},failure:{cash:0,wellbeing:-10}}},'You put in a little.'),
    opt('heavy','Put in a month of pay',{cash:-25000,wellbeing:-2,luck:{chance:.4,success:{cash:70000,wellbeing:16},failure:{cash:0,wellbeing:-14}}},'You put in a month of pay.')
   ]},
- {id:'g_side',category:'work',min:40,max:50,priority:2,gamble:true,
+ {id:'g_side',category:'work',min:30,max:50,priority:2,gamble:true,
   stakes:'The work might land. If it does not, the week still costs you.',
   title:'A side job with no paper',
   prompt:'A former colleague has weekend work that pays in cash. No contract. They need a yes tonight.',
@@ -248,7 +248,7 @@ export const DRAMA_ENCOUNTERS=[
    opt('half','Put in half the deposit',{cash:-9000,luck:{chance:.58,success:{cash:26000,wellbeing:11},failure:{cash:0,wellbeing:-9}}},'You put in half the deposit.'),
    opt('all','Put in the whole deposit',{cash:-22000,luck:{chance:.42,success:{cash:64000,wellbeing:15},failure:{cash:0,wellbeing:-13}}},'You put in the whole deposit.')
   ]},
- {id:'g_roof',category:'work',min:40,max:50,priority:2,gamble:true,
+ {id:'g_roof',category:'work',min:30,max:50,priority:2,gamble:true,
   stakes:'The roof job pays if the weather holds. If it does not, the week is still gone.',
   title:'A roof that cannot wait for paper',
   prompt:'Rain is due Thursday. A builder you know needs two more pairs of hands and will pay cash if the sheets go on in time.',
@@ -301,12 +301,12 @@ export const DRAMA_ENCOUNTERS=[
  ...['d_climax','d_climax_late'].map(id=>({id,category:'connection',min:55,max:70,priority:-4,director:true,climax:true,
   stakes:'This answer writes the last part of the life, and the ending will remember it.',
   title:id==='d_climax'?'What you do with what is left':'The last ordinary evening',
-  prompt:'The fall at {year} is still in the room, and so is {loss}. One question is left: what do you do with what remains?',
+  prompt:'{friend} is still here. So is the promise from {year}. What do you do with what is left?',
   eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')&&s.age>=60&&s.age<=70&&(rand(s.seed,0,'climax-kind')<.5?'d_climax':'d_climax_late')===id)),
   options:[
-   opt('hold','Keep the promise from {year}',{wellbeing:16,flag:'climaxHeld'},'You kept it. The last years had a spine, even on the quiet days.'),
-   opt('spend','Spend it on the people still here',{wellbeing:20,cash:-20000,flag:'climaxSpent'},'You spent it. The rooms were louder, and the number on the page was smaller.'),
-   opt('give','Give the last of it away',{wellbeing:8,cash:-40000,skills:{eq:2},flag:'climaxGave'},'You gave it. Someone else carried a lighter year because you did.')
+   opt('hold','Keep the promise from {year}',{wellbeing:16,flag:'climaxHeld'},'You kept it. {friend} noticed, and said nothing kind, which was enough.'),
+   opt('spend','Spend the evening with {friend}',{wellbeing:20,cash:-20000,flag:'climaxSpent'},'You spent it. The room got louder. The tin got lighter.'),
+   opt('give','Give the last of it to {partner}',{wellbeing:8,cash:-40000,skills:{eq:2},flag:'climaxGave'},'You gave it. Someone else carried a lighter week.')
   ]}))
 ];
 

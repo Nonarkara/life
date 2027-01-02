@@ -37,7 +37,7 @@ export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],f
  const marks=scene.options.map(actionSymbol),drawn=marks.every(Boolean)&&new Set(marks).size===marks.length;root.classList.toggle('no-symbols',!drawn);
  for(const choice of inWorldOrder(scene.options,state.seed,scene.id+state.age)){
   const button=document.createElement('button');button.type='button';button.className='encounter-choice';button.dataset.encounterOption=choice.id;button.disabled=!choiceAvailable(state,choice);if(button.disabled)button.title=t('Not enough cash and reserve for this choice.');
-  const label=document.createElement('span');label.textContent=dramaLine(state,fillPeople(choice.label,state));if(drawn)button.append(choiceSymbol(button.disabled?'unavailable':actionSymbol(choice)));button.append(label);
+  const label=document.createElement('span');label.textContent=dramaLine(state,fillPeople(t(choice.label),state));if(drawn)button.append(choiceSymbol(button.disabled?'unavailable':actionSymbol(choice)));button.append(label);
   const terms=encounterTerms(choice,formatMoney);
   if(choice.moveTo)terms.unshift(t(region(choice.moveTo==='home'?homeRegion(state.birth,state.age):choice.moveTo).place));
   if(choice.luck){

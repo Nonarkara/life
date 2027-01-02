@@ -8,8 +8,8 @@ import {translate} from '../../dist/course/i18n.js';
 
 test('the ending fills partner and friend names instead of leaving the braces',()=>{
  const story={people:{friend:'Mali',partner:'Arun'}};
- assert.equal(storyText(encounterById('d_partner').title,story),'They killed Arun');
- assert.equal(storyText(translate('They killed {partner}','th'),story),'พวกเขาฆ่า Arun');
+ assert.equal(storyText(encounterById('d_partner').title,story),'Arun did not come home');
+ assert.equal(storyText(translate('{partner} did not come home','th'),story),'Arun ไม่ได้กลับบ้าน');
  assert.equal(storyText('The letter about {friend}',story),'The letter about Mali');
  const ending=readFileSync(new URL('../../dist/course/ending.js',import.meta.url),'utf8');
  assert.match(ending,/named\(arc\.twist\.what\)/);
@@ -21,8 +21,8 @@ test('lifeArc still names the raw encounter title; the ending is what fills the 
  const row=(age,wellbeing)=>({age,wellbeing,health:80,cash:0});
  const state={history:[row(10,70),row(55,80),row(60,20)],story:{seen:[{id:'d_partner',age:60,effects:{wellbeing:-20}}]}};
  const arc=lifeArc(state,id=>encounterById(id)?.title??null);
- assert.equal(arc.twist.what,'They killed {partner}');
- assert.equal(storyText(arc.twist.what,{people:{partner:'Arun'}}),'They killed Arun');
+ assert.equal(arc.twist.what,'{partner} did not come home');
+ assert.equal(storyText(arc.twist.what,{people:{partner:'Arun'}}),'Arun did not come home');
 });
 
 test('a 1997 baht paragraph inside the age-20 chapter keeps the year 1997',()=>{

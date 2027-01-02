@@ -33,17 +33,17 @@ export function initPersonalConsole({getState,isMoving=()=>false}){
   const people=bondPeople(s);
   if(people.length){
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   svg.setAttribute('viewBox','0 0 180 36');svg.setAttribute('class','bond-draw');svg.setAttribute('aria-hidden','true');
-   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-   line.setAttribute('d','M8 22 C 40 8, 70 30, 96 16 S 150 8, 172 20');
-   line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','1.4');
-   svg.append(line);
+   svg.setAttribute('viewBox','0 0 220 28');svg.setAttribute('class','bond-draw');svg.setAttribute('aria-hidden','true');
    people.forEach((person,i)=>{
-    const x=22+i*68,apart=person.note==='apart'||person.note==='gone'||person.note==='hard';
-    const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx',String(x));head.setAttribute('cy','10');head.setAttribute('r','3.4');head.setAttribute('fill','none');head.setAttribute('stroke','currentColor');
-    const body=document.createElementNS('http://www.w3.org/2000/svg','path');body.setAttribute('d',`M${x} 14 v8 m-5 8 l5 -8 l5 8`);body.setAttribute('fill','none');body.setAttribute('stroke','currentColor');body.setAttribute('stroke-width','1.3');
-    if(apart)body.setAttribute('stroke-dasharray','2 2');
-    svg.append(head,body);
+    const x=8+i*72,note=person.note;
+    const stroke=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d=note==='apart'||note==='gone'?'M'+x+' 16 h18 m10 0 h18':note==='hard'?'M'+x+' 18 l14 -8 l14 10 l14 -6':'M'+x+' 16 h56';
+    stroke.setAttribute('d',d);stroke.setAttribute('fill','none');stroke.setAttribute('stroke','currentColor');stroke.setAttribute('stroke-width',note==='close'||note==='kind'||note==='together'?'2':'1.2');
+    if(note==='known'||note==='growing')stroke.setAttribute('stroke-dasharray','3 3');
+    const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+    tick.setAttribute('d',note==='gone'?'M'+(x+24)+' 10 l8 12 m0 -12 l-8 12':'M'+(x+28)+' 8 v16');
+    tick.setAttribute('stroke','currentColor');tick.setAttribute('fill','none');
+    svg.append(stroke,tick);
    });
    bonds.append(svg);
   }

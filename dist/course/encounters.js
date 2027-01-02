@@ -21,7 +21,7 @@ import {sceneFits,birthYearOf} from './thai-history.js';
 import {ERA_ENCOUNTERS} from './era-scenarios.js';
 import {DIRECTOR_ENCOUNTERS,SAD_ENCOUNTERS,RECKONING} from './life-tragedies.js';
 import {DRAMA_ENCOUNTERS,resolveLuck,gambleDueId,recoveryDue,recoveryLift,lastFallAge,climaxAge} from './life-drama.js';
-const GAMBLE_LAST={g_tip:35,g_fair:35,g_side:50,g_roof:50,g_last:65,g_boat:65};
+const GAMBLE_LAST={g_tip:35,g_fair:35,g_side:35,g_roof:35,g_last:65,g_boat:65};
 import {ROUTE_ENCOUNTERS,BLOG_ENCOUNTERS} from './life-routes.js';
 import {HARD_ENCOUNTERS} from './life-hard.js';
 import {PICKED_ENCOUNTERS,THEN_ENCOUNTERS,livesAbroad} from './picked-scenes.js';
@@ -207,7 +207,7 @@ export function offerEncounter(state,roll,keep=()=>true,follow=false){
  let eligible=eligibleEncounters(state,follow).filter(keep).filter(e=>!OFFER[e.id]||OFFER[e.id](state)).filter(e=>CLAIMS.get(e.id).every(test=>test(state))).filter(e=>!kinGated(e.id,state.birth?.household)).filter(e=>e.id!=='flood_help'||!state.intake?.class||rand(state.seed,0,'spine:flood_help')<.55);if(!eligible.length)return state;
  // A fall is answered before a waiting callback. The callback stays in the queue.
  const storyClaim=e=>e.arcBeat||e.climax||e.picked||String(e.id).startsWith('r_')||((e.priority??2)>=0&&(e.priority??2)<2);
- if(recoveryDue(state)&&eligible.some(e=>e.recovery||e.upswing)&&!eligible.some(storyClaim)&&!eligible.some(e=>e.director||e.year||e.bank||e.macro))eligible=eligible.filter(e=>e.recovery||e.upswing);
+ if(recoveryDue(state)&&eligible.some(e=>e.recovery||e.upswing)&&!eligible.some(storyClaim)&&!eligible.some(e=>e.director||e.year||e.bank||e.macro||String(e.id).startsWith('r_')))eligible=eligible.filter(e=>e.recovery||e.upswing);
  else{
   const queued=(state.story.queue??[]).find(id=>eligible.some(e=>e.id===id));
   const expiring=eligible.find(e=>e.returns&&e.max<=state.age+5);
@@ -313,23 +313,28 @@ export function resolveEncounter(state,choiceId,roll){
  };
  const climaxDue=s=>s.age>=60&&s.age<=70&&!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late');
  let carried=sold;
+ const earlyGambles=(carried.story.seen??[]).filter(e=>byId.get(e.id)?.gamble).length,earlyDue=gambleDueId(carried);
  if(encounter.picked&&!beatHere)carried=chain(carried,encounterRoll(carried,'after-pick'),e=>(e.priority??2)<0&&!e.picked&&!e.returns);
  // The beat played. The callback follows at the next station. The last question, a way back, or a gamble can share this one.
  if(encounter.arcBeat){
   const callback=(carried.story.queue??[]).find(id=>byId.get(id)?.returns);
-  if(callback)carried=chain(carried,encounterRoll(carried,'after-beat-callback'),e=>e.id===callback);
+  const harsh=id=>{const scene=byId.get(id);return !!scene&&(scene.arcBeat||scene.director&&!scene.climax||(scene.options??[]).every(o=>(o.wellbeing??0)<=0&&(o.health??0)<=0));};
+  if(callback&&!harsh(callback))carried=chain(carried,encounterRoll(carried,'after-beat-callback'),e=>e.id===callback);
   if(!carried.story?.pending&&climaxDue(carried))carried=chain(carried,encounterRoll(carried,'after-beat-climax'),e=>e.climax);
   if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-beat-route'),e=>String(e.id).startsWith('r_'));
   if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-beat-history'),e=>e.year||e.macro||e.bank||String(e.id).startsWith('h_'));
  }
  // A fall is answered at the next station. If a beat took that station, the way back follows it.
- if(!carried.story?.pending&&climaxDue(carried)&&!encounter.climax)carried=chain(carried,encounterRoll(carried,'after-climax'),e=>e.climax);
- if(!carried.story?.pending&&carried.intake?.class&&recoveryDue(carried)&&carried.age-(lastFallAge(carried)??carried.age)>=5)carried=chain(carried,encounterRoll(carried,'after-recover'),e=>e.recovery||e.upswing);
+ if(!carried.story?.pending&&climaxDue(carried)&&!encounter.climax&&!eligibleEncounters({...carried,story:{...carried.story,pending:null}},true).some(e=>String(e.id).startsWith('r_'))){const climax=eligibleEncounters({...carried,story:{...carried.story,pending:null}},true).find(e=>e.climax);if(climax&&carried.story.seen.filter(e=>e.age===carried.age).length<2)carried={...carried,story:{...carried.story,pending:{id:climax.id,age:carried.age,candidates:[climax.id]}}};}
+ if(!carried.story?.pending&&!encounter.gamble&&gambleDueId(carried)&&((carried.story.seen??[]).filter(e=>byId.get(e.id)?.gamble).length<2)&&carried.age<=35&&(!recoveryDue(carried)||carried.age-(lastFallAge(carried)??carried.age)<10)&&!String(encounter.id).startsWith('r_'))carried=chain(carried,encounterRoll(carried,'early-gamble'),e=>e.id===gambleDueId(carried));
+ if(!carried.story?.pending&&carried.intake?.class&&recoveryDue(carried)&&!encounter.recovery&&!encounter.upswing&&!String(encounter.id).startsWith('r_')&&!eligibleEncounters({...carried,story:{...carried.story,pending:null}},true).some(e=>e.id==='b_teacher_coop'))carried=chain(carried,encounterRoll(carried,'after-recover'),e=>e.recovery||e.upswing);
  if(!carried.story?.pending&&(encounter.recovery||encounter.upswing))carried=chain(carried,encounterRoll(carried,'after-recover-route'),e=>String(e.id).startsWith('r_'));
  if(!carried.story?.pending&&carried.age>=50&&carried.age<=55&&!(carried.story.seen??[]).some(e=>String(e.id).startsWith('d_omen'))){const omen=['d_omen','d_omen_b','d_omen_c'][Math.floor(rand(carried.seed,0,'omen-kind')*3)];carried=chain(carried,encounterRoll(carried,'after-omen'),e=>e.id===omen);}
  const dramaGambles=(carried.story.seen??[]).filter(e=>byId.get(e.id)?.gamble).length,due=gambleDueId(carried);
- if(!carried.story?.pending&&!encounter.gamble&&due&&dramaGambles<2)carried=chain(carried,encounterRoll(carried,'after-gamble'),e=>e.id===due);
+ if(!carried.story?.pending&&!encounter.gamble&&due&&dramaGambles<2&&!String(encounter.id).startsWith('r_'))carried=chain(carried,encounterRoll(carried,'after-gamble'),e=>e.id===due);
  if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-child'),e=>e.id==='child_school');
+ if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-loan'),e=>e.id==='b_teacher_coop');
+ if(encounter.climax&&carried.story?.afterClimax&&!carried.story?.pending)return {...carried,stage:'recap',death:carried.story.afterClimax,story:{...carried.story,afterClimax:undefined}};
  return carried;
 }
 // A scene is chosen when the station opens. A question answered afterwards at the same station
@@ -353,6 +358,7 @@ export function validStory(story,age,state){
  const effects=e=>e&&['cash','health','wellbeing'].every(k=>Number.isFinite(e[k]))&&e.skills&&Object.entries(e.skills).every(([k,v])=>axes.includes(k)&&Number.isInteger(v)&&v>=0);
  if(!story||!story.people||!['friend','partner'].every(k=>typeof story.people[k]==='string'&&story.people[k].length<40)||!story.flags||!Array.isArray(story.seen)||story.seen.length>ENCOUNTERS.length)return false;
  if(story.queue!==undefined&&(!Array.isArray(story.queue)||story.queue.some(id=>typeof id!=='string'||!byId.has(id))||new Set(story.queue).size!==story.queue.length))return false;
+ if(story.afterClimax!==undefined&&!(story.afterClimax&&Number.isInteger(story.afterClimax.age)&&typeof story.afterClimax.cause==='string'))return false;
  if(new Set(story.seen.map(e=>e?.id)).size!==story.seen.length)return false;
  const pairOk=id=>{const k=byId.get(id);return k?.picked||k?.arcBeat||k?.gamble||k?.climax||k?.recovery||k?.upswing||String(id).startsWith('d_omen')||id==='d_turnaround'||id==='d_turnaround_late'||String(id).startsWith('r_')||String(id).startsWith('h_')||k?.bank||k?.year||k?.macro||['love','commitment','parenthood','child_school'].includes(id);};
  if(story.seen.some(e=>story.seen.some(o=>o!==e&&o?.age===e?.age&&!pairOk(o.id)&&!pairOk(e.id))))return false;
@@ -377,6 +383,6 @@ export function validStory(story,age,state){
  const pending=story.pending;
  const followPending=story.seen.some(e=>e.age===age);const pendingPrior=followPending?(afterStationPivots(state,age)??beforeStation(state,age)):beforeStation(state,age);
  const followKind=byId.get(pending.id);const followOk=story.seen.some(e=>e.age===age)&&!!(followKind?.gamble||followKind?.climax||followKind?.recovery||followKind?.upswing||followKind?.bank||followKind?.year||followKind?.macro||String(pending.id).startsWith('d_omen')||followKind?.id==='d_turnaround'||followKind?.id==='d_turnaround_late'||String(pending.id).startsWith('r_')||String(pending.id).startsWith('h_')||['love','commitment','parenthood','child_school'].includes(pending.id));
- const held=byId.get(pending.id),heldDirector=!!held?.arcBeat&&age>=held.min&&age<=held.max;
- return !!pending&&byId.has(pending.id)&&pending.age===age&&(!metAt(story,age)||followOk)&&!story.seen.some(e=>e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||heldDirector||(eligibleEncounters({...state,...(pendingPrior??{}),story:{...story,pending:null}},followOk).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)||pending.id==='th_mitr_cameo'&&age>=35&&birthYearOf(state)===null&&byId.get(pending.id).eligible(state)));
+ const held=byId.get(pending.id),heldScene=!!held&&age>=held.min&&age<=held.max;
+ return !!pending&&byId.has(pending.id)&&pending.age===age&&(!metAt(story,age)||followOk||heldScene)&&!story.seen.some(e=>e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||heldScene||(eligibleEncounters({...state,...(pendingPrior??{}),story:{...story,pending:null}},followOk).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)||pending.id==='th_mitr_cameo'&&age>=35&&birthYearOf(state)===null&&byId.get(pending.id).eligible(state)));
 }
