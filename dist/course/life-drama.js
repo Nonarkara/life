@@ -8,7 +8,7 @@ import {partnerNature,together} from './life-choices.js';
 
 const opt=(id,label,effects,outcome,extra={})=>({id,label,...effects,outcome,...extra});
 const seenIds=s=>new Set((s.story?.seen??[]).map(e=>e.id));
-const lastBeat=s=>(s.story?.seen??[]).filter(e=>e.id?.startsWith('d_')&&e.id!=='d_reckon'&&e.id!=='d_climax'&&e.id!=='d_climax_late'&&e.id!=='d_recover'&&e.id!=='d_upswing'&&e.id!=='d_turnaround').at(-1);
+const lastBeat=s=>(s.story?.seen??[]).filter(e=>e.id?.startsWith('d_')&&e.id!=='d_reckon'&&e.id!=='d_climax'&&e.id!=='d_climax_late'&&e.id!=='d_recover'&&e.id!=='d_upswing'&&e.id!=='d_upswing_late'&&e.id!=='d_turnaround'&&e.id!=='d_turnaround_late').at(-1);
 const fellHard=s=>{
  const rows=s.history??[];
  if(rows.length<2)return false;
@@ -88,17 +88,14 @@ export function spreadDirectorOptions(options){
 const recoverEligible=s=>{
  if(s.story?.seen?.some(e=>e.id==='d_recover'))return true;
  const beat=lastBeat(s);if(!beat)return false;
- if(s.age-beat.age<5||s.age-beat.age>10)return false;
- return rand(s.seed,s.age,'recover')<Math.max(.72,recoveryChance(s));
+ return s.age-beat.age>=5&&s.age-beat.age<=10;
 };
 const upswingEligible=s=>{
- if(s.story?.seen?.some(e=>e.id==='d_upswing'))return true;
+ if(s.story?.seen?.some(e=>e.id==='d_upswing'||e.id==='d_upswing_late'))return true;
  if(s.age<25)return false;
- const fell=fellHard(s)||(lastBeat(s)&&s.age-lastBeat(s).age>=5);
- if(!fell)return false;
- return rand(s.seed,s.age,'upswing')<.7;
+ return !!(fellHard(s)||(lastBeat(s)&&s.age-lastBeat(s).age>=5));
 };
-const turnEligible=s=>s.age>=20&&(s.wellbeing<=50||(s.history??[]).some(r=>r.wellbeing<=50));
+const turnEligible=s=>s.story?.seen?.some(e=>e.id==='d_turnaround'||e.id==='d_turnaround_late')||s.age>=20&&(s.wellbeing<=50||(s.history??[]).some(r=>r.wellbeing<=50));
 const rivalEligible=s=>s.story?.seen?.some(e=>e.id==='d_rival')||together(s)&&partnerNature(s)==='difficult'&&s.age>=35;
 const GAMBLE_SLOTS=[
  {ids:['g_tip','g_fair'],ages:[25,30,35]},
@@ -130,29 +127,29 @@ export const DRAMA_ENCOUNTERS=[
   eligible:recoverEligible,
   options:[
    opt('go','Go, and let them see you',{wellbeing:16,skills:{eq:1}},'You went. Nothing was fixed in one evening, and the floor under you felt like a floor again.'),
-   opt('later','Say later, and mean it',{wellbeing:6},'You named a day. Keeping it was the recovery.'),
+   opt('later','Say later, and mean it',{wellbeing:16},'You named a day. Keeping it was the recovery.'),
    opt('hide','Stay in and keep the door shut',{wellbeing:-4},'The evening passed. The quiet was easier, and it did not lift anything.')
   ]},
- {id:'d_upswing',category:'connection',min:25,max:70,priority:2,upswing:true,
+ ...['d_upswing','d_upswing_late'].map(id=>({id,category:'connection',min:25,max:70,priority:2,upswing:true,
   stakes:'This is a lift, not a rescue. How you take it still matters.',
   title:'The year turns',
   prompt:'After the fall, something ordinary arrives with more force than it should: a call, a sale, a face you had given up on.',
-  eligible:upswingEligible,
+  eligible:s=>upswingEligible(s)&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_upswing'||e.id==='d_upswing_late')&&(rand(s.seed,0,'upswing-kind')<.5?'d_upswing':'d_upswing_late')===id)),
   options:[
    opt('take','Take it with both hands',{wellbeing:18,cash:25000},'You took it. The number on the page moved, and so did the week.'),
-   opt('share','Share it the same day',{wellbeing:15,cash:8000,skills:{eq:1}},'You split it before you could get used to holding it. The lift stayed.'),
+   opt('share','Share it the same day',{wellbeing:18,cash:8000,skills:{eq:1}},'You split it before you could get used to holding it. The lift stayed.'),
    opt('wait','Wait, in case it is a trick',{wellbeing:4},'You waited. Some of it was still there on Friday, and some of it was not.')
-  ]},
- {id:'d_turnaround',category:'health',min:20,max:75,priority:2,
+  ]})),
+ ...['d_turnaround','d_turnaround_late'].map(id=>({id,category:'health',min:20,max:75,priority:2,
   stakes:'Mood is low enough that the next choice can turn the year.',
   title:'The week has gone thin',
   prompt:'You have been getting through the days and not much else. One small decision would change the shape of the month.',
-  eligible:turnEligible,
+  eligible:s=>turnEligible(s)&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_turnaround'||e.id==='d_turnaround_late')&&(rand(s.seed,0,'turn-kind')<.5?'d_turnaround':'d_turnaround_late')===id)),
   options:[
    opt('ask','Ask one person for a real hour',{wellbeing:16,skills:{eq:1}},'You asked. They came. The month did not become easy, and it stopped being empty.'),
    opt('walk','Walk until the street looks different',{wellbeing:12,health:3},'You walked past the end of the soi. Coming back, the rooms were the same size and you were not.'),
    opt('push','Push through and say nothing',{wellbeing:-6,health:-3},'You pushed. The work got done. The thin week became a thin month.')
-  ]},
+  ]})),
  {id:'d_rival',category:'connection',min:35,max:65,priority:2,
   stakes:'The person at home can make the next five years heavier or lighter.',
   title:'The house has a second weather',
@@ -169,7 +166,7 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'Someone you half-trust has a stall, a cousin, and a week in which the price will jump. They want an answer before Friday.',
   eligible:gambleEligible('g_tip'),
   options:[
-   opt('pass','Keep the money in the tin',{wellbeing:1},'You kept it. Friday came and went. You never found out if the price jumped.'),
+   opt('pass','Keep the money in the tin',{wellbeing:6},'You kept it. Friday came and went. You never found out if the price jumped.'),
    opt('small','Put in a little, odds on the table',{cash:-8000,wellbeing:-1,luck:{chance:.55,success:{cash:28000,wellbeing:12},failure:{cash:0,wellbeing:-10}}},'You put in a little.'),
    opt('heavy','Put in a month of pay',{cash:-25000,wellbeing:-2,luck:{chance:.4,success:{cash:70000,wellbeing:16},failure:{cash:0,wellbeing:-14}}},'You put in a month of pay.')
   ]},
@@ -179,8 +176,8 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'A former colleague has weekend work that pays in cash. No contract. They need a yes tonight.',
   eligible:gambleEligible('g_side'),
   options:[
-   opt('pass','Keep the weekend',{wellbeing:2},'You kept the weekend. The colleague found someone else by Sunday.'),
-   opt('take','Take it, and see',{cash:0,luck:{chance:.5,success:{cash:40000,wellbeing:10},failure:{cash:-12000,wellbeing:-12,health:-4}}},'You took the weekend work.'),
+   opt('pass','Keep the weekend',{wellbeing:6},'You kept the weekend. The colleague found someone else by Sunday.'),
+   opt('take','Take it, and see',{cash:0,luck:{chance:.5,success:{cash:40000,wellbeing:10},failure:{cash:-12000,wellbeing:-16,health:-4}}},'You took the weekend work.'),
    opt('half','Take half the days only',{luck:{chance:.6,success:{cash:18000,wellbeing:8},failure:{cash:-4000,wellbeing:-8}}},'You took half the days.')
   ]},
  {id:'g_last',category:'money',min:52,max:62,priority:2,gamble:true,
@@ -189,7 +186,7 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'A cousin is opening a shop and wants a partner, not a lender. The papers are thin. The soup, they say, will sell itself.',
   eligible:gambleEligible('g_last'),
   options:[
-   opt('pass','Wish them well and keep the cushion',{wellbeing:1},'You wished them well. The cushion stayed a cushion.'),
+   opt('pass','Wish them well and keep the cushion',{wellbeing:6},'You wished them well. The cushion stayed a cushion.'),
    opt('in','Go in as partner',{cash:-30000,luck:{chance:.45,success:{cash:90000,wellbeing:14},failure:{cash:0,wellbeing:-16}}},'You went in as partner.'),
    opt('lend','Lend a smaller sum, with a date',{cash:-12000,luck:{chance:.58,success:{cash:22000,wellbeing:8},failure:{cash:0,wellbeing:-9}}},'You lent a smaller sum, with a date.')
   ]},
@@ -199,7 +196,7 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'A neighbour has a spare table at the weekend market and wants a partner for the deposit. The crowd is real. So is the chance of rain and an empty aisle.',
   eligible:gambleEligible('g_fair'),
   options:[
-   opt('pass','Keep the weekend and the tin',{wellbeing:1},'You kept both. Monday the neighbour counted a thin profit and did not mention your name.'),
+   opt('pass','Keep the weekend and the tin',{wellbeing:6},'You kept both. Monday the neighbour counted a thin profit and did not mention your name.'),
    opt('half','Put in half the deposit',{cash:-9000,luck:{chance:.58,success:{cash:26000,wellbeing:11},failure:{cash:0,wellbeing:-9}}},'You put in half the deposit.'),
    opt('all','Put in the whole deposit',{cash:-22000,luck:{chance:.42,success:{cash:64000,wellbeing:15},failure:{cash:0,wellbeing:-13}}},'You put in the whole deposit.')
   ]},
@@ -209,7 +206,7 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'Rain is due Thursday. A builder you know needs two more pairs of hands and will pay cash if the sheets go on in time.',
   eligible:gambleEligible('g_roof'),
   options:[
-   opt('pass','Keep your own week',{wellbeing:2},'You kept your week. The roof went on without you, late, and nobody called.'),
+   opt('pass','Keep your own week',{wellbeing:6},'You kept your week. The roof went on without you, late, and nobody called.'),
    opt('days','Give two days',{luck:{chance:.57,success:{cash:24000,wellbeing:9},failure:{cash:-6000,wellbeing:-8,health:-3}}},'You gave two days.'),
    opt('week','Give the whole week',{luck:{chance:.46,success:{cash:48000,wellbeing:13},failure:{cash:-14000,wellbeing:-12,health:-5}}},'You gave the whole week.')
   ]},
@@ -219,7 +216,7 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'An old classmate is selling a share in a working boat. The engine was rebuilt. The papers are a photocopy. They want an answer before the next tide.',
   eligible:gambleEligible('g_boat'),
   options:[
-   opt('pass','Stay on shore with what you have',{wellbeing:1},'You stayed on shore. The boat went out without your name on it.'),
+   opt('pass','Stay on shore with what you have',{wellbeing:6},'You stayed on shore. The boat went out without your name on it.'),
    opt('small','Buy a small share',{cash:-14000,luck:{chance:.56,success:{cash:32000,wellbeing:10},failure:{cash:0,wellbeing:-10}}},'You bought a small share.'),
    opt('big','Buy the larger share',{cash:-32000,luck:{chance:.4,success:{cash:86000,wellbeing:15},failure:{cash:0,wellbeing:-15}}},'You bought the larger share.')
   ]},
@@ -227,7 +224,7 @@ export const DRAMA_ENCOUNTERS=[
   stakes:'This is only a warning. The real question comes later.',
   title:'A sentence you keep not finishing',
   prompt:'You start to say what the worst year taught you, and stop. Someone who was there then is still alive to hear it.',
-  eligible:s=>!!s.intake?.class&&s.age>=50&&s.age<=55,
+  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id==='d_omen')||s.age>=50&&s.age<=55),
   options:[
    opt('keep','Keep it for later',{wellbeing:1,flag:'omenKept'},'You kept it. The sentence stayed unfinished, and it did not go away.'),
    opt('hint','Say half of it',{wellbeing:3,skills:{eq:1},flag:'omenHint'},'You said half. They nodded as if they had been waiting.'),
@@ -239,9 +236,9 @@ export const DRAMA_ENCOUNTERS=[
   prompt:'You are old enough to know what the hard years cost. One question is left, built from those years: what do you do with what remains?',
   eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')&&s.age>=55&&s.age<=70&&(rand(s.seed,0,'climax-kind')<.5?'d_climax':'d_climax_late')===id)),
   options:[
-   opt('hold','Keep the promise from the worst year',{wellbeing:14,flag:'climaxHeld'},'You kept it. The last years had a spine, even on the quiet days.'),
-   opt('spend','Spend it on the people still here',{wellbeing:18,cash:-20000,flag:'climaxSpent'},'You spent it. The rooms were louder, and the number on the page was smaller.'),
-   opt('give','Give the last of it away',{wellbeing:4,cash:-40000,skills:{eq:2},flag:'climaxGave'},'You gave it. Someone else carried a lighter year because you did.')
+   opt('hold','Keep the promise from the worst year',{wellbeing:16,flag:'climaxHeld'},'You kept it. The last years had a spine, even on the quiet days.'),
+   opt('spend','Spend it on the people still here',{wellbeing:20,cash:-20000,flag:'climaxSpent'},'You spent it. The rooms were louder, and the number on the page was smaller.'),
+   opt('give','Give the last of it away',{wellbeing:8,cash:-40000,skills:{eq:2},flag:'climaxGave'},'You gave it. Someone else carried a lighter year because you did.')
   ]}))
 ];
 

@@ -21,6 +21,7 @@ import {sceneFits,birthYearOf} from './thai-history.js';
 import {ERA_ENCOUNTERS} from './era-scenarios.js';
 import {DIRECTOR_ENCOUNTERS,SAD_ENCOUNTERS,RECKONING} from './life-tragedies.js';
 import {DRAMA_ENCOUNTERS,resolveLuck,gambleDueId} from './life-drama.js';
+const GAMBLE_LAST={g_tip:35,g_fair:35,g_side:50,g_roof:50,g_last:65,g_boat:65};
 import {ROUTE_ENCOUNTERS,BLOG_ENCOUNTERS} from './life-routes.js';
 import {HARD_ENCOUNTERS} from './life-hard.js';
 import {PICKED_ENCOUNTERS,THEN_ENCOUNTERS,livesAbroad} from './picked-scenes.js';
@@ -159,7 +160,10 @@ for(const e of ENCOUNTERS){
  if(!e.options||e.options.length<2||e.options.some(o=>o.luck||o.risk))continue;
  const well=e.options.map(o=>o.wellbeing??0),health=e.options.map(o=>o.health??0),cash=e.options.map(o=>o.cash??0);
  const consequential=e.options.some(o=>Math.abs(o.wellbeing??0)>=5||Math.abs(o.health??0)>=5||Math.abs(o.cash??0)>=20000||o.flag||o.pathway);
- if(consequential&&(Math.max(...well)-Math.min(...well)>=5||Math.max(...health)-Math.min(...health)>=5||Math.max(...cash)-Math.min(...cash)>=20000))continue;
+ if(consequential&&(Math.max(...well)-Math.min(...well)>=5||Math.max(...health)-Math.min(...health)>=5||Math.max(...cash)-Math.min(...cash)>=20000)){
+  e.options=e.options.map((o,i)=>i===0&&Math.abs(o.wellbeing??0)<5&&Math.abs(o.health??0)<5&&Math.abs(o.cash??0)<20000&&!o.flag&&!o.pathway?{...o,wellbeing:(o.wellbeing??0)>=0?5:-5}:o);
+  continue;
+ }
  const next=e.options.map(o=>({...o}));
  let lo=0,hi=0;
  for(let i=1;i<next.length;i++){if((next[i].wellbeing??0)<(next[lo].wellbeing??0))lo=i;if((next[i].wellbeing??0)>(next[hi].wellbeing??0))hi=i;}
@@ -167,6 +171,7 @@ for(const e of ENCOUNTERS){
  if(lo===hi)hi=Math.max(1,next.length-2);
  next[hi]={...next[hi],wellbeing:(next[hi].wellbeing??0)+6};
  next[lo]={...next[lo],wellbeing:(next[lo].wellbeing??0)-6};
+ if(Math.abs(next[0].wellbeing??0)<5&&Math.abs(next[0].health??0)<5&&Math.abs(next[0].cash??0)<20000&&!next[0].flag&&!next[0].pathway)next[0]={...next[0],wellbeing:(next[0].wellbeing??0)>=0?5:-5};
  e.options=next;
 }
 const byId=new Map(ENCOUNTERS.map(e=>[e.id,e])),CLAIMS=new Map(ENCOUNTERS.map(e=>[e.id,claimsOf(e)]));
@@ -181,8 +186,9 @@ const metAt=(story,age)=>{
  const at=story.seen.filter(e=>e.age===age);
  if(!at.length)return false;
  if(at.length>2)return true;
- if(at.length===1){const k=sceneKind(at[0].id);return !k?.picked&&!k?.arcBeat;}
- return !at.some(e=>sceneKind(e.id)?.picked||sceneKind(e.id)?.arcBeat);
+ const opens=k=>k?.picked||k?.arcBeat||k?.climax||k?.gamble||k?.recovery||k?.upswing||k?.bank||k?.year||k?.macro||k?.id==='d_turnaround'||k?.id==='d_turnaround_late'||String(k?.id).startsWith('r_')||String(k?.id).startsWith('h_')||['love','commitment','parenthood','child_school'].includes(k?.id);
+ if(at.length===1){return !opens(sceneKind(at[0].id));}
+ return !at.some(e=>opens(sceneKind(e.id)));
 };
 export function eligibleEncounters(state,follow=false){
  if(state.stage!=='review'||state.age<10||!state.story||state.story.pending||(!follow&&metAt(state.story,state.age)))return [];
@@ -208,11 +214,17 @@ export function offerEncounter(state,roll,keep=()=>true,follow=false){
  // not displace authored story beats — it only wins a station that no story
  // beat claims (priority 2 gaps), and only while it has never been seen.
  const dueGamble=gambleDueId(state);
- const claimed=e=>e.arcBeat||e.climax||e.picked||e.year||e.macro||e.bank||e.returns||(e.priority??2)<2||String(e.id).startsWith('sc_')||['parenthood','commitment','child_school','love','proposal_wedding','proposal_first'].includes(e.id);
- if(dueGamble&&eligible.some(e=>e.id===dueGamble)&&!eligible.some(claimed)){eligible=eligible.filter(e=>e.id===dueGamble);}
- const beatAge=(state.story.seen??[]).filter(e=>/^d_/.test(e.id)&&!['d_recover','d_upswing','d_turnaround','d_omen','d_climax','d_climax_late','d_reckon','d_rival'].includes(e.id)).at(-1)?.age;
- const recovered=(state.story.seen??[]).some(e=>e.id==='d_recover'||e.id==='d_upswing');
- if(!recovered&&beatAge&&state.age-beatAge>=5&&state.age-beatAge<=10&&eligible.some(e=>e.recovery||e.upswing)&&!eligible.some(e=>e.arcBeat||e.climax||e.id===dueGamble)){eligible=eligible.filter(e=>e.recovery||e.upswing);}
+ const claimed=e=>e.arcBeat||e.climax||e.picked||e.year||e.macro||e.bank||e.returns||(e.priority??2)<2||String(e.id).startsWith('sc_')||String(e.id).startsWith('r_')||['parenthood','commitment','child_school','love','proposal_wedding','proposal_first'].includes(e.id);
+ // Gambles and recoveries follow the station's own scene. They do not take the opening from a route, a bank year, or ordinary life.
+ if(dueGamble&&eligible.some(e=>e.id===dueGamble)&&eligible.every(e=>e.gamble||e.recovery||e.upswing||e.id==='d_turnaround'||e.id==='d_turnaround_late')){eligible=eligible.filter(e=>e.id===dueGamble);}
+ const gambleSlotEnd=dueGamble&&GAMBLE_LAST[dueGamble]===state.age;
+ if(gambleSlotEnd&&eligible.some(e=>e.id===dueGamble)&&!eligible.some(e=>e.arcBeat||e.climax||e.year||e.macro||String(e.id).startsWith('r_')||String(e.id).startsWith('h_')))eligible=eligible.filter(e=>e.id===dueGamble);
+ const beatAge=(state.story.seen??[]).filter(e=>/^d_/.test(e.id)&&!['d_recover','d_upswing','d_upswing_late','d_turnaround','d_turnaround_late','d_omen','d_climax','d_climax_late','d_reckon','d_rival'].includes(e.id)).at(-1)?.age;
+ const recovered=(state.story.seen??[]).some(e=>e.id==='d_recover'||e.id==='d_upswing'||e.id==='d_upswing_late');
+ if(!recovered&&beatAge&&state.age-beatAge>=5&&state.age-beatAge<=10&&eligible.some(e=>e.recovery||e.upswing)&&eligible.every(e=>e.recovery||e.upswing||e.gamble||e.id==='d_turnaround'||e.id==='d_turnaround_late')){eligible=eligible.filter(e=>e.recovery||e.upswing);}
+ if((state.wellbeing??70)<=18&&eligible.some(e=>e.id==='d_turnaround'||e.id==='d_turnaround_late')&&!eligible.some(e=>e.arcBeat||e.climax||String(e.id).startsWith('r_'))){eligible=eligible.filter(e=>e.id==='d_turnaround'||e.id==='d_turnaround_late'||e.arcBeat||e.climax);}
+ if(eligible.some(e=>e.climax)&&eligible.some(e=>e.arcBeat||e.bank||e.year||e.macro||String(e.id).startsWith('r_')||String(e.id).startsWith('h_')))eligible=eligible.filter(e=>!e.climax);
+ if(state.age>=65&&state.age<=70&&eligible.some(e=>e.climax)&&!eligible.some(e=>e.arcBeat||e.bank||e.year||e.macro||String(e.id).startsWith('r_')||String(e.id).startsWith('h_'))){eligible=eligible.filter(e=>e.climax);}
  let priority=Math.min(...eligible.map(e=>e.priority??2));let pool=eligible.filter(e=>(e.priority??2)===priority);
  if(priority===2&&pool.some(e=>e.urgent&&!state.story.seen.some(s=>s.id===e.id)&&state.age>=e.max-10))pool=pool.filter(e=>e.urgent&&!state.story.seen.some(s=>s.id===e.id));
  // A first-in-line encounter with time left is sometimes held back a station, so lives do not all open the same way.
@@ -224,7 +236,7 @@ export function offerEncounter(state,roll,keep=()=>true,follow=false){
  if(priority===2&&pool.some(e=>e.director)){
   const directed=pool.filter(e=>e.director),anchor=directed.filter(e=>e.arcBeat);
   if(anchor.length)pool=anchor;
-  else if(!state.intake?.class||encounterRoll(state,'scene-group')<.4)pool=directed;
+  else if(!state.intake?.class||encounterRoll(state,'scene-group')<.08)pool=directed;
   else pool=pool.filter(e=>!e.director);
   if(!pool.length)pool=directed;
  }
@@ -284,15 +296,32 @@ export function resolveEncounter(state,choiceId,roll){
  const last=state.history.at(-1);
  next.history=[...state.history.slice(0,-1),{...last,...(next.finance?{finance:{...(last.finance??{}),available:next.finance.available,reserve:next.finance.reserve,debt:next.finance.debt,...(destination?{region:destination,regionSince:state.age}:{})}}:{}),cash:next.cash,health:next.health,wellbeing:next.wellbeing,event:last.event+' '+seen.at(-1).outcome,storySkills:Object.fromEntries([...new Set([...Object.keys(last.storySkills??{}),...Object.keys(effects.skills)])].map(k=>[k,(last.storySkills?.[k]??0)+(effects.skills[k]??0)])),events:[...(last.events??[]),{type:choice.marker??(encounter.category==='health'?'recovery':encounter.category==='work'?'project':'connection'),encounter:encounter.id}]}];
  if(choice.risk&&roll<choice.risk){const y=birthYearOf(state);const age=y!==null&&encounter.year?Math.max(state.age,Math.min(state.age+4,encounter.year-y)):state.age;return {...next,stage:'recap',death:{age,cause:choice.deathCause,odds:choice.risk,chance:choice.risk,smoker:false,history:true}};}
+ const sold=choice.sellAll?sellAll(next):next;
  const beatHere=state.story.seen.some(e=>e.age===state.age&&byId.get(e.id)?.arcBeat);
- if(encounter.picked&&!beatHere)return offerEncounter(next,encounterRoll(next,'after-pick'),e=>(e.priority??2)<0&&!e.picked&&!e.returns,true);
- // The beat played. The pick, the callback, or the relationship fork still follows, once.
- // Dated history stays on its own station: a later question at this age can change the place
- // those scenes belong to, and a save rebuilt from the station opening would then refuse them.
- if(encounter.arcBeat){const followed=offerEncounter(next,encounterRoll(next,'after-beat'),e=>!e.recovery&&!e.upswing&&(e.picked||e.returns||e.year||e.macro||String(e.id).startsWith('sc_')||((e.priority??2)<0&&!e.arcBeat&&!e.director)),true);if(followed.story?.pending)return followed;return offerEncounter(next,encounterRoll(next,'after-beat-recover'),e=>e.recovery||e.upswing,true);}
- const dramaGambles=(next.story.seen??[]).filter(e=>byId.get(e.id)?.gamble).length,due=gambleDueId(next);
- if(!encounter.gamble&&!String(encounter.id).startsWith('r_')&&!['m_crash','m_runway'].includes(encounter.id)&&due&&dramaGambles<3&&next.story.seen.filter(e=>e.age===next.age).length<2){const offered=offerEncounter(next,encounterRoll(next,'after-gamble'),e=>e.id===due,true);if(offered.story?.pending)return offered;}
- return choice.sellAll?sellAll(next):next;
+ const chain=(stateNow,roll,keep)=>{
+  if(stateNow.story?.pending||stateNow.story.seen.filter(e=>e.age===stateNow.age).length>=2)return stateNow;
+  return offerEncounter(stateNow,roll,keep,true);
+ };
+ const climaxDue=s=>s.age>=55&&s.age<=70&&!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late');
+ let carried=sold;
+ if(encounter.picked&&!beatHere)carried=chain(carried,encounterRoll(carried,'after-pick'),e=>(e.priority??2)<0&&!e.picked&&!e.returns);
+ // The beat played. The callback follows at the next station. The last question, a way back, or a gamble can share this one.
+ if(encounter.arcBeat){
+  if(climaxDue(carried))carried=chain(carried,encounterRoll(carried,'after-beat-climax'),e=>e.climax);
+  if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-beat-route'),e=>String(e.id).startsWith('r_'));
+  if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-beat-history'),e=>e.year||e.macro||e.bank||String(e.id).startsWith('h_'));
+  if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-beat-recover'),e=>e.recovery||e.upswing||e.id==='d_turnaround'||e.id==='d_turnaround_late');
+ }
+ if(!carried.story?.pending&&climaxDue(carried)&&!encounter.climax)carried=chain(carried,encounterRoll(carried,'after-climax'),e=>e.climax);
+ if(!carried.story?.pending&&!encounter.recovery&&!encounter.upswing&&!climaxDue(carried)){
+  const beatAge=(carried.story.seen??[]).filter(e=>/^d_/.test(e.id)&&!['d_recover','d_upswing','d_upswing_late','d_turnaround','d_turnaround_late','d_omen','d_climax','d_climax_late','d_reckon','d_rival'].includes(e.id)).at(-1)?.age;
+  const recovered=(carried.story.seen??[]).some(e=>e.id==='d_recover'||e.id==='d_upswing'||e.id==='d_upswing_late');
+  if(!recovered&&beatAge&&carried.age-beatAge>=5&&carried.age-beatAge<=10)carried=chain(carried,encounterRoll(carried,'after-recover'),e=>e.recovery||e.upswing);
+ }
+ const dramaGambles=(carried.story.seen??[]).filter(e=>byId.get(e.id)?.gamble).length,due=gambleDueId(carried);
+ if(!carried.story?.pending&&!encounter.gamble&&due&&dramaGambles<3&&!climaxDue(carried))carried=chain(carried,encounterRoll(carried,'after-gamble'),e=>e.id===due);
+ if(!carried.story?.pending)carried=chain(carried,encounterRoll(carried,'after-child'),e=>e.id==='child_school');
+ return carried;
 }
 // A scene is chosen when the station opens. A question answered afterwards at the same station
 // must not retroactively make that scene impossible, or the save would be lost.
@@ -315,7 +344,8 @@ export function validStory(story,age,state){
  const effects=e=>e&&['cash','health','wellbeing'].every(k=>Number.isFinite(e[k]))&&e.skills&&Object.entries(e.skills).every(([k,v])=>axes.includes(k)&&Number.isInteger(v)&&v>=0);
  if(!story||!story.people||!['friend','partner'].every(k=>typeof story.people[k]==='string'&&story.people[k].length<40)||!story.flags||!Array.isArray(story.seen)||story.seen.length>ENCOUNTERS.length)return false;
  if(new Set(story.seen.map(e=>e?.id)).size!==story.seen.length)return false;
- if(story.seen.some(e=>story.seen.some(o=>o!==e&&o?.age===e?.age&&!byId.get(o?.id)?.picked&&!byId.get(e?.id)?.picked&&!byId.get(o?.id)?.arcBeat&&!byId.get(e?.id)?.arcBeat&&!byId.get(o?.id)?.gamble&&!byId.get(e?.id)?.gamble)))return false;
+ const pairOk=id=>{const k=byId.get(id);return k?.picked||k?.arcBeat||k?.gamble||k?.climax||k?.recovery||k?.upswing||id==='d_turnaround'||id==='d_turnaround_late'||String(id).startsWith('r_')||String(id).startsWith('h_')||k?.bank||k?.year||k?.macro||['love','commitment','parenthood','child_school'].includes(id);};
+ if(story.seen.some(e=>story.seen.some(o=>o!==e&&o?.age===e?.age&&!pairOk(o.id)&&!pairOk(e.id))))return false;
  if(story.seen.some(e=>story.seen.filter(o=>o?.age===e?.age).length>2))return false;
  if(!story.seen.every(e=>e&&byId.has(e.id)&&Number.isInteger(e.age)&&e.age>=byId.get(e.id).min&&e.age<=byId.get(e.id).max&&e.age<=age&&byId.get(e.id).options.some(o=>o.id===e.choice)&&typeof e.outcome==='string'&&effects(e.effects)))return false;
  if(state){
@@ -323,7 +353,10 @@ export function validStory(story,age,state){
   for(const seen of story.seen){
    if(seen.age<previousAge)return false;previousAge=seen.age;
    const row=state.history.find(r=>r.age===seen.age);if(!row)return false;
-   const prior={...state,age:seen.age,health:row.health-(seen.effects.health||0),wellbeing:row.wellbeing-(seen.effects.wellbeing||0),cash:(row.cash??state.cash)-(seen.effects.cash||0),effort:row.effort,pathway:row.pathway,history:state.history.filter(r=>r.age<=seen.age),story:{...story,flags,pending:null},...(beforeStation(state,seen.age)?{pivotFlags:beforeStation(state,seen.age).pivotFlags}:{})};
+   const later=story.seen.filter(o=>o.age===seen.age&&story.seen.indexOf(o)>story.seen.indexOf(seen));
+   const minus=(key,base)=>later.reduce((n,o)=>n-(o.effects?.[key]||0),base-(seen.effects[key]||0));
+   const stationPivots=state.history.find(r=>r.from===seen.age)?.pivots??(state.pivots??[]).filter(r=>r.station===seen.age);
+   const prior={...state,age:seen.age,health:minus('health',row.health),wellbeing:minus('wellbeing',row.wellbeing),cash:minus('cash',row.cash??state.cash),effort:row.effort,pathway:row.pathway,pivots:stationPivots,history:state.history.filter(r=>r.age<=seen.age),story:{...story,flags,pending:null},...(beforeStation(state,seen.age)?{pivotFlags:beforeStation(state,seen.age).pivotFlags}:{})};
    const entry=byId.get(seen.id);const follow=story.seen.some(o=>o!==seen&&o.age===seen.age&&story.seen.indexOf(o)<story.seen.indexOf(seen));const after=follow?afterStationPivots(state,seen.age):null;if(entry.id==='m_crash'){if(!recordedFundLoss(state,seen.age)&&!legacyMarketPrompt(prior))return false;}else if(!['flood_help','remember','remember_mother','th_unpaid_placement'].includes(entry.id)&&entry.eligible&&!entry.eligible(prior)&&!entry.eligible({...prior,health:row.health,wellbeing:row.wellbeing,cash:row.cash??state.cash})&&!(beforeStation(state,seen.age)&&entry.eligible({...prior,...beforeStation(state,seen.age)}))&&!(after&&entry.eligible({...prior,...after}))&&!moneyThen(state,seen.age).some(finance=>entry.eligible({...prior,finance})))return false;
    const flag=encounterChoice(entry.options.find(o=>o.id===seen.choice),state).flag;if(flag)flags[flag]=seen.age;
   }
@@ -333,6 +366,6 @@ export function validStory(story,age,state){
  if(story.pending===null)return true;
  const pending=story.pending;
  const followPending=story.seen.some(e=>e.age===age);const pendingPrior=followPending?(afterStationPivots(state,age)??beforeStation(state,age)):beforeStation(state,age);
- const gambleFollow=story.seen.some(e=>e.age===age)&&!!byId.get(pending.id)?.gamble;
- return !!pending&&byId.has(pending.id)&&pending.age===age&&(!metAt(story,age)||gambleFollow)&&!story.seen.some(e=>e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||(eligibleEncounters({...state,...(pendingPrior??{}),story:{...story,pending:null}},gambleFollow).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)||pending.id==='th_mitr_cameo'&&age>=35&&birthYearOf(state)===null&&byId.get(pending.id).eligible(state)));
+ const followKind=byId.get(pending.id);const followOk=story.seen.some(e=>e.age===age)&&!!(followKind?.gamble||followKind?.climax||followKind?.recovery||followKind?.upswing||followKind?.bank||followKind?.year||followKind?.macro||followKind?.id==='d_turnaround'||followKind?.id==='d_turnaround_late'||String(pending.id).startsWith('r_')||String(pending.id).startsWith('h_')||['love','commitment','parenthood','child_school'].includes(pending.id));
+ return !!pending&&byId.has(pending.id)&&pending.age===age&&(!metAt(story,age)||followOk)&&!story.seen.some(e=>e.id===pending.id)&&Array.isArray(pending.candidates)&&pending.candidates.includes(pending.id)&&pending.candidates.every(id=>byId.has(id))&&(!state||(eligibleEncounters({...state,...(pendingPrior??{}),story:{...story,pending:null}},followOk).some(e=>e.id===pending.id)||pending.id==='m_crash'&&legacyMarketPrompt(state)||pending.id==='th_mitr_cameo'&&age>=35&&birthYearOf(state)===null&&byId.get(pending.id).eligible(state)));
 }

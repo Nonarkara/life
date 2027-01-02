@@ -52,7 +52,7 @@ test('every 1949 life can be saved and reopened after every answer',()=>{
  for(let seed=1;seed<=60;seed++){let s=begin(configureLife(newLife(seed*7919),{birthYear:1949}));
   while(s.stage==='review'&&s.age<80){s=live(s);assert.ok(ok(s),'after live '+s.age);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){const os=openOptions(p,s),o=os[seed%os.length];if(o)s=applyPivot(s,p,o.id);assert.ok(ok(s),p.id+'/'+o?.id);}
-   const ps=s.story?.pending;if(ps){const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),c=os[seed%os.length];s=resolveEncounter(s,c.id,(seed%10)/100);assert.ok(ok(s),ps.id+'/'+c.id);}
+   while(s.story?.pending){const ps=s.story.pending;const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),c=os[seed%os.length];s=resolveEncounter(s,c.id,(seed%10)/100);assert.ok(ok(s),ps.id+'/'+c.id);}
   }}
 });
 
@@ -79,7 +79,7 @@ test('emigrating never breaks the save, whatever was pending at that station',()
  let went=0;for(let by=1935;by<=1985;by+=5)for(let seed=1;seed<=40;seed++){let s=begin(configureLife(newLife(seed*7919+by),{birthYear:by}));
   while(s.stage==='review'&&s.age<45){s=live(s);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){const os=openOptions(p,s),o=p.id==='go-abroad'?os.find(x=>x.id==='go'):os.find(x=>x.pathway==='college')??os[0];s=applyPivot(s,p,o.id);if(p.id==='go-abroad'){went++;assert.ok(validate(JSON.parse(JSON.stringify(s))),'after going, born '+by+' seed '+seed);}}
-   const ps=s.story?.pending;if(ps){const e=encounterById(ps.id),o=e.options.find(o=>choiceAvailable(s,o));s=resolveEncounter(s,o.id,.2);assert.ok(validate(JSON.parse(JSON.stringify(s))),ps.id);}
+   while(s.story?.pending){const ps=s.story.pending;const e=encounterById(ps.id),o=e.options.find(o=>choiceAvailable(s,o));s=resolveEncounter(s,o.id,.2);assert.ok(validate(JSON.parse(JSON.stringify(s))),ps.id);}
   }}
  assert.ok(went>=10,'emigrated lives '+went);
 });
@@ -240,7 +240,7 @@ import {goldPrice,setGoldPct} from '../../dist/course/gold.js';
 import {PURCHASES} from '../../dist/course/finance.js';
 test('gold: priced from world gold and the baht, bought from income, and the save stays valid',()=>{
  assert.ok(goldPrice(1980)>4000&&goldPrice(1980)<9000,'1980');assert.ok(goldPrice(2020)>22000&&goldPrice(2020)<32000,'2020');assert.ok(goldPrice(1997)>goldPrice(1995)*.8);
- let s=begin(configureLife(newLife(5550),{birthYear:1981,class:'middle_class'}));const settle=()=>{for(const p of pendingPivots(s))s=applyPivot(s,p,openOptions(p,s)[0].id);const ps=s.story?.pending;if(ps){s=resolveEncounter(s,encounterById(ps.id).options.find(o=>choiceAvailable(s,o)).id,.3);}};settle();
+ let s=begin(configureLife(newLife(5550),{birthYear:1981,class:'middle_class'}));const settle=()=>{for(const p of pendingPivots(s))s=applyPivot(s,p,openOptions(p,s)[0].id);while(s.story?.pending){s=resolveEncounter(s,encounterById(s.story.pending.id).options.find(o=>choiceAvailable(s,o)).id,.3);}};settle();
  while(s.stage==='review'&&s.age<40){if(s.age>=20)s=setGoldPct(s,20);const m=live(s);if(m===s)break;s=m;settle();}
  assert.equal(validate(JSON.parse(JSON.stringify(s))),true);if(s.stage==='review')assert.ok(s.finance.goldWeight>0,'gold was bought');assert.ok(PURCHASES.house.minAge===20);
 });
@@ -280,8 +280,8 @@ test('fresh births expose different playable lives through age thirty-five',asyn
   s=begin(s);
   while(s.age<=60&&s.stage==='review'){
    for(const q of pendingPivots(s)){if(s.age<=35)path.push(q.id);s=applyPivot(s,q,openOptions(q,s)[0].id);}
-   const pending=s.story.pending;
-   if(pending){
+   while(s.story?.pending){
+    const pending=s.story.pending;
     const scene=encounterById(pending.id),candidates=pending.candidates.map(encounterById),answers=scene.options.filter(o=>choiceAvailable(s,o));
     if(s.age<=35){path.push(scene.id);scenes.add(scene.id);}
     if(candidates.some(e=>e.director&&!e.arcBeat)&&candidates.every(e=>(e.priority??2)===2||e.director&&!e.arcBeat)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}

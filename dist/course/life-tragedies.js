@@ -4,14 +4,16 @@
 import {rand} from './rand.js';
 import {birthYearOf} from './thai-history.js';
 import {region,regionAt} from './regions.js';
+import {siblingList} from './birth-order.js';
 const opt=(id,label,effects,outcome)=>({id,label,...effects,outcome});
-const hasPartner=s=>{const f={...s.pivotFlags,...s.story?.flags};return (f.married!==undefined||f.committed!==undefined||f.dating!==undefined)&&f.separated===undefined;};
+const hasPartner=s=>{const f={...s.pivotFlags,...s.story?.flags};return (f.married!==undefined||f.committed!==undefined||f.dating!==undefined||f.apart!==undefined)&&f.separated===undefined;};
+const hasBrother=s=>siblingList(s).some(x=>x.male);
 export const DIRECTOR_SCENES=[
  {id:'d_job',category:'work',min:25,max:55,odds:[3,3,2,2,1],title:'Security walks you out',prompt:'At eleven in the morning a man you have said hello to for six years carries your box to the gate. Your pass has already stopped working. Nobody upstairs will look up.',rehearse:'If this happens: tell one person the same day. If you pay into Social Security, register as unemployed within 30 days or the benefit is gone.',options:[
   opt('tell','Tell your family tonight',{wellbeing:-4,skills:{eq:2}},'You said it at dinner. Nobody ate much. By the weekend three people had made calls for you.'),
   opt('hide','Leave every morning as if nothing happened',{wellbeing:-9,cash:-4000},'For seven weeks you sat in a mall with your lunch. It cost more than the truth would have.'),
   opt('any','Take the first job anyone offers',{cash:3000,wellbeing:-5,skills:{drive:1}},'Lower pay, longer road. It kept the lights on, and you stopped telling people what you used to do.')]},
- {id:'d_organ',category:'health',min:32,max:68,odds:[2,2,2,2,2],title:'Your kidneys have stopped',prompt:'The doctor turns the screen toward you. Three times a week, for the rest of your life, or someone else’s kidney. Your brother says he will give you his before you have finished the sentence.',rehearse:'If this happens: ask what your health scheme covers before you sell anything. Thailand’s universal coverage has paid for dialysis since 2008.',options:[
+ {id:'d_organ',category:'health',min:32,max:68,odds:[2,2,2,2,2],needs:hasBrother,title:'Your kidneys have stopped',prompt:'The doctor turns the screen toward you. Three times a week, for the rest of your life, or someone else’s kidney. Your brother says he will give you his before you have finished the sentence.',rehearse:'If this happens: ask what your health scheme covers before you sell anything. Thailand’s universal coverage has paid for dialysis since 2008.',options:[
   opt('take','Take your brother’s kidney',{health:-6,wellbeing:2,cash:-30000,flag:'tookKidney'},'It worked. He has a scar and you have a debt nobody will ever mention.'),
   opt('dialysis','Refuse, and go on the machine',{health:-14,wellbeing:-5},'Three mornings a week you know everyone in that room by name, and you notice when a chair is empty.'),
   opt('sell','Sell what you have and go private',{health:-8,cash:-120000,wellbeing:-2},'The money went quickly and the treatment was good. You will not get the money back.')]},
@@ -83,16 +85,17 @@ export function directorSchedule(seed,cls,birthYear=1981){
 }
 const cast=s=>directorSchedule(s.seed,s.intake?.class??s.birth?.class,birthYearOf(s)??1981);
 const freeFirst=l=>[...l.filter(o=>!(o.cash<0)),...l.filter(o=>o.cash<0)];
-// A scheduled beat stays due for five years. If its gate never opens, another
-// unused blow takes the window so the arc is never dropped in silence.
+// A playable beat stays due until it plays. If its gate never opens, another
+// unused blow takes the five-year window so the arc is never dropped in silence.
 export function directorDueId(state){
  if(!state.intake?.class)return null;
  const schedule=cast(state),seen=new Set((state.story?.seen??[]).map(e=>e.id));
  const pending=Object.entries(schedule).map(([age,id])=>({age:Number(age),id})).sort((a,b)=>a.age-b.age);
  for(const beat of pending){
-  if(seen.has(beat.id)||state.age<beat.age||state.age>beat.age+5)continue;
+  if(seen.has(beat.id)||state.age<beat.age)continue;
   const scene=DIRECTOR_SCENES.find(s=>s.id===beat.id);
   if(scene&&(!scene.needs||scene.needs(state)))return beat.id;
+  if(state.age>beat.age+5)continue;
   const used=new Set([...seen,...Object.values(schedule)]);
   const sub=DIRECTOR_SCENES.find(s=>!used.has(s.id)&&state.age>=s.min&&state.age<=s.max&&(!s.needs||s.needs(state)));
   if(sub)return sub.id;

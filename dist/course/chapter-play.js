@@ -40,11 +40,13 @@ export function chapterPlans(state){
   return {id,label,effort,profile:{...state.profile,priority:id,aim,focus}};
  });
  const last=state.history?.at(-1),prev=last?.profile?.priority;
+ const before=state.history?.at(-2);
+ const streak=prev&&before?.profile?.priority===prev;
  const drop=last&&state.history.length>=2?(state.history.at(-2).wellbeing-last.wellbeing)>=10:false;
  const crisis=drop||(state.wellbeing??70)<=30||(state.story?.seen??[]).some(e=>e.id?.startsWith('d_')&&state.age-e.age<=5);
- if(!crisis)return plans;
+ if(!crisis&&!streak)return plans;
  const prefer=(last?.health??80)<(last?.wellbeing??70)?'health':(state.wellbeing??70)<=30?'family':'balance';
- return [...plans].sort((a,b)=>((a.id===prefer?0:1)+(a.id===prev?2:0))-((b.id===prefer?0:1)+(b.id===prev?2:0)));
+ return [...plans].sort((a,b)=>((a.id===prefer&&crisis?0:1)+(a.id===prev?2:0))-((b.id===prefer&&crisis?0:1)+(b.id===prev?2:0)));
 }
 
 // A story decision that committed these years to a path still owns that chapter.

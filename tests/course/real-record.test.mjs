@@ -15,7 +15,7 @@ import {translate} from '../../dist/course/i18n.js';
 
 const born=(by,seed=7919+by,cls='middle_class')=>begin(configureLife(newLife(seed),{class:cls,sex:'female',birthYear:by}));
 const settle=s=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),next=applyPivot(s,q,open[0].id);if(next===s)break;s=next;}
- if(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[0].id,.5);}return s;};
+ while(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[0].id,.5);}return s;};
 const to=(s,age)=>{s=settle(s);while(s.stage==='review'&&s.age<age){const n=live(s);if(n===s)break;s=settle(n);}return s;};
 
 test('a life with a birth year lives in the real record; a life without one, and every older save, keeps the shuffled scenario',()=>{

@@ -76,3 +76,18 @@ test('climax age is 60 or 65 and the ending line follows the answer',()=>{
  assert.notEqual(climaxEnding(held),climaxEnding(gave));
  assert.ok(bondPeople(s).length<=3);
 });
+
+test('a life that reaches 55 is offered the last question, and gambles are not skipped',()=>{
+ let climax=0,reached=0,gambles=0;
+ for(let seed=1;seed<=16;seed++){
+  const {s,ids}=play(seed*19);
+  if(s.history.some(r=>r.age>=60)||s.age>=60){
+   reached++;
+   if(ids.includes('d_climax')||ids.includes('d_climax_late')||s.story.seen.some(e=>e.id==='d_climax'||e.id==='d_climax_late'))climax++;
+  }
+  if(ids.filter(id=>id.startsWith('g_')).length>=2)gambles++;
+  assert.ok(validate(s),'seed '+seed);
+ }
+ assert.ok(reached===0||climax>=Math.ceil(reached*.8),'climax '+climax+'/'+reached);
+ assert.ok(gambles>=12,'lives with two gambles '+gambles+'/16');
+});
