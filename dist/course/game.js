@@ -262,6 +262,7 @@ function questions(){
  const say=text=>namePartner(text,state),asked=questionFor(pivot,state);
  const question=document.createElement('h2');question.id='pivot-title';question.textContent=pivot.heading??asked.prompt;
  const context=document.createElement('p');context.className='decision-context';context.textContent=pivot.heading?t(asked.prompt)+' '+t(asked.context):asked.context;
+ const stake=document.createElement('p');stake.className='decision-stakes';stake.textContent=t(pivotStake(pivot,state));
  const householdDue=crisisHousehold(state);
  if(householdDue&&pivot.job===1996){
   const guardian=localName(familyGuardians(state)[1].name);
@@ -292,13 +293,13 @@ function questions(){
     const button=document.createElement('button');button.type='button';button.className='pivot-option';
     const number=choiceSymbol(choiceSymbolKey(option,{pivot}));
     const label=document.createElement('span');label.className='pivot-label';label.textContent=say(option.label);
-    const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;
+    const cost=document.createElement('span');cost.className='pivot-cost';if(pivot.id==='job-crisis-support'&&option.id==='pay')cost.append(money(householdDue)+' · ',option.cost);else cost.textContent=option.cost;if(option.luck)cost.textContent=(cost.textContent?cost.textContent+' · ':'')+t('About {n}%').replace('{n}',Math.round(option.luck.chance*100));
     button.append(number,label,cost);
     button.onclick=()=>{const before=state,next=applyPivot(state,pivot,option.id);if(next===before)return;state=next;offerVisit=null;if(july){playSfx('choose');render();focusChapter();return;}showResult(before,state,{label:say(option.label),text:state.pivots.at(-1).note,record:state.pivots.at(-1)});render();};list.append(button);
   }
  }
  const pivotBanner=!marketChart?createEncounterBanner(state,pivot,t):null;
- const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,...(pivotBanner?[pivotBanner]:[]),question,context,...(marketChart?[marketChart]:[]));
+ const reading=document.createElement('div');reading.className='pivot-reading';reading.append(progress,badges,...(pivotBanner?[pivotBanner]:[]),question,context,stake,...(marketChart?[marketChart]:[]));
  const winner=rememberedLeagueWinner(state,pivot);
  if(winner){
   const memory=document.createElement('p');
@@ -590,7 +591,7 @@ function focusChapter(){
   $('title').setAttribute('tabindex','-1');$('title').focus({preventScroll:true});
  });
 }
-let decisionOutcome=null,dismissedDecision=null,childResult=childReceipt(state),travelEvent=null;
+let decisionOutcome=null,dismissedDecision=null,childResult=childReceipt(state),travelEvent=null,carriedOutcome='';
 if(july&&travel){
  const event=nextJourneyEvent(travel.to,travel.handled);
  if(event?.age<=age){travelEvent=event;elapsed=0;}
@@ -740,7 +741,9 @@ function renderEncounter(){
   ?'You are recovering from the birth. Your classes have already started.'
   :'Your partner is recovering from the birth. Your next shift starts tomorrow.'):'';
  const chapterBits=storyDue?chapterStory(state.history.at(-1),birthYearOf(state)).slice(0,2):[];
- $('narrative').textContent=[...chapterBits.map(line=>t(line)),t(dramaLine(state,storyText(scene.prompt,dialogText))),context].filter(Boolean).join(' ');
+ $('narrative').style.whiteSpace='pre-line';
+ $('narrative').textContent=[...chapterBits.map(line=>t(line)),carriedOutcome,t(dramaLine(state,storyText(scene.prompt,dialogText))),context].filter(Boolean).join('\n');
+ carriedOutcome='';
  const sceneMemory=state.previous?.story?.seen;
  const prior=Array.isArray(sceneMemory)?sceneMemory.find(e=>e.id===scene.id&&e.age===state.age):null;
  const priorOption=scene.options.find(o=>o.id===prior?.choice);
@@ -767,6 +770,14 @@ function renderEncounter(){
 // right answer; after it, it is company.
 let population=null;import('./population.js').then(m=>{population=m.POPULATION;dirty=true;try{render();}catch{}}).catch(()=>{});
 function popLine(scene,option){const row=population?.scenes[scene]?.[option];if(!row||row[0]>=100)return [];const n=document.createElement('small');n.className='pop-line';n.textContent=t('{p}% chose this in the simulation').replace('{p}',row[0]);return [n];}
+function pivotStake(pivot,state){
+ const opts=openOptions(pivot,state);
+ const well=opts.map(o=>o.effects?.wellbeing??0),cash=opts.map(o=>o.effects?.cash??0);
+ if(opts.some(o=>o.luck))return 'One answer can pay. The odds are on the button.';
+ if(Math.max(...well)-Math.min(...well)>=5)return 'The answers do not cost the same mood.';
+ if(Math.max(...cash)-Math.min(...cash)>=20000)return 'One answer spends real money. Another keeps it.';
+ return 'This choice stays with the next five years.';
+}
 function showResult(before,after,details={}){
  const answer=details.record??after.story.seen.at(-1);
  const sceneId=answer?.pivot??answer?.id;
@@ -810,6 +821,10 @@ function showResult(before,after,details={}){
  const next=document.createElement('button');next.type='button';next.id='decision-continue';next.textContent=after.stage==='recap'?'See your life →':(after.story?.pending||pendingPivots(after).length)?'Next decision →':'Plan the next five years →';next.onclick=()=>{decisionOutcome=null;dismissedDecision=null;box.remove();tab=pendingPivots(state).length?'questions':state.age===15||state.age===20?'profile':'priorities';render();if(!pendingPivots(state).length)focusChapter();};box.append(next);
  decisionOutcome={label:details.label??'Your choice, recorded',scenario:record?.pivot??seen?.id,key:'outcome:'+after.age+':'+(record?.pivot??seen?.id)};
  box.hidden=false;localise(box);
+ if(after.stage!=='recap'&&(after.story?.pending||pendingPivots(after).length)){
+  carriedOutcome=[t(p.textContent),m.textContent].filter(Boolean).join(' ');
+  decisionOutcome=null;box.remove();
+ }
 }
 // The bar says roughly how much; the Money record says exactly. A clipped figure would be a wrong one.
 const shortMoney=n=>Math.abs(n)<10000?n.toLocaleString('en'):new Intl.NumberFormat(document.documentElement.lang||'en',{notation:'compact',maximumSignificantDigits:3}).format(n);
@@ -860,7 +875,10 @@ function updateYearReadout(shownAge){
  const worth=state.finance?netWorth(state.finance):state.cash;
  // A number is not a sentence: each figure is printed with its word, most needed first.
  $('age-metrics').replaceChildren(...[t('Health')+' '+Math.round(state.health),t('Wellbeing')+' '+Math.round(state.wellbeing),'฿'+shortMoney(worth)].map(text=>{const part=document.createElement('span');part.textContent=text;return part;}));
- if(document.body.classList.contains('turning-point')){const well=$('age-metrics').children[1];if(well){well.classList.add('turning-mark');well.title=t('Turning point');}}
+ const opened=state.history.filter(r=>r.age<state.age).at(-1);
+ const stationSwing=opened&&(Math.abs(Math.round(state.wellbeing-opened.wellbeing))>=15||Math.abs(Math.round(state.health-opened.health))>=15);
+ document.body.classList.toggle('turning-point',!!stationSwing||document.body.classList.contains('turning-point'));
+ if(stationSwing){const well=$('age-metrics').children[1];if(well){well.classList.add('turning-mark');well.title=t('Turning point');}}
 }
 
 function describeScene(shownAge,focusSchoolOutcome){

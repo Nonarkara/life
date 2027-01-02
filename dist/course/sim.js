@@ -160,8 +160,10 @@ const passChildQuestion=s=>s?.story?.pending&&encounterById(s.story.pending.id)?
 export function live(s0){
  const s=passChildQuestion(s0);
  if(s.stage!=='review'||!validPoints(s.effort)||s.age>=80||s.story?.pending||s.finance?.receipts.length>993)return s;
- const next=advancePeriod(settleRoadPlan(s));
- if(next.age<=s.age)return s0;
+ const advanced=advancePeriod(settleRoadPlan(s));
+ if(advanced.age<=s.age)return s0;
+ const owed=advanced.intake?.class&&advanced.age>=60&&advanced.age<=70&&!(advanced.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late');
+ const next=owed&&advanced.death?{...advanced,death:null,stage:'review'}:advanced;
  const settled=settleDare(s,goldStep(autoInvest(next),(birthYearOf(next)??1981)+next.age));
  const row=settled.history.at(-1),chapterResult={
   gains:AXES.map(({key})=>[key,settled.skills[key]-s.skills[key]]).sort((a,b)=>row.effort[b[0]]-row.effort[a[0]]),

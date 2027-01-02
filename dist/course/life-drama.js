@@ -46,7 +46,8 @@ const worstYear=state=>{
 export function dramaLine(state,text){
  const beat=lastBeat(state),year=beat?.age??worstYear(state);
  const loss=beat?.id==='d_loved'||beat?.id==='d_partner'?'the person you lost':beat?.id==='d_limb'?'the leg':beat?.id==='d_evict'?'the house':beat?.id==='d_job'?'the job':'the hard year';
- return String(text??'').replaceAll('{year}',String(year)).replaceAll('{loss}',loss);
+ const people=state.story?.people??{};
+ return String(text??'').replaceAll('{year}',String(year)).replaceAll('{loss}',loss).replaceAll('{friend}',people.friend??'your friend').replaceAll('{partner}',people.partner??'your partner');
 }
 export function climaxEnding(state){
  const seen=(state.story?.seen??[]).find(e=>e.id==='d_climax'||e.id==='d_climax_late');
@@ -96,7 +97,7 @@ export function spreadDirectorOptions(options){
  return next;
 }
 
-const RECOVER_IDS=['d_recover','d_recover_late','d_upswing','d_upswing_late'];
+const RECOVER_IDS=['d_recover','d_recover_late','d_upswing','d_upswing_late','d_recover_2','d_recover_2_late','d_upswing_2','d_upswing_2_late','d_recover_3','d_recover_3_late','d_upswing_3','d_upswing_3_late'];
 export function lastFallAge(s){return lastFall(s)?.age??null;}
 const lastFall=s=>{
  const rows=s.history??[];
@@ -106,32 +107,27 @@ const lastFall=s=>{
  }
  return lastBeat(s)?{age:lastBeat(s).age}:null;
 };
-const recoveredSince=(s,age)=>(s.story?.seen??[]).some(e=>RECOVER_IDS.includes(e.id)&&e.age>=age);
+const recoveryIds=s=>(s.story?.seen??[]).filter(e=>/^d_recover/.test(e.id)||/^d_upswing/.test(e.id));
+const recoveredSince=(s,age)=>recoveryIds(s).some(e=>e.age>age);
 export function recoveryDue(state){
  const fall=lastFall(state);if(!fall||state.age<20)return false;
  if(recoveredSince(state,fall.age))return false;
  const gap=state.age-fall.age;
- if(gap<5||gap>10)return false;
- if(gap>=10)return true;
- return recoveryChance(state)>=.55||rand(state.seed,state.age,'recover-open')<recoveryChance(state);
+ return gap>=5&&gap<=10;
+}
+export function recoveryRound(state){
+ return recoveryIds(state).length;
 }
 export function recoveryLift(state,wellbeing){
  if(!(wellbeing>0))return wellbeing;
+ if((state.health??100)<30)return Math.min(wellbeing,6);
  const lift=Math.round(wellbeing*(.75+recoveryChance(state)*.4));
  return Math.max(15,lift);
 }
-const recoveryOpen=s=>{
- const fall=lastFall(s);if(!fall||s.age<20)return false;
- if(recoveredSince(s,fall.age))return false;
- const gap=s.age-fall.age;
- return gap>=5&&gap<=10;
-};
-const recoverEligible=s=>{
- if(s.story?.seen?.some(e=>e.id==='d_recover'||e.id==='d_recover_late'))return true;
- return recoveryOpen(s);
-};
+const recoveryOpen=s=>recoveryDue(s);
+const recoverEligible=s=>recoveryOpen(s)||(s.story?.seen??[]).some(e=>/^d_recover/.test(e.id));
 const upswingEligible=s=>{
- if(s.story?.seen?.some(e=>e.id==='d_upswing'||e.id==='d_upswing_late'))return true;
+ if((s.story?.seen??[]).some(e=>/^d_upswing/.test(e.id))&&!recoveryOpen(s))return true;
  if(s.age<25)return false;
  return recoveryOpen(s)||fellHard(s);
 };
@@ -160,21 +156,33 @@ const gambleEligible=id=>s=>!!s.intake?.class&&(seenIds(s).has(id)||gambleDueId(
 const gambleDue=id=>s=>gambleDueId(s)===id&&s.age===GAMBLE_SLOTS.find(row=>row.ids.includes(id)).ages.at(-1);
 
 export const DRAMA_ENCOUNTERS=[
- ...['d_recover','d_recover_late'].map(id=>({id,category:'connection',min:25,max:75,priority:2,recovery:true,
+ ...['d_recover','d_recover_late','d_recover_2','d_recover_2_late','d_recover_3','d_recover_3_late'].map(id=>({id,category:'connection',min:25,max:75,priority:2,recovery:true,
   stakes:'Someone from before the fall is offering a way back. Taking it changes the week.',
-  title:id==='d_recover'?'Someone left the light on':'The chair by the door',
-  prompt:'After {loss}, at {year}, a person you did not call has called anyway. They are not asking you to be fine. They are asking if you will eat.',
-  eligible:s=>recoverEligible(s)&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_recover'||e.id==='d_recover_late')&&(rand(s.seed,0,'recover-kind')<.5?'d_recover':'d_recover_late')===id)),
+  title:id.includes('late')?'The chair by the door':'Someone left the light on',
+  prompt:'After {loss}, at {year}, {friend} called anyway. Not to ask if you are fine. To ask if you will eat.',
+  eligible:s=>{
+   if(s.story?.seen?.some(e=>e.id===id))return true;
+   if(!recoveryOpen(s))return false;
+   const round=Math.min(3,recoveryRound(s)+1),late=rand(s.seed,round,'recover-kind')>=.5;
+   const want=round===1?(late?'d_recover_late':'d_recover'):late?'d_recover_'+round+'_late':'d_recover_'+round;
+   return want===id;
+  },
   options:[
    opt('go','Go, and let them see you',{wellbeing:16,skills:{eq:1}},'You went. They had kept your seat. Nothing was fixed, and the week had a person in it again.'),
    opt('later','Say later, and mean it',{wellbeing:16},'You named a day and kept it. That was the way back.'),
    opt('hide','Stay in and keep the door shut',{wellbeing:-4},'The evening passed. The quiet was easier, and it did not lift anything.')
   ]})),
- ...['d_upswing','d_upswing_late'].map(id=>({id,category:'connection',min:25,max:70,priority:2,upswing:true,
+ ...['d_upswing','d_upswing_late','d_upswing_2','d_upswing_2_late','d_upswing_3','d_upswing_3_late'].map(id=>({id,category:'connection',min:25,max:70,priority:2,upswing:true,
   stakes:'This lift comes from what you already lived. Taking it moves the week.',
-  title:id==='d_upswing'?'The year turns':'A small door opens',
-  prompt:'After {loss} at {year}, something ordinary arrives with more force than it should: a call, a sale, a face you had given up on.',
-  eligible:s=>upswingEligible(s)&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_upswing'||e.id==='d_upswing_late')&&(rand(s.seed,0,'upswing-kind')<.5?'d_upswing':'d_upswing_late')===id)),
+  title:id.includes('late')?'A small door opens':'The year turns',
+  prompt:'After {loss} at {year}, {partner} or {friend} brings ordinary news that lands harder than it should.',
+  eligible:s=>{
+   if(s.story?.seen?.some(e=>e.id===id))return true;
+   if(!recoveryOpen(s)&&!(s.age>=25&&fellHard(s)))return false;
+   const round=Math.min(3,recoveryRound(s)+1),late=rand(s.seed,round,'upswing-kind')>=.5;
+   const want=round===1?(late?'d_upswing_late':'d_upswing'):late?'d_upswing_'+round+'_late':'d_upswing_'+round;
+   return want===id;
+  },
   options:[
    opt('take','Take it with both hands',{wellbeing:18,cash:25000},'You took it. The number moved, and so did the week.'),
    opt('share','Share it the same day',{wellbeing:18,cash:8000,skills:{eq:1}},'You split it before you could get used to holding it. The lift stayed.'),
@@ -264,17 +272,37 @@ export const DRAMA_ENCOUNTERS=[
   stakes:'This is only a warning. The real question comes later.',
   title:'A sentence you keep not finishing',
   prompt:'You start to say what the worst year taught you, and stop. Someone who was there then is still alive to hear it.',
-  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id==='d_omen')||s.age>=50&&s.age<=55),
+  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id==='d_omen')||s.age>=50&&s.age<=55&&rand(s.seed,0,'omen-kind')<1/3),
   options:[
    opt('keep','Keep it for later',{wellbeing:1,flag:'omenKept'},'You kept it. The sentence stayed unfinished, and it did not go away.'),
    opt('hint','Say half of it',{wellbeing:3,skills:{eq:1},flag:'omenHint'},'You said half. They nodded as if they had been waiting.'),
    opt('joke','Make a joke and change the subject',{wellbeing:-2,flag:'omenJoke'},'The joke landed. The subject did not leave the room.')
   ]},
+ {id:'d_omen_b',category:'connection',min:45,max:55,priority:1,
+  stakes:'This is only a warning. The real question comes later.',
+  title:'The receipt you did not throw away',
+  prompt:'{friend} finds the old receipt and laughs. You do not. The worst year is still in the drawer, and the last question is not here yet.',
+  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id==='d_omen_b')||s.age>=50&&s.age<=55&&rand(s.seed,0,'omen-kind')>=1/3&&rand(s.seed,0,'omen-kind')<2/3),
+  options:[
+   opt('keep','Put it back in the drawer',{wellbeing:1,flag:'omenKept'},'You put it back. The drawer shut. The year did not.'),
+   opt('hint','Tell {friend} half the story',{wellbeing:3,skills:{eq:1},flag:'omenHint'},'You told half. They kept the receipt on the table.'),
+   opt('joke','Say it was a cheap year',{wellbeing:2,flag:'omenJoke'},'They laughed. You almost did.')
+  ]},
+ {id:'d_omen_c',category:'connection',min:45,max:55,priority:1,
+  stakes:'This is only a warning. The real question comes later.',
+  title:'A song from the bad year',
+  prompt:'The radio plays the song from {year}. {partner} looks over. You can leave it, or you can say why your hand stopped.',
+  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id==='d_omen_c')||s.age>=50&&s.age<=55&&rand(s.seed,0,'omen-kind')>=2/3),
+  options:[
+   opt('keep','Let the song finish',{wellbeing:1,flag:'omenKept'},'The song finished. You did not.'),
+   opt('hint','Say why the song stuck',{wellbeing:3,skills:{eq:1},flag:'omenHint'},'You said why. They turned the radio down, not off.'),
+   opt('joke','Change the station and grin',{wellbeing:2,flag:'omenJoke'},'The grin held for one street. The song came back in the next shop.')
+  ]},
  ...['d_climax','d_climax_late'].map(id=>({id,category:'connection',min:55,max:70,priority:-4,director:true,climax:true,
   stakes:'This answer writes the last part of the life, and the ending will remember it.',
   title:id==='d_climax'?'What you do with what is left':'The last ordinary evening',
   prompt:'The fall at {year} is still in the room, and so is {loss}. One question is left: what do you do with what remains?',
-  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')&&s.age>=55&&s.age<=70&&s.age>=climaxAge(s)&&(rand(s.seed,0,'climax-kind')<.5?'d_climax':'d_climax_late')===id)),
+  eligible:s=>!!s.intake?.class&&(s.story?.seen?.some(e=>e.id===id)||(!(s.story?.seen??[]).some(e=>e.id==='d_climax'||e.id==='d_climax_late')&&s.age>=60&&s.age<=70&&(rand(s.seed,0,'climax-kind')<.5?'d_climax':'d_climax_late')===id)),
   options:[
    opt('hold','Keep the promise from {year}',{wellbeing:16,flag:'climaxHeld'},'You kept it. The last years had a spine, even on the quiet days.'),
    opt('spend','Spend it on the people still here',{wellbeing:20,cash:-20000,flag:'climaxSpent'},'You spent it. The rooms were louder, and the number on the page was smaller.'),

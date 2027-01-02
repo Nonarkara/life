@@ -38,7 +38,13 @@ export function initPersonalConsole({getState,isMoving=()=>false}){
    line.setAttribute('d','M8 22 C 40 8, 70 30, 96 16 S 150 8, 172 20');
    line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','1.4');
    svg.append(line);
-   people.forEach((person,i)=>{const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',String(18+i*70));dot.setAttribute('cy',i===1?'14':'22');dot.setAttribute('r','3.2');dot.setAttribute('fill','currentColor');svg.append(dot);});
+   people.forEach((person,i)=>{
+    const x=22+i*68,apart=person.note==='apart'||person.note==='gone'||person.note==='hard';
+    const head=document.createElementNS('http://www.w3.org/2000/svg','circle');head.setAttribute('cx',String(x));head.setAttribute('cy','10');head.setAttribute('r','3.4');head.setAttribute('fill','none');head.setAttribute('stroke','currentColor');
+    const body=document.createElementNS('http://www.w3.org/2000/svg','path');body.setAttribute('d',`M${x} 14 v8 m-5 8 l5 -8 l5 8`);body.setAttribute('fill','none');body.setAttribute('stroke','currentColor');body.setAttribute('stroke-width','1.3');
+    if(apart)body.setAttribute('stroke-dasharray','2 2');
+    svg.append(head,body);
+   });
    bonds.append(svg);
   }
   for(const person of people){const row=el('p',undefined,'bond-person');row.textContent=t(person.role)+' · '+person.name+' · '+t(person.note);bonds.append(row);}

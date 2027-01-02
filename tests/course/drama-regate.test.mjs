@@ -59,7 +59,7 @@ test('each Director slot plays at most one beat, and a fall gets a way back',()=
   for(let i=1;i<rows.length;i++){
    if(rows[i-1].wellbeing-rows[i].wellbeing<15&&rows[i-1].health-rows[i].health<15)continue;
    falls++;
-   const later=s.story.seen.some(e=>['d_recover','d_recover_late','d_upswing','d_upswing_late'].includes(e.id)&&e.age>=rows[i].age&&e.age<=rows[i].age+10);
+   const later=s.story.seen.some(e=>/^d_recover|^d_upswing/.test(e.id)&&e.age>=rows[i].age&&e.age<=rows[i].age+10);
    const rose=rows.slice(i+1,i+3).some(r=>r.wellbeing>=rows[i].wellbeing+15||r.health>=rows[i].health+15);
    const ended=s.stage!=='review'&&s.age<=rows[i].age+5;
    if(later||rose||ended)recovered++;
