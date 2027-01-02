@@ -29,5 +29,7 @@ export function lifeArc(s,titleOf=()=>null){
  const last=rows.at(-1),seenAt=a=>(s.story?.seen??[]).filter(e=>e.age>a-5&&e.age<=a&&(e.effects?.wellbeing??0)<=-4).sort((x,y)=>x.effects.wellbeing-y.effects.wellbeing)[0],points=rows.map(r=>({age:r.age,v:r.wellbeing}));
  if(twist===null)return {points,twist:null,peak:[...rows].sort((a,b)=>b.wellbeing-a.wellbeing)[0].age,end:last.age,back:null};
  const before=rows[twist-1],low=rows[twist],after=rows.slice(twist+1),best=after.length?Math.max(...after.map(r=>difference(before,r))):null,hit=seenAt(low.age);
- return {points,peak:before.age,twist:{age:low.age,what:hit?titleOf(hit.id):null},end:last.age,back:best===null?null:best>=0};
+ // Came back means the drawn line rose again, not only that it regained the old score.
+ const rose=after.some(r=>r.wellbeing>=low.wellbeing+15);
+ return {points,peak:before.age,twist:{age:low.age,what:hit?titleOf(hit.id):null},end:last.age,back:best===null?null:best>=0||rose};
 }

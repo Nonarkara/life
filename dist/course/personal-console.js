@@ -30,7 +30,18 @@ export function initPersonalConsole({getState,isMoving=()=>false}){
   const p=personality(s);traits.replaceChildren();
   TRAITS.forEach(([key,label],i)=>{const row=el('div',undefined,'ocean-row'),line=el('div',undefined,'ocean-row-line'),name=el('span'),letter=el('b','OCEAN'[i]);name.append(letter,document.createTextNode(label));const track=el('div',undefined,'ocean-track');track.setAttribute('role','img');track.setAttribute('aria-label',`${label}: ${p.current[key]} / 100; starting ${p.initial[key]}.`);const fill=el('span'),start=el('i');fill.style.width=p.current[key]+'%';start.style.left=p.initial[key]+'%';track.append(fill,start);line.append(name,el('output',String(p.current[key])));row.append(line,track);traits.append(row);});
   bonds.replaceChildren();
-  for(const person of bondPeople(s)){const row=el('p',undefined,'bond-person');row.textContent=t(person.role)+' · '+person.name+' · '+t(person.note);bonds.append(row);}
+  const people=bondPeople(s);
+  if(people.length){
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 180 36');svg.setAttribute('class','bond-draw');svg.setAttribute('aria-hidden','true');
+   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+   line.setAttribute('d','M8 22 C 40 8, 70 30, 96 16 S 150 8, 172 20');
+   line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','1.4');
+   svg.append(line);
+   people.forEach((person,i)=>{const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',String(18+i*70));dot.setAttribute('cy',i===1?'14':'22');dot.setAttribute('r','3.2');dot.setAttribute('fill','currentColor');svg.append(dot);});
+   bonds.append(svg);
+  }
+  for(const person of people){const row=el('p',undefined,'bond-person');row.textContent=t(person.role)+' · '+person.name+' · '+t(person.note);bonds.append(row);}
   bonds.hidden=!bonds.children.length;
   const meaning=purpose(s);
   let facts=purposeDetails.querySelector('.purpose-facts');if(!facts){facts=el('div',undefined,'purpose-facts');purposeDetails.append(facts);}facts.replaceChildren();

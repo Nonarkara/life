@@ -40,6 +40,7 @@ import {openFinance,choiceAvailable,netWorth,monthlyFlow,setBudget} from './fina
 import {renderEnding,balanceRecap} from './ending.js';
 import {rememberedMoments,chapterStory} from './recap.js';
 import {chapterStoryView} from './chapter-story.js';
+import {dramaLine} from './life-drama.js';
 import {questionFor,namePartner} from './people.js';
 import {rememberedLeagueWinner} from './replay-echoes.js';
 import {newStory,encounterById,storyContext,storyText,resolveEncounter,setFamiliar,familiarIds} from './encounters.js';
@@ -712,10 +713,12 @@ function syncDecisionStage(){
  const pending=state.story?.pending;
  if(storyDue){
   const by=birthYearOf(state),lines=chapterStory(state.history.at(-1),by);
-  if(lines.length){
+  const decisionWaiting=!!state.story?.pending||!!decisionOutcome||(tab==='questions'&&shownPivots(state)[0]);
+  if(lines.length&&!decisionWaiting){
    if(!storyNode){storyNode=chapterStoryView(lines,{dare:state.history.at(-1)?.dare,age:state.age,year:by===null?null:by+state.age,onContinue:()=>{closeStory();render();}});document.body.append(storyNode);}
    decisionStage.show([storyNode],{key:'story:'+storyMark(),label:'chapter-story-title'});return;
   }
+  if(lines.length&&decisionWaiting)closeStory();
  }
  if(decisionOutcome){$('title').textContent=decisionOutcome.label;decisionStage.show([$ ('title'),$('choice-result')],{key:decisionOutcome.key,label:'title',scenario:encounterById(decisionOutcome.scenario)??{id:decisionOutcome.scenario},result:true});return;}
  // A pivot bookmarked after dismissing an incident restores that visible choice.
@@ -732,11 +735,12 @@ function renderEncounter(){
  const pending=state.story?.pending,root=$('encounter');document.body.classList.toggle('has-encounter',!!pending);root.replaceChildren();root.hidden=!pending;
  if(!pending)return;
  const scene=encounterById(pending.id),dialogText=storyContext(state,scene.id);$('editor').hidden=true;$('commit').hidden=true;$('commit').textContent=t('Return to the decision →');$('last-event').hidden=true;
- $('chapter').textContent='A TURN IN THE PATH';$('stage-count').textContent='';$('title').textContent=storyText(scene.title,dialogText);
+ $('chapter').textContent='A TURN IN THE PATH';$('stage-count').textContent='';$('title').textContent=dramaLine(state,storyText(scene.title,dialogText));
  $('narrative').hidden=false;const context=scene.id==='teen_parenthood'?t(state.intake?.sex==='female'
   ?'You are recovering from the birth. Your classes have already started.'
   :'Your partner is recovering from the birth. Your next shift starts tomorrow.'):'';
- $('narrative').textContent=[t(storyText(scene.prompt,dialogText)),context].filter(Boolean).join(' ');
+ const chapterBits=storyDue?chapterStory(state.history.at(-1),birthYearOf(state)).slice(0,2):[];
+ $('narrative').textContent=[...chapterBits.map(line=>t(line)),t(dramaLine(state,storyText(scene.prompt,dialogText))),context].filter(Boolean).join(' ');
  const sceneMemory=state.previous?.story?.seen;
  const prior=Array.isArray(sceneMemory)?sceneMemory.find(e=>e.id===scene.id&&e.age===state.age):null;
  const priorOption=scene.options.find(o=>o.id===prior?.choice);
@@ -776,9 +780,11 @@ function showResult(before,after,details={}){
  const d=(label,a,b,unit='')=>{const x=Math.round(b-a);if(x)moved.push(label+' '+(x>0?'+':'−')+unit+Math.abs(x).toLocaleString('en'));};
  d('Wellbeing',before.wellbeing,after.wellbeing);d('Health',before.health,after.health);if(before.finance){d('Personal net worth',worth(before),worth(after),'฿');d('Household buffer',before.cash,after.cash,'฿');}else d('Household buffer',before.cash,after.cash,'฿');
  for(const a of AXES)d(a.label,before.skills[a.key],after.skills[a.key]);
- const swing=Math.abs(Math.round(after.wellbeing-before.wellbeing))>=15||Math.abs(Math.round(after.health-before.health))>=15||(before.finance&&Math.abs(worth(before))>=50000&&Math.abs(worth(after)-worth(before))>Math.abs(worth(before))*.3);
- box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??storyText(seen.outcome,after.story);const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';
+ const station=before.history?.at(-1),stationWell=station&&station.age===before.age?station.wellbeing:before.wellbeing,stationHealth=station&&station.age===before.age?station.health:before.health;
+ const swing=Math.abs(Math.round(after.wellbeing-before.wellbeing))>=15||Math.abs(Math.round(after.health-before.health))>=15||Math.abs(Math.round(after.wellbeing-stationWell))>=15||Math.abs(Math.round(after.health-stationHealth))>=15||(before.finance&&Math.abs(worth(before))>=50000&&Math.abs(worth(after)-worth(before))>Math.abs(worth(before))*.3);
+ box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??dramaLine(after,storyText(seen.outcome,after.story));const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';
  if(swing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(after.wellbeing>before.wellbeing||after.health>before.health?'A turning point, upward':'A turning point');box.append(mark);}
+ else if(Math.abs(Math.round(after.wellbeing-before.wellbeing))>=5){const why=document.createElement('p');why.className='decision-stakes';why.textContent=t(after.wellbeing>before.wellbeing?'The week felt lighter for it.':'The choice stayed with you after the day was over.');box.append(why);}
  box.append(p,m,...shares);
  document.body.classList.toggle('turning-point',!!swing);
  const scene=details.record?null:encounterById(seen?.id);
@@ -801,7 +807,7 @@ function showResult(before,after,details={}){
  if(record?.luck){const luck=document.createElement('p');luck.className='decision-luck';luck.textContent=record.luck.won?'This gamble paid off.':'This gamble did not pay off.';box.append(luck);}
  const locks=Object.entries(record?.locks??{});
  if(locks.length){const commitment=document.createElement('p');commitment.className='decision-commitment';commitment.textContent=t('Committed effort until age {age}: {values}').replace('{age}',after.age+5).replace('{values}',locks.map(([axis,n])=>t(AXES.find(a=>a.key===axis)?.label??axis)+' '+n+'/10').join(' · '));box.append(commitment);}
- const next=document.createElement('button');next.type='button';next.id='decision-continue';next.textContent=after.stage==='recap'?'See your life →':pendingPivots(after).length?'Next decision →':'Plan the next five years →';next.onclick=()=>{decisionOutcome=null;dismissedDecision=null;box.remove();tab=pendingPivots(state).length?'questions':state.age===15||state.age===20?'profile':'priorities';render();if(!pendingPivots(state).length)focusChapter();};box.append(next);
+ const next=document.createElement('button');next.type='button';next.id='decision-continue';next.textContent=after.stage==='recap'?'See your life →':(after.story?.pending||pendingPivots(after).length)?'Next decision →':'Plan the next five years →';next.onclick=()=>{decisionOutcome=null;dismissedDecision=null;box.remove();tab=pendingPivots(state).length?'questions':state.age===15||state.age===20?'profile':'priorities';render();if(!pendingPivots(state).length)focusChapter();};box.append(next);
  decisionOutcome={label:details.label??'Your choice, recorded',scenario:record?.pivot??seen?.id,key:'outcome:'+after.age+':'+(record?.pivot??seen?.id)};
  box.hidden=false;localise(box);
 }
@@ -854,7 +860,7 @@ function updateYearReadout(shownAge){
  const worth=state.finance?netWorth(state.finance):state.cash;
  // A number is not a sentence: each figure is printed with its word, most needed first.
  $('age-metrics').replaceChildren(...[t('Health')+' '+Math.round(state.health),t('Wellbeing')+' '+Math.round(state.wellbeing),'฿'+shortMoney(worth)].map(text=>{const part=document.createElement('span');part.textContent=text;return part;}));
- if(document.body.classList.contains('turning-point')){const mark=document.createElement('span');mark.className='turning-mark';mark.textContent=t('Turning point');$('age-metrics').append(mark);}
+ if(document.body.classList.contains('turning-point')){const well=$('age-metrics').children[1];if(well){well.classList.add('turning-mark');well.title=t('Turning point');}}
 }
 
 function describeScene(shownAge,focusSchoolOutcome){

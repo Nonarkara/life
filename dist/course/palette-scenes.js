@@ -12,7 +12,7 @@ assign('r_scholar_1 r_scholar_2 r_scholar_3 r_scholar_4 r_luk_thung_1 r_luk_thun
 assign('pick_exams pick_sport pick_band pick_career pick_love pick_leaving pick_ticket pick_list pick_rows pick_letter pick_wedding pick_guesthouse back_kerb back_wall back_knee back_song back_poster back_crack back_drawer back_pen back_land back_strap back_monday back_child back_lift back_letter back_silence back_coach back_stand back_stairs back_bag back_roof blow_fire back_chair');
 assign('g_sign g_bond g_bus g_cell g_home i_condo i_ptt i_shrimp i_rubber i_land i_coin g_empty g_shell g_half g_joint g_margin g_will g_gift g_rolex g_funeral g_belt g_eldest s_lost s_eldest s_youngest g_lockup g_unsure',{sad:true});
 assign('d_job d_organ d_limb d_loved d_killed d_betray d_sue d_evict d_attack d_partner d_temper d_rumour d_lend d_boss d_rich d_father s_loan s_title s_chamoy s_forex s_1997 s_bike s_fluke s_hiv s_skip s_abroad s_pills s_tsunami s_flood s_rice s_scam s_alone h_forest_end h_vietnam d_reckon s_surety d_omen d_climax d_climax_late d_rival',{sad:true});
-assign('d_recover d_upswing d_upswing_late d_turnaround d_turnaround_late g_tip g_side g_last g_fair g_roof g_boat',{joy:true});
+assign('d_recover d_recover_late d_upswing d_upswing_late d_turnaround d_turnaround_late g_tip g_side g_last g_fair g_roof g_boat',{joy:true});
 assign('th_curfew th_buyer_bill th_dry_season th_bangkok_accounting th_bank_merger parent-language coast-boat village-buffalo girl-school temple-boy go-abroad gifted-child',{sad:true});
 assign('th_harvest_transport th_unpaid_placement th_first_love_regret');
 assign('class_family_business class_debt class_ambition class_overtime class_connections class_expectations',{sad:true});

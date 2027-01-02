@@ -85,18 +85,27 @@ export function directorSchedule(seed,cls,birthYear=1981){
 }
 const cast=s=>directorSchedule(s.seed,s.intake?.class??s.birth?.class,birthYearOf(s)??1981);
 const freeFirst=l=>[...l.filter(o=>!(o.cash<0)),...l.filter(o=>o.cash<0)];
-// A playable beat stays due until it plays. If its gate never opens, another
-// unused blow takes the five-year window so the arc is never dropped in silence.
+const ARC_IDS=new Set(DIRECTOR_SCENES.map(s=>s.id));
+// One slot, one beat. A substitute fills the slot, so a blocked scene cannot
+// come back as a second blow on the next station. A save that already has a
+// Director scene waiting keeps that scene, even if an older skipped beat would
+// now be due.
 export function directorDueId(state){
  if(!state.intake?.class)return null;
- const schedule=cast(state),seen=new Set((state.story?.seen??[]).map(e=>e.id));
- const pending=Object.entries(schedule).map(([age,id])=>({age:Number(age),id})).sort((a,b)=>a.age-b.age);
- for(const beat of pending){
-  if(seen.has(beat.id)||state.age<beat.age)continue;
+ const held=state.story?.pending?.id,heldScene=DIRECTOR_SCENES.find(s=>s.id===held);
+ if(heldScene&&state.age>=heldScene.min&&state.age<=heldScene.max)return held;
+ const schedule=cast(state),seen=state.story?.seen??[],seenIds=new Set(seen.map(e=>e.id));
+ const beats=Object.entries(schedule).map(([age,id])=>({age:Number(age),id})).sort((a,b)=>a.age-b.age);
+ const claimed=new Set();
+ for(let n=0;n<beats.length;n++){
+  const beat=beats[n],slotEnd=ARC[n][1];
+  const played=seen.find(e=>!claimed.has(e)&&ARC_IDS.has(e.id)&&(e.id===beat.id||(e.age>=beat.age&&e.age<=Math.min(beat.age+5,slotEnd)&&!beats.some((other,i)=>i!==n&&other.id===e.id))));
+  if(played){claimed.add(played);continue;}
+  if(state.age<beat.age)continue;
   const scene=DIRECTOR_SCENES.find(s=>s.id===beat.id);
-  if(scene&&(!scene.needs||scene.needs(state)))return beat.id;
+  if(scene&&(!scene.needs||scene.needs(state))&&state.age<=scene.max)return beat.id;
   if(state.age>beat.age+5)continue;
-  const used=new Set([...seen,...Object.values(schedule)]);
+  const used=new Set([...seenIds,...Object.values(schedule)]);
   const sub=DIRECTOR_SCENES.find(s=>!used.has(s.id)&&state.age>=s.min&&state.age<=s.max&&(!s.needs||s.needs(state)));
   if(sub)return sub.id;
  }
