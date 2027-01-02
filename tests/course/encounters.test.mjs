@@ -38,7 +38,7 @@ test('complete lives resolve contextual turns, conserve ledger changes and remai
  for(let seed=1;seed<=128;seed++){
   let s=begin(configureLife(newLife(seed)));let turns=0;
   while(s.stage==='review'){
-   const before=s;s=live(s);assert.ok(++turns<=14);if(s.story.pending){const pending=s.story.pending;assert.ok(pending.candidates.includes(pending.id));const options=encounterById(pending.id).options;s=settle(s,options[seed%options.length].id,rand(seed,s.age,'test-outcome'));}
+   const before=s;s=live(s);assert.ok(++turns<=28);while(s.story.pending){const pending=s.story.pending;assert.ok(pending.candidates.includes(pending.id));const options=encounterById(pending.id).options;s=settle(s,options[seed%options.length].id,rand(seed,s.age,'test-outcome'));}
    assert.ok(validate(JSON.parse(JSON.stringify(s))),`seed ${seed} age ${s.age}`);const row=s.history.at(-1),choice=s.story.seen.find(e=>e.age===s.age);
    assert.equal(row.cash,before.cash-(s.age===30&&/Floodwater/.test(row.event)?18000:0));assert.equal(s.finance.receipts.reduce((sum,r)=>sum+r.change,0),netWorth(s.finance));
   }

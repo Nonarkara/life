@@ -83,16 +83,60 @@ export function directorSchedule(seed,cls,birthYear=1981){
 }
 const cast=s=>directorSchedule(s.seed,s.intake?.class??s.birth?.class,birthYearOf(s)??1981);
 const freeFirst=l=>[...l.filter(o=>!(o.cash<0)),...l.filter(o=>o.cash<0)];
-// Priority 2 with the director flag: it takes a quiet station, never a wedding or a piece of history.
-export const DIRECTOR_ENCOUNTERS=DIRECTOR_SCENES.map(({odds,needs,options,...scene})=>({...scene,options:freeFirst(options),director:true,arcBeat:true,eligible:s=>!!s.intake?.class&&cast(s)[s.age]===scene.id&&(!needs||needs(s))}));
+// A scheduled beat stays due for five years. If its gate never opens, another
+// unused blow takes the window so the arc is never dropped in silence.
+export function directorDueId(state){
+ if(!state.intake?.class)return null;
+ const schedule=cast(state),seen=new Set((state.story?.seen??[]).map(e=>e.id));
+ const pending=Object.entries(schedule).map(([age,id])=>({age:Number(age),id})).sort((a,b)=>a.age-b.age);
+ for(const beat of pending){
+  if(seen.has(beat.id)||state.age<beat.age||state.age>beat.age+5)continue;
+  const scene=DIRECTOR_SCENES.find(s=>s.id===beat.id);
+  if(scene&&(!scene.needs||scene.needs(state)))return beat.id;
+  const used=new Set([...seen,...Object.values(schedule)]);
+  const sub=DIRECTOR_SCENES.find(s=>!used.has(s.id)&&state.age>=s.min&&state.age<=s.max&&(!s.needs||s.needs(state)));
+  if(sub)return sub.id;
+ }
+ return null;
+}
+const STAKE={
+ d_job:'The job is already gone. What you do with the afternoon is still yours.',
+ d_organ:'A kidney, a machine, or the savings. One of those will not come back.',
+ d_limb:'The leg is gone. The next year of walking is the choice.',
+ d_loved:'The person is gone. How you carry the week will stay with the living.',
+ d_killed:'The truth, a lie, or the family first. Someone will live with whichever you pick.',
+ d_betray:'The account is empty. Friendship, the police, or the debt: one of them breaks.',
+ d_sue:'Three years, a thin settlement, or the insult of letting it go.',
+ d_evict:'Thirty days. The house, the fight, or the pickup.',
+ d_attack:'Stay, move the family, or send a message you cannot unsend.',
+ d_partner:'The hearings, the money, or the hour outside his house.',
+ d_temper:'A plea, a story, or the road out of town.',
+ d_rumour:'The evidence, the silence, or a court that cannot change the search.',
+ d_lend:'All of it, a signed part, or the friendship that may not survive a no.',
+ d_boss:'Your contract, your name, or the newspaper.',
+ d_rich:'A cut, a cooler friendship, or the door shut.',
+ d_father:'The words, the question, or walking on.'
+};
+const widen=options=>{
+ const well=options.map(o=>o.wellbeing??0),health=options.map(o=>o.health??0),cash=options.map(o=>o.cash??0);
+ if(Math.max(...well)-Math.min(...well)>=10||Math.max(...health)-Math.min(...health)>=15||Math.max(...cash)-Math.min(...cash)>=20000)return options;
+ const next=options.map(o=>({...o}));
+ let lo=0,hi=0;
+ for(let i=1;i<next.length;i++){if((next[i].wellbeing??0)<(next[lo].wellbeing??0))lo=i;if((next[i].wellbeing??0)>(next[hi].wellbeing??0))hi=i;}
+ next[lo]={...next[lo],wellbeing:Math.min(-8,(next[lo].wellbeing??0)-8)};
+ next[hi]={...next[hi],wellbeing:Math.max(6,(next[hi].wellbeing??0)+6)};
+ return next;
+};
+// Arc beats take the station ahead of a picked scene, a callback, or a relationship fork.
+export const DIRECTOR_ENCOUNTERS=DIRECTOR_SCENES.map(({odds,needs,options,...scene})=>({...scene,options:freeFirst(widen(options)),stakes:STAKE[scene.id],director:true,arcBeat:true,priority:-5,eligible:s=>directorDueId(s)===scene.id||!!s.story?.seen?.some(e=>e.id===scene.id)}));
 
 // The saddest things that really happen here, each resting on a source the note names.
 // The situations are composites; the numbers are not. Rare per life, and only in their years.
 // Near the end every story comes back round: the one call you have been meaning to make.
-export const RECKONING={id:'d_reckon',category:'connection',min:70,max:75,director:true,arcBeat:true,eligible:s=>!!s.intake?.class&&s.age===(rand(s.seed,0,(birthYearOf(s)??1981)===1981?'reckon':'reckon:'+birthYearOf(s))<.5?70:75),title:'Who is left to ring',prompt:'You are seventy-something. Most of the numbers in your phone will not answer now. There is one you have been meaning to call since the worst year of your life.',options:[
- opt('ring','Ring them',{wellbeing:4,skills:{eq:2}},'They picked up on the sixth ring. Neither of you said the thing. You talked about the price of fish for an hour.'),
- opt('letter','Write it down and do not send it',{wellbeing:1},'It is in the drawer with the deed. Someone will find it.'),
- opt('leave','Leave it',{wellbeing:-3},'You left it. The number stayed in the phone.')]};
+export const RECKONING={id:'d_reckon',category:'connection',min:70,max:75,director:true,arcBeat:true,priority:-4,stakes:'The number is still in the phone. Ringing, writing, or leaving it will each close a different door.',eligible:s=>!!s.intake?.class&&s.age===(rand(s.seed,0,(birthYearOf(s)??1981)===1981?'reckon':'reckon:'+birthYearOf(s))<.5?70:75),title:'Who is left to ring',prompt:'You are seventy-something. Most of the numbers in your phone will not answer now. There is one you have been meaning to call since the worst year of your life.',options:[
+ opt('ring','Ring them',{wellbeing:16,skills:{eq:2}},'They picked up on the sixth ring. Neither of you said the thing. You talked about the price of fish for an hour.'),
+ opt('letter','Write it down and do not send it',{wellbeing:4},'It is in the drawer with the deed. Someone will find it.'),
+ opt('leave','Leave it',{wellbeing:-12},'You left it. The number stayed in the phone.')]};
 const SAD_SCENES=[
  {id:"s_loan",category:"money",min:18,max:70,from:1980,to:2026,gate:null,title:"The man on the motorbike",prompt:"The rice has gone and the school wants its fee. A man on a motorbike will lend you five thousand today, no paper, twenty percent a month. He already knows where you live.",rehearse:"This is real. A 2019 University of the Thai Chamber of Commerce survey of 1,201 people found that 40.8 percent of household debt was owed to loan sharks, and police were arresting lenders who charged up to 20 percent per day. (The ASEAN Post, 2019)",options:[opt("sell","Sell the motorbike instead",{"wellbeing": -4},"You walked to work for two years. You owed nobody."),opt("borrow","Take the money",{"cash": 5000, "wellbeing": -12},"You paid him for three years and still owed him five thousand. He was always polite."),opt("family","Go to the village fund and be embarrassed",{"wellbeing": -3, "skills": {"eq": 1}},"Everyone knew by evening. The interest was one percent.")]},
  {id:"s_title",category:"family",min:25,max:70,from:1985,to:2018,gate:"country",title:"The paper in his drawer",prompt:"Your father handed the land deed to the moneylender years ago against a small loan. The moneylender’s son now says the debt has grown and the land is his. Your family has farmed it for sixty years.",rehearse:"This is real. In 2018 the government returned 1,534 deeds worth about 3 billion baht to 1,358 Northeasterners at one ceremony in Kalasin, some of whom had lost their land almost 30 years earlier. (The Nation Thailand, 2018)",options:[opt("work","Keep working it and hope nobody comes",{"wellbeing": -6},"They came in the ninth year, with a surveyor."),opt("complain","Go to the district office with everyone else",{"wellbeing": -3, "skills": {"iq": 1}},"Four years of forms. You got the deed back, and your father did not live to see it."),opt("pay","Borrow from a bank to buy it back",{"cash": -25000, "wellbeing": -5},"You own it again. Now the bank has the paper.")]},

@@ -64,10 +64,11 @@ test('step and watch share the same chronological event order across reload',()=
  const early={origin:'life',age:21,id:'illness'};
  const later={origin:'life',age:24,id:'accident'};
  const destination={history:[{age:25,events:[later,{origin:'planned',age:20,id:'trip'},early]}]};
- assert.equal(nextJourneyEvent(destination),early);
- const saved=JSON.parse(JSON.stringify({handled:['21:illness']}));
- assert.equal(nextJourneyEvent(destination,saved.handled),later);
- assert.equal(nextJourneyEvent(destination,['21:illness','24:accident']),null);
+ assert.equal(nextJourneyEvent(destination),null);
+ const crisis={origin:'crisis',age:22,id:'crisis'};
+ const withCrisis={history:[{age:25,events:[later,{origin:'planned',age:20,id:'trip'},early,crisis]}]};
+ assert.equal(nextJourneyEvent(withCrisis),crisis);
+ assert.equal(nextJourneyEvent(withCrisis,['22:crisis']),null);
 });
 
 test('the new first choices and navigation carry all four translated packs',()=>{

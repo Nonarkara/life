@@ -776,7 +776,11 @@ function showResult(before,after,details={}){
  const d=(label,a,b,unit='')=>{const x=Math.round(b-a);if(x)moved.push(label+' '+(x>0?'+':'−')+unit+Math.abs(x).toLocaleString('en'));};
  d('Wellbeing',before.wellbeing,after.wellbeing);d('Health',before.health,after.health);if(before.finance){d('Personal net worth',worth(before),worth(after),'฿');d('Household buffer',before.cash,after.cash,'฿');}else d('Household buffer',before.cash,after.cash,'฿');
  for(const a of AXES)d(a.label,before.skills[a.key],after.skills[a.key]);
- box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??storyText(seen.outcome,after.story);const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';box.append(p,m,...shares);
+ const swing=Math.abs(Math.round(after.wellbeing-before.wellbeing))>=15||Math.abs(Math.round(after.health-before.health))>=15||(before.finance&&Math.abs(worth(before))>=50000&&Math.abs(worth(after)-worth(before))>Math.abs(worth(before))*.3);
+ box.replaceChildren();const p=document.createElement('p');p.textContent=details.text??storyText(seen.outcome,after.story);const shares=details.record?popLine(details.record.pivot,details.record.option):encounterById(seen?.id)?.options.length===1?[]:popLine(seen?.id,seen?.choice);const m=document.createElement('p');m.className='moved';m.textContent=moved.length?moved.join(' · '):'Nothing measurable changed yet. Some choices return later.';
+ if(swing){const mark=document.createElement('p');mark.className='turning-mark';mark.textContent=t(after.wellbeing>before.wellbeing||after.health>before.health?'A turning point, upward':'A turning point');box.append(mark);}
+ box.append(p,m,...shares);
+ document.body.classList.toggle('turning-point',!!swing);
  const scene=details.record?null:encounterById(seen?.id);
  const motif=scene?eventMotifFor(scene):null;
  if(motif&&preferences.stage!=='isometric'){
@@ -850,6 +854,7 @@ function updateYearReadout(shownAge){
  const worth=state.finance?netWorth(state.finance):state.cash;
  // A number is not a sentence: each figure is printed with its word, most needed first.
  $('age-metrics').replaceChildren(...[t('Health')+' '+Math.round(state.health),t('Wellbeing')+' '+Math.round(state.wellbeing),'฿'+shortMoney(worth)].map(text=>{const part=document.createElement('span');part.textContent=text;return part;}));
+ if(document.body.classList.contains('turning-point')){const mark=document.createElement('span');mark.className='turning-mark';mark.textContent=t('Turning point');$('age-metrics').append(mark);}
 }
 
 function describeScene(shownAge,focusSchoolOutcome){

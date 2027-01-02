@@ -2,6 +2,7 @@ import {TRAITS,personality} from './personality.js';
 import {purpose} from './purpose.js';
 import {FOCUSES} from './motivations.js';
 import {t} from './i18n.js';
+import {bondPeople} from './life-drama.js';
 export function initPersonalConsole({getState,isMoving=()=>false}){
  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
  document.body.classList.add('personal-console');
@@ -17,6 +18,7 @@ export function initPersonalConsole({getState,isMoving=()=>false}){
  board.append(...Object.values(panels));const main=document.querySelector('main');
  function heading(panel,title,caption){const h=el('div',undefined,'instrument-heading');h.append(el('h2',title));if(caption)h.append(el('small',caption));panel.append(h);}
  heading(panels.ocean,'OCEAN','Personality · game indices');const traits=el('div',undefined,'ocean-rows');panels.ocean.append(traits,el('p','Thin mark: your starting record.','instrument-key'));
+ const bonds=el('div',undefined,'bond-strip');bonds.setAttribute('aria-label','People who matter');panels.ocean.append(bonds);
  const purposeDetails=el('details',undefined,'purpose-notes');purposeDetails.append(el('summary','About Ikigai in this game'),el('p','Recorded follow-through toward a chosen priority. This game proxy is not a psychological test or a measure of your real purpose. Chapters without an eligible opportunity are not graded.'));
  heading(panels.goals,'Five-year goals');const period=el('strong',undefined,'goal-period'),fields=el('div',undefined,'goal-fields'),goalNotes=el('details',undefined,'goal-notes');goalNotes.append(el('summary','Goal notes'));panels.goals.append(period,fields,goalNotes,purposeDetails);
  // The board is a console of its own: what this player is made of.
@@ -27,6 +29,9 @@ export function initPersonalConsole({getState,isMoving=()=>false}){
   if(youButton)youButton.hidden=board.hidden;
   const p=personality(s);traits.replaceChildren();
   TRAITS.forEach(([key,label],i)=>{const row=el('div',undefined,'ocean-row'),line=el('div',undefined,'ocean-row-line'),name=el('span'),letter=el('b','OCEAN'[i]);name.append(letter,document.createTextNode(label));const track=el('div',undefined,'ocean-track');track.setAttribute('role','img');track.setAttribute('aria-label',`${label}: ${p.current[key]} / 100; starting ${p.initial[key]}.`);const fill=el('span'),start=el('i');fill.style.width=p.current[key]+'%';start.style.left=p.initial[key]+'%';track.append(fill,start);line.append(name,el('output',String(p.current[key])));row.append(line,track);traits.append(row);});
+  bonds.replaceChildren();
+  for(const person of bondPeople(s)){const row=el('p',undefined,'bond-person');row.textContent=t(person.role)+' · '+person.name+' · '+t(person.note);bonds.append(row);}
+  bonds.hidden=!bonds.children.length;
   const meaning=purpose(s);
   let facts=purposeDetails.querySelector('.purpose-facts');if(!facts){facts=el('div',undefined,'purpose-facts');purposeDetails.append(facts);}facts.replaceChildren();
   for(const r of meaning.records.slice(-3)){const line=el('p',`${r.from}–${r.to} · ${t(FOCUSES[r.focus])} · ${t(r.met?'Recorded':'No matching action recorded')}`);facts.append(line);}

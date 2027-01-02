@@ -21,7 +21,7 @@ test('all 26 routes and all 113 authored route scenes are reachable across cohor
     const os=openOptions(p,s);
     s=applyPivot(s,p,os[(i*7+step*3)%os.length].id);
    }
-   if(s.story?.pending){
+   while(s.story?.pending){
     const id=s.story.pending.id;
     reached.add(id);
     const e=encounterById(id);

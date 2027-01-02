@@ -27,9 +27,11 @@ export function rememberedMoments(state){
 export function chapterStory(row,birthYear=null){
  if(!row)return [];
  const events=row.events??[],answers=(row.consequences??[]).map(c=>c.text),era=events.filter(e=>e.origin==='era');
- const carded=events.filter(e=>e.origin==='life'||e.origin==='crisis').map(e=>e.text);
+ const carded=events.filter(e=>e.origin==='crisis').map(e=>e.text);
+ const flavourEvents=events.filter(e=>e.origin==='life');
+ const flavour=flavourEvents.map(e=>e.title).filter(Boolean);
  let own=row.event??'';
- for(const told of [...answers,...carded,...era.map(e=>e.text)])own=own.replace(told,'');
+ for(const told of [...answers,...carded,...flavourEvents.map(e=>e.text),...era.map(e=>e.text)])own=own.replace(told,'');
  const sentences=own.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
  const telling=sentences.filter(s=>!routine.has(s)).join(' ');
  // The heaviest year of the five speaks for the country.
@@ -37,6 +39,6 @@ export function chapterStory(row,birthYear=null){
  const chapterYear=birthYear===null||!Number.isFinite(row.age)?null:birthYear+row.age;
  const spoken=[...era].sort((a,b)=>Math.abs(b.wellbeing??0)-Math.abs(a.wellbeing??0))[0];
  const country=spoken?(chapterYear!==null&&spoken.year&&spoken.year!==chapterYear?spoken.year+' · '+spoken.text:spoken.text):undefined;
- const lines=[...answers.slice(0,2),telling,country].filter(Boolean).slice(0,3);
+ const lines=[...answers.slice(0,2),telling,flavour[0],country].filter(Boolean).slice(0,3);
  return lines.length?lines:[sentences.join(' ')].filter(Boolean);
 }

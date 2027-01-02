@@ -20,8 +20,7 @@ function play(code,strategy=0){
  const ids=[];
  const settle=()=>{
   for(const p of pendingPivots(s)){const os=openOptions(p,s),o=os[strategy%os.length];if(o)s=applyPivot(s,p,o.id);}
-  const ps=s.story?.pending;
-  if(ps){ids.push({age:s.age,id:ps.id});const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[strategy%os.length].id,.2);}
+  while(s.story?.pending){const ps=s.story.pending;ids.push({age:s.age,id:ps.id});const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[strategy%os.length].id,.2);}
  };
  settle();
  while(s.stage==='review'&&s.age<80){const m=live(s);if(m===s)break;s=m;settle();}

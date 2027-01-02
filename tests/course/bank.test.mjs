@@ -23,7 +23,7 @@ function walk(seed,opts,pick=(os,n)=>os[n%os.length],onStep=()=>{}){
  while(s.stage==='review'&&s.age<80){
   if(opened)s=live(s);opened=true;if(s.stage!=='review')break;onStep(s,'live');
   for(const p of pendingPivots(s)){const os=openOptions(p,s);s=applyPivot(s,p,pick(os,seed).id);onStep(s,p.id);}
-  const ps=s.story?.pending;if(ps){if(encounterById(ps.id).bank)met.push({id:ps.id,age:s.age,year:s.intake.birthYear+s.age,region:regionAt(s,s.age-1)});const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,pick(os,seed).id,(seed%10)/100);onStep(s,ps.id);}
+  while(s.story?.pending){const ps=s.story.pending;if(encounterById(ps.id).bank)met.push({id:ps.id,age:s.age,year:s.intake.birthYear+s.age,region:regionAt(s,s.age-1)});const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,pick(os,seed).id,(seed%10)/100);onStep(s,ps.id);}
  }
  return {met,s};
 }

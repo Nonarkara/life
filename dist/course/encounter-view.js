@@ -21,6 +21,7 @@ export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],f
  root.replaceChildren();
  const badge=document.createElement('div');badge.className='question-badges';badge.append(questionCategoryBadge(encounterCategory(scene)));if(state.finance&&scene.options.some(o=>(o.cash??0)<0&&!o.aftermath)){const wallet=document.createElement('span');wallet.className='decision-wallet';wallet.textContent=t('Cash + reserve: {value}').replace('{value}',formatMoney(state.finance.available+state.finance.reserve));badge.append(wallet);}
  root.append(badge);
+ if(scene.stakes){const stake=document.createElement('p');stake.className='decision-stakes';stake.textContent=t(scene.stakes);root.append(stake);}
  // Symbols help only as a set: every option has its own, or none has one.
  const marks=scene.options.map(actionSymbol),drawn=marks.every(Boolean)&&new Set(marks).size===marks.length;root.classList.toggle('no-symbols',!drawn);
  for(const choice of inWorldOrder(scene.options,state.seed,scene.id+state.age)){
@@ -28,6 +29,7 @@ export function renderEncounterChoices(root,state,scene,{onChoose,extra=()=>[],f
   const label=document.createElement('span');label.textContent=fillPeople(choice.label,state);if(drawn)button.append(choiceSymbol(button.disabled?'unavailable':actionSymbol(choice)));button.append(label);
   const terms=encounterTerms(choice,formatMoney);
   if(choice.moveTo)terms.unshift(t(region(choice.moveTo==='home'?homeRegion(state.birth,state.age):choice.moveTo).place));
+  if(choice.luck)terms.push(t('About {n}%').replace('{n}',Math.round(choice.luck.chance*100)));
   if(terms.length){const cost=document.createElement('small');for(const term of terms){const part=document.createElement('span');part.textContent=term;cost.append(part);}button.append(cost);}
   button.append(...extra(choice));button.onclick=()=>onChoose?.(choice);root.append(button);
  }

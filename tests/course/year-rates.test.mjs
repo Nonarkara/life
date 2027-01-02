@@ -37,7 +37,7 @@ test('the same debt is far heavier in the 1980s than in the 2010s, and old rules
 
 const play=(seed,cls,birthYear)=>{let s=begin(configureLife(newLife(seed),{class:cls,sex:'female',birthYear}));const steps=[];
  const settle=()=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),next=applyPivot(s,q,open[Math.floor(rand(seed,s.age,'y'+q.id)*open.length)].id);if(next===s)break;s=next;}
-  if(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'y'+e.id)*list.length)].id,.5);}};
+  while(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[Math.floor(rand(seed,s.age,'y'+e.id)*list.length)].id,.5);}};
  settle();for(let g=0;g<30&&s.stage==='review'&&s.age<80;g++){const before=s,next=live(s);if(next===s)break;steps.push([before,next]);s=next;settle();}return {s,steps};};
 const lives=[];for(const cls of CLASS_KEYS)for(const by of [1955,1981,2000])for(let i=1;i<=12;i++)lives.push(play(i*7919+by+CLASS_KEYS.indexOf(cls)*104729,cls,by));
 

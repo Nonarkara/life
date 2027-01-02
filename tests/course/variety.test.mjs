@@ -35,7 +35,7 @@ test('a 1949 life meets its history, and each life meets a different one',()=>{
   while(s.stage==='review'&&s.age<80){
    s=live(s);if(s.stage!=='review')break;
    for(const p of pendingPivots(s)){q.push(p.id);const os=openOptions(p,s),o=os[seed%os.length];if(o)s=applyPivot(s,p,o.id);}
-   const ps=s.story?.pending;if(ps){q.push(ps.id);const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[seed%os.length].id,.2);}
+   while(s.story?.pending){const ps=s.story.pending;q.push(ps.id);const os=encounterById(ps.id).options.filter(o=>choiceAvailable(s,o));s=resolveEncounter(s,os[seed%os.length].id,.2);}
   }
   seqs.add(q.join('>'));for(const id of new Set(q))count[id]=(count[id]??0)+1;total+=1;history+=q.filter(id=>id.startsWith('h_')).length;
  }
@@ -199,7 +199,7 @@ test('law 2: a crowd of lives never repeats, and no fixed spine runs through the
  const n=180,lives=[];
  for(let i=1;i<=n;i++){const seed=i*104729+7;let s=begin(configureLife(newLife(seed),{birthYear:[1949,1955,1970,1981,1990,2000][i%6]})),q=[];
   const pick=(l,id)=>l[Math.floor(rand(seed,s.age,id)*l.length)];
-  const ans=()=>{for(const p of pendingPivots(s)){q.push(p.id);s=applyPivot(s,p,pick(openOptions(p,s),p.id).id);}const ps=s.story?.pending;if(ps){q.push(ps.id);s=resolveEncounter(s,pick(encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),ps.id).id,.3);}};
+  const ans=()=>{for(const p of pendingPivots(s)){q.push(p.id);s=applyPivot(s,p,pick(openOptions(p,s),p.id).id);}while(s.story?.pending){const ps=s.story.pending;q.push(ps.id);s=resolveEncounter(s,pick(encounterById(ps.id).options.filter(o=>choiceAvailable(s,o)),ps.id).id,.3);}};
   ans();while(s.stage==='review'&&s.age<80){const m=live(s);if(m===s)break;s=m;ans();}lives.push(q);}
  assert.equal(new Set(lives.map(q=>q.join('>'))).size,n,'every life is its own');
  const sets=lives.map(q=>new Set(q));let t=0,c=0;for(let a=0;a<n;a++)for(let b=a+1;b<Math.min(n,a+30);b++){let k=0;for(const x of sets[a])if(sets[b].has(x))k++;t+=k/(sets[a].size+sets[b].size-k);c++;}
@@ -284,7 +284,7 @@ test('fresh births expose different playable lives through age thirty-five',asyn
    if(pending){
     const scene=encounterById(pending.id),candidates=pending.candidates.map(encounterById),answers=scene.options.filter(o=>choiceAvailable(s,o));
     if(s.age<=35){path.push(scene.id);scenes.add(scene.id);}
-    if(candidates.some(e=>e.director)&&candidates.every(e=>(e.priority??2)===2)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}
+    if(candidates.some(e=>e.director&&!e.arcBeat)&&candidates.every(e=>(e.priority??2)===2||e.director&&!e.arcBeat)){contested++;if(!scene.director){ordinaryWins++;ordinaryBesideDirected.add(scene.id);}}
     s=resolveEncounter(s,answers[Math.floor(rand(seed,s.age,'opening-answer')*answers.length)].id,.5);
    }
    // Since 2524 the pick decides the scene, so the walk picks, as a player does.

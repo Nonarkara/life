@@ -12,7 +12,7 @@ import {translate} from '../../dist/course/i18n.js';
 const box=(limit=Infinity)=>{const m=new Map();return {limit,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){if(v.length>this.limit)throw new Error('quota');m.set(k,v);},removeItem:k=>m.delete(k)};};
 // One life, played by a rule: `pick` chooses among the open answers.
 const settle=(s,pick)=>{for(let n=0;n<12;n++){const list=pendingPivots(s);if(!list.length)break;const q=list[0],open=openOptions(q,s),next=applyPivot(s,q,open[pick(open.length,'p'+q.id,s)].id);if(next===s)break;s=next;}
- if(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[pick(list.length,'e'+e.id,s)].id,.5);}return s;};
+ while(s.story?.pending){const e=encounterById(s.story.pending.id),open=e.options.filter(o=>choiceAvailable(s,o)),list=open.length?open:e.options;s=resolveEncounter(s,list[pick(list.length,'e'+e.id,s)].id,.5);}return s;};
 const first=()=>0,last=n=>n-1;
 const play=(storage,start,pick,until=80)=>{let s=start;const arrivals=[];s=settle(s,pick);for(let g=0;g<30&&s.stage==='review'&&s.age<until;g++){const next=live(s);if(next===s)break;s=next;if(s.stage==='review'){keepPoint(storage,s);arrivals.push(s);}s=settle(s,pick);}return {s,arrivals};};
 const born=(seed=7919+1970)=>begin(configureLife(newLife(seed),{class:'middle_class',sex:'female',birthYear:1970}));
